@@ -1,0 +1,3620 @@
+{
+    "attributes": [
+        {
+            "name": "arn",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "destination",
+            "type": "string",
+            "required": true,
+            "optional": false,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "destination_id",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "id",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "name",
+            "type": "string",
+            "required": true,
+            "optional": false,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "tags",
+            "type": "map(string)",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "tags_all",
+            "type": "map(string)",
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "version_id",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "sensitive": false
+        }
+    ],
+    "block_types": [
+        {
+            "type_name": "elasticsearch_configuration",
+            "attributes": [
+                {
+                    "name": "buffering_interval",
+                    "type": "number",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "buffering_size",
+                    "type": "number",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "cluster_endpoint",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "domain_arn",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "index_name",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "index_rotation_period",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "retry_duration",
+                    "type": "number",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "role_arn",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "s3_backup_mode",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "type_name",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [
+                {
+                    "type_name": "cloudwatch_logging_options",
+                    "attributes": [
+                        {
+                            "name": "enabled",
+                            "type": "bool",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "log_group_name",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "log_stream_name",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "processing_configuration",
+                    "attributes": [
+                        {
+                            "name": "enabled",
+                            "type": "bool",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [
+                        {
+                            "type_name": "processors",
+                            "attributes": [
+                                {
+                                    "name": "type",
+                                    "type": "string",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [
+                                {
+                                    "type_name": "parameters",
+                                    "attributes": [
+                                        {
+                                            "name": "parameter_name",
+                                            "type": "string",
+                                            "required": true,
+                                            "optional": false,
+                                            "computed": false,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "parameter_value",
+                                            "type": "string",
+                                            "required": true,
+                                            "optional": false,
+                                            "computed": false,
+                                            "sensitive": false
+                                        }
+                                    ],
+                                    "block_types": [],
+                                    "nesting": 4,
+                                    "min_items": 0,
+                                    "max_items": 0
+                                }
+                            ],
+                            "nesting": 3,
+                            "min_items": 0,
+                            "max_items": 0
+                        }
+                    ],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "s3_configuration",
+                    "attributes": [
+                        {
+                            "name": "bucket_arn",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "buffering_interval",
+                            "type": "number",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "buffering_size",
+                            "type": "number",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "compression_format",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "error_output_prefix",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "kms_key_arn",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "prefix",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "role_arn",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [
+                        {
+                            "type_name": "cloudwatch_logging_options",
+                            "attributes": [
+                                {
+                                    "name": "enabled",
+                                    "type": "bool",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "log_group_name",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "log_stream_name",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [],
+                            "nesting": 3,
+                            "min_items": 0,
+                            "max_items": 1
+                        }
+                    ],
+                    "nesting": 3,
+                    "min_items": 1,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "vpc_config",
+                    "attributes": [
+                        {
+                            "name": "role_arn",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "security_group_ids",
+                            "type": "set(string)",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "subnet_ids",
+                            "type": "set(string)",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "vpc_id",
+                            "type": "string",
+                            "required": false,
+                            "optional": false,
+                            "computed": true,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                }
+            ],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "extended_s3_configuration",
+            "attributes": [
+                {
+                    "name": "bucket_arn",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "buffering_interval",
+                    "type": "number",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "buffering_size",
+                    "type": "number",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "compression_format",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "custom_time_zone",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "error_output_prefix",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "file_extension",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "kms_key_arn",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "prefix",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "role_arn",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "s3_backup_mode",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [
+                {
+                    "type_name": "cloudwatch_logging_options",
+                    "attributes": [
+                        {
+                            "name": "enabled",
+                            "type": "bool",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "log_group_name",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "log_stream_name",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "data_format_conversion_configuration",
+                    "attributes": [
+                        {
+                            "name": "enabled",
+                            "type": "bool",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [
+                        {
+                            "type_name": "input_format_configuration",
+                            "attributes": [],
+                            "block_types": [
+                                {
+                                    "type_name": "deserializer",
+                                    "attributes": [],
+                                    "block_types": [
+                                        {
+                                            "type_name": "hive_json_ser_de",
+                                            "attributes": [
+                                                {
+                                                    "name": "timestamp_formats",
+                                                    "type": "list(string)",
+                                                    "required": false,
+                                                    "optional": true,
+                                                    "computed": false,
+                                                    "sensitive": false
+                                                }
+                                            ],
+                                            "block_types": [],
+                                            "nesting": 3,
+                                            "min_items": 0,
+                                            "max_items": 1
+                                        },
+                                        {
+                                            "type_name": "open_x_json_ser_de",
+                                            "attributes": [
+                                                {
+                                                    "name": "case_insensitive",
+                                                    "type": "bool",
+                                                    "required": false,
+                                                    "optional": true,
+                                                    "computed": false,
+                                                    "sensitive": false
+                                                },
+                                                {
+                                                    "name": "column_to_json_key_mappings",
+                                                    "type": "map(string)",
+                                                    "required": false,
+                                                    "optional": true,
+                                                    "computed": false,
+                                                    "sensitive": false
+                                                },
+                                                {
+                                                    "name": "convert_dots_in_json_keys_to_underscores",
+                                                    "type": "bool",
+                                                    "required": false,
+                                                    "optional": true,
+                                                    "computed": false,
+                                                    "sensitive": false
+                                                }
+                                            ],
+                                            "block_types": [],
+                                            "nesting": 3,
+                                            "min_items": 0,
+                                            "max_items": 1
+                                        }
+                                    ],
+                                    "nesting": 3,
+                                    "min_items": 1,
+                                    "max_items": 1
+                                }
+                            ],
+                            "nesting": 3,
+                            "min_items": 1,
+                            "max_items": 1
+                        },
+                        {
+                            "type_name": "output_format_configuration",
+                            "attributes": [],
+                            "block_types": [
+                                {
+                                    "type_name": "serializer",
+                                    "attributes": [],
+                                    "block_types": [
+                                        {
+                                            "type_name": "orc_ser_de",
+                                            "attributes": [
+                                                {
+                                                    "name": "block_size_bytes",
+                                                    "type": "number",
+                                                    "required": false,
+                                                    "optional": true,
+                                                    "computed": false,
+                                                    "sensitive": false
+                                                },
+                                                {
+                                                    "name": "bloom_filter_columns",
+                                                    "type": "list(string)",
+                                                    "required": false,
+                                                    "optional": true,
+                                                    "computed": false,
+                                                    "sensitive": false
+                                                },
+                                                {
+                                                    "name": "bloom_filter_false_positive_probability",
+                                                    "type": "number",
+                                                    "required": false,
+                                                    "optional": true,
+                                                    "computed": false,
+                                                    "sensitive": false
+                                                },
+                                                {
+                                                    "name": "compression",
+                                                    "type": "string",
+                                                    "required": false,
+                                                    "optional": true,
+                                                    "computed": false,
+                                                    "sensitive": false
+                                                },
+                                                {
+                                                    "name": "dictionary_key_threshold",
+                                                    "type": "number",
+                                                    "required": false,
+                                                    "optional": true,
+                                                    "computed": false,
+                                                    "sensitive": false
+                                                },
+                                                {
+                                                    "name": "enable_padding",
+                                                    "type": "bool",
+                                                    "required": false,
+                                                    "optional": true,
+                                                    "computed": false,
+                                                    "sensitive": false
+                                                },
+                                                {
+                                                    "name": "format_version",
+                                                    "type": "string",
+                                                    "required": false,
+                                                    "optional": true,
+                                                    "computed": false,
+                                                    "sensitive": false
+                                                },
+                                                {
+                                                    "name": "padding_tolerance",
+                                                    "type": "number",
+                                                    "required": false,
+                                                    "optional": true,
+                                                    "computed": false,
+                                                    "sensitive": false
+                                                },
+                                                {
+                                                    "name": "row_index_stride",
+                                                    "type": "number",
+                                                    "required": false,
+                                                    "optional": true,
+                                                    "computed": false,
+                                                    "sensitive": false
+                                                },
+                                                {
+                                                    "name": "stripe_size_bytes",
+                                                    "type": "number",
+                                                    "required": false,
+                                                    "optional": true,
+                                                    "computed": false,
+                                                    "sensitive": false
+                                                }
+                                            ],
+                                            "block_types": [],
+                                            "nesting": 3,
+                                            "min_items": 0,
+                                            "max_items": 1
+                                        },
+                                        {
+                                            "type_name": "parquet_ser_de",
+                                            "attributes": [
+                                                {
+                                                    "name": "block_size_bytes",
+                                                    "type": "number",
+                                                    "required": false,
+                                                    "optional": true,
+                                                    "computed": false,
+                                                    "sensitive": false
+                                                },
+                                                {
+                                                    "name": "compression",
+                                                    "type": "string",
+                                                    "required": false,
+                                                    "optional": true,
+                                                    "computed": false,
+                                                    "sensitive": false
+                                                },
+                                                {
+                                                    "name": "enable_dictionary_compression",
+                                                    "type": "bool",
+                                                    "required": false,
+                                                    "optional": true,
+                                                    "computed": false,
+                                                    "sensitive": false
+                                                },
+                                                {
+                                                    "name": "max_padding_bytes",
+                                                    "type": "number",
+                                                    "required": false,
+                                                    "optional": true,
+                                                    "computed": false,
+                                                    "sensitive": false
+                                                },
+                                                {
+                                                    "name": "page_size_bytes",
+                                                    "type": "number",
+                                                    "required": false,
+                                                    "optional": true,
+                                                    "computed": false,
+                                                    "sensitive": false
+                                                },
+                                                {
+                                                    "name": "writer_version",
+                                                    "type": "string",
+                                                    "required": false,
+                                                    "optional": true,
+                                                    "computed": false,
+                                                    "sensitive": false
+                                                }
+                                            ],
+                                            "block_types": [],
+                                            "nesting": 3,
+                                            "min_items": 0,
+                                            "max_items": 1
+                                        }
+                                    ],
+                                    "nesting": 3,
+                                    "min_items": 1,
+                                    "max_items": 1
+                                }
+                            ],
+                            "nesting": 3,
+                            "min_items": 1,
+                            "max_items": 1
+                        },
+                        {
+                            "type_name": "schema_configuration",
+                            "attributes": [
+                                {
+                                    "name": "catalog_id",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": true,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "database_name",
+                                    "type": "string",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "region",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": true,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "role_arn",
+                                    "type": "string",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "table_name",
+                                    "type": "string",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "version_id",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [],
+                            "nesting": 3,
+                            "min_items": 1,
+                            "max_items": 1
+                        }
+                    ],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "dynamic_partitioning_configuration",
+                    "attributes": [
+                        {
+                            "name": "enabled",
+                            "type": "bool",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "retry_duration",
+                            "type": "number",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "processing_configuration",
+                    "attributes": [
+                        {
+                            "name": "enabled",
+                            "type": "bool",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [
+                        {
+                            "type_name": "processors",
+                            "attributes": [
+                                {
+                                    "name": "type",
+                                    "type": "string",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [
+                                {
+                                    "type_name": "parameters",
+                                    "attributes": [
+                                        {
+                                            "name": "parameter_name",
+                                            "type": "string",
+                                            "required": true,
+                                            "optional": false,
+                                            "computed": false,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "parameter_value",
+                                            "type": "string",
+                                            "required": true,
+                                            "optional": false,
+                                            "computed": false,
+                                            "sensitive": false
+                                        }
+                                    ],
+                                    "block_types": [],
+                                    "nesting": 4,
+                                    "min_items": 0,
+                                    "max_items": 0
+                                }
+                            ],
+                            "nesting": 3,
+                            "min_items": 0,
+                            "max_items": 0
+                        }
+                    ],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "s3_backup_configuration",
+                    "attributes": [
+                        {
+                            "name": "bucket_arn",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "buffering_interval",
+                            "type": "number",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "buffering_size",
+                            "type": "number",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "compression_format",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "error_output_prefix",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "kms_key_arn",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "prefix",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "role_arn",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [
+                        {
+                            "type_name": "cloudwatch_logging_options",
+                            "attributes": [
+                                {
+                                    "name": "enabled",
+                                    "type": "bool",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "log_group_name",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "log_stream_name",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [],
+                            "nesting": 3,
+                            "min_items": 0,
+                            "max_items": 1
+                        }
+                    ],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                }
+            ],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "http_endpoint_configuration",
+            "attributes": [
+                {
+                    "name": "access_key",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": true
+                },
+                {
+                    "name": "buffering_interval",
+                    "type": "number",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "buffering_size",
+                    "type": "number",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "name",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "retry_duration",
+                    "type": "number",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "role_arn",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "s3_backup_mode",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "url",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [
+                {
+                    "type_name": "cloudwatch_logging_options",
+                    "attributes": [
+                        {
+                            "name": "enabled",
+                            "type": "bool",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "log_group_name",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "log_stream_name",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "processing_configuration",
+                    "attributes": [
+                        {
+                            "name": "enabled",
+                            "type": "bool",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [
+                        {
+                            "type_name": "processors",
+                            "attributes": [
+                                {
+                                    "name": "type",
+                                    "type": "string",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [
+                                {
+                                    "type_name": "parameters",
+                                    "attributes": [
+                                        {
+                                            "name": "parameter_name",
+                                            "type": "string",
+                                            "required": true,
+                                            "optional": false,
+                                            "computed": false,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "parameter_value",
+                                            "type": "string",
+                                            "required": true,
+                                            "optional": false,
+                                            "computed": false,
+                                            "sensitive": false
+                                        }
+                                    ],
+                                    "block_types": [],
+                                    "nesting": 4,
+                                    "min_items": 0,
+                                    "max_items": 0
+                                }
+                            ],
+                            "nesting": 3,
+                            "min_items": 0,
+                            "max_items": 0
+                        }
+                    ],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "request_configuration",
+                    "attributes": [
+                        {
+                            "name": "content_encoding",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [
+                        {
+                            "type_name": "common_attributes",
+                            "attributes": [
+                                {
+                                    "name": "name",
+                                    "type": "string",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "value",
+                                    "type": "string",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [],
+                            "nesting": 3,
+                            "min_items": 0,
+                            "max_items": 0
+                        }
+                    ],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "s3_configuration",
+                    "attributes": [
+                        {
+                            "name": "bucket_arn",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "buffering_interval",
+                            "type": "number",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "buffering_size",
+                            "type": "number",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "compression_format",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "error_output_prefix",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "kms_key_arn",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "prefix",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "role_arn",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [
+                        {
+                            "type_name": "cloudwatch_logging_options",
+                            "attributes": [
+                                {
+                                    "name": "enabled",
+                                    "type": "bool",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "log_group_name",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "log_stream_name",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [],
+                            "nesting": 3,
+                            "min_items": 0,
+                            "max_items": 1
+                        }
+                    ],
+                    "nesting": 3,
+                    "min_items": 1,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "secrets_manager_configuration",
+                    "attributes": [
+                        {
+                            "name": "enabled",
+                            "type": "bool",
+                            "required": false,
+                            "optional": true,
+                            "computed": true,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "role_arn",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "secret_arn",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                }
+            ],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "iceberg_configuration",
+            "attributes": [
+                {
+                    "name": "buffering_interval",
+                    "type": "number",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "buffering_size",
+                    "type": "number",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "catalog_arn",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "retry_duration",
+                    "type": "number",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "role_arn",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "s3_backup_mode",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [
+                {
+                    "type_name": "cloudwatch_logging_options",
+                    "attributes": [
+                        {
+                            "name": "enabled",
+                            "type": "bool",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "log_group_name",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "log_stream_name",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "destination_table_configuration",
+                    "attributes": [
+                        {
+                            "name": "database_name",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "s3_error_output_prefix",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "table_name",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "unique_keys",
+                            "type": "list(string)",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 0
+                },
+                {
+                    "type_name": "processing_configuration",
+                    "attributes": [
+                        {
+                            "name": "enabled",
+                            "type": "bool",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [
+                        {
+                            "type_name": "processors",
+                            "attributes": [
+                                {
+                                    "name": "type",
+                                    "type": "string",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [
+                                {
+                                    "type_name": "parameters",
+                                    "attributes": [
+                                        {
+                                            "name": "parameter_name",
+                                            "type": "string",
+                                            "required": true,
+                                            "optional": false,
+                                            "computed": false,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "parameter_value",
+                                            "type": "string",
+                                            "required": true,
+                                            "optional": false,
+                                            "computed": false,
+                                            "sensitive": false
+                                        }
+                                    ],
+                                    "block_types": [],
+                                    "nesting": 4,
+                                    "min_items": 0,
+                                    "max_items": 0
+                                }
+                            ],
+                            "nesting": 3,
+                            "min_items": 0,
+                            "max_items": 0
+                        }
+                    ],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "s3_configuration",
+                    "attributes": [
+                        {
+                            "name": "bucket_arn",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "buffering_interval",
+                            "type": "number",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "buffering_size",
+                            "type": "number",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "compression_format",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "error_output_prefix",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "kms_key_arn",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "prefix",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "role_arn",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [
+                        {
+                            "type_name": "cloudwatch_logging_options",
+                            "attributes": [
+                                {
+                                    "name": "enabled",
+                                    "type": "bool",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "log_group_name",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "log_stream_name",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [],
+                            "nesting": 3,
+                            "min_items": 0,
+                            "max_items": 1
+                        }
+                    ],
+                    "nesting": 3,
+                    "min_items": 1,
+                    "max_items": 1
+                }
+            ],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "kinesis_source_configuration",
+            "attributes": [
+                {
+                    "name": "kinesis_stream_arn",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "role_arn",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "msk_source_configuration",
+            "attributes": [
+                {
+                    "name": "msk_cluster_arn",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "topic_name",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [
+                {
+                    "type_name": "authentication_configuration",
+                    "attributes": [
+                        {
+                            "name": "connectivity",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "role_arn",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [],
+                    "nesting": 3,
+                    "min_items": 1,
+                    "max_items": 1
+                }
+            ],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "opensearch_configuration",
+            "attributes": [
+                {
+                    "name": "buffering_interval",
+                    "type": "number",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "buffering_size",
+                    "type": "number",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "cluster_endpoint",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "domain_arn",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "index_name",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "index_rotation_period",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "retry_duration",
+                    "type": "number",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "role_arn",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "s3_backup_mode",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "type_name",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [
+                {
+                    "type_name": "cloudwatch_logging_options",
+                    "attributes": [
+                        {
+                            "name": "enabled",
+                            "type": "bool",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "log_group_name",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "log_stream_name",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "document_id_options",
+                    "attributes": [
+                        {
+                            "name": "default_document_id_format",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "processing_configuration",
+                    "attributes": [
+                        {
+                            "name": "enabled",
+                            "type": "bool",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [
+                        {
+                            "type_name": "processors",
+                            "attributes": [
+                                {
+                                    "name": "type",
+                                    "type": "string",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [
+                                {
+                                    "type_name": "parameters",
+                                    "attributes": [
+                                        {
+                                            "name": "parameter_name",
+                                            "type": "string",
+                                            "required": true,
+                                            "optional": false,
+                                            "computed": false,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "parameter_value",
+                                            "type": "string",
+                                            "required": true,
+                                            "optional": false,
+                                            "computed": false,
+                                            "sensitive": false
+                                        }
+                                    ],
+                                    "block_types": [],
+                                    "nesting": 4,
+                                    "min_items": 0,
+                                    "max_items": 0
+                                }
+                            ],
+                            "nesting": 3,
+                            "min_items": 0,
+                            "max_items": 0
+                        }
+                    ],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "s3_configuration",
+                    "attributes": [
+                        {
+                            "name": "bucket_arn",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "buffering_interval",
+                            "type": "number",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "buffering_size",
+                            "type": "number",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "compression_format",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "error_output_prefix",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "kms_key_arn",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "prefix",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "role_arn",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [
+                        {
+                            "type_name": "cloudwatch_logging_options",
+                            "attributes": [
+                                {
+                                    "name": "enabled",
+                                    "type": "bool",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "log_group_name",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "log_stream_name",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [],
+                            "nesting": 3,
+                            "min_items": 0,
+                            "max_items": 1
+                        }
+                    ],
+                    "nesting": 3,
+                    "min_items": 1,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "vpc_config",
+                    "attributes": [
+                        {
+                            "name": "role_arn",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "security_group_ids",
+                            "type": "set(string)",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "subnet_ids",
+                            "type": "set(string)",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "vpc_id",
+                            "type": "string",
+                            "required": false,
+                            "optional": false,
+                            "computed": true,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                }
+            ],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "opensearchserverless_configuration",
+            "attributes": [
+                {
+                    "name": "buffering_interval",
+                    "type": "number",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "buffering_size",
+                    "type": "number",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "collection_endpoint",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "index_name",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "retry_duration",
+                    "type": "number",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "role_arn",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "s3_backup_mode",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [
+                {
+                    "type_name": "cloudwatch_logging_options",
+                    "attributes": [
+                        {
+                            "name": "enabled",
+                            "type": "bool",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "log_group_name",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "log_stream_name",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "processing_configuration",
+                    "attributes": [
+                        {
+                            "name": "enabled",
+                            "type": "bool",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [
+                        {
+                            "type_name": "processors",
+                            "attributes": [
+                                {
+                                    "name": "type",
+                                    "type": "string",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [
+                                {
+                                    "type_name": "parameters",
+                                    "attributes": [
+                                        {
+                                            "name": "parameter_name",
+                                            "type": "string",
+                                            "required": true,
+                                            "optional": false,
+                                            "computed": false,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "parameter_value",
+                                            "type": "string",
+                                            "required": true,
+                                            "optional": false,
+                                            "computed": false,
+                                            "sensitive": false
+                                        }
+                                    ],
+                                    "block_types": [],
+                                    "nesting": 4,
+                                    "min_items": 0,
+                                    "max_items": 0
+                                }
+                            ],
+                            "nesting": 3,
+                            "min_items": 0,
+                            "max_items": 0
+                        }
+                    ],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "s3_configuration",
+                    "attributes": [
+                        {
+                            "name": "bucket_arn",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "buffering_interval",
+                            "type": "number",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "buffering_size",
+                            "type": "number",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "compression_format",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "error_output_prefix",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "kms_key_arn",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "prefix",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "role_arn",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [
+                        {
+                            "type_name": "cloudwatch_logging_options",
+                            "attributes": [
+                                {
+                                    "name": "enabled",
+                                    "type": "bool",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "log_group_name",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "log_stream_name",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [],
+                            "nesting": 3,
+                            "min_items": 0,
+                            "max_items": 1
+                        }
+                    ],
+                    "nesting": 3,
+                    "min_items": 1,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "vpc_config",
+                    "attributes": [
+                        {
+                            "name": "role_arn",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "security_group_ids",
+                            "type": "set(string)",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "subnet_ids",
+                            "type": "set(string)",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "vpc_id",
+                            "type": "string",
+                            "required": false,
+                            "optional": false,
+                            "computed": true,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                }
+            ],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "redshift_configuration",
+            "attributes": [
+                {
+                    "name": "cluster_jdbcurl",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "copy_options",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "data_table_columns",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "data_table_name",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "password",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": true
+                },
+                {
+                    "name": "retry_duration",
+                    "type": "number",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "role_arn",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "s3_backup_mode",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "username",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [
+                {
+                    "type_name": "cloudwatch_logging_options",
+                    "attributes": [
+                        {
+                            "name": "enabled",
+                            "type": "bool",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "log_group_name",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "log_stream_name",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "processing_configuration",
+                    "attributes": [
+                        {
+                            "name": "enabled",
+                            "type": "bool",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [
+                        {
+                            "type_name": "processors",
+                            "attributes": [
+                                {
+                                    "name": "type",
+                                    "type": "string",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [
+                                {
+                                    "type_name": "parameters",
+                                    "attributes": [
+                                        {
+                                            "name": "parameter_name",
+                                            "type": "string",
+                                            "required": true,
+                                            "optional": false,
+                                            "computed": false,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "parameter_value",
+                                            "type": "string",
+                                            "required": true,
+                                            "optional": false,
+                                            "computed": false,
+                                            "sensitive": false
+                                        }
+                                    ],
+                                    "block_types": [],
+                                    "nesting": 4,
+                                    "min_items": 0,
+                                    "max_items": 0
+                                }
+                            ],
+                            "nesting": 3,
+                            "min_items": 0,
+                            "max_items": 0
+                        }
+                    ],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "s3_backup_configuration",
+                    "attributes": [
+                        {
+                            "name": "bucket_arn",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "buffering_interval",
+                            "type": "number",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "buffering_size",
+                            "type": "number",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "compression_format",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "error_output_prefix",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "kms_key_arn",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "prefix",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "role_arn",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [
+                        {
+                            "type_name": "cloudwatch_logging_options",
+                            "attributes": [
+                                {
+                                    "name": "enabled",
+                                    "type": "bool",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "log_group_name",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "log_stream_name",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [],
+                            "nesting": 3,
+                            "min_items": 0,
+                            "max_items": 1
+                        }
+                    ],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "s3_configuration",
+                    "attributes": [
+                        {
+                            "name": "bucket_arn",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "buffering_interval",
+                            "type": "number",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "buffering_size",
+                            "type": "number",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "compression_format",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "error_output_prefix",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "kms_key_arn",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "prefix",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "role_arn",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [
+                        {
+                            "type_name": "cloudwatch_logging_options",
+                            "attributes": [
+                                {
+                                    "name": "enabled",
+                                    "type": "bool",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "log_group_name",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "log_stream_name",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [],
+                            "nesting": 3,
+                            "min_items": 0,
+                            "max_items": 1
+                        }
+                    ],
+                    "nesting": 3,
+                    "min_items": 1,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "secrets_manager_configuration",
+                    "attributes": [
+                        {
+                            "name": "enabled",
+                            "type": "bool",
+                            "required": false,
+                            "optional": true,
+                            "computed": true,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "role_arn",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "secret_arn",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                }
+            ],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "server_side_encryption",
+            "attributes": [
+                {
+                    "name": "enabled",
+                    "type": "bool",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "key_arn",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "key_type",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "snowflake_configuration",
+            "attributes": [
+                {
+                    "name": "account_url",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "buffering_interval",
+                    "type": "number",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "buffering_size",
+                    "type": "number",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "content_column_name",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "data_loading_option",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "database",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "key_passphrase",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": true
+                },
+                {
+                    "name": "metadata_column_name",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "private_key",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": true
+                },
+                {
+                    "name": "retry_duration",
+                    "type": "number",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "role_arn",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "s3_backup_mode",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "schema",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "table",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "user",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [
+                {
+                    "type_name": "cloudwatch_logging_options",
+                    "attributes": [
+                        {
+                            "name": "enabled",
+                            "type": "bool",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "log_group_name",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "log_stream_name",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "processing_configuration",
+                    "attributes": [
+                        {
+                            "name": "enabled",
+                            "type": "bool",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [
+                        {
+                            "type_name": "processors",
+                            "attributes": [
+                                {
+                                    "name": "type",
+                                    "type": "string",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [
+                                {
+                                    "type_name": "parameters",
+                                    "attributes": [
+                                        {
+                                            "name": "parameter_name",
+                                            "type": "string",
+                                            "required": true,
+                                            "optional": false,
+                                            "computed": false,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "parameter_value",
+                                            "type": "string",
+                                            "required": true,
+                                            "optional": false,
+                                            "computed": false,
+                                            "sensitive": false
+                                        }
+                                    ],
+                                    "block_types": [],
+                                    "nesting": 4,
+                                    "min_items": 0,
+                                    "max_items": 0
+                                }
+                            ],
+                            "nesting": 3,
+                            "min_items": 0,
+                            "max_items": 0
+                        }
+                    ],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "s3_configuration",
+                    "attributes": [
+                        {
+                            "name": "bucket_arn",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "buffering_interval",
+                            "type": "number",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "buffering_size",
+                            "type": "number",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "compression_format",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "error_output_prefix",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "kms_key_arn",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "prefix",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "role_arn",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [
+                        {
+                            "type_name": "cloudwatch_logging_options",
+                            "attributes": [
+                                {
+                                    "name": "enabled",
+                                    "type": "bool",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "log_group_name",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "log_stream_name",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [],
+                            "nesting": 3,
+                            "min_items": 0,
+                            "max_items": 1
+                        }
+                    ],
+                    "nesting": 3,
+                    "min_items": 1,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "secrets_manager_configuration",
+                    "attributes": [
+                        {
+                            "name": "enabled",
+                            "type": "bool",
+                            "required": false,
+                            "optional": true,
+                            "computed": true,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "role_arn",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "secret_arn",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "snowflake_role_configuration",
+                    "attributes": [
+                        {
+                            "name": "enabled",
+                            "type": "bool",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "snowflake_role",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "snowflake_vpc_configuration",
+                    "attributes": [
+                        {
+                            "name": "private_link_vpce_id",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                }
+            ],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "splunk_configuration",
+            "attributes": [
+                {
+                    "name": "buffering_interval",
+                    "type": "number",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "buffering_size",
+                    "type": "number",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "hec_acknowledgment_timeout",
+                    "type": "number",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "hec_endpoint",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "hec_endpoint_type",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "hec_token",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "retry_duration",
+                    "type": "number",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "s3_backup_mode",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [
+                {
+                    "type_name": "cloudwatch_logging_options",
+                    "attributes": [
+                        {
+                            "name": "enabled",
+                            "type": "bool",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "log_group_name",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "log_stream_name",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "processing_configuration",
+                    "attributes": [
+                        {
+                            "name": "enabled",
+                            "type": "bool",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [
+                        {
+                            "type_name": "processors",
+                            "attributes": [
+                                {
+                                    "name": "type",
+                                    "type": "string",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [
+                                {
+                                    "type_name": "parameters",
+                                    "attributes": [
+                                        {
+                                            "name": "parameter_name",
+                                            "type": "string",
+                                            "required": true,
+                                            "optional": false,
+                                            "computed": false,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "parameter_value",
+                                            "type": "string",
+                                            "required": true,
+                                            "optional": false,
+                                            "computed": false,
+                                            "sensitive": false
+                                        }
+                                    ],
+                                    "block_types": [],
+                                    "nesting": 4,
+                                    "min_items": 0,
+                                    "max_items": 0
+                                }
+                            ],
+                            "nesting": 3,
+                            "min_items": 0,
+                            "max_items": 0
+                        }
+                    ],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "s3_configuration",
+                    "attributes": [
+                        {
+                            "name": "bucket_arn",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "buffering_interval",
+                            "type": "number",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "buffering_size",
+                            "type": "number",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "compression_format",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "error_output_prefix",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "kms_key_arn",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "prefix",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "role_arn",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [
+                        {
+                            "type_name": "cloudwatch_logging_options",
+                            "attributes": [
+                                {
+                                    "name": "enabled",
+                                    "type": "bool",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "log_group_name",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "log_stream_name",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [],
+                            "nesting": 3,
+                            "min_items": 0,
+                            "max_items": 1
+                        }
+                    ],
+                    "nesting": 3,
+                    "min_items": 1,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "secrets_manager_configuration",
+                    "attributes": [
+                        {
+                            "name": "enabled",
+                            "type": "bool",
+                            "required": false,
+                            "optional": true,
+                            "computed": true,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "role_arn",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "secret_arn",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                }
+            ],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "timeouts",
+            "attributes": [
+                {
+                    "name": "create",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "delete",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "update",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [],
+            "nesting": 1,
+            "min_items": 0,
+            "max_items": 0
+        }
+    ]
+}

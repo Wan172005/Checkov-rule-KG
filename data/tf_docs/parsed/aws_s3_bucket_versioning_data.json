@@ -1,0 +1,56 @@
+{
+  "resource_name": "Resource: aws_s3_bucket_versioning",
+  "description": "Provides a resource for controlling versioning on an S3 bucket.\nDeleting this resource will either suspend versioning on the associated S3 bucket or\nsimply remove the resource from Terraform state if the associated S3 bucket is unversioned.",
+  "examples": [
+    {
+      "title": "With Versioning Enabled",
+      "code": "resource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example-bucket\"\n}\n\nresource \"aws_s3_bucket_acl\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n  acl    = \"private\"\n}\n\nresource \"aws_s3_bucket_versioning\" \"versioning_example\" {\n  bucket = aws_s3_bucket.example.id\n  versioning_configuration {\n    status = \"Enabled\"\n  }\n}"
+    },
+    {
+      "title": "With Versioning Disabled",
+      "code": "resource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example-bucket\"\n}\n\nresource \"aws_s3_bucket_acl\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n  acl    = \"private\"\n}\n\nresource \"aws_s3_bucket_versioning\" \"versioning_example\" {\n  bucket = aws_s3_bucket.example.id\n  versioning_configuration {\n    status = \"Disabled\"\n  }\n}"
+    },
+    {
+      "title": "Object Dependency On Versioning",
+      "code": "resource \"aws_s3_bucket\" \"example\" {\n  bucket = \"yotto\"\n}\n\nresource \"aws_s3_bucket_versioning\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n\n  versioning_configuration {\n    status = \"Enabled\"\n  }\n}\n\nresource \"aws_s3_object\" \"example\" {\n  bucket = aws_s3_bucket_versioning.example.id\n  key    = \"droeloe\"\n  source = \"example.txt\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_s3_bucket_versioning.example\n  id = \"bucket-name\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_s3_bucket_versioning.example\n  id = \"bucket-name,123456789012\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_s3_bucket_versioning.example bucket-name"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_s3_bucket_versioning.example bucket-name,123456789012"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "bucket",
+      "required": false,
+      "description": "- (Required, Forces new resource) Name of the S3 bucket."
+    },
+    {
+      "name": "versioning_configuration",
+      "required": true,
+      "description": "- (Required) Configuration block for the versioning parameters. See below."
+    },
+    {
+      "name": "expected_bucket_owner",
+      "required": false,
+      "description": "- (Optional, Forces new resource) Account ID of the expected bucket owner."
+    },
+    {
+      "name": "mfa",
+      "required": false,
+      "description": "- (Optional, Required if versioning_configuration mfa_delete is enabled) Concatenation of the authentication device's serial number, a space, and the value that is displayed on your authentication device."
+    }
+  ]
+}

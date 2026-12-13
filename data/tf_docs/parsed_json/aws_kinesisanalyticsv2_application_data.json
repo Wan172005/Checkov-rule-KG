@@ -1,0 +1,543 @@
+{
+  "resource": {
+    "name": "aws_kinesisanalyticsv2_application",
+    "description": "Manages a Kinesis Analytics v2 Application.\nThis resource can be used to manage both Kinesis Data Analytics for SQL applications and Kinesis Data Analytics for Apache Flink applications."
+  },
+  "examples": [
+    {
+      "title": "Apache Flink Application",
+      "code": "resource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example-flink-application\"\n}\n\nresource \"aws_s3_object\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n  key    = \"example-flink-application\"\n  source = \"flink-app.jar\"\n}\n\nresource \"aws_kinesisanalyticsv2_application\" \"example\" {\n  name                   = \"example-flink-application\"\n  runtime_environment    = \"FLINK-1_8\"\n  service_execution_role = aws_iam_role.example.arn\n\n  application_configuration {\n    application_code_configuration {\n      code_content {\n        s3_content_location {\n          bucket_arn = aws_s3_bucket.example.arn\n          file_key   = aws_s3_object.example.key\n        }\n      }\n\n      code_content_type = \"ZIPFILE\"\n    }\n\n    environment_properties {\n      property_group {\n        property_group_id = \"PROPERTY-GROUP-1\"\n\n        property_map = {\n          Key1 = \"Value1\"\n        }\n      }\n\n      property_group {\n        property_group_id = \"PROPERTY-GROUP-2\"\n\n        property_map = {\n          KeyA = \"ValueA\"\n          KeyB = \"ValueB\"\n        }\n      }\n    }\n\n    flink_application_configuration {\n      checkpoint_configuration {\n        configuration_type = \"DEFAULT\"\n      }\n\n      monitoring_configuration {\n        configuration_type = \"CUSTOM\"\n        log_level          = \"DEBUG\"\n        metrics_level      = \"TASK\"\n      }\n\n      parallelism_configuration {\n        auto_scaling_enabled = true\n        configuration_type   = \"CUSTOM\"\n        parallelism          = 10\n        parallelism_per_kpu  = 4\n      }\n    }\n  }\n\n  tags = {\n    Environment = \"test\"\n  }\n}"
+    },
+    {
+      "title": "SQL Application",
+      "code": "resource \"aws_cloudwatch_log_group\" \"example\" {\n  name = \"example-sql-application\"\n}\n\nresource \"aws_cloudwatch_log_stream\" \"example\" {\n  name           = \"example-sql-application\"\n  log_group_name = aws_cloudwatch_log_group.example.name\n}\n\nresource \"aws_kinesisanalyticsv2_application\" \"example\" {\n  name                   = \"example-sql-application\"\n  runtime_environment    = \"SQL-1_0\"\n  service_execution_role = aws_iam_role.example.arn\n\n  application_configuration {\n    application_code_configuration {\n      code_content {\n        text_content = \"SELECT 1;\\n\"\n      }\n\n      code_content_type = \"PLAINTEXT\"\n    }\n\n    sql_application_configuration {\n      input {\n        name_prefix = \"PREFIX_1\"\n\n        input_parallelism {\n          count = 3\n        }\n\n        input_schema {\n          record_column {\n            name     = \"COLUMN_1\"\n            sql_type = \"VARCHAR(8)\"\n            mapping  = \"MAPPING-1\"\n          }\n\n          record_column {\n            name     = \"COLUMN_2\"\n            sql_type = \"DOUBLE\"\n          }\n\n          record_encoding = \"UTF-8\"\n\n          record_format {\n            record_format_type = \"CSV\"\n\n            mapping_parameters {\n              csv_mapping_parameters {\n                record_column_delimiter = \",\"\n                record_row_delimiter    = \"\\n\"\n              }\n            }\n          }\n        }\n\n        kinesis_streams_input {\n          resource_arn = aws_kinesis_stream.example.arn\n        }\n      }\n\n      output {\n        name = \"OUTPUT_1\"\n\n        destination_schema {\n          record_format_type = \"JSON\"\n        }\n\n        lambda_output {\n          resource_arn = aws_lambda_function.example.arn\n        }\n      }\n\n      output {\n        name = \"OUTPUT_2\"\n\n        destination_schema {\n          record_format_type = \"CSV\"\n        }\n\n        kinesis_firehose_output {\n          resource_arn = aws_kinesis_firehose_delivery_stream.example.arn\n        }\n      }\n\n      reference_data_source {\n        table_name = \"TABLE-1\"\n\n        reference_schema {\n          record_column {\n            name     = \"COLUMN_1\"\n            sql_type = \"INTEGER\"\n          }\n\n          record_format {\n            record_format_type = \"JSON\"\n\n            mapping_parameters {\n              json_mapping_parameters {\n                record_row_path = \"$\"\n              }\n            }\n          }\n        }\n\n        s3_reference_data_source {\n          bucket_arn = aws_s3_bucket.example.arn\n          file_key   = \"KEY-1\"\n        }\n      }\n    }\n  }\n\n  cloudwatch_logging_options {\n    log_stream_arn = aws_cloudwatch_log_stream.example.arn\n  }\n}"
+    },
+    {
+      "title": "VPC Configuration",
+      "code": "resource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example-flink-application\"\n}\n\nresource \"aws_s3_object\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n  key    = \"example-flink-application\"\n  source = \"flink-app.jar\"\n}\n\nresource \"aws_kinesisanalyticsv2_application\" \"example\" {\n  name                   = \"example-flink-application\"\n  runtime_environment    = \"FLINK-1_8\"\n  service_execution_role = aws_iam_role.example.arn\n\n  application_configuration {\n    application_code_configuration {\n      code_content {\n        s3_content_location {\n          bucket_arn = aws_s3_bucket.example.arn\n          file_key   = aws_s3_object.example.key\n        }\n      }\n\n      code_content_type = \"ZIPFILE\"\n    }\n\n    vpc_configuration {\n      security_group_ids = [aws_security_group.example[0].id, aws_security_group.example[1].id]\n      subnet_ids         = [aws_subnet.example.id]\n    }\n  }\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "name",
+      "description": "- (Required) The name of the application.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "runtime_environment",
+      "description": "- (Required) The runtime environment for the application. Valid values: SQL-1_0, FLINK-1_6, FLINK-1_8, FLINK-1_11, FLINK-1_13, FLINK-1_15, FLINK-1_18, FLINK-1_19.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "service_execution_role",
+      "description": "- (Required) The ARN of the IAM role used by the application to access Kinesis data streams, Kinesis Data Firehose delivery streams, Amazon S3 objects, and other external resources.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "application_configuration",
+      "description": "- (Optional) The application's configuration",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "application_mode",
+      "description": "- (Optional) The application's mode. Valid values are STREAMING, INTERACTIVE.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "cloudwatch_logging_options",
+      "description": "- (Optional) A CloudWatch log stream to monitor application configuration errors.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "description",
+      "description": "- (Optional) A summary description of the application.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "force_stop",
+      "description": "- (Optional) Whether to force stop an unresponsive Flink-based application.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "start_application",
+      "description": "- (Optional) Whether to start or stop the application.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "tags",
+      "description": "- (Optional) A map of tags to assign to the application. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "application_code_configuration",
+      "description": "- (Required) The code location and type parameters for the application.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "application_snapshot_configuration",
+      "description": "- (Optional) Describes whether snapshots are enabled for a Flink-based application.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "environment_properties",
+      "description": "- (Optional) Describes execution properties for a Flink-based application.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "flink_application_configuration",
+      "description": "- (Optional) The configuration of a Flink-based application.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "run_configuration",
+      "description": "- (Optional) Describes the starting properties for a Flink-based application.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "sql_application_configuration",
+      "description": "- (Optional) The configuration of a SQL-based application.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "vpc_configuration",
+      "description": "- (Optional) The VPC configuration of a Flink-based application.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "code_content_type",
+      "description": "- (Required) Specifies whether the code content is in text or zip format. Valid values: PLAINTEXT, ZIPFILE.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "code_content",
+      "description": "- (Optional) The location and type of the application code.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "s3_content_location",
+      "description": "- (Optional) Information about the Amazon S3 bucket containing the application code.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "text_content",
+      "description": "- (Optional) The text-format code for the application.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "bucket_arn",
+      "description": "- (Required) The ARN for the S3 bucket containing the application code.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "file_key",
+      "description": "- (Required) The file key for the object containing the application code.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "object_version",
+      "description": "- (Optional) The version of the object containing the application code.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "snapshots_enabled",
+      "description": "- (Required) Describes whether snapshots are enabled for a Flink-based Kinesis Data Analytics application.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "property_group",
+      "description": "- (Required) Describes the execution property groups.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "property_group_id",
+      "description": "- (Required) The key of the application execution property key-value map.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "property_map",
+      "description": "- (Required) Application execution property key-value map.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "checkpoint_configuration",
+      "description": "- (Optional) Describes an application's checkpointing configuration.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "monitoring_configuration",
+      "description": "- (Optional) Describes configuration parameters for CloudWatch logging for an application.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "parallelism_configuration",
+      "description": "- (Optional) Describes parameters for how an application executes multiple tasks simultaneously.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "configuration_type",
+      "description": "- (Required) Describes whether the application uses Kinesis Data Analytics' default checkpointing behavior. Valid values: CUSTOM, DEFAULT. Set this attribute to CUSTOM in order for any specified checkpointing_enabled, checkpoint_interval, or min_pause_between_checkpoints attribute values to be effective. If this attribute is set to DEFAULT, the application will always use the following values:\ncheckpointing_enabled = true\ncheckpoint_interval = 60000\nmin_pause_between_checkpoints = 5000",
+      "required": true,
+      "type": "argument",
+      "options": [
+        "checkpointing_enabled = true",
+        "checkpoint_interval = 60000",
+        "min_pause_between_checkpoints = 5000"
+      ]
+    },
+    {
+      "name": "checkpointing_enabled",
+      "description": "- (Optional) Describes whether checkpointing is enabled for a Flink-based Kinesis Data Analytics application.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "checkpoint_interval",
+      "description": "- (Optional) Describes the interval in milliseconds between checkpoint operations.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "min_pause_between_checkpoints",
+      "description": "- (Optional) Describes the minimum time in milliseconds after a checkpoint operation completes that a new checkpoint operation can start.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "log_level",
+      "description": "- (Optional) Describes the verbosity of the CloudWatch Logs for an application. Valid values: DEBUG, ERROR, INFO, WARN.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "metrics_level",
+      "description": "- (Optional) Describes the granularity of the CloudWatch Logs for an application. Valid values: APPLICATION, OPERATOR, PARALLELISM, TASK.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "auto_scaling_enabled",
+      "description": "- (Optional) Describes whether the Kinesis Data Analytics service can increase the parallelism of the application in response to increased throughput.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "parallelism",
+      "description": "- (Optional) Describes the initial number of parallel tasks that a Flink-based Kinesis Data Analytics application can perform.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "parallelism_per_kpu",
+      "description": "- (Optional) Describes the number of parallel tasks that a Flink-based Kinesis Data Analytics application can perform per Kinesis Processing Unit (KPU) used by the application.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "application_restore_configuration",
+      "description": "- (Optional) The restore behavior of a restarting application.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "flink_run_configuration",
+      "description": "- (Optional) The starting parameters for a Flink-based Kinesis Data Analytics application.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "application_restore_type",
+      "description": "- (Required) Specifies how the application should be restored. Valid values: RESTORE_FROM_CUSTOM_SNAPSHOT, RESTORE_FROM_LATEST_SNAPSHOT, SKIP_RESTORE_FROM_SNAPSHOT.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "snapshot_name",
+      "description": "- (Optional) The identifier of an existing snapshot of application state to use to restart an application. The application uses this value if RESTORE_FROM_CUSTOM_SNAPSHOT is specified for application_restore_type.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "allow_non_restored_state",
+      "description": "- (Optional) When restoring from a snapshot, specifies whether the runtime is allowed to skip a state that cannot be mapped to the new program. Default is false.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "input",
+      "description": "- (Optional) The input stream used by the application.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "output",
+      "description": "- (Optional) The destination streams used by the application.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "reference_data_source",
+      "description": "- (Optional) The reference data source used by the application.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "input_schema",
+      "description": "- (Required) Describes the format of the data in the streaming source, and how each data element maps to corresponding columns in the in-application stream that is being created.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "name_prefix",
+      "description": "- (Required) The name prefix to use when creating an in-application stream.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "input_parallelism",
+      "description": "- (Optional) Describes the number of in-application streams to create.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "input_processing_configuration",
+      "description": "- (Optional) The input processing configuration for the input.\nAn input processor transforms records as they are received from the stream, before the application's SQL code executes.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "input_starting_position_configuration",
+      "description": "The point at which the application starts processing records from the streaming source.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "kinesis_firehose_input",
+      "description": "- (Optional) If the streaming source is a Kinesis Data Firehose delivery stream, identifies the delivery stream's ARN.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "kinesis_streams_input",
+      "description": "- (Optional) If the streaming source is a Kinesis data stream, identifies the stream's Amazon Resource Name (ARN).",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "count",
+      "description": "- (Optional) The number of in-application streams to create.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "input_lambda_processor",
+      "description": "- (Required) Describes the Lambda function that is used to preprocess the records in the stream before being processed by your application code.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "resource_arn",
+      "description": "- (Required) The ARN of the Lambda function that operates on records in the stream.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "record_column",
+      "description": "- (Required) Describes the mapping of each data element in the streaming source to the corresponding column in the in-application stream.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "record_format",
+      "description": "- (Required) Specifies the format of the records on the streaming source.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "record_encoding",
+      "description": "- (Optional) Specifies the encoding of the records in the streaming source. For example, UTF-8.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "sql_type",
+      "description": "- (Required) The type of column created in the in-application input stream or reference table.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "mapping",
+      "description": "- (Optional) A reference to the data element in the streaming input or the reference data source.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "mapping_parameters",
+      "description": "- (Required) Provides additional mapping information specific to the record format (such as JSON, CSV, or record fields delimited by some delimiter) on the streaming source.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "record_format_type",
+      "description": "- (Required) The type of record format. Valid values: CSV, JSON.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "csv_mapping_parameters",
+      "description": "- (Optional) Provides additional mapping information when the record format uses delimiters (for example, CSV).",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "json_mapping_parameters",
+      "description": "- (Optional) Provides additional mapping information when JSON is the record format on the streaming source.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "record_column_delimiter",
+      "description": "- (Required) The column delimiter. For example, in a CSV format, a comma (,) is the typical column delimiter.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "record_row_delimiter",
+      "description": "- (Required) The row delimiter. For example, in a CSV format, \\n is the typical row delimiter.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "record_row_path",
+      "description": "- (Required) The path to the top-level parent that contains the records.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "input_starting_position",
+      "description": "- (Required) The starting position on the stream. Valid values: LAST_STOPPED_POINT, NOW, TRIM_HORIZON.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "destination_schema",
+      "description": "- (Required) Describes the data format when records are written to the destination.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "kinesis_firehose_output",
+      "description": "- (Optional) Identifies a Kinesis Data Firehose delivery stream as the destination.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "kinesis_streams_output",
+      "description": "- (Optional) Identifies a Kinesis data stream as the destination.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "lambda_output",
+      "description": "- (Optional) Identifies a Lambda function as the destination.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "reference_schema",
+      "description": "- (Required) Describes the format of the data in the streaming source, and how each data element maps to corresponding columns created in the in-application stream.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "s3_reference_data_source",
+      "description": "- (Required) Identifies the S3 bucket and object that contains the reference data.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "table_name",
+      "description": "- (Required) The name of the in-application table to create.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "security_group_ids",
+      "description": "- (Required) The Security Group IDs used by the VPC configuration.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "subnet_ids",
+      "description": "- (Required) The Subnet IDs used by the VPC configuration.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "log_stream_arn",
+      "description": "- (Required) The ARN of the CloudWatch log stream to receive application messages.",
+      "required": true,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "id",
+      "description": "- The application identifier."
+    },
+    {
+      "name": "arn",
+      "description": "- The ARN of the application."
+    },
+    {
+      "name": "create_timestamp",
+      "description": "- The current timestamp when the application was created."
+    },
+    {
+      "name": "last_update_timestamp",
+      "description": "- The current timestamp when the application was last updated."
+    },
+    {
+      "name": "status",
+      "description": "- The status of the application."
+    },
+    {
+      "name": "version_id",
+      "description": "- The current application version. Kinesis Data Analytics updates the version_id each time the application is updated."
+    },
+    {
+      "name": "tags_all",
+      "description": "- A map of tags assigned to the resource, including those inherited from the provider default_tags configuration block."
+    }
+  ]
+}

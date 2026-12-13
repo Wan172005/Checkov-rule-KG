@@ -1,0 +1,30 @@
+{
+  "resource_name": "Resource: aws_dynamodb_contributor_insights",
+  "description": "Provides a DynamoDB contributor insights resource",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_dynamodb_contributor_insights\" \"test\" {\n  table_name = \"ExampleTableName\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_dynamodb_contributor_insights.test\n  id = \"name:ExampleTableName/index:ExampleIndexName/123456789012\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_dynamodb_contributor_insights.test name:ExampleTableName/index:ExampleIndexName/123456789012"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "table_name",
+      "required": true,
+      "description": "- (Required) The name of the table to enable contributor insights"
+    },
+    {
+      "name": "index_name",
+      "required": false,
+      "description": "- (Optional) The global secondary index name"
+    }
+  ]
+}

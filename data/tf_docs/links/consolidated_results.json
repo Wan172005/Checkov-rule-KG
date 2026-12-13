@@ -1,0 +1,859 @@
+{
+  "provider": "aws",
+  "total": 212,
+  "processed": 212,
+  "successful": 212,
+  "failed": 0,
+  "urls": [
+    {
+      "resource": "archive_file",
+      "url": "https://registry.terraform.io/providers/hashicorp/archive/latest/docs/data-sources/file"
+    },
+    {
+      "resource": "aws_ami",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/ami"
+    },
+    {
+      "resource": "aws_api_gateway_integration",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/api_gateway_integration"
+    },
+    {
+      "resource": "aws_api_gateway_method",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/api_gateway_method"
+    },
+    {
+      "resource": "aws_api_gateway_resource",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/api_gateway_resource"
+    },
+    {
+      "resource": "aws_api_gateway_rest_api",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/api_gateway_rest_api"
+    },
+    {
+      "resource": "aws_autoscaling_group",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/autoscaling_group"
+    },
+    {
+      "resource": "aws_availability_zones",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/availability_zones"
+    },
+    {
+      "resource": "aws_backup_plan",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/backup_plan"
+    },
+    {
+      "resource": "aws_backup_selection",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/backup_selection"
+    },
+    {
+      "resource": "aws_backup_vault",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/backup_vault"
+    },
+    {
+      "resource": "aws_chime_voice_connector",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/chime_voice_connector"
+    },
+    {
+      "resource": "aws_chime_voice_connector_group",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/chime_voice_connector_group"
+    },
+    {
+      "resource": "aws_chime_voice_connector_logging",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/chime_voice_connector_logging"
+    },
+    {
+      "resource": "aws_chime_voice_connector_streaming",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/chime_voice_connector_streaming"
+    },
+    {
+      "resource": "aws_cloudfront_distribution",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudfront_distribution"
+    },
+    {
+      "resource": "aws_cloudfront_origin_access_control",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudfront_origin_access_control"
+    },
+    {
+      "resource": "aws_cloudwatch_composite_alarm",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_composite_alarm"
+    },
+    {
+      "resource": "aws_cloudwatch_event_rule",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_event_rule"
+    },
+    {
+      "resource": "aws_cloudwatch_event_target",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_event_target"
+    },
+    {
+      "resource": "aws_cloudwatch_log_group",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_log_group"
+    },
+    {
+      "resource": "aws_cloudwatch_log_resource_policy",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_log_resource_policy"
+    },
+    {
+      "resource": "aws_cloudwatch_metric_alarm",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_metric_alarm"
+    },
+    {
+      "resource": "aws_codebuild_project",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/codebuild_project"
+    },
+    {
+      "resource": "aws_cognito_user_pool",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cognito_user_pool"
+    },
+    {
+      "resource": "aws_cognito_user_pool_client",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cognito_user_pool_client"
+    },
+    {
+      "resource": "aws_cognito_user_pool_domain",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cognito_user_pool_domain"
+    },
+    {
+      "resource": "aws_connect_bot_association",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/connect_bot_association"
+    },
+    {
+      "resource": "aws_connect_instance",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/connect_instance"
+    },
+    {
+      "resource": "aws_dax_cluster",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/dax_cluster"
+    },
+    {
+      "resource": "aws_dax_parameter_group",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/dax_parameter_group"
+    },
+    {
+      "resource": "aws_dax_subnet_group",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/dax_subnet_group"
+    },
+    {
+      "resource": "aws_db_instance",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/db_instance"
+    },
+    {
+      "resource": "aws_db_option_group",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/db_option_group.html"
+    },
+    {
+      "resource": "aws_db_parameter_group",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/db_parameter_group"
+    },
+    {
+      "resource": "aws_db_proxy",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/db_proxy"
+    },
+    {
+      "resource": "aws_db_snapshot",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/db_snapshot"
+    },
+    {
+      "resource": "aws_db_subnet_group",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/db_subnet_group"
+    },
+    {
+      "resource": "aws_default_network_acl",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/default_network_acl"
+    },
+    {
+      "resource": "aws_dlm_lifecycle_policy",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/dlm_lifecycle_policy.html"
+    },
+    {
+      "resource": "aws_dynamodb_contributor_insights",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/dynamodb_contributor_insights"
+    },
+    {
+      "resource": "aws_dynamodb_global_table",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/dynamodb_global_table"
+    },
+    {
+      "resource": "aws_dynamodb_kinesis_streaming_destination",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/dynamodb_kinesis_streaming_destination"
+    },
+    {
+      "resource": "aws_dynamodb_table",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/dynamodb_table"
+    },
+    {
+      "resource": "aws_dynamodb_table_item",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/dynamodb_table_item"
+    },
+    {
+      "resource": "aws_dynamodb_table_replica",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/dynamodb_table_replica.html"
+    },
+    {
+      "resource": "aws_ec2_fleet",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/ec2_fleet"
+    },
+    {
+      "resource": "aws_efs_backup_policy",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/efs_backup_policy"
+    },
+    {
+      "resource": "aws_efs_file_system",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/efs_file_system"
+    },
+    {
+      "resource": "aws_efs_file_system_policy",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/efs_file_system_policy"
+    },
+    {
+      "resource": "aws_efs_mount_target",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/efs_mount_target"
+    },
+    {
+      "resource": "aws_egress_only_internet_gateway",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/egress_only_internet_gateway"
+    },
+    {
+      "resource": "aws_eip",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/eip"
+    },
+    {
+      "resource": "aws_eks_access_entry",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/eks_access_entry"
+    },
+    {
+      "resource": "aws_eks_access_policy_association",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/eks_access_policy_association"
+    },
+    {
+      "resource": "aws_eks_addon",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/eks_addon"
+    },
+    {
+      "resource": "aws_eks_cluster",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/eks_cluster"
+    },
+    {
+      "resource": "aws_eks_cluster_auth",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/eks_cluster_auth"
+    },
+    {
+      "resource": "aws_eks_fargate_profile",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/eks_fargate_profile"
+    },
+    {
+      "resource": "aws_eks_identity_provider_config",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/eks_identity_provider_config"
+    },
+    {
+      "resource": "aws_eks_node_group",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/eks_node_group"
+    },
+    {
+      "resource": "aws_eks_pod_identity_association",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/eks_pod_identity_association"
+    },
+    {
+      "resource": "aws_elastic_beanstalk_application",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/elastic_beanstalk_application"
+    },
+    {
+      "resource": "aws_elastic_beanstalk_application_version",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/elastic_beanstalk_application_version.html"
+    },
+    {
+      "resource": "aws_elastic_beanstalk_configuration_template",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/elastic_beanstalk_configuration_template"
+    },
+    {
+      "resource": "aws_elastic_beanstalk_environment",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/elastic_beanstalk_environment"
+    },
+    {
+      "resource": "aws_elasticache_cluster",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/elasticache_cluster"
+    },
+    {
+      "resource": "aws_elasticache_user",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/elasticache_user"
+    },
+    {
+      "resource": "aws_elasticache_user_group",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/elasticache_user_group"
+    },
+    {
+      "resource": "aws_elasticache_user_group_association",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/elasticache_user_group_association"
+    },
+    {
+      "resource": "aws_elasticsearch_domain",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/elasticsearch_domain"
+    },
+    {
+      "resource": "aws_elb",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/elb"
+    },
+    {
+      "resource": "aws_glacier_vault",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/glacier_vault"
+    },
+    {
+      "resource": "aws_glacier_vault_lock",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/glacier_vault_lock"
+    },
+    {
+      "resource": "aws_iam_group",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_group.html"
+    },
+    {
+      "resource": "aws_iam_group_membership",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_group_membership"
+    },
+    {
+      "resource": "aws_iam_group_policy_attachment",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_group_policy_attachment.html"
+    },
+    {
+      "resource": "aws_iam_instance_profile",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_instance_profile"
+    },
+    {
+      "resource": "aws_iam_policy",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/iam_policy_document"
+    },
+    {
+      "resource": "aws_iam_policy_document",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/iam_policy_document"
+    },
+    {
+      "resource": "aws_iam_role",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_role"
+    },
+    {
+      "resource": "aws_iam_role_policy",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_role_policy"
+    },
+    {
+      "resource": "aws_iam_role_policy_attachment",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_role_policy_attachment"
+    },
+    {
+      "resource": "aws_iam_user",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_user"
+    },
+    {
+      "resource": "aws_iam_user_ssh_key",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_user_ssh_key"
+    },
+    {
+      "resource": "aws_iam_virtual_mfa_device",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_virtual_mfa_device"
+    },
+    {
+      "resource": "aws_instance",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/instance"
+    },
+    {
+      "resource": "aws_internet_gateway",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/internet_gateway"
+    },
+    {
+      "resource": "aws_kendra_data_source",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/kendra_data_source"
+    },
+    {
+      "resource": "aws_kendra_index",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/kendra_index"
+    },
+    {
+      "resource": "aws_key_pair",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/key_pair"
+    },
+    {
+      "resource": "aws_kinesis_analytics_application",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/kinesis_analytics_application"
+    },
+    {
+      "resource": "aws_kinesis_firehose_delivery_stream",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/kinesis_firehose_delivery_stream.html"
+    },
+    {
+      "resource": "aws_kinesis_stream",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/kinesis_stream"
+    },
+    {
+      "resource": "aws_kinesis_stream_consumer",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/kinesis_stream_consumer"
+    },
+    {
+      "resource": "aws_kinesis_video_stream",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/kinesis_video_stream"
+    },
+    {
+      "resource": "aws_kinesisanalyticsv2_application",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/kinesisanalyticsv2_application"
+    },
+    {
+      "resource": "aws_kms_key",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/kms_key"
+    },
+    {
+      "resource": "aws_lambda_alias",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lambda_alias"
+    },
+    {
+      "resource": "aws_lambda_event_source_mapping",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lambda_event_source_mapping"
+    },
+    {
+      "resource": "aws_lambda_function",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lambda_function"
+    },
+    {
+      "resource": "aws_lambda_function_url",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/lambda_function_url"
+    },
+    {
+      "resource": "aws_lambda_invocation",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lambda_invocation"
+    },
+    {
+      "resource": "aws_lambda_layer_version",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lambda_layer_version"
+    },
+    {
+      "resource": "aws_lambda_permission",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lambda_permission"
+    },
+    {
+      "resource": "aws_launch_template",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/launch_template"
+    },
+    {
+      "resource": "aws_lb",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lb"
+    },
+    {
+      "resource": "aws_lb_listener",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lb_listener"
+    },
+    {
+      "resource": "aws_lb_target_group",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lb_target_group"
+    },
+    {
+      "resource": "aws_lb_target_group_attachment",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lb_target_group_attachment"
+    },
+    {
+      "resource": "aws_lex_bot",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lex_bot"
+    },
+    {
+      "resource": "aws_lex_intent",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lex_intent"
+    },
+    {
+      "resource": "aws_lex_slot_type",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lex_slot_type"
+    },
+    {
+      "resource": "aws_lexv2models_bot",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lexv2models_bot"
+    },
+    {
+      "resource": "aws_lightsail_bucket",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lightsail_bucket"
+    },
+    {
+      "resource": "aws_lightsail_bucket_resource_access",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lightsail_lb_certificate"
+    },
+    {
+      "resource": "aws_lightsail_certificate",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lightsail_lb_certificate"
+    },
+    {
+      "resource": "aws_lightsail_database",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lightsail_database"
+    },
+    {
+      "resource": "aws_lightsail_disk",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lightsail_disk"
+    },
+    {
+      "resource": "aws_lightsail_disk_attachment",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lightsail_disk_attachment"
+    },
+    {
+      "resource": "aws_lightsail_distribution",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lightsail_distribution"
+    },
+    {
+      "resource": "aws_lightsail_instance",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lightsail_instance"
+    },
+    {
+      "resource": "aws_lightsail_key_pair",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lightsail_key_pair"
+    },
+    {
+      "resource": "aws_lightsail_static_ip",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lightsail_static_ip"
+    },
+    {
+      "resource": "aws_lightsail_static_ip_attachment",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lightsail_static_ip_attachment"
+    },
+    {
+      "resource": "aws_msk_cluster",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/msk_cluster"
+    },
+    {
+      "resource": "aws_msk_serverless_cluster",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/msk_serverless_cluster"
+    },
+    {
+      "resource": "aws_mskconnect_connector",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/mskconnect_connector"
+    },
+    {
+      "resource": "aws_mskconnect_custom_plugin",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/mskconnect_custom_plugin"
+    },
+    {
+      "resource": "aws_nat_gateway",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/nat_gateway"
+    },
+    {
+      "resource": "aws_neptune_cluster",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/neptune_cluster.html"
+    },
+    {
+      "resource": "aws_neptune_cluster_instance",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/neptune_cluster_instance"
+    },
+    {
+      "resource": "aws_neptune_cluster_parameter_group",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/neptune_cluster_parameter_group"
+    },
+    {
+      "resource": "aws_neptune_parameter_group",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/neptune_parameter_group"
+    },
+    {
+      "resource": "aws_neptune_subnet_group",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/neptune_subnet_group"
+    },
+    {
+      "resource": "aws_network_acl",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/network_acl"
+    },
+    {
+      "resource": "aws_opensearch_domain",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/opensearch_domain"
+    },
+    {
+      "resource": "aws_opensearchserverless_collection",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/opensearchserverless_collection"
+    },
+    {
+      "resource": "aws_opensearchserverless_security_policy",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/opensearchserverless_security_policy"
+    },
+    {
+      "resource": "aws_placement_group",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/placement_group"
+    },
+    {
+      "resource": "aws_rds_cluster",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/rds_cluster"
+    },
+    {
+      "resource": "aws_redshift_cluster",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/redshift_cluster"
+    },
+    {
+      "resource": "aws_redshift_cluster_iam_roles",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/redshift_cluster_iam_roles"
+    },
+    {
+      "resource": "aws_redshift_endpoint_access",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/redshift_endpoint_access?lang=typescript"
+    },
+    {
+      "resource": "aws_redshift_endpoint_authorization",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/redshift_endpoint_authorization?lang=python"
+    },
+    {
+      "resource": "aws_redshift_event_subscription",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/redshift_event_subscription"
+    },
+    {
+      "resource": "aws_redshift_parameter_group",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/redshift_parameter_group"
+    },
+    {
+      "resource": "aws_redshift_resource_policy",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/redshift_resource_policy?lang=python"
+    },
+    {
+      "resource": "aws_redshift_snapshot_schedule",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/redshift_snapshot_schedule"
+    },
+    {
+      "resource": "aws_redshift_snapshot_schedule_association",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/redshift_snapshot_schedule_association"
+    },
+    {
+      "resource": "aws_redshift_subnet_group",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/redshift_subnet_group"
+    },
+    {
+      "resource": "aws_redshift_usage_limit",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/redshift_usage_limit"
+    },
+    {
+      "resource": "aws_region",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/region"
+    },
+    {
+      "resource": "aws_route53_health_check",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/route53_health_check"
+    },
+    {
+      "resource": "aws_route53_query_log",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/route53_query_log"
+    },
+    {
+      "resource": "aws_route53_record",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/route53_record"
+    },
+    {
+      "resource": "aws_route53_traffic_policy",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/route53_traffic_policy.html"
+    },
+    {
+      "resource": "aws_route53_vpc_association_authorization",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/route53_vpc_association_authorization"
+    },
+    {
+      "resource": "aws_route53_zone",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/route53_zone"
+    },
+    {
+      "resource": "aws_route53_zone_association",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/route53_zone_association.html"
+    },
+    {
+      "resource": "aws_route_table",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/route_table"
+    },
+    {
+      "resource": "aws_route_table_association",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/route_table_association"
+    },
+    {
+      "resource": "aws_s3_bucket",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket"
+    },
+    {
+      "resource": "aws_s3_bucket_accelerate_configuration",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_accelerate_configuration"
+    },
+    {
+      "resource": "aws_s3_bucket_acl",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_acl"
+    },
+    {
+      "resource": "aws_s3_bucket_analytics_configuration",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_analytics_configuration"
+    },
+    {
+      "resource": "aws_s3_bucket_cors_configuration",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_cors_configuration"
+    },
+    {
+      "resource": "aws_s3_bucket_intelligent_tiering_configuration",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_intelligent_tiering_configuration"
+    },
+    {
+      "resource": "aws_s3_bucket_inventory",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_inventory.html"
+    },
+    {
+      "resource": "aws_s3_bucket_lifecycle_configuration",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_lifecycle_configuration"
+    },
+    {
+      "resource": "aws_s3_bucket_logging",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_logging"
+    },
+    {
+      "resource": "aws_s3_bucket_metric",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_metric"
+    },
+    {
+      "resource": "aws_s3_bucket_notification",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_notification"
+    },
+    {
+      "resource": "aws_s3_bucket_object",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_object"
+    },
+    {
+      "resource": "aws_s3_bucket_object_lock_configuration",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_object_lock_configuration"
+    },
+    {
+      "resource": "aws_s3_bucket_ownership_controls",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_ownership_controls"
+    },
+    {
+      "resource": "aws_s3_bucket_policy",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_policy"
+    },
+    {
+      "resource": "aws_s3_bucket_public_access_block",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_public_access_block"
+    },
+    {
+      "resource": "aws_s3_bucket_request_payment_configuration",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_request_payment_configuration"
+    },
+    {
+      "resource": "aws_s3_bucket_server_side_encryption_configuration",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_server_side_encryption_configuration"
+    },
+    {
+      "resource": "aws_s3_bucket_versioning",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_versioning"
+    },
+    {
+      "resource": "aws_s3_bucket_website_configuration",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_website_configuration"
+    },
+    {
+      "resource": "aws_s3_object",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_object"
+    },
+    {
+      "resource": "aws_sagemaker_app",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/sagemaker_app"
+    },
+    {
+      "resource": "aws_sagemaker_code_repository",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/sagemaker_code_repository"
+    },
+    {
+      "resource": "aws_sagemaker_domain",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/sagemaker_domain"
+    },
+    {
+      "resource": "aws_sagemaker_endpoint",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/sagemaker_endpoint"
+    },
+    {
+      "resource": "aws_sagemaker_endpoint_configuration",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/sagemaker_endpoint_configuration"
+    },
+    {
+      "resource": "aws_sagemaker_human_task_ui",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/sagemaker_human_task_ui"
+    },
+    {
+      "resource": "aws_sagemaker_image",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/sagemaker_image"
+    },
+    {
+      "resource": "aws_sagemaker_model",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/sagemaker_model"
+    },
+    {
+      "resource": "aws_sagemaker_notebook_instance",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/sagemaker_notebook_instance"
+    },
+    {
+      "resource": "aws_sagemaker_pipeline",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/sagemaker_pipeline"
+    },
+    {
+      "resource": "aws_sagemaker_prebuilt_ecr_image",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/sagemaker_prebuilt_ecr_image"
+    },
+    {
+      "resource": "aws_sagemaker_space",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/sagemaker_space"
+    },
+    {
+      "resource": "aws_sagemaker_user_profile",
+      "url": "https://registry.terraform.io/providers/hashicorp/awscc/latest/docs/resources/sagemaker_user_profile"
+    },
+    {
+      "resource": "aws_secretsmanager_secret",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/secretsmanager_secret"
+    },
+    {
+      "resource": "aws_secretsmanager_secret_version",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/secretsmanager_secret_version"
+    },
+    {
+      "resource": "aws_security_group",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/security_group"
+    },
+    {
+      "resource": "aws_sns_topic",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/sns_topic"
+    },
+    {
+      "resource": "aws_sqs_queue",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/sqs_queue"
+    },
+    {
+      "resource": "aws_subnet",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/subnet"
+    },
+    {
+      "resource": "aws_vpc",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/vpc"
+    },
+    {
+      "resource": "aws_vpc_dhcp_options",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/vpc_dhcp_options.html"
+    },
+    {
+      "resource": "aws_vpc_dhcp_options_association",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/vpc_dhcp_options_association.html"
+    },
+    {
+      "resource": "aws_vpc_peering_connection",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/vpc_peering_connection"
+    },
+    {
+      "resource": "aws_vpc_security_group_egress_rule",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/vpc_security_group_egress_rule"
+    },
+    {
+      "resource": "aws_vpc_security_group_ingress_rule",
+      "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/vpc_security_group_ingress_rule"
+    },
+    {
+      "resource": "null_resource",
+      "url": "https://registry.terraform.io/providers/hashicorp/null/latest/docs/resources/resource"
+    },
+    {
+      "resource": "random_id",
+      "url": "https://registry.terraform.io/providers/hashicorp/random/latest/docs/resources/id"
+    },
+    {
+      "resource": "random_password",
+      "url": "https://registry.terraform.io/providers/hashicorp/random/latest/docs/resources/password"
+    },
+    {
+      "resource": "random_string",
+      "url": "https://registry.terraform.io/providers/hashicorp/random/latest/docs/resources/string"
+    }
+  ],
+  "failed_resources": [],
+  "last_updated": "2025-03-24T12:40:15.138838"
+}

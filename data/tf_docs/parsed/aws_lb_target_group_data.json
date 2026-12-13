@@ -1,0 +1,155 @@
+{
+  "resource_name": "Resource: aws_lb_target_group",
+  "description": "Provides a Target Group resource for use with Load Balancer resources.",
+  "examples": [
+    {
+      "title": "Instance Target Group",
+      "code": "resource \"aws_lb_target_group\" \"test\" {\n  name     = \"tf-example-lb-tg\"\n  port     = 80\n  protocol = \"HTTP\"\n  vpc_id   = aws_vpc.main.id\n}\n\nresource \"aws_vpc\" \"main\" {\n  cidr_block = \"10.0.0.0/16\"\n}"
+    },
+    {
+      "title": "IP Target Group",
+      "code": "resource \"aws_lb_target_group\" \"ip-example\" {\n  name        = \"tf-example-lb-tg\"\n  port        = 80\n  protocol    = \"HTTP\"\n  target_type = \"ip\"\n  vpc_id      = aws_vpc.main.id\n}\n\nresource \"aws_vpc\" \"main\" {\n  cidr_block = \"10.0.0.0/16\"\n}"
+    },
+    {
+      "title": "Lambda Target Group",
+      "code": "resource \"aws_lb_target_group\" \"lambda-example\" {\n  name        = \"tf-example-lb-tg\"\n  target_type = \"lambda\"\n}"
+    },
+    {
+      "title": "ALB Target Group",
+      "code": "resource \"aws_lb_target_group\" \"alb-example\" {\n  name        = \"tf-example-lb-alb-tg\"\n  target_type = \"alb\"\n  port        = 80\n  protocol    = \"TCP\"\n  vpc_id      = aws_vpc.main.id\n}"
+    },
+    {
+      "title": "Target group with unhealthy connection termination disabled",
+      "code": "resource \"aws_lb_target_group\" \"tcp-example\" {\n  name     = \"tf-example-lb-nlb-tg\"\n  port     = 25\n  protocol = \"TCP\"\n  vpc_id   = aws_vpc.main.id\n\n  target_health_state {\n    enable_unhealthy_connection_termination = false\n  }\n}"
+    },
+    {
+      "title": "Target group with health requirements",
+      "code": "resource \"aws_lb_target_group\" \"tcp-example\" {\n  name     = \"tf-example-lb-nlb-tg\"\n  port     = 80\n  protocol = \"TCP\"\n  vpc_id   = aws_vpc.main.id\n\n  target_group_health {\n    dns_failover {\n      minimum_healthy_targets_count      = \"1\"\n      minimum_healthy_targets_percentage = \"off\"\n    }\n\n    unhealthy_state_routing {\n      minimum_healthy_targets_count      = \"1\"\n      minimum_healthy_targets_percentage = \"off\"\n    }\n  }\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_lb_target_group.app_front_end\n  id = \"arn:aws:elasticloadbalancing:us-west-2:187416307283:targetgroup/app-front-end/20cfe21448b66314\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_lb_target_group.app_front_end arn:aws:elasticloadbalancing:us-west-2:187416307283:targetgroup/app-front-end/20cfe21448b66314"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "connection_termination",
+      "required": false,
+      "description": "- (Optional) Whether to terminate connections at the end of the deregistration timeout on Network Load Balancers. See doc for more information. Default is false."
+    },
+    {
+      "name": "deregistration_delay",
+      "required": false,
+      "description": "- (Optional) Amount time for Elastic Load Balancing to wait before changing the state of a deregistering target from draining to unused. The range is 0-3600 seconds. The default value is 300 seconds."
+    },
+    {
+      "name": "health_check",
+      "required": false,
+      "description": "- (Optional, Maximum of 1) Health Check configuration block. Detailed below."
+    },
+    {
+      "name": "lambda_multi_value_headers_enabled",
+      "required": false,
+      "description": "- (Optional) Whether the request and response headers exchanged between the load balancer and the Lambda function include arrays of values or strings. Only applies when target_type is lambda. Default is false."
+    },
+    {
+      "name": "load_balancing_algorithm_type",
+      "required": false,
+      "description": "- (Optional) Determines how the load balancer selects targets when routing requests. Only applicable for Application Load Balancer Target Groups. The value is round_robin, least_outstanding_requests, or weighted_random. The default is round_robin."
+    },
+    {
+      "name": "load_balancing_anomaly_mitigation",
+      "required": false,
+      "description": "- (Optional) Determines whether to enable target anomaly mitigation.  Target anomaly mitigation is only supported by the weighted_random load balancing algorithm type.  See doc for more information.  The value is \"on\" or \"off\". The default is \"off\"."
+    },
+    {
+      "name": "load_balancing_cross_zone_enabled",
+      "required": false,
+      "description": "- (Optional) Indicates whether cross zone load balancing is enabled. The value is \"true\", \"false\" or \"use_load_balancer_configuration\". The default is \"use_load_balancer_configuration\"."
+    },
+    {
+      "name": "name_prefix",
+      "required": false,
+      "description": "- (Optional, Forces new resource) Creates a unique name beginning with the specified prefix. Conflicts with name. Cannot be longer than 6 characters."
+    },
+    {
+      "name": "name",
+      "required": false,
+      "description": "- (Optional, Forces new resource) Name of the target group. If omitted, Terraform will assign a random, unique name. This name must be unique per region per account, can have a maximum of 32 characters, must contain only alphanumeric characters or hyphens, and must not begin or end with a hyphen."
+    },
+    {
+      "name": "port",
+      "required": false,
+      "description": "- (May be required, Forces new resource) Port on which targets receive traffic, unless overridden when registering a specific target. Required when target_type is instance, ip or alb. Does not apply when target_type is lambda."
+    },
+    {
+      "name": "preserve_client_ip",
+      "required": false,
+      "description": "- (Optional) Whether client IP preservation is enabled. See doc for more information."
+    },
+    {
+      "name": "protocol_version",
+      "required": false,
+      "description": "- (Optional, Forces new resource) Only applicable when protocol is HTTP or HTTPS. The protocol version. Specify GRPC to send requests to targets using gRPC. Specify HTTP2 to send requests to targets using HTTP/2. The default is HTTP1, which sends requests to targets using HTTP/1.1"
+    },
+    {
+      "name": "protocol",
+      "required": false,
+      "description": "- (May be required, Forces new resource) Protocol to use for routing traffic to the targets.\nShould be one of GENEVE, HTTP, HTTPS, TCP, TCP_UDP, TLS, or UDP.\nRequired when target_type is instance, ip, or alb.\nDoes not apply when target_type is lambda."
+    },
+    {
+      "name": "proxy_protocol_v2",
+      "required": false,
+      "description": "- (Optional) Whether to enable support for proxy protocol v2 on Network Load Balancers. See doc for more information. Default is false."
+    },
+    {
+      "name": "slow_start",
+      "required": false,
+      "description": "- (Optional) Amount time for targets to warm up before the load balancer sends them a full share of requests. The range is 30-900 seconds or 0 to disable. The default value is 0 seconds."
+    },
+    {
+      "name": "stickiness",
+      "required": false,
+      "description": "- (Optional, Maximum of 1) Stickiness configuration block. Detailed below."
+    },
+    {
+      "name": "tags",
+      "required": false,
+      "description": "- (Optional) Map of tags to assign to the resource. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level."
+    },
+    {
+      "name": "target_failover",
+      "required": false,
+      "description": "- (Optional) Target failover block. Only applicable for Gateway Load Balancer target groups. See target_failover for more information."
+    },
+    {
+      "name": "target_health_state",
+      "required": false,
+      "description": "- (Optional) Target health state block. Only applicable for Network Load Balancer target groups when protocol is TCP or TLS. See target_health_state for more information."
+    },
+    {
+      "name": "target_group_health",
+      "required": false,
+      "description": "- (Optional) Target health requirements block. See target_group_health for more information."
+    },
+    {
+      "name": "target_type",
+      "required": false,
+      "description": "- (Optional, Forces new resource) Type of target that you must specify when registering targets with this target group.\nSee doc for supported values.\nThe default is instance.\nNote that you can't specify targets for a target group using both instance IDs and IP addresses.\nIf the target type is ip, specify IP addresses from the subnets of the virtual private cloud (VPC) for the target group, the RFC 1918 range (10.0.0.0/8, 172.16.0.0/12, and 192.168.0.0/16), and the RFC 6598 range (100.64.0.0/10). You can't specify publicly routable IP addresses.\nNetwork Load Balancers do not support the lambda target type.\nApplication Load Balancers do not support the alb target type."
+    },
+    {
+      "name": "ip_address_type",
+      "required": false,
+      "description": "(Optional, forces new resource) The type of IP addresses used by the target group, only supported when target type is set to ip. Possible values are ipv4 or ipv6."
+    },
+    {
+      "name": "vpc_id",
+      "required": false,
+      "description": "- (Optional, Forces new resource) Identifier of the VPC in which to create the target group. Required when target_type is instance, ip or alb. Does not apply when target_type is lambda."
+    }
+  ]
+}

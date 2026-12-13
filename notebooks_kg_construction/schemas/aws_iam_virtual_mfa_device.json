@@ -1,0 +1,85 @@
+{
+    "attributes": [
+        {
+            "name": "arn",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "base_32_string_seed",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "enable_date",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "id",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "path",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "qr_code_png",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "tags",
+            "type": "map(string)",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "tags_all",
+            "type": "map(string)",
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "user_name",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "virtual_mfa_device_name",
+            "type": "string",
+            "required": true,
+            "optional": false,
+            "computed": false,
+            "sensitive": false
+        }
+    ],
+    "block_types": []
+}

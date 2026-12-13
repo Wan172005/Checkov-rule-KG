@@ -1,0 +1,93 @@
+{
+    "attributes": [
+        {
+            "name": "arn",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "domain_name",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "domain_name_servers",
+            "type": "list(string)",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "id",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "ipv6_address_preferred_lease_time",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "netbios_name_servers",
+            "type": "list(string)",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "netbios_node_type",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "ntp_servers",
+            "type": "list(string)",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "owner_id",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "tags",
+            "type": "map(string)",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "tags_all",
+            "type": "map(string)",
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "sensitive": false
+        }
+    ],
+    "block_types": []
+}

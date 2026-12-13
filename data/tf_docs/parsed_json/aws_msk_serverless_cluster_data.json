@@ -1,0 +1,82 @@
+{
+  "resource": {
+    "name": "aws_msk_serverless_cluster",
+    "description": "Manages an Amazon MSK Serverless cluster."
+  },
+  "examples": [
+    {
+      "title": "Example",
+      "code": "resource \"aws_msk_serverless_cluster\" \"example\" {\n  cluster_name = \"Example\"\n\n  vpc_config {\n    subnet_ids         = aws_subnet.example[*].id\n    security_group_ids = [aws_security_group.example.id]\n  }\n\n  client_authentication {\n    sasl {\n      iam {\n        enabled = true\n      }\n    }\n  }\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "client_authentication",
+      "description": "- (Required) Specifies client authentication information for the serverless cluster. See below.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "cluster_name",
+      "description": "- (Required) The name of the serverless cluster.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "tags",
+      "description": "- (Optional) A map of tags to assign to the resource. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "vpc_config",
+      "description": "- (Required) VPC configuration information. See below.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "sasl",
+      "description": "- (Required) Details for client authentication using SASL. See below.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "iam",
+      "description": "- (Required) Details for client authentication using IAM. See below.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "enabled",
+      "description": "- (Required) Whether SASL/IAM authentication is enabled or not.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "security_group_ids",
+      "description": "- (Optional) Specifies up to five security groups that control inbound and outbound traffic for the serverless cluster.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "subnet_ids",
+      "description": "- (Required) A list of subnets in at least two different Availability Zones that host your client applications.",
+      "required": true,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "arn",
+      "description": "- The ARN of the serverless cluster."
+    },
+    {
+      "name": "cluster_uuid",
+      "description": "- UUID of the serverless cluster, for use in IAM policies."
+    },
+    {
+      "name": "tags_all",
+      "description": "- A map of tags assigned to the resource, including those inherited from the provider default_tags configuration block."
+    }
+  ]
+}

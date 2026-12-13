@@ -1,0 +1,55 @@
+{
+  "resource_name": "Resource: aws_sagemaker_app",
+  "description": "Provides a SageMaker AI App resource.",
+  "examples": [
+    {
+      "title": "Basic usage",
+      "code": "resource \"aws_sagemaker_app\" \"example\" {\n  domain_id         = aws_sagemaker_domain.example.id\n  user_profile_name = aws_sagemaker_user_profile.example.user_profile_name\n  app_name          = \"example\"\n  app_type          = \"JupyterServer\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_sagemaker_app.example\n  id = \"arn:aws:sagemaker:us-west-2:012345678912:app/domain-id/user-profile-name/app-type/app-name\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_sagemaker_app.example arn:aws:sagemaker:us-west-2:012345678912:app/domain-id/user-profile-name/app-type/app-name"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "app_name",
+      "required": true,
+      "description": "- (Required) The name of the app."
+    },
+    {
+      "name": "app_type",
+      "required": true,
+      "description": "- (Required) The type of app. Valid values are JupyterServer, KernelGateway, RStudioServerPro, RSessionGateway, TensorBoard, CodeEditor, JupyterLab, DetailedProfiler, and Canvas."
+    },
+    {
+      "name": "domain_id",
+      "required": true,
+      "description": "- (Required) The domain ID."
+    },
+    {
+      "name": "resource_spec",
+      "required": false,
+      "description": "- (Optional) The instance type and the Amazon Resource Name (ARN) of the SageMaker AI image created on the instance.See Resource Spec below."
+    },
+    {
+      "name": "space_name",
+      "required": false,
+      "description": "- (Optional) The name of the space. At least one of user_profile_name or space_name required."
+    },
+    {
+      "name": "tags",
+      "required": false,
+      "description": "- (Optional) A map of tags to assign to the resource. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level."
+    },
+    {
+      "name": "user_profile_name",
+      "required": false,
+      "description": "- (Optional) The user profile name. At least one of user_profile_name or space_name required."
+    }
+  ]
+}

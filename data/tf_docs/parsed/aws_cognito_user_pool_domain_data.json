@@ -1,0 +1,39 @@
+{
+  "resource_name": "Resource: aws_cognito_user_pool_domain",
+  "description": "Provides a Cognito User Pool Domain resource.",
+  "examples": [
+    {
+      "title": "Amazon Cognito domain",
+      "code": "resource \"aws_cognito_user_pool_domain\" \"main\" {\n  domain       = \"example-domain\"\n  user_pool_id = aws_cognito_user_pool.example.id\n}\n\nresource \"aws_cognito_user_pool\" \"example\" {\n  name = \"example-pool\"\n}"
+    },
+    {
+      "title": "Custom Cognito domain",
+      "code": "resource \"aws_cognito_user_pool_domain\" \"main\" {\n  domain          = \"auth.example.com\"\n  certificate_arn = aws_acm_certificate.cert.arn\n  user_pool_id    = aws_cognito_user_pool.example.id\n}\n\nresource \"aws_cognito_user_pool\" \"example\" {\n  name = \"example-pool\"\n}\n\ndata \"aws_route53_zone\" \"example\" {\n  name = \"example.com\"\n}\n\nresource \"aws_route53_record\" \"auth-cognito-A\" {\n  name    = aws_cognito_user_pool_domain.main.domain\n  type    = \"A\"\n  zone_id = data.aws_route53_zone.example.zone_id\n  alias {\n    evaluate_target_health = false\n\n    name    = aws_cognito_user_pool_domain.main.cloudfront_distribution\n    zone_id = aws_cognito_user_pool_domain.main.cloudfront_distribution_zone_id\n  }\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_cognito_user_pool_domain.main\n  id = \"auth.example.org\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_cognito_user_pool_domain.main auth.example.org"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "domain",
+      "required": true,
+      "description": "- (Required) For custom domains, this is the fully-qualified domain name, such as auth.example.com. For Amazon Cognito prefix domains, this is the prefix alone, such as auth."
+    },
+    {
+      "name": "user_pool_id",
+      "required": true,
+      "description": "- (Required) The user pool ID."
+    },
+    {
+      "name": "certificate_arn",
+      "required": false,
+      "description": "- (Optional) The ARN of an ISSUED ACM certificate in us-east-1 for a custom domain."
+    }
+  ]
+}

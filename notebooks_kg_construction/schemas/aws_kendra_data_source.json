@@ -1,0 +1,792 @@
+{
+    "attributes": [
+        {
+            "name": "arn",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "created_at",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "data_source_id",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "description",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "error_message",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "id",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "index_id",
+            "type": "string",
+            "required": true,
+            "optional": false,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "language_code",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "name",
+            "type": "string",
+            "required": true,
+            "optional": false,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "role_arn",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "schedule",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "status",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "tags",
+            "type": "map(string)",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "tags_all",
+            "type": "map(string)",
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "type",
+            "type": "string",
+            "required": true,
+            "optional": false,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "updated_at",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        }
+    ],
+    "block_types": [
+        {
+            "type_name": "configuration",
+            "attributes": [],
+            "block_types": [
+                {
+                    "type_name": "s3_configuration",
+                    "attributes": [
+                        {
+                            "name": "bucket_name",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "exclusion_patterns",
+                            "type": "set(string)",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "inclusion_patterns",
+                            "type": "set(string)",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "inclusion_prefixes",
+                            "type": "set(string)",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [
+                        {
+                            "type_name": "access_control_list_configuration",
+                            "attributes": [
+                                {
+                                    "name": "key_path",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [],
+                            "nesting": 3,
+                            "min_items": 0,
+                            "max_items": 1
+                        },
+                        {
+                            "type_name": "documents_metadata_configuration",
+                            "attributes": [
+                                {
+                                    "name": "s3_prefix",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [],
+                            "nesting": 3,
+                            "min_items": 0,
+                            "max_items": 1
+                        }
+                    ],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "web_crawler_configuration",
+                    "attributes": [
+                        {
+                            "name": "crawl_depth",
+                            "type": "number",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "max_content_size_per_page_in_mega_bytes",
+                            "type": "number",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "max_links_per_page",
+                            "type": "number",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "max_urls_per_minute_crawl_rate",
+                            "type": "number",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "url_exclusion_patterns",
+                            "type": "set(string)",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "url_inclusion_patterns",
+                            "type": "set(string)",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [
+                        {
+                            "type_name": "authentication_configuration",
+                            "attributes": [],
+                            "block_types": [
+                                {
+                                    "type_name": "basic_authentication",
+                                    "attributes": [
+                                        {
+                                            "name": "credentials",
+                                            "type": "string",
+                                            "required": true,
+                                            "optional": false,
+                                            "computed": false,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "host",
+                                            "type": "string",
+                                            "required": true,
+                                            "optional": false,
+                                            "computed": false,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "port",
+                                            "type": "number",
+                                            "required": true,
+                                            "optional": false,
+                                            "computed": false,
+                                            "sensitive": false
+                                        }
+                                    ],
+                                    "block_types": [],
+                                    "nesting": 4,
+                                    "min_items": 0,
+                                    "max_items": 10
+                                }
+                            ],
+                            "nesting": 3,
+                            "min_items": 0,
+                            "max_items": 1
+                        },
+                        {
+                            "type_name": "proxy_configuration",
+                            "attributes": [
+                                {
+                                    "name": "credentials",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "host",
+                                    "type": "string",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "port",
+                                    "type": "number",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [],
+                            "nesting": 3,
+                            "min_items": 0,
+                            "max_items": 1
+                        },
+                        {
+                            "type_name": "urls",
+                            "attributes": [],
+                            "block_types": [
+                                {
+                                    "type_name": "seed_url_configuration",
+                                    "attributes": [
+                                        {
+                                            "name": "seed_urls",
+                                            "type": "set(string)",
+                                            "required": true,
+                                            "optional": false,
+                                            "computed": false,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "web_crawler_mode",
+                                            "type": "string",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": false,
+                                            "sensitive": false
+                                        }
+                                    ],
+                                    "block_types": [],
+                                    "nesting": 3,
+                                    "min_items": 0,
+                                    "max_items": 1
+                                },
+                                {
+                                    "type_name": "site_maps_configuration",
+                                    "attributes": [
+                                        {
+                                            "name": "site_maps",
+                                            "type": "set(string)",
+                                            "required": true,
+                                            "optional": false,
+                                            "computed": false,
+                                            "sensitive": false
+                                        }
+                                    ],
+                                    "block_types": [],
+                                    "nesting": 3,
+                                    "min_items": 0,
+                                    "max_items": 1
+                                }
+                            ],
+                            "nesting": 3,
+                            "min_items": 1,
+                            "max_items": 1
+                        }
+                    ],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                }
+            ],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "custom_document_enrichment_configuration",
+            "attributes": [
+                {
+                    "name": "role_arn",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [
+                {
+                    "type_name": "inline_configurations",
+                    "attributes": [
+                        {
+                            "name": "document_content_deletion",
+                            "type": "bool",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [
+                        {
+                            "type_name": "condition",
+                            "attributes": [
+                                {
+                                    "name": "condition_document_attribute_key",
+                                    "type": "string",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "operator",
+                                    "type": "string",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [
+                                {
+                                    "type_name": "condition_on_value",
+                                    "attributes": [
+                                        {
+                                            "name": "date_value",
+                                            "type": "string",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": false,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "long_value",
+                                            "type": "number",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": false,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "string_list_value",
+                                            "type": "set(string)",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": false,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "string_value",
+                                            "type": "string",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": false,
+                                            "sensitive": false
+                                        }
+                                    ],
+                                    "block_types": [],
+                                    "nesting": 3,
+                                    "min_items": 0,
+                                    "max_items": 1
+                                }
+                            ],
+                            "nesting": 3,
+                            "min_items": 0,
+                            "max_items": 1
+                        },
+                        {
+                            "type_name": "target",
+                            "attributes": [
+                                {
+                                    "name": "target_document_attribute_key",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "target_document_attribute_value_deletion",
+                                    "type": "bool",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [
+                                {
+                                    "type_name": "target_document_attribute_value",
+                                    "attributes": [
+                                        {
+                                            "name": "date_value",
+                                            "type": "string",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": false,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "long_value",
+                                            "type": "number",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": false,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "string_list_value",
+                                            "type": "set(string)",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": false,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "string_value",
+                                            "type": "string",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": false,
+                                            "sensitive": false
+                                        }
+                                    ],
+                                    "block_types": [],
+                                    "nesting": 3,
+                                    "min_items": 0,
+                                    "max_items": 1
+                                }
+                            ],
+                            "nesting": 3,
+                            "min_items": 0,
+                            "max_items": 1
+                        }
+                    ],
+                    "nesting": 4,
+                    "min_items": 0,
+                    "max_items": 100
+                },
+                {
+                    "type_name": "post_extraction_hook_configuration",
+                    "attributes": [
+                        {
+                            "name": "lambda_arn",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "s3_bucket",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [
+                        {
+                            "type_name": "invocation_condition",
+                            "attributes": [
+                                {
+                                    "name": "condition_document_attribute_key",
+                                    "type": "string",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "operator",
+                                    "type": "string",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [
+                                {
+                                    "type_name": "condition_on_value",
+                                    "attributes": [
+                                        {
+                                            "name": "date_value",
+                                            "type": "string",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": false,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "long_value",
+                                            "type": "number",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": false,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "string_list_value",
+                                            "type": "set(string)",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": false,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "string_value",
+                                            "type": "string",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": false,
+                                            "sensitive": false
+                                        }
+                                    ],
+                                    "block_types": [],
+                                    "nesting": 3,
+                                    "min_items": 0,
+                                    "max_items": 1
+                                }
+                            ],
+                            "nesting": 3,
+                            "min_items": 0,
+                            "max_items": 1
+                        }
+                    ],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "pre_extraction_hook_configuration",
+                    "attributes": [
+                        {
+                            "name": "lambda_arn",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "s3_bucket",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [
+                        {
+                            "type_name": "invocation_condition",
+                            "attributes": [
+                                {
+                                    "name": "condition_document_attribute_key",
+                                    "type": "string",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "operator",
+                                    "type": "string",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [
+                                {
+                                    "type_name": "condition_on_value",
+                                    "attributes": [
+                                        {
+                                            "name": "date_value",
+                                            "type": "string",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": false,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "long_value",
+                                            "type": "number",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": false,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "string_list_value",
+                                            "type": "set(string)",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": false,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "string_value",
+                                            "type": "string",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": false,
+                                            "sensitive": false
+                                        }
+                                    ],
+                                    "block_types": [],
+                                    "nesting": 3,
+                                    "min_items": 0,
+                                    "max_items": 1
+                                }
+                            ],
+                            "nesting": 3,
+                            "min_items": 0,
+                            "max_items": 1
+                        }
+                    ],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                }
+            ],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "timeouts",
+            "attributes": [
+                {
+                    "name": "create",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "delete",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "update",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [],
+            "nesting": 1,
+            "min_items": 0,
+            "max_items": 0
+        }
+    ]
+}

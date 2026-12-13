@@ -1,0 +1,295 @@
+{
+    "attributes": [
+        {
+            "name": "allow_overwrite",
+            "type": "bool",
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "fqdn",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "health_check_id",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "id",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "multivalue_answer_routing_policy",
+            "type": "bool",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "name",
+            "type": "string",
+            "required": true,
+            "optional": false,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "records",
+            "type": "set(string)",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "set_identifier",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "ttl",
+            "type": "number",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "type",
+            "type": "string",
+            "required": true,
+            "optional": false,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "zone_id",
+            "type": "string",
+            "required": true,
+            "optional": false,
+            "computed": false,
+            "sensitive": false
+        }
+    ],
+    "block_types": [
+        {
+            "type_name": "alias",
+            "attributes": [
+                {
+                    "name": "evaluate_target_health",
+                    "type": "bool",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "name",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "zone_id",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "cidr_routing_policy",
+            "attributes": [
+                {
+                    "name": "collection_id",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "location_name",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "failover_routing_policy",
+            "attributes": [
+                {
+                    "name": "type",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "geolocation_routing_policy",
+            "attributes": [
+                {
+                    "name": "continent",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "country",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "subdivision",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "geoproximity_routing_policy",
+            "attributes": [
+                {
+                    "name": "aws_region",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "bias",
+                    "type": "number",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "local_zone_group",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [
+                {
+                    "type_name": "coordinates",
+                    "attributes": [
+                        {
+                            "name": "latitude",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "longitude",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [],
+                    "nesting": 4,
+                    "min_items": 0,
+                    "max_items": 0
+                }
+            ],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "latency_routing_policy",
+            "attributes": [
+                {
+                    "name": "region",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "weighted_routing_policy",
+            "attributes": [
+                {
+                    "name": "weight",
+                    "type": "number",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        }
+    ]
+}

@@ -1,0 +1,69 @@
+{
+    "attributes": [
+        {
+            "name": "b64_std",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "b64_url",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "byte_length",
+            "type": "number",
+            "required": true,
+            "optional": false,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "dec",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "hex",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "id",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "keepers",
+            "type": "map(string)",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "prefix",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        }
+    ],
+    "block_types": []
+}

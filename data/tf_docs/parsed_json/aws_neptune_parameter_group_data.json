@@ -1,0 +1,76 @@
+{
+  "resource": {
+    "name": "aws_neptune_parameter_group",
+    "description": "Manages a Neptune Parameter Group"
+  },
+  "examples": [
+    {
+      "title": "Example",
+      "code": "resource \"aws_neptune_parameter_group\" \"example\" {\n  family = \"neptune1\"\n  name   = \"example\"\n\n  parameter {\n    name  = \"neptune_query_timeout\"\n    value = \"25\"\n  }\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "name",
+      "description": "- (Optional, Forces new resource) The name of the Neptune parameter group.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "name_prefix",
+      "description": "- (Optional, Forces new resource) Creates a unique name beginning with the specified prefix. Conflicts with name.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "family",
+      "description": "- (Required) The family of the Neptune parameter group.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "description",
+      "description": "- (Optional) The description of the Neptune parameter group. Defaults to \"Managed by Terraform\".",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "parameter",
+      "description": "- (Optional) A list of Neptune parameters to apply.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "tags",
+      "description": "- (Optional) A map of tags to assign to the resource. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "value",
+      "description": "- (Required) The value of the Neptune parameter.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "apply_method",
+      "description": "- (Optional) The apply method of the Neptune parameter. Valid values are immediate and pending-reboot. Defaults to pending-reboot.",
+      "required": false,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "id",
+      "description": "- The Neptune parameter group name."
+    },
+    {
+      "name": "arn",
+      "description": "- The Neptune parameter group Amazon Resource Name (ARN)."
+    },
+    {
+      "name": "tags_all",
+      "description": "- A map of tags assigned to the resource, including those inherited from the provider default_tags configuration block."
+    }
+  ]
+}

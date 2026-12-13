@@ -1,0 +1,76 @@
+{
+  "resource": {
+    "name": "aws_elastic_beanstalk_configuration_template",
+    "description": "Provides an Elastic Beanstalk Configuration Template, which are associated with\na specific application and are used to deploy different versions of the\napplication with the same configuration settings."
+  },
+  "examples": [
+    {
+      "title": "Example",
+      "code": "resource \"aws_elastic_beanstalk_application\" \"tftest\" {\n  name        = \"tf-test-name\"\n  description = \"tf-test-desc\"\n}\n\nresource \"aws_elastic_beanstalk_configuration_template\" \"tf_template\" {\n  name                = \"tf-test-template-config\"\n  application         = aws_elastic_beanstalk_application.tftest.name\n  solution_stack_name = \"64bit Amazon Linux 2015.09 v2.0.8 running Go 1.4\"\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "name",
+      "description": "- (Required) A unique name for this Template.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "application",
+      "description": "\u2013 (Required) name of the application to associate with this configuration template",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "description",
+      "description": "- (Optional) Short description of the Template",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "environment_id",
+      "description": "\u2013 (Optional) The ID of the environment used with this configuration template",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "setting",
+      "description": "\u2013 (Optional) Option settings to configure the new Environment. These\noverride specific values that are set as defaults. The format is detailed\nbelow in Option Settings",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "solution_stack_name",
+      "description": "\u2013 (Optional) A solution stack to base your Template\noff of. Example stacks can be found in the Amazon API documentation",
+      "required": false,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "name",
+      "description": ""
+    },
+    {
+      "name": "application",
+      "description": ""
+    },
+    {
+      "name": "description",
+      "description": ""
+    },
+    {
+      "name": "environment_id",
+      "description": ""
+    },
+    {
+      "name": "option_settings",
+      "description": ""
+    },
+    {
+      "name": "solution_stack_name",
+      "description": ""
+    }
+  ]
+}

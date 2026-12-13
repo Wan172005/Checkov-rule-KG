@@ -1,0 +1,40 @@
+{
+  "resource_name": "Resource: aws_eks_access_policy_association",
+  "description": "Access Entry Policy Association for an EKS Cluster.",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_eks_access_policy_association\" \"example\" {\n  cluster_name  = aws_eks_cluster.example.name\n  policy_arn    = \"arn:aws:eks::aws:cluster-access-policy/AmazonEKSViewPolicy\"\n  principal_arn = aws_iam_user.example.arn\n\n  access_scope {\n    type       = \"namespace\"\n    namespaces = [\"example-namespace\"]\n  }\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_eks_access_policy_association.my_eks_entry\n  id = \"my_cluster_name#my_principal_arn#my_policy_arn\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_eks_access_policy_association.my_eks_access_entry my_cluster_name#my_principal_arn#my_policy_arn"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "cluster_name",
+      "required": true,
+      "description": "\u2013 (Required) Name of the EKS Cluster."
+    },
+    {
+      "name": "policy_arn",
+      "required": true,
+      "description": "\u2013 (Required) The ARN of the access policy that you're associating."
+    },
+    {
+      "name": "principal_arn",
+      "required": true,
+      "description": "\u2013 (Required) The IAM Principal ARN which requires Authentication access to the EKS cluster."
+    },
+    {
+      "name": "access_scope",
+      "required": true,
+      "description": "\u2013 (Required) The configuration block to determine the scope of the access. See access_scope Block below."
+    }
+  ]
+}

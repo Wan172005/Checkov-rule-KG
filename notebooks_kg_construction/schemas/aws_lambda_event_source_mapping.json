@@ -1,0 +1,434 @@
+{
+    "attributes": [
+        {
+            "name": "arn",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "batch_size",
+            "type": "number",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "bisect_batch_on_function_error",
+            "type": "bool",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "enabled",
+            "type": "bool",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "event_source_arn",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "function_arn",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "function_name",
+            "type": "string",
+            "required": true,
+            "optional": false,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "function_response_types",
+            "type": "set(string)",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "id",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "kms_key_arn",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "last_modified",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "last_processing_result",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "maximum_batching_window_in_seconds",
+            "type": "number",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "maximum_record_age_in_seconds",
+            "type": "number",
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "maximum_retry_attempts",
+            "type": "number",
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "parallelization_factor",
+            "type": "number",
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "queues",
+            "type": "list(string)",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "starting_position",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "starting_position_timestamp",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "state",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "state_transition_reason",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "tags",
+            "type": "map(string)",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "tags_all",
+            "type": "map(string)",
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "topics",
+            "type": "set(string)",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "tumbling_window_in_seconds",
+            "type": "number",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "uuid",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        }
+    ],
+    "block_types": [
+        {
+            "type_name": "amazon_managed_kafka_event_source_config",
+            "attributes": [
+                {
+                    "name": "consumer_group_id",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": true,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "destination_config",
+            "attributes": [],
+            "block_types": [
+                {
+                    "type_name": "on_failure",
+                    "attributes": [
+                        {
+                            "name": "destination_arn",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                }
+            ],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "document_db_event_source_config",
+            "attributes": [
+                {
+                    "name": "collection_name",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "database_name",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "full_document",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "filter_criteria",
+            "attributes": [],
+            "block_types": [
+                {
+                    "type_name": "filter",
+                    "attributes": [
+                        {
+                            "name": "pattern",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [],
+                    "nesting": 4,
+                    "min_items": 0,
+                    "max_items": 10
+                }
+            ],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "metrics_config",
+            "attributes": [
+                {
+                    "name": "metrics",
+                    "type": "set(string)",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "provisioned_poller_config",
+            "attributes": [
+                {
+                    "name": "maximum_pollers",
+                    "type": "number",
+                    "required": false,
+                    "optional": true,
+                    "computed": true,
+                    "sensitive": false
+                },
+                {
+                    "name": "minimum_pollers",
+                    "type": "number",
+                    "required": false,
+                    "optional": true,
+                    "computed": true,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "scaling_config",
+            "attributes": [
+                {
+                    "name": "maximum_concurrency",
+                    "type": "number",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "self_managed_event_source",
+            "attributes": [
+                {
+                    "name": "endpoints",
+                    "type": "map(string)",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "self_managed_kafka_event_source_config",
+            "attributes": [
+                {
+                    "name": "consumer_group_id",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": true,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "source_access_configuration",
+            "attributes": [
+                {
+                    "name": "type",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "uri",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [],
+            "nesting": 4,
+            "min_items": 0,
+            "max_items": 22
+        }
+    ]
+}

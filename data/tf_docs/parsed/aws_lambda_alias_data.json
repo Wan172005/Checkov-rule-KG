@@ -1,0 +1,45 @@
+{
+  "resource_name": "Resource: aws_lambda_alias",
+  "description": "Creates a Lambda function alias. Creates an alias that points to the specified Lambda function version.",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_lambda_alias\" \"test_lambda_alias\" {\n  name             = \"my_alias\"\n  description      = \"a sample description\"\n  function_name    = aws_lambda_function.lambda_function_test.arn\n  function_version = \"1\"\n\n  routing_config {\n    additional_version_weights = {\n      \"2\" = 0.5\n    }\n  }\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_lambda_alias.test_lambda_alias\n  id = \"my_test_lambda_function/my_alias\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_lambda_alias.test_lambda_alias my_test_lambda_function/my_alias"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "required": true,
+      "description": "- (Required) Name for the alias you are creating. Pattern: (?!^[0-9]+$)([a-zA-Z0-9-_]+)"
+    },
+    {
+      "name": "description",
+      "required": false,
+      "description": "- (Optional) Description of the alias."
+    },
+    {
+      "name": "function_name",
+      "required": true,
+      "description": "- (Required) Lambda Function name or ARN."
+    },
+    {
+      "name": "function_version",
+      "required": true,
+      "description": "- (Required) Lambda function version for which you are creating the alias. Pattern: (\\$LATEST|[0-9]+)."
+    },
+    {
+      "name": "routing_config",
+      "required": false,
+      "description": "- (Optional) The Lambda alias' route configuration settings. Fields documented below"
+    }
+  ]
+}

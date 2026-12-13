@@ -1,0 +1,40 @@
+{
+  "resource": {
+    "name": "aws_s3_bucket_accelerate_configuration",
+    "description": "Provides an S3 bucket accelerate configuration resource. See the Requirements for using Transfer Acceleration for more details. This resource cannot be used with S3 directory buckets."
+  },
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_s3_bucket\" \"mybucket\" {\n  bucket = \"mybucket\"\n}\n\nresource \"aws_s3_bucket_accelerate_configuration\" \"example\" {\n  bucket = aws_s3_bucket.mybucket.id\n  status = \"Enabled\"\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "bucket",
+      "description": "(Required, Forces new resource) Name of the bucket.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "expected_bucket_owner",
+      "description": "(Optional, Forces new resource) Account ID of the expected bucket owner.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "status",
+      "description": "(Required) Transfer acceleration state of the bucket. Valid values: `Enabled`, `Suspended`.",
+      "required": true,
+      "type": "string"
+    }
+  ],
+  "blocks": [],
+  "attributes": []
+}

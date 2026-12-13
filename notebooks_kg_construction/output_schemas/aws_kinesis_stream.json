@@ -1,0 +1,129 @@
+{
+  "resource": {
+    "name": "aws_kinesis_stream",
+    "description": "Provides a Kinesis Stream resource. Amazon Kinesis is a managed service that scales elastically for real-time processing of streaming big data. For more details, see the Amazon Kinesis Documentation."
+  },
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_kinesis_stream\" \"test_stream\" {\n  name             = \"terraform-kinesis-test\"\n  shard_count      = 1\n  retention_period = 48\n\n  shard_level_metrics = [\n    \"IncomingBytes\",\n    \"OutgoingBytes\",\n  ]\n\n  stream_mode_details {\n    stream_mode = \"PROVISIONED\"\n  }\n\n  tags = {\n    Environment = \"test\"\n  }\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "arn",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "encryption_type",
+      "description": "(Optional) The encryption type to use. The only acceptable values are `NONE` or `KMS`. The default value is `NONE`.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "enforce_consumer_deletion",
+      "description": "(Optional) A boolean that indicates all registered consumers should be deregistered from the stream so that the stream can be destroyed without error. The default value is `false`.",
+      "required": false,
+      "type": "bool"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "kms_key_id",
+      "description": "(Optional) The GUID for the customer-managed KMS key to use for encryption. You can also use a Kinesis-owned master key by specifying the alias `alias/aws/kinesis`.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "name",
+      "description": "(Required) A name to identify the stream. This is unique to the AWS account and region the Stream is created in.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "retention_period",
+      "description": "(Optional) Length of time data records are accessible after they are added to the stream. The maximum value of a stream's retention period is 8760 hours. Minimum value is 24. Default is 24.",
+      "required": false,
+      "type": "number"
+    },
+    {
+      "name": "shard_count",
+      "description": "\u2013 (Optional) The number of shards that the stream will use. If the `stream_mode` is `PROVISIONED`, this field is required. Amazon has guidelines for specifying the Stream size that should be referenced when creating a Kinesis stream. See Amazon Kinesis Streams for more.",
+      "required": false,
+      "type": "number"
+    },
+    {
+      "name": "shard_level_metrics",
+      "description": "(Optional) A list of shard-level CloudWatch metrics which can be enabled for the stream. See Monitoring with CloudWatch for more. Note that the value ALL should not be used; instead you should provide an explicit list of metrics you wish to enable.",
+      "required": false,
+      "type": "set(string)"
+    },
+    {
+      "name": "tags",
+      "description": "(Optional) A map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "map(string)"
+    },
+    {
+      "name": "tags_all",
+      "description": "",
+      "required": false,
+      "type": "map(string)"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "stream_mode_details",
+      "description": "(Optional) Indicates the capacity mode of the data stream. Detailed below.",
+      "cardinality": [
+        0,
+        1
+      ],
+      "arguments": [
+        {
+          "name": "stream_mode",
+          "description": "",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "name": "timeouts",
+      "description": "",
+      "cardinality": [
+        0,
+        0
+      ],
+      "arguments": [
+        {
+          "name": "create",
+          "description": "",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "delete",
+          "description": "",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "update",
+          "description": "",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    }
+  ],
+  "attributes": []
+}

@@ -1,0 +1,27 @@
+{
+  "resource_name": "Resource: aws_iam_group_membership",
+  "description": "Multiple aws_iam_group_membership resources with the same group name will produce inconsistent behavior!",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_iam_group_membership\" \"team\" {\n  name = \"tf-testing-group-membership\"\n\n  users = [\n    aws_iam_user.user_one.name,\n    aws_iam_user.user_two.name,\n  ]\n\n  group = aws_iam_group.group.name\n}\n\nresource \"aws_iam_group\" \"group\" {\n  name = \"test-group\"\n}\n\nresource \"aws_iam_user\" \"user_one\" {\n  name = \"test-user\"\n}\n\nresource \"aws_iam_user\" \"user_two\" {\n  name = \"test-user-two\"\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "required": true,
+      "description": "- (Required) The name to identify the Group Membership"
+    },
+    {
+      "name": "users",
+      "required": true,
+      "description": "- (Required) A list of IAM User names to associate with the Group"
+    },
+    {
+      "name": "group",
+      "required": true,
+      "description": "\u2013 (Required) The IAM Group name to attach the list of users to"
+    }
+  ]
+}

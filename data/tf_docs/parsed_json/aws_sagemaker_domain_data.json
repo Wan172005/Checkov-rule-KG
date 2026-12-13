@@ -1,0 +1,680 @@
+{
+  "resource": {
+    "name": "aws_sagemaker_domain",
+    "description": "Provides a SageMaker AI Domain resource."
+  },
+  "examples": [
+    {
+      "title": "Basic usage",
+      "code": "resource \"aws_sagemaker_domain\" \"example\" {\n  domain_name = \"example\"\n  auth_mode   = \"IAM\"\n  vpc_id      = aws_vpc.example.id\n  subnet_ids  = [aws_subnet.example.id]\n\n  default_user_settings {\n    execution_role = aws_iam_role.example.arn\n  }\n}\n\nresource \"aws_iam_role\" \"example\" {\n  name               = \"example\"\n  path               = \"/\"\n  assume_role_policy = data.aws_iam_policy_document.example.json\n}\n\ndata \"aws_iam_policy_document\" \"example\" {\n  statement {\n    actions = [\"sts:AssumeRole\"]\n\n    principals {\n      type        = \"Service\"\n      identifiers = [\"sagemaker.amazonaws.com\"]\n    }\n  }\n}"
+    },
+    {
+      "title": "Using Custom Images",
+      "code": "resource \"aws_sagemaker_image\" \"example\" {\n  image_name = \"example\"\n  role_arn   = aws_iam_role.example.arn\n}\n\nresource \"aws_sagemaker_app_image_config\" \"example\" {\n  app_image_config_name = \"example\"\n\n  kernel_gateway_image_config {\n    kernel_spec {\n      name = \"example\"\n    }\n  }\n}\n\nresource \"aws_sagemaker_image_version\" \"example\" {\n  image_name = aws_sagemaker_image.example.id\n  base_image = \"base-image\"\n}\n\nresource \"aws_sagemaker_domain\" \"example\" {\n  domain_name = \"example\"\n  auth_mode   = \"IAM\"\n  vpc_id      = aws_vpc.example.id\n  subnet_ids  = [aws_subnet.example.id]\n\n  default_user_settings {\n    execution_role = aws_iam_role.example.arn\n\n    kernel_gateway_app_settings {\n      custom_image {\n        app_image_config_name = aws_sagemaker_app_image_config.example.app_image_config_name\n        image_name            = aws_sagemaker_image_version.example.image_name\n      }\n    }\n  }\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "auth_mode",
+      "description": "- (Required) The mode of authentication that members use to access the domain. Valid values are IAM and SSO.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "default_space_settings",
+      "description": "- (Required) The default space settings. See default_space_settings Block below.",
+      "required": true,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "execution_role",
+          "description": "- (Required) The execution role for the space.",
+          "required": true,
+          "type": "argument"
+        },
+        {
+          "name": "jupyter_server_app_settings",
+          "description": "- (Optional) The Jupyter server's app settings. See jupyter_server_app_settings Block below.",
+          "required": false,
+          "type": "block",
+          "arguments": [
+            {
+              "name": "code_repository",
+              "description": "- (Optional) A list of Git repositories that SageMaker AI automatically displays to users for cloning in the JupyterServer application. see code_repository Block below.",
+              "required": false,
+              "type": "block",
+              "arguments": [
+                {
+                  "name": "repository_url",
+                  "description": "- (Optional) The URL of the Git repository.",
+                  "required": false,
+                  "type": "argument"
+                }
+              ]
+            },
+            {
+              "name": "default_resource_spec",
+              "description": "- (Optional) The default instance type and the Amazon Resource Name (ARN) of the SageMaker AI image created on the instance. see default_resource_spec Block below.",
+              "required": false,
+              "type": "block",
+              "arguments": [
+                {
+                  "name": "instance_type",
+                  "description": "- (Optional) The instance type that the image version runs on.. For valid values see SageMaker AI Instance Types.",
+                  "required": false,
+                  "type": "argument"
+                },
+                {
+                  "name": "lifecycle_config_arn",
+                  "description": "- (Optional) The Amazon Resource Name (ARN) of the Lifecycle Configuration attached to the Resource.",
+                  "required": false,
+                  "type": "argument"
+                },
+                {
+                  "name": "sagemaker_image_arn",
+                  "description": "- (Optional) The ARN of the SageMaker AI image that the image version belongs to.",
+                  "required": false,
+                  "type": "argument"
+                },
+                {
+                  "name": "sagemaker_image_version_alias",
+                  "description": "- (Optional) The SageMaker AI Image Version Alias.",
+                  "required": false,
+                  "type": "argument"
+                },
+                {
+                  "name": "sagemaker_image_version_arn",
+                  "description": "- (Optional) The ARN of the image version created on the instance.",
+                  "required": false,
+                  "type": "argument"
+                }
+              ]
+            },
+            {
+              "name": "lifecycle_config_arns",
+              "description": "- (Optional) The Amazon Resource Name (ARN) of the Lifecycle Configurations.",
+              "required": false,
+              "type": "argument"
+            }
+          ]
+        },
+        {
+          "name": "kernel_gateway_app_settings",
+          "description": "- (Optional) The kernel gateway app settings. See kernel_gateway_app_settings Block below.",
+          "required": false,
+          "type": "block",
+          "arguments": [
+            {
+              "name": "custom_image",
+              "description": "- (Optional) A list of custom SageMaker AI images that are configured to run as a KernelGateway app. see custom_image Block below.",
+              "required": false,
+              "type": "block",
+              "arguments": [
+                {
+                  "name": "app_image_config_name",
+                  "description": "- (Required) The name of the App Image Config.",
+                  "required": true,
+                  "type": "argument"
+                },
+                {
+                  "name": "image_name",
+                  "description": "- (Required) The name of the Custom Image.",
+                  "required": true,
+                  "type": "argument"
+                },
+                {
+                  "name": "image_version_number",
+                  "description": "- (Optional) The version number of the Custom Image.",
+                  "required": false,
+                  "type": "argument"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "security_groups",
+          "description": "- (Optional) The security groups for the Amazon Virtual Private Cloud that the space uses for communication.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "jupyter_lab_app_settings",
+          "description": "- (Optional) The settings for the JupyterLab application. See jupyter_lab_app_settings Block below.",
+          "required": false,
+          "type": "block",
+          "arguments": [
+            {
+              "name": "app_lifecycle_management",
+              "description": "- (Optional) Indicates whether idle shutdown is activated for JupyterLab applications. see app_lifecycle_management Block below.",
+              "required": false,
+              "type": "block",
+              "arguments": [
+                {
+                  "name": "idle_settings",
+                  "description": "- (Optional) Settings related to idle shutdown of Studio applications. see idle_settings Block below.",
+                  "required": false,
+                  "type": "block",
+                  "arguments": [
+                    {
+                      "name": "idle_timeout_in_minutes",
+                      "description": "- (Optional) The time that SageMaker AI waits after the application becomes idle before shutting it down. Valid values are between 60 and 525600.",
+                      "required": false,
+                      "type": "argument"
+                    },
+                    {
+                      "name": "lifecycle_management",
+                      "description": "- (Optional) Indicates whether idle shutdown is activated for the application type. Valid values are ENABLED and DISABLED.",
+                      "required": false,
+                      "type": "argument"
+                    },
+                    {
+                      "name": "max_idle_timeout_in_minutes",
+                      "description": "- (Optional) The maximum value in minutes that custom idle shutdown can be set to by the user. Valid values are between 60 and 525600.",
+                      "required": false,
+                      "type": "argument"
+                    },
+                    {
+                      "name": "min_idle_timeout_in_minutes",
+                      "description": "- (Optional) The minimum value in minutes that custom idle shutdown can be set to by the user. Valid values are between 60 and 525600.",
+                      "required": false,
+                      "type": "argument"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "built_in_lifecycle_config_arn",
+              "description": "- (Optional) The lifecycle configuration that runs before the default lifecycle configuration. It can override changes made in the default lifecycle configuration.",
+              "required": false,
+              "type": "argument"
+            },
+            {
+              "name": "emr_settings",
+              "description": "- (Optional) The configuration parameters that specify the IAM roles assumed by the execution role of SageMaker AI (assumable roles) and the cluster instances or job execution environments (execution roles or runtime roles) to manage and access resources required for running Amazon EMR clusters or Amazon EMR Serverless applications. see emr_settings Block below.",
+              "required": false,
+              "type": "block",
+              "arguments": [
+                {
+                  "name": "assumable_role_arns",
+                  "description": "- (Optional) An array of Amazon Resource Names (ARNs) of the IAM roles that the execution role of SageMaker AI can assume for performing operations or tasks related to Amazon EMR clusters or Amazon EMR Serverless applications. These roles define the permissions and access policies required when performing Amazon EMR-related operations, such as listing, connecting to, or terminating Amazon EMR clusters or Amazon EMR Serverless applications. They are typically used in cross-account access scenarios, where the Amazon EMR resources (clusters or serverless applications) are located in a different AWS account than the SageMaker AI domain.",
+                  "required": false,
+                  "type": "argument"
+                },
+                {
+                  "name": "execution_role_arns",
+                  "description": "- (Optional) An array of Amazon Resource Names (ARNs) of the IAM roles used by the Amazon EMR cluster instances or job execution environments to access other AWS services and resources needed during the runtime of your Amazon EMR or Amazon EMR Serverless workloads, such as Amazon S3 for data access, Amazon CloudWatch for logging, or other AWS services based on the particular workload requirements.",
+                  "required": false,
+                  "type": "argument"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "space_storage_settings",
+          "description": "- (Optional) The storage settings for a private space. See space_storage_settings Block below.",
+          "required": false,
+          "type": "block",
+          "arguments": [
+            {
+              "name": "default_ebs_storage_settings",
+              "description": "- (Optional) The default EBS storage settings for a private space. See default_ebs_storage_settings Block below.",
+              "required": false,
+              "type": "block",
+              "arguments": [
+                {
+                  "name": "default_ebs_volume_size_in_gb",
+                  "description": "- (Required) The default size of the EBS storage volume for a private space.",
+                  "required": true,
+                  "type": "argument"
+                },
+                {
+                  "name": "maximum_ebs_volume_size_in_gb",
+                  "description": "- (Required) The maximum size of the EBS storage volume for a private space.",
+                  "required": true,
+                  "type": "argument"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "custom_posix_user_config",
+          "description": "- (Optional) Details about the POSIX identity that is used for file system operations. See custom_posix_user_config Block below.",
+          "required": false,
+          "type": "block",
+          "arguments": [
+            {
+              "name": "gid",
+              "description": "- (Optional) The POSIX group ID.",
+              "required": false,
+              "type": "argument"
+            },
+            {
+              "name": "uid",
+              "description": "- (Optional) The POSIX user ID.",
+              "required": false,
+              "type": "argument"
+            }
+          ]
+        },
+        {
+          "name": "custom_file_system_config",
+          "description": "- (Optional) The settings for assigning a custom file system to a user profile. Permitted users can access this file system in Amazon SageMaker AI Studio. See custom_file_system_config Block below.",
+          "required": false,
+          "type": "block",
+          "arguments": [
+            {
+              "name": "efs_file_system_config",
+              "description": "- (Optional) The default EBS storage settings for a private space. See efs_file_system_config Block below.",
+              "required": false,
+              "type": "block",
+              "arguments": [
+                {
+                  "name": "file_system_id",
+                  "description": "- (Required) The ID of your Amazon EFS file system.",
+                  "required": true,
+                  "type": "argument"
+                },
+                {
+                  "name": "file_system_path",
+                  "description": "- (Required) The path to the file system directory that is accessible in Amazon SageMaker AI Studio. Permitted users can access only this directory and below.",
+                  "required": true,
+                  "type": "argument"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "default_user_settings",
+      "description": "- (Required) The default user settings. See default_user_settings Block below.",
+      "required": true,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "auto_mount_home_efs",
+          "description": "- (Optional) Indicates whether auto-mounting of an EFS volume is supported for the user profile. The DefaultAsDomain value is only supported for user profiles. Do not use the DefaultAsDomain value when setting this parameter for a domain. Valid values are: Enabled, Disabled, and DefaultAsDomain.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "canvas_app_settings",
+          "description": "- (Optional) The Canvas app settings. See canvas_app_settings Block below.",
+          "required": false,
+          "type": "block",
+          "arguments": [
+            {
+              "name": "direct_deploy_settings",
+              "description": "- (Optional) The model deployment settings for the SageMaker AI Canvas application. See direct_deploy_settings Block below.",
+              "required": false,
+              "type": "block",
+              "arguments": [
+                {
+                  "name": "status",
+                  "description": "- (Optional)Describes whether model deployment permissions are enabled or disabled in the Canvas application. Valid values are ENABLED and DISABLED.",
+                  "required": false,
+                  "type": "argument"
+                }
+              ]
+            },
+            {
+              "name": "identity_provider_oauth_settings",
+              "description": "- (Optional) The settings for connecting to an external data source with OAuth. See identity_provider_oauth_settings Block below.",
+              "required": false,
+              "type": "block",
+              "arguments": [
+                {
+                  "name": "data_source_name",
+                  "description": "- (Optional) The name of the data source that you're connecting to. Canvas currently supports OAuth for Snowflake and Salesforce Data Cloud. Valid values are SalesforceGenie and Snowflake.",
+                  "required": false,
+                  "type": "argument"
+                },
+                {
+                  "name": "secret_arn",
+                  "description": "- (Optional) The ARN of an Amazon Web Services Secrets Manager secret that stores the credentials from your identity provider, such as the client ID and secret, authorization URL, and token URL.",
+                  "required": false,
+                  "type": "argument"
+                }
+              ]
+            },
+            {
+              "name": "emr_serverless_settings",
+              "description": "- (Optional) The settings for running Amazon EMR Serverless jobs in SageMaker AI Canvas. See emr_serverless_settings Block below.",
+              "required": false,
+              "type": "block",
+              "arguments": [
+                {
+                  "name": "execution_role_arn",
+                  "description": "- (Optional) The Amazon Resource Name (ARN) of the AWS IAM role that is assumed for running Amazon EMR Serverless jobs in SageMaker AI Canvas. This role should have the necessary permissions to read and write data attached and a trust relationship with EMR Serverless.",
+                  "required": false,
+                  "type": "argument"
+                }
+              ]
+            },
+            {
+              "name": "kendra_settings",
+              "description": "- (Optional) The settings for document querying. See kendra_settings Block below.",
+              "required": false,
+              "type": "block",
+              "arguments": []
+            },
+            {
+              "name": "model_register_settings",
+              "description": "- (Optional) The model registry settings for the SageMaker AI Canvas application. See model_register_settings Block below.",
+              "required": false,
+              "type": "block",
+              "arguments": [
+                {
+                  "name": "cross_account_model_register_role_arn",
+                  "description": "- (Optional) The Amazon Resource Name (ARN) of the SageMaker AI model registry account. Required only to register model versions created by a different SageMaker AI Canvas AWS account than the AWS account in which SageMaker AI model registry is set up.",
+                  "required": true,
+                  "type": "argument"
+                }
+              ]
+            },
+            {
+              "name": "time_series_forecasting_settings",
+              "description": "- (Optional) Time series forecast settings for the Canvas app. See time_series_forecasting_settings Block below.",
+              "required": false,
+              "type": "block",
+              "arguments": [
+                {
+                  "name": "amazon_forecast_role_arn",
+                  "description": "- (Optional) The IAM role that Canvas passes to Amazon Forecast for time series forecasting. By default, Canvas uses the execution role specified in the UserProfile that launches the Canvas app. If an execution role is not specified in the UserProfile, Canvas uses the execution role specified in the Domain that owns the UserProfile. To allow time series forecasting, this IAM role should have the AmazonSageMakerCanvasForecastAccess policy attached and forecast.amazonaws.com added in the trust relationship as a service principal.",
+                  "required": false,
+                  "type": "argument"
+                }
+              ]
+            },
+            {
+              "name": "workspace_settings",
+              "description": "- (Optional) The workspace settings for the SageMaker AI Canvas application. See workspace_settings Block below.",
+              "required": false,
+              "type": "block",
+              "arguments": [
+                {
+                  "name": "s3_artifact_path",
+                  "description": "- (Optional) The Amazon S3 bucket used to store artifacts generated by Canvas. Updating the Amazon S3 location impacts existing configuration settings, and Canvas users no longer have access to their artifacts. Canvas users must log out and log back in to apply the new location.",
+                  "required": false,
+                  "type": "argument"
+                },
+                {
+                  "name": "s3_kms_key_id",
+                  "description": "- (Optional) The Amazon Web Services Key Management Service (KMS) encryption key ID that is used to encrypt artifacts generated by Canvas in the Amazon S3 bucket.",
+                  "required": false,
+                  "type": "argument"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "code_editor_app_settings",
+          "description": "- (Optional) The Code Editor application settings. See code_editor_app_settings Block below.",
+          "required": false,
+          "type": "block",
+          "arguments": []
+        },
+        {
+          "name": "default_landing_uri",
+          "description": "- (Optional) The default experience that the user is directed to when accessing the domain. The supported values are: studio::: Indicates that Studio is the default experience. This value can only be passed if StudioWebPortal is set to ENABLED. app:JupyterServer:: Indicates that Studio Classic is the default experience.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "r_session_app_settings",
+          "description": "- (Optional) The RSession app settings. See r_session_app_settings Block below.",
+          "required": false,
+          "type": "block",
+          "arguments": []
+        },
+        {
+          "name": "r_studio_server_pro_app_settings",
+          "description": "- (Optional) A collection of settings that configure user interaction with the RStudioServerPro app. See r_studio_server_pro_app_settings Block below.",
+          "required": false,
+          "type": "block",
+          "arguments": [
+            {
+              "name": "access_status",
+              "description": "- (Optional) Indicates whether the current user has access to the RStudioServerPro app. Valid values are ENABLED and DISABLED.",
+              "required": false,
+              "type": "argument"
+            },
+            {
+              "name": "user_group",
+              "description": "- (Optional) The level of permissions that the user has within the RStudioServerPro app. This value defaults to R_STUDIO_USER. The R_STUDIO_ADMIN value allows the user access to the RStudio Administrative Dashboard. Valid values are R_STUDIO_USER and R_STUDIO_ADMIN.",
+              "required": false,
+              "type": "argument"
+            }
+          ]
+        },
+        {
+          "name": "sharing_settings",
+          "description": "- (Optional) The sharing settings. See sharing_settings Block below.",
+          "required": false,
+          "type": "block",
+          "arguments": [
+            {
+              "name": "notebook_output_option",
+              "description": "- (Optional) Whether to include the notebook cell output when sharing the notebook. The default is Disabled. Valid values are Allowed and Disabled.",
+              "required": false,
+              "type": "argument"
+            },
+            {
+              "name": "s3_output_path",
+              "description": "- (Optional) When notebook_output_option is Allowed, the Amazon S3 bucket used to save the notebook cell output.",
+              "required": false,
+              "type": "argument"
+            }
+          ]
+        },
+        {
+          "name": "studio_web_portal",
+          "description": "- (Optional) Whether the user can access Studio. If this value is set to DISABLED, the user cannot access Studio, even if that is the default experience for the domain. Valid values are ENABLED and DISABLED.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "tensor_board_app_settings",
+          "description": "- (Optional) The TensorBoard app settings. See tensor_board_app_settings Block below.",
+          "required": false,
+          "type": "block",
+          "arguments": []
+        },
+        {
+          "name": "studio_web_portal_settings",
+          "description": "- (Optional) The Studio Web Portal settings. See studio_web_portal_settings Block below.",
+          "required": false,
+          "type": "block",
+          "arguments": [
+            {
+              "name": "hidden_app_types",
+              "description": "- (Optional) The Applications supported in Studio that are hidden from the Studio left navigation pane.",
+              "required": false,
+              "type": "argument"
+            },
+            {
+              "name": "hidden_instance_types",
+              "description": "- (Optional) The instance types you are hiding from the Studio user interface.",
+              "required": false,
+              "type": "argument"
+            },
+            {
+              "name": "hidden_ml_tools",
+              "description": "- (Optional) The machine learning tools that are hidden from the Studio left navigation pane.",
+              "required": false,
+              "type": "argument"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "domain_name",
+      "description": "- (Required) The domain name.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "subnet_ids",
+      "description": "- (Required) The VPC subnets that Studio uses for communication.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "vpc_id",
+      "description": "- (Required) The ID of the Amazon Virtual Private Cloud (VPC) that Studio uses for communication.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "app_network_access_type",
+      "description": "- (Optional) Specifies the VPC used for non-EFS traffic. The default value is PublicInternetOnly. Valid values are PublicInternetOnly and VpcOnly.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "app_security_group_management",
+      "description": "- (Optional) The entity that creates and manages the required security groups for inter-app communication in VPCOnly mode. Valid values are Service and Customer.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "domain_settings",
+      "description": "- (Optional) The domain settings. See domain_settings Block below.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "docker_settings",
+          "description": "- (Optional) A collection of settings that configure the domain\u2019s Docker interaction. see docker_settings Block below.",
+          "required": false,
+          "type": "block",
+          "arguments": [
+            {
+              "name": "enable_docker_access",
+              "description": "- (Optional) Indicates whether the domain can access Docker. Valid values are ENABLED and DISABLED.",
+              "required": false,
+              "type": "argument"
+            },
+            {
+              "name": "vpc_only_trusted_accounts",
+              "description": "- (Optional) The list of Amazon Web Services accounts that are trusted when the domain is created in VPC-only mode.",
+              "required": false,
+              "type": "argument"
+            }
+          ]
+        },
+        {
+          "name": "execution_role_identity_config",
+          "description": "- (Optional) The configuration for attaching a SageMaker AI user profile name to the execution role as a sts:SourceIdentity key AWS Docs. Valid values are USER_PROFILE_NAME and DISABLED.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "r_studio_server_pro_domain_settings",
+          "description": "- (Optional) A collection of settings that configure the RStudioServerPro Domain-level app. see r_studio_server_pro_domain_settings Block below.",
+          "required": false,
+          "type": "block",
+          "arguments": [
+            {
+              "name": "domain_execution_role_arn",
+              "description": "- (Required) The ARN of the execution role for the RStudioServerPro Domain-level app.",
+              "required": true,
+              "type": "argument"
+            },
+            {
+              "name": "r_studio_connect_url",
+              "description": "- (Optional) A URL pointing to an RStudio Connect server.",
+              "required": false,
+              "type": "argument"
+            },
+            {
+              "name": "r_studio_package_manager_url",
+              "description": "- (Optional) A URL pointing to an RStudio Package Manager server.",
+              "required": false,
+              "type": "argument"
+            }
+          ]
+        },
+        {
+          "name": "security_group_ids",
+          "description": "- (Optional) The security groups for the Amazon Virtual Private Cloud that the Domain uses for communication between Domain-level apps and user apps.",
+          "required": false,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "kms_key_id",
+      "description": "- (Optional) The AWS KMS customer managed CMK used to encrypt the EFS volume attached to the domain.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "retention_policy",
+      "description": "- (Optional) The retention policy for this domain, which specifies whether resources will be retained after the Domain is deleted. By default, all resources are retained. See retention_policy Block below.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "home_efs_file_system",
+          "description": "- (Optional) The retention policy for data stored on an Amazon Elastic File System (EFS) volume. Valid values are Retain or Delete.  Default value is Retain.",
+          "required": false,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "tag_propagation",
+      "description": "- (Optional) Indicates whether custom tag propagation is supported for the domain. Defaults to DISABLED. Valid values are: ENABLED and DISABLED.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "tags",
+      "description": "- (Optional) A map of tags to assign to the resource. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "arn",
+      "description": "- The Amazon Resource Name (ARN) assigned by AWS to this Domain."
+    },
+    {
+      "name": "home_efs_file_system_id",
+      "description": "- The ID of the Amazon Elastic File System (EFS) managed by this Domain."
+    },
+    {
+      "name": "id",
+      "description": "- The ID of the Domain."
+    },
+    {
+      "name": "security_group_id_for_domain_boundary",
+      "description": "- The ID of the security group that authorizes traffic between the RSessionGateway apps and the RStudioServerPro app."
+    },
+    {
+      "name": "single_sign_on_application_arn",
+      "description": "- The ARN of the application managed by SageMaker AI in IAM Identity Center. This value is only returned for domains created after September 19, 2023."
+    },
+    {
+      "name": "single_sign_on_managed_application_instance_id",
+      "description": "- The SSO managed application instance ID."
+    },
+    {
+      "name": "tags_all",
+      "description": "- A map of tags assigned to the resource, including those inherited from the provider default_tags configuration block."
+    },
+    {
+      "name": "url",
+      "description": "- The domain's URL."
+    }
+  ]
+}

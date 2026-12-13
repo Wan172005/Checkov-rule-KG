@@ -1,0 +1,184 @@
+{
+  "resource": {
+    "name": "aws_dax_cluster",
+    "description": "Provides a DAX Cluster resource."
+  },
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_dax_cluster\" \"bar\" {\n  cluster_name       = \"cluster-example\"\n  iam_role_arn       = data.aws_iam_role.example.arn\n  node_type          = \"dax.r4.large\"\n  replication_factor = 1\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "availability_zones",
+      "description": "(Optional) List of Availability Zones in which the nodes will be created",
+      "required": false,
+      "type": "set(string)"
+    },
+    {
+      "name": "cluster_endpoint_encryption_type",
+      "description": "\u2013 (Optional) The type of encryption the cluster's endpoint should support. Valid values are: `NONE` and `TLS`. Default value is `NONE`.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "cluster_name",
+      "description": "\u2013 (Required) Group identifier. DAX converts this name to lowercase",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "description",
+      "description": "\u2013 (Optional) Description for the cluster",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "iam_role_arn",
+      "description": "(Required) A valid Amazon Resource Name (ARN) that identifies an IAM role. At runtime, DAX will assume this role and use the role's permissions to access DynamoDB on your behalf",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "maintenance_window",
+      "description": "\u2013 (Optional) Specifies the weekly time range for when maintenance on the cluster is performed. The format is `ddd:hh24:mi-ddd:hh24:mi` (24H Clock UTC). The minimum maintenance window is a 60 minute period. Example: `sun:05:00-sun:09:00`",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "node_type",
+      "description": "\u2013 (Required) The compute and memory capacity of the nodes. See Nodes for supported node types",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "notification_topic_arn",
+      "description": "\u2013 (Optional) An Amazon Resource Name (ARN) of an SNS topic to send DAX notifications to. Example: `arn:aws:sns:us-east-1:012345678999:my_sns_topic`",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "parameter_group_name",
+      "description": "\u2013 (Optional) Name of the parameter group to associate with this DAX cluster",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "replication_factor",
+      "description": "\u2013 (Required) The number of nodes in the DAX cluster. A replication factor of 1 will create a single-node cluster, without any read replicas",
+      "required": true,
+      "type": "number"
+    },
+    {
+      "name": "security_group_ids",
+      "description": "\u2013 (Optional) One or more VPC security groups associated with the cluster",
+      "required": false,
+      "type": "set(string)"
+    },
+    {
+      "name": "subnet_group_name",
+      "description": "\u2013 (Optional) Name of the subnet group to be used for the cluster",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "tags",
+      "description": "(Optional) A map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level. cluster_endpoint_encryption_type \u2013 (Optional) The type of encryption the cluster's endpoint should support. Valid values are: NONE and TLS. Default value is NONE. cluster_name \u2013 (Required) Group identifier. DAX converts this name to lowercase iam_role_arn - (Required) A valid Amazon Resource Name (ARN) that identifies an IAM role. At runtime, DAX will assume this role and use the role's permissions to access DynamoDB on your behalf node_type \u2013 (Required) The compute and memory capacity of the nodes. See Nodes for supported node types replication_factor \u2013 (Required) The number of nodes in the DAX cluster. A replication factor of 1 will create a single-node cluster, without any read replicas availability_zones - (Optional) List of Availability Zones in which the nodes will be created description \u2013 (Optional) Description for the cluster notification_topic_arn \u2013 (Optional) An Amazon Resource Name (ARN) of an SNS topic to send DAX notifications to. Example: arn:aws:sns:us-east-1:012345678999:my_sns_topic parameter_group_name \u2013 (Optional) Name of the parameter group to associate with this DAX cluster maintenance_window \u2013 (Optional) Specifies the weekly time range for when maintenance on the cluster is performed. The format is ddd:hh24:mi-ddd:hh24:mi (24H Clock UTC). The minimum maintenance window is a 60 minute period. Example: sun:05:00-sun:09:00 security_group_ids \u2013 (Optional) One or more VPC security groups associated with the cluster server_side_encryption - (Optional) Encrypt at rest options subnet_group_name \u2013 (Optional) Name of the subnet group to be used for the cluster tags - (Optional) A map of tags to assign to the resource. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level. The server_side_encryption object supports the following:",
+      "required": false,
+      "type": "map(string)"
+    },
+    {
+      "name": "tags_all",
+      "description": "",
+      "required": false,
+      "type": "map(string)"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "server_side_encryption",
+      "description": "(Optional) Encrypt at rest options",
+      "cardinality": [
+        0,
+        1
+      ],
+      "arguments": [
+        {
+          "name": "enabled",
+          "description": "(Optional) Whether to enable encryption at rest. Defaults to `false`.",
+          "required": false,
+          "type": "bool"
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "name": "timeouts",
+      "description": "",
+      "cardinality": [
+        0,
+        0
+      ],
+      "arguments": [
+        {
+          "name": "create",
+          "description": "",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "delete",
+          "description": "",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "update",
+          "description": "",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    }
+  ],
+  "attributes": [
+    {
+      "name": "arn",
+      "description": "The ARN of the DAX cluster",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "cluster_address",
+      "description": "The DNS name of the DAX cluster without the port appended",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "configuration_endpoint",
+      "description": "The configuration endpoint for this DAX cluster, consisting of a DNS name and a port number",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "nodes",
+      "description": "List of node objects including `id`, `address`, `port` and `availability_zone`. Referenceable e.g., as `${aws_dax_cluster.test.nodes.0.address}`",
+      "optional": false,
+      "type": "list(object({address=string,availability_zone=string,id=string,port=number}))"
+    },
+    {
+      "name": "port",
+      "description": "The port used by the configuration endpoint",
+      "optional": false,
+      "type": "number"
+    }
+  ]
+}

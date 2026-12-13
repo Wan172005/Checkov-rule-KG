@@ -1,0 +1,75 @@
+{
+  "resource_name": "Resource: aws_db_parameter_group",
+  "description": "Provides an RDS DB parameter group resource. Documentation of the available parameters for various RDS engines can be found at:",
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_db_parameter_group\" \"default\" {\n  name   = \"rds-pg\"\n  family = \"mysql5.6\"\n\n  parameter {\n    name  = \"character_set_server\"\n    value = \"utf8\"\n  }\n\n  parameter {\n    name  = \"character_set_client\"\n    value = \"utf8\"\n  }\n}"
+    },
+    {
+      "title": "create_before_destroy Lifecycle Configuration",
+      "code": "resource \"aws_db_parameter_group\" \"example\" {\n  name_prefix = \"my-pg\"\n  family      = \"postgres13\"\n\n  parameter {\n    name  = \"log_connections\"\n    value = \"1\"\n  }\n\n  lifecycle {\n    create_before_destroy = true\n  }\n}\n\nresource \"aws_db_instance\" \"example\" {\n  # other attributes\n  parameter_group_name = aws_db_parameter_group.example.name\n  apply_immediately    = true\n}"
+    },
+    {
+      "title": "Problematic Plan Changes",
+      "code": "resource \"aws_db_parameter_group\" \"test\" {\n  name   = \"random-test-parameter\"\n  family = \"mysql5.7\"\n\n  parameter {\n    # By default, the apply_method is being set to \"immediate\"\n    name  = \"default_password_lifetime\" # same as AWS default\n    value = \"0\"                         # same as AWS default\n  }\n}"
+    },
+    {
+      "title": "Problematic Plan Changes",
+      "code": "resource \"aws_db_parameter_group\" \"test\" {\n  name   = \"random-test-parameter\"\n  family = \"mysql5.7\"\n}"
+    },
+    {
+      "title": "Problematic Plan Changes",
+      "code": "resource \"aws_db_parameter_group\" \"test\" {\n  name   = \"random-test-parameter\"\n  family = \"mysql5.7\"\n\n  parameter {\n    # Because of the default, the apply_method will also be changed from `pending-reboot` to `immediate`\n    name  = \"default_password_lifetime\" # same as AWS default\n    value = \"1\"                         # different from AWS default, \"0\"\n  }\n}"
+    },
+    {
+      "title": "Problematic Plan Changes",
+      "code": "resource \"aws_db_parameter_group\" \"test\" {\n  name   = \"random-test-parameter\"\n  family = \"mysql5.7\"\n\n  parameter {\n    apply_method = \"pending-reboot\"            # same as AWS default\n    name         = \"default_password_lifetime\" # same as AWS default\n    value        = \"0\"                         # same as AWS default\n  }\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_db_parameter_group.rds_pg\n  id = \"rds-pg\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_db_parameter_group.rds_pg rds-pg"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "required": false,
+      "description": "- (Optional, Forces new resource) The name of the DB parameter group. If omitted, Terraform will assign a random, unique name."
+    },
+    {
+      "name": "name_prefix",
+      "required": false,
+      "description": "- (Optional, Forces new resource) Creates a unique name beginning with the specified prefix. Conflicts with name."
+    },
+    {
+      "name": "family",
+      "required": false,
+      "description": "- (Required, Forces new resource) The family of the DB parameter group."
+    },
+    {
+      "name": "description",
+      "required": false,
+      "description": "- (Optional, Forces new resource) The description of the DB parameter group. Defaults to \"Managed by Terraform\"."
+    },
+    {
+      "name": "parameter",
+      "required": false,
+      "description": "- (Optional) The DB parameters to apply. See parameter Block below for more details. Note that parameters may differ from a family to an other. Full list of all parameters can be discovered via aws rds describe-db-parameters after initial creation of the group."
+    },
+    {
+      "name": "skip_destroy",
+      "required": false,
+      "description": "- (Optional) Set to true if you do not wish the parameter group to be deleted at destroy time, and instead just remove the parameter group from the Terraform state."
+    },
+    {
+      "name": "tags",
+      "required": false,
+      "description": "- (Optional) A map of tags to assign to the resource. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level."
+    }
+  ]
+}

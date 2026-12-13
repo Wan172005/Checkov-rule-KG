@@ -1,0 +1,589 @@
+{
+    "attributes": [
+        {
+            "name": "arn",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "description",
+            "type": "string",
+            "required": true,
+            "optional": false,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "execution_role_arn",
+            "type": "string",
+            "required": true,
+            "optional": false,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "id",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "state",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "tags",
+            "type": "map(string)",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "tags_all",
+            "type": "map(string)",
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "sensitive": false
+        }
+    ],
+    "block_types": [
+        {
+            "type_name": "policy_details",
+            "attributes": [
+                {
+                    "name": "policy_type",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "resource_locations",
+                    "type": "list(string)",
+                    "required": false,
+                    "optional": true,
+                    "computed": true,
+                    "sensitive": false
+                },
+                {
+                    "name": "resource_types",
+                    "type": "list(string)",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "target_tags",
+                    "type": "map(string)",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [
+                {
+                    "type_name": "action",
+                    "attributes": [
+                        {
+                            "name": "name",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [
+                        {
+                            "type_name": "cross_region_copy",
+                            "attributes": [
+                                {
+                                    "name": "target",
+                                    "type": "string",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [
+                                {
+                                    "type_name": "encryption_configuration",
+                                    "attributes": [
+                                        {
+                                            "name": "cmk_arn",
+                                            "type": "string",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": false,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "encrypted",
+                                            "type": "bool",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": false,
+                                            "sensitive": false
+                                        }
+                                    ],
+                                    "block_types": [],
+                                    "nesting": 3,
+                                    "min_items": 1,
+                                    "max_items": 1
+                                },
+                                {
+                                    "type_name": "retain_rule",
+                                    "attributes": [
+                                        {
+                                            "name": "interval",
+                                            "type": "number",
+                                            "required": true,
+                                            "optional": false,
+                                            "computed": false,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "interval_unit",
+                                            "type": "string",
+                                            "required": true,
+                                            "optional": false,
+                                            "computed": false,
+                                            "sensitive": false
+                                        }
+                                    ],
+                                    "block_types": [],
+                                    "nesting": 3,
+                                    "min_items": 0,
+                                    "max_items": 1
+                                }
+                            ],
+                            "nesting": 4,
+                            "min_items": 1,
+                            "max_items": 3
+                        }
+                    ],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "event_source",
+                    "attributes": [
+                        {
+                            "name": "type",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [
+                        {
+                            "type_name": "parameters",
+                            "attributes": [
+                                {
+                                    "name": "description_regex",
+                                    "type": "string",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "event_type",
+                                    "type": "string",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "snapshot_owner",
+                                    "type": "set(string)",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [],
+                            "nesting": 3,
+                            "min_items": 1,
+                            "max_items": 1
+                        }
+                    ],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "parameters",
+                    "attributes": [
+                        {
+                            "name": "exclude_boot_volume",
+                            "type": "bool",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "no_reboot",
+                            "type": "bool",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "schedule",
+                    "attributes": [
+                        {
+                            "name": "copy_tags",
+                            "type": "bool",
+                            "required": false,
+                            "optional": true,
+                            "computed": true,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "name",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "tags_to_add",
+                            "type": "map(string)",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "variable_tags",
+                            "type": "map(string)",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [
+                        {
+                            "type_name": "create_rule",
+                            "attributes": [
+                                {
+                                    "name": "cron_expression",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "interval",
+                                    "type": "number",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "interval_unit",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": true,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "location",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": true,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "times",
+                                    "type": "list(string)",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": true,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [],
+                            "nesting": 3,
+                            "min_items": 1,
+                            "max_items": 1
+                        },
+                        {
+                            "type_name": "cross_region_copy_rule",
+                            "attributes": [
+                                {
+                                    "name": "cmk_arn",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "copy_tags",
+                                    "type": "bool",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": true,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "encrypted",
+                                    "type": "bool",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "target",
+                                    "type": "string",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [
+                                {
+                                    "type_name": "deprecate_rule",
+                                    "attributes": [
+                                        {
+                                            "name": "interval",
+                                            "type": "number",
+                                            "required": true,
+                                            "optional": false,
+                                            "computed": false,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "interval_unit",
+                                            "type": "string",
+                                            "required": true,
+                                            "optional": false,
+                                            "computed": false,
+                                            "sensitive": false
+                                        }
+                                    ],
+                                    "block_types": [],
+                                    "nesting": 3,
+                                    "min_items": 0,
+                                    "max_items": 1
+                                },
+                                {
+                                    "type_name": "retain_rule",
+                                    "attributes": [
+                                        {
+                                            "name": "interval",
+                                            "type": "number",
+                                            "required": true,
+                                            "optional": false,
+                                            "computed": false,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "interval_unit",
+                                            "type": "string",
+                                            "required": true,
+                                            "optional": false,
+                                            "computed": false,
+                                            "sensitive": false
+                                        }
+                                    ],
+                                    "block_types": [],
+                                    "nesting": 3,
+                                    "min_items": 0,
+                                    "max_items": 1
+                                }
+                            ],
+                            "nesting": 4,
+                            "min_items": 0,
+                            "max_items": 3
+                        },
+                        {
+                            "type_name": "deprecate_rule",
+                            "attributes": [
+                                {
+                                    "name": "count",
+                                    "type": "number",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "interval",
+                                    "type": "number",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "interval_unit",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [],
+                            "nesting": 3,
+                            "min_items": 0,
+                            "max_items": 1
+                        },
+                        {
+                            "type_name": "fast_restore_rule",
+                            "attributes": [
+                                {
+                                    "name": "availability_zones",
+                                    "type": "set(string)",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "count",
+                                    "type": "number",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "interval",
+                                    "type": "number",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "interval_unit",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [],
+                            "nesting": 3,
+                            "min_items": 0,
+                            "max_items": 1
+                        },
+                        {
+                            "type_name": "retain_rule",
+                            "attributes": [
+                                {
+                                    "name": "count",
+                                    "type": "number",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "interval",
+                                    "type": "number",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "interval_unit",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [],
+                            "nesting": 3,
+                            "min_items": 1,
+                            "max_items": 1
+                        },
+                        {
+                            "type_name": "share_rule",
+                            "attributes": [
+                                {
+                                    "name": "target_accounts",
+                                    "type": "set(string)",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "unshare_interval",
+                                    "type": "number",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "unshare_interval_unit",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [],
+                            "nesting": 3,
+                            "min_items": 0,
+                            "max_items": 1
+                        }
+                    ],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 4
+                }
+            ],
+            "nesting": 3,
+            "min_items": 1,
+            "max_items": 1
+        }
+    ]
+}

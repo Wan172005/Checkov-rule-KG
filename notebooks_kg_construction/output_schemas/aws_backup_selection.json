@@ -1,0 +1,201 @@
+{
+  "resource": {
+    "name": "aws_backup_selection",
+    "description": "Manages selection conditions for AWS Backup plan resources."
+  },
+  "examples": [
+    {
+      "title": "IAM Role",
+      "code": "data \"aws_iam_policy_document\" \"assume_role\" {\n  statement {\n    effect = \"Allow\"\n\n    principals {\n      type        = \"Service\"\n      identifiers = [\"backup.amazonaws.com\"]\n    }\n\n    actions = [\"sts:AssumeRole\"]\n  }\n}\nresource \"aws_iam_role\" \"example\" {\n  name               = \"example\"\n  assume_role_policy = data.aws_iam_policy_document.assume_role.json\n}\n\nresource \"aws_iam_role_policy_attachment\" \"example\" {\n  policy_arn = \"arn:aws:iam::aws:policy/service-role/AWSBackupServiceRolePolicyForBackup\"\n  role       = aws_iam_role.example.name\n}\n\nresource \"aws_backup_selection\" \"example\" {\n  # ... other configuration ...\n\n  iam_role_arn = aws_iam_role.example.arn\n}"
+    },
+    {
+      "title": "Selecting Backups By Tag",
+      "code": "resource \"aws_backup_selection\" \"example\" {\n  iam_role_arn = aws_iam_role.example.arn\n  name         = \"tf_example_backup_selection\"\n  plan_id      = aws_backup_plan.example.id\n\n  selection_tag {\n    type  = \"STRINGEQUALS\"\n    key   = \"foo\"\n    value = \"bar\"\n  }\n}"
+    },
+    {
+      "title": "Selecting Backups By Conditions",
+      "code": "resource \"aws_backup_selection\" \"example\" {\n  iam_role_arn = aws_iam_role.example.arn\n  name         = \"tf_example_backup_selection\"\n  plan_id      = aws_backup_plan.example.id\n  resources    = [\"*\"]\n\n  condition {\n    string_equals {\n      key   = \"aws:ResourceTag/Component\"\n      value = \"rds\"\n    }\n    string_like {\n      key   = \"aws:ResourceTag/Application\"\n      value = \"app*\"\n    }\n    string_not_equals {\n      key   = \"aws:ResourceTag/Backup\"\n      value = \"false\"\n    }\n    string_not_like {\n      key   = \"aws:ResourceTag/Environment\"\n      value = \"test*\"\n    }\n  }\n}"
+    },
+    {
+      "title": "Selecting Backups By Resource",
+      "code": "resource \"aws_backup_selection\" \"example\" {\n  iam_role_arn = aws_iam_role.example.arn\n  name         = \"tf_example_backup_selection\"\n  plan_id      = aws_backup_plan.example.id\n\n  resources = [\n    aws_db_instance.example.arn,\n    aws_ebs_volume.example.arn,\n    aws_efs_file_system.example.arn,\n  ]\n}"
+    },
+    {
+      "title": "Selecting Backups By Not Resource",
+      "code": "resource \"aws_backup_selection\" \"example\" {\n  iam_role_arn = aws_iam_role.example.arn\n  name         = \"tf_example_backup_selection\"\n  plan_id      = aws_backup_plan.example.id\n\n  not_resources = [\n    aws_db_instance.example.arn,\n    aws_ebs_volume.example.arn,\n    aws_efs_file_system.example.arn,\n  ]\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "iam_role_arn",
+      "description": "(Required) The ARN of the IAM role that AWS Backup uses to authenticate when restoring and backing up the target resource. See the AWS Backup Developer Guide for additional information about using AWS managed policies or creating custom policies attached to the IAM role.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "name",
+      "description": "(Required) The display name of a resource selection document.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "not_resources",
+      "description": "(Optional) An array of strings that either contain Amazon Resource Names (ARNs) or match patterns of resources to exclude from a backup plan.",
+      "required": false,
+      "type": "set(string)"
+    },
+    {
+      "name": "plan_id",
+      "description": "(Required) The backup plan ID to be associated with the selection of resources.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "resources",
+      "description": "(Optional) An array of strings that either contain Amazon Resource Names (ARNs) or match patterns of resources to assign to a backup plan.",
+      "required": false,
+      "type": "set(string)"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "condition",
+      "description": "(Optional) Condition-based filters used to specify sets of resources for a backup plan. See below for details.",
+      "cardinality": [
+        0,
+        0
+      ],
+      "arguments": [],
+      "blocks": [
+        {
+          "name": "string_equals",
+          "description": "(Optional) Filters the values of your tagged resources for only those resources that you tagged with the same value. Also called \"exact matching\". See below for details.",
+          "cardinality": [
+            0,
+            0
+          ],
+          "arguments": [
+            {
+              "name": "key",
+              "description": "(Required) Key for the filter.",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "value",
+              "description": "(Required) Value for the filter.",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "name": "string_like",
+          "description": "(Optional) Filters the values of your tagged resources for matching tag values with the use of a wildcard character (`*`) anywhere in the string. For example, `prod*` or `*rod*` matches the tag value `production`. See below for details.",
+          "cardinality": [
+            0,
+            0
+          ],
+          "arguments": [
+            {
+              "name": "key",
+              "description": "(Required) Key for the filter.",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "value",
+              "description": "(Required) Value for the filter.",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "name": "string_not_equals",
+          "description": "(Optional) Filters the values of your tagged resources for only those resources that you tagged that do not have the same value. Also called \"negated matching\". See below for details.",
+          "cardinality": [
+            0,
+            0
+          ],
+          "arguments": [
+            {
+              "name": "key",
+              "description": "(Required) Key for the filter.",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "value",
+              "description": "(Required) Value for the filter.",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "name": "string_not_like",
+          "description": "(Optional) Filters the values of your tagged resources for non-matching tag values with the use of a wildcard character (`*`) anywhere in the string. See below for details.",
+          "cardinality": [
+            0,
+            0
+          ],
+          "arguments": [
+            {
+              "name": "key",
+              "description": "(Required) Key for the filter.",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "value",
+              "description": "(Required) Value for the filter.",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "name": "selection_tag",
+      "description": "(Optional) Tag-based conditions used to specify a set of resources to assign to a backup plan. See below for details.",
+      "cardinality": [
+        0,
+        0
+      ],
+      "arguments": [
+        {
+          "name": "key",
+          "description": "(Required) Key for the filter.",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "type",
+          "description": "(Required) An operation, such as `STRINGEQUALS`, that is applied to the key-value pair used to filter resources in a selection.",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "description": "(Required) Value for the filter.",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    }
+  ],
+  "attributes": []
+}

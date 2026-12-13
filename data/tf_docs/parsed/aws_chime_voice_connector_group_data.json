@@ -1,0 +1,30 @@
+{
+  "resource_name": "Resource: aws_chime_voice_connector_group",
+  "description": "Creates an Amazon Chime Voice Connector group under the administrator's AWS account. You can associate Amazon Chime Voice Connectors with the Amazon Chime Voice Connector group by including VoiceConnectorItems in the request.",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_chime_voice_connector\" \"vc1\" {\n  name               = \"connector-test-1\"\n  require_encryption = true\n  aws_region         = \"us-east-1\"\n}\n\nresource \"aws_chime_voice_connector\" \"vc2\" {\n  name               = \"connector-test-2\"\n  require_encryption = true\n  aws_region         = \"us-west-2\"\n}\n\nresource \"aws_chime_voice_connector_group\" \"group\" {\n  name = \"test-group\"\n\n  connector {\n    voice_connector_id = aws_chime_voice_connector.vc1.id\n    priority           = 1\n  }\n\n  connector {\n    voice_connector_id = aws_chime_voice_connector.vc2.id\n    priority           = 3\n  }\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_chime_voice_connector_group.default\n  id = \"example\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_chime_voice_connector_group.default example"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "required": true,
+      "description": "- (Required) The name of the Amazon Chime Voice Connector group."
+    },
+    {
+      "name": "connector",
+      "required": false,
+      "description": "- (Optional) The Amazon Chime Voice Connectors to route inbound calls to."
+    }
+  ]
+}

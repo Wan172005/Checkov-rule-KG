@@ -1,0 +1,109 @@
+{
+  "resource": {
+    "name": "aws_db_parameter_group",
+    "description": "Provides an RDS DB parameter group resource. Documentation of the available parameters for various RDS engines can be found at: - Aurora MySQL Parameters - Aurora PostgreSQL Parameters - MariaDB Parameters - Oracle Parameters - PostgreSQL Parameters Hands-on: For an example of the aws_db_parameter_group in use, follow the Manage AWS RDS Instances tutorial on HashiCorp Learn. If you encounter a Terraform plan showing parameter changes after an apply (i.e., perpetual diffs), see the Problematic Plan Changes example below for additional guidance."
+  },
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_db_parameter_group\" \"default\" {\n  name   = \"rds-pg\"\n  family = \"mysql5.6\"\n\n  parameter {\n    name  = \"character_set_server\"\n    value = \"utf8\"\n  }\n\n  parameter {\n    name  = \"character_set_client\"\n    value = \"utf8\"\n  }\n}"
+    },
+    {
+      "title": "create_before_destroy Lifecycle Configuration",
+      "code": "resource \"aws_db_parameter_group\" \"example\" {\n  name_prefix = \"my-pg\"\n  family      = \"postgres13\"\n\n  parameter {\n    name  = \"log_connections\"\n    value = \"1\"\n  }\n\n  lifecycle {\n    create_before_destroy = true\n  }\n}\n\nresource \"aws_db_instance\" \"example\" {\n  # other attributes\n  parameter_group_name = aws_db_parameter_group.example.name\n  apply_immediately    = true\n}"
+    },
+    {
+      "title": "Problematic Plan Changes",
+      "code": "resource \"aws_db_parameter_group\" \"test\" {\n  name   = \"random-test-parameter\"\n  family = \"mysql5.7\"\n\n  parameter {\n    # By default, the apply_method is being set to \"immediate\"\n    name  = \"default_password_lifetime\" # same as AWS default\n    value = \"0\"                         # same as AWS default\n  }\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "description",
+      "description": "(Optional, Forces new resource) The description of the DB parameter group. Defaults to \"Managed by Terraform\".",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "family",
+      "description": "(Required, Forces new resource) The family of the DB parameter group.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "name",
+      "description": "(Optional, Forces new resource) The name of the DB parameter group. If omitted, Terraform will assign a random, unique name.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "name_prefix",
+      "description": "(Optional, Forces new resource) Creates a unique name beginning with the specified prefix. Conflicts with `name`.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "skip_destroy",
+      "description": "(Optional) Set to true if you do not wish the parameter group to be deleted at destroy time, and instead just remove the parameter group from the Terraform state.",
+      "required": false,
+      "type": "bool"
+    },
+    {
+      "name": "tags",
+      "description": "(Optional) A map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "map(string)"
+    },
+    {
+      "name": "tags_all",
+      "description": "",
+      "required": false,
+      "type": "map(string)"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "parameter",
+      "description": "(Optional) The DB parameters to apply. See `parameter` Block below for more details. Note that parameters may differ from a family to an other. Full list of all parameters can be discovered via `aws rds describe-db-parameters` after initial creation of the group.",
+      "cardinality": [
+        0,
+        0
+      ],
+      "arguments": [
+        {
+          "name": "apply_method",
+          "description": "(Optional) \"immediate\" (default), or \"pending-reboot\". Some engines can't apply some parameters without a reboot, and you will need to specify \"pending-reboot\" here.",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "description": "(Required) The name of the DB parameter.",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "description": "(Required) The value of the DB parameter.",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    }
+  ],
+  "attributes": [
+    {
+      "name": "arn",
+      "description": "The ARN of the db parameter group.",
+      "optional": false,
+      "type": "string"
+    }
+  ]
+}

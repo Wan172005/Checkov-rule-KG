@@ -1,0 +1,47 @@
+{
+  "resource": {
+    "name": "aws_dax_subnet_group",
+    "description": "Provides a DAX Subnet Group resource."
+  },
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_dax_subnet_group\" \"example\" {\n  name       = \"example\"\n  subnet_ids = [aws_subnet.example1.id, aws_subnet.example2.id]\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "description",
+      "description": "(Optional) A description of the subnet group.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "name",
+      "description": "\u2013 (Required) The name of the subnet group.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "subnet_ids",
+      "description": "\u2013 (Required) A list of VPC subnet IDs for the subnet group.",
+      "required": true,
+      "type": "set(string)"
+    }
+  ],
+  "blocks": [],
+  "attributes": [
+    {
+      "name": "vpc_id",
+      "description": "",
+      "optional": false,
+      "type": "string"
+    }
+  ]
+}

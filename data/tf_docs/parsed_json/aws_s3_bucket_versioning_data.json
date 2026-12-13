@@ -1,0 +1,66 @@
+{
+  "resource": {
+    "name": "aws_s3_bucket_versioning",
+    "description": "Provides a resource for controlling versioning on an S3 bucket.\nDeleting this resource will either suspend versioning on the associated S3 bucket or\nsimply remove the resource from Terraform state if the associated S3 bucket is unversioned."
+  },
+  "examples": [
+    {
+      "title": "With Versioning Enabled",
+      "code": "resource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example-bucket\"\n}\n\nresource \"aws_s3_bucket_acl\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n  acl    = \"private\"\n}\n\nresource \"aws_s3_bucket_versioning\" \"versioning_example\" {\n  bucket = aws_s3_bucket.example.id\n  versioning_configuration {\n    status = \"Enabled\"\n  }\n}"
+    },
+    {
+      "title": "With Versioning Disabled",
+      "code": "resource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example-bucket\"\n}\n\nresource \"aws_s3_bucket_acl\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n  acl    = \"private\"\n}\n\nresource \"aws_s3_bucket_versioning\" \"versioning_example\" {\n  bucket = aws_s3_bucket.example.id\n  versioning_configuration {\n    status = \"Disabled\"\n  }\n}"
+    },
+    {
+      "title": "Object Dependency On Versioning",
+      "code": "resource \"aws_s3_bucket\" \"example\" {\n  bucket = \"yotto\"\n}\n\nresource \"aws_s3_bucket_versioning\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n\n  versioning_configuration {\n    status = \"Enabled\"\n  }\n}\n\nresource \"aws_s3_object\" \"example\" {\n  bucket = aws_s3_bucket_versioning.example.id\n  key    = \"droeloe\"\n  source = \"example.txt\"\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "bucket",
+      "description": "- (Required, Forces new resource) Name of the S3 bucket.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "versioning_configuration",
+      "description": "- (Required) Configuration block for the versioning parameters. See below.",
+      "required": true,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "status",
+          "description": "- (Required) Versioning state of the bucket. Valid values: Enabled, Suspended, or Disabled. Disabled should only be used when creating or importing resources that correspond to unversioned S3 buckets.",
+          "required": true,
+          "type": "argument"
+        },
+        {
+          "name": "mfa_delete",
+          "description": "- (Optional) Specifies whether MFA delete is enabled in the bucket versioning configuration. Valid values: Enabled or Disabled.",
+          "required": false,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "expected_bucket_owner",
+      "description": "- (Optional, Forces new resource) Account ID of the expected bucket owner.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "mfa",
+      "description": "- (Optional, Required if versioning_configuration mfa_delete is enabled) Concatenation of the authentication device's serial number, a space, and the value that is displayed on your authentication device.",
+      "required": true,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "id",
+      "description": "- The bucket or bucket and expected_bucket_owner separated by a comma (,) if the latter is provided."
+    }
+  ]
+}

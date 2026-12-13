@@ -1,0 +1,52 @@
+{
+  "resource": {
+    "name": "aws_elasticache_user_group",
+    "description": "Provides an ElastiCache user group resource."
+  },
+  "examples": [
+    {
+      "title": "Example",
+      "code": "resource \"aws_elasticache_user\" \"test\" {\n  user_id       = \"testUserId\"\n  user_name     = \"default\"\n  access_string = \"on ~app::* -@all +@read +@hash +@bitmap +@geo -setbit -bitfield -hset -hsetnx -hmset -hincrby -hincrbyfloat -hdel -bitop -geoadd -georadius -georadiusbymember\"\n  engine        = \"redis\"\n  passwords     = [\"password123456789\"]\n}\n\nresource \"aws_elasticache_user_group\" \"test\" {\n  engine        = \"redis\"\n  user_group_id = \"userGroupId\"\n  user_ids      = [aws_elasticache_user.test.user_id]\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "engine",
+      "description": "- (Required) The current supported value are redis, valkey (case insensitive).",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "user_group_id",
+      "description": "- (Required) The ID of the user group.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "user_ids",
+      "description": "- (Optional) The list of user IDs that belong to the user group.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "tags",
+      "description": "- (Optional) Key-value map of resource tags. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "id",
+      "description": "- The user group identifier."
+    },
+    {
+      "name": "arn",
+      "description": "- The ARN that identifies the user group."
+    },
+    {
+      "name": "tags_all",
+      "description": "- A map of tags assigned to the resource, including those inherited from the provider default_tags configuration block."
+    }
+  ]
+}

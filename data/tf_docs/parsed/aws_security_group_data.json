@@ -1,0 +1,88 @@
+{
+  "resource_name": "Resource: aws_security_group",
+  "description": "Provides a security group resource.",
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_security_group\" \"allow_tls\" {\n  name        = \"allow_tls\"\n  description = \"Allow TLS inbound traffic and all outbound traffic\"\n  vpc_id      = aws_vpc.main.id\n\n  tags = {\n    Name = \"allow_tls\"\n  }\n}\n\nresource \"aws_vpc_security_group_ingress_rule\" \"allow_tls_ipv4\" {\n  security_group_id = aws_security_group.allow_tls.id\n  cidr_ipv4         = aws_vpc.main.cidr_block\n  from_port         = 443\n  ip_protocol       = \"tcp\"\n  to_port           = 443\n}\n\nresource \"aws_vpc_security_group_ingress_rule\" \"allow_tls_ipv6\" {\n  security_group_id = aws_security_group.allow_tls.id\n  cidr_ipv6         = aws_vpc.main.ipv6_cidr_block\n  from_port         = 443\n  ip_protocol       = \"tcp\"\n  to_port           = 443\n}\n\nresource \"aws_vpc_security_group_egress_rule\" \"allow_all_traffic_ipv4\" {\n  security_group_id = aws_security_group.allow_tls.id\n  cidr_ipv4         = \"0.0.0.0/0\"\n  ip_protocol       = \"-1\" # semantically equivalent to all ports\n}\n\nresource \"aws_vpc_security_group_egress_rule\" \"allow_all_traffic_ipv6\" {\n  security_group_id = aws_security_group.allow_tls.id\n  cidr_ipv6         = \"::/0\"\n  ip_protocol       = \"-1\" # semantically equivalent to all ports\n}"
+    },
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_security_group\" \"example\" {\n  # ... other configuration ...\n\n  egress {\n    from_port        = 0\n    to_port          = 0\n    protocol         = \"-1\"\n    cidr_blocks      = [\"0.0.0.0/0\"]\n    ipv6_cidr_blocks = [\"::/0\"]\n  }\n}"
+    },
+    {
+      "title": "Usage With Prefix List IDs",
+      "code": "resource \"aws_security_group\" \"example\" {\n  # ... other configuration ...\n\n  egress {\n    from_port       = 0\n    to_port         = 0\n    protocol        = \"-1\"\n    prefix_list_ids = [aws_vpc_endpoint.my_endpoint.prefix_list_id]\n  }\n}\n\nresource \"aws_vpc_endpoint\" \"my_endpoint\" {\n  # ... other configuration ...\n}"
+    },
+    {
+      "title": "Removing All Ingress and Egress Rules",
+      "code": "resource \"aws_security_group\" \"example\" {\n  name   = \"sg\"\n  vpc_id = aws_vpc.example.id\n\n  ingress = []\n  egress  = []\n}"
+    },
+    {
+      "title": "Recreating a Security Group",
+      "code": "resource \"aws_security_group\" \"example\" {\n  name = \"changeable-name\"\n  # ... other configuration ...\n\n  lifecycle {\n    create_before_destroy = true\n  }\n}"
+    },
+    {
+      "title": "Recreating a Security Group",
+      "code": "resource \"aws_security_group\" \"example\" {\n  name = \"sg\"\n  # ... other configuration ...\n}\n\nresource \"aws_instance\" \"example\" {\n  instance_type = \"t3.small\"\n  # ... other configuration ...\n\n  vpc_security_group_ids = [aws_security_group.test.id]\n\n  lifecycle {\n    # Reference the security group as a whole or individual attributes like `name`\n    replace_triggered_by = [aws_security_group.example]\n  }\n}"
+    },
+    {
+      "title": "Recreating a Security Group",
+      "code": "resource \"aws_security_group\" \"example\" {\n  name = \"izizavle\"\n  # ... other configuration ...\n\n  timeouts {\n    delete = \"2m\"\n  }\n}"
+    },
+    {
+      "title": "Recreating a Security Group",
+      "code": "data \"aws_security_group\" \"default\" {\n  name = \"default\"\n  # ... other configuration ...\n}\n\nresource \"aws_security_group\" \"example\" {\n  name = \"sg\"\n  # ... other configuration ...\n\n  # The downstream resource must have at least one SG attached, therefore we\n  # attach the default SG of the VPC temporarily and remove it later on\n  provisioner \"local-exec\" {\n    when       = destroy\n    command    = <<DOC\n            ENDPOINT_ID=`aws ec2 describe-vpc-endpoints --filters \"Name=tag:Name,Values=${self.tags.workaround1}\" --query \"VpcEndpoints[0].VpcEndpointId\" --output text` &&\n            aws ec2 modify-vpc-endpoint --vpc-endpoint-id $${ENDPOINT_ID} --add-security-group-ids ${self.tags.workaround2} --remove-security-group-ids ${self.id}\n        DOC\n    on_failure = continue\n  }\n\n  tags = {\n    workaround1 = \"tagged-name\"\n    workaround2 = data.aws_security_group.default.id\n  }\n}\n\nresource \"null_resource\" \"example\" {\n  provisioner \"local-exec\" {\n    command    = <<DOC\n            aws ec2 modify-vpc-endpoint --vpc-endpoint-id ${aws_vpc_endpoint.example.id} --remove-security-group-ids ${data.aws_security_group.default.id}\n        DOC\n    on_failure = continue\n  }\n\n  triggers = {\n    rerun_upon_change_of = join(\",\", aws_vpc_endpoint.example.security_group_ids)\n  }\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_security_group.elb_sg\n  id = \"sg-903004f8\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_security_group.elb_sg sg-903004f8"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "description",
+      "required": false,
+      "description": "- (Optional, Forces new resource) Security group description. Defaults to Managed by Terraform. Cannot be \"\". NOTE: This field maps to the AWS GroupDescription attribute, for which there is no Update API. If you'd like to classify your security groups in a way that can be updated, use tags."
+    },
+    {
+      "name": "egress",
+      "required": false,
+      "description": "- (Optional, VPC only) Configuration block for egress rules. Can be specified multiple times for each egress rule. Each egress block supports fields documented below. This argument is processed in attribute-as-blocks mode."
+    },
+    {
+      "name": "ingress",
+      "required": false,
+      "description": "- (Optional) Configuration block for ingress rules. Can be specified multiple times for each ingress rule. Each ingress block supports fields documented below. This argument is processed in attribute-as-blocks mode."
+    },
+    {
+      "name": "name_prefix",
+      "required": false,
+      "description": "- (Optional, Forces new resource) Creates a unique name beginning with the specified prefix. Conflicts with name."
+    },
+    {
+      "name": "name",
+      "required": false,
+      "description": "- (Optional, Forces new resource) Name of the security group. If omitted, Terraform will assign a random, unique name."
+    },
+    {
+      "name": "revoke_rules_on_delete",
+      "required": false,
+      "description": "- (Optional) Instruct Terraform to revoke all of the Security Groups attached ingress and egress rules before deleting the rule itself. This is normally not needed, however certain AWS services such as Elastic Map Reduce may automatically add required rules to security groups used with the service, and those rules may contain a cyclic dependency that prevent the security groups from being destroyed without removing the dependency first. Default false."
+    },
+    {
+      "name": "tags",
+      "required": false,
+      "description": "- (Optional) Map of tags to assign to the resource. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level."
+    },
+    {
+      "name": "vpc_id",
+      "required": false,
+      "description": "- (Optional, Forces new resource) VPC ID. Defaults to the region's default VPC."
+    }
+  ]
+}

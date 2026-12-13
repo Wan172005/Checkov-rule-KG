@@ -1,0 +1,536 @@
+{
+  "resource": {
+    "name": "aws_dynamodb_table",
+    "description": "Provides a DynamoDB table resource. We recommend using lifecycle ignore_changes for read_capacity and/or write_capacity if there's autoscaling policy attached to the table. When using aws_dynamodb_table_replica with this resource, use lifecycle ignore_changes for replica, e.g., lifecycle { ignore_changes = [replica] }."
+  },
+  "examples": [
+    {
+      "title": "Basic Example",
+      "code": "resource \"aws_dynamodb_table\" \"basic-dynamodb-table\" {\n  name           = \"GameScores\"\n  billing_mode   = \"PROVISIONED\"\n  read_capacity  = 20\n  write_capacity = 20\n  hash_key       = \"UserId\"\n  range_key      = \"GameTitle\"\n\n  attribute {\n    name = \"UserId\"\n    type = \"S\"\n  }\n\n  attribute {\n    name = \"GameTitle\"\n    type = \"S\"\n  }\n\n  attribute {\n    name = \"TopScore\"\n    type = \"N\"\n  }\n\n  ttl {\n    attribute_name = \"TimeToExist\"\n    enabled        = true\n  }\n\n  global_secondary_index {\n    name               = \"GameTitleIndex\"\n    hash_key           = \"GameTitle\"\n    range_key          = \"TopScore\"\n    write_capacity     = 10\n    read_capacity      = 10\n    projection_type    = \"INCLUDE\"\n    non_key_attributes = [\"UserId\"]\n  }\n\n  tags = {\n    Name        = \"dynamodb-table-1\"\n    Environment = \"production\"\n  }\n}"
+    },
+    {
+      "title": "Global Tables",
+      "code": "resource \"aws_dynamodb_table\" \"example\" {\n  name             = \"example\"\n  hash_key         = \"TestTableHashKey\"\n  billing_mode     = \"PAY_PER_REQUEST\"\n  stream_enabled   = true\n  stream_view_type = \"NEW_AND_OLD_IMAGES\"\n\n  attribute {\n    name = \"TestTableHashKey\"\n    type = \"S\"\n  }\n\n  replica {\n    region_name = \"us-east-2\"\n  }\n\n  replica {\n    region_name = \"us-west-2\"\n  }\n}"
+    },
+    {
+      "title": "Replica Tagging",
+      "code": "provider \"aws\" {\n  region = \"us-west-2\"\n}\n\nprovider \"awsalternate\" {\n  region = \"us-east-1\"\n}\n\nprovider \"awsthird\" {\n  region = \"us-east-2\"\n}\n\ndata \"aws_region\" \"current\" {}\n\ndata \"aws_region\" \"alternate\" {\n  provider = \"awsalternate\"\n}\n\ndata \"aws_region\" \"third\" {\n  provider = \"awsthird\"\n}\n\nresource \"aws_dynamodb_table\" \"example\" {\n  billing_mode     = \"PAY_PER_REQUEST\"\n  hash_key         = \"TestTableHashKey\"\n  name             = \"example-13281\"\n  stream_enabled   = true\n  stream_view_type = \"NEW_AND_OLD_IMAGES\"\n\n  attribute {\n    name = \"TestTableHashKey\"\n    type = \"S\"\n  }\n\n  replica {\n    region_name = data.aws_region.alternate.name\n  }\n\n  replica {\n    region_name    = data.aws_region.third.name\n    propagate_tags = true\n  }\n\n  tags = {\n    Architect = \"Eleanor\"\n    Zone      = \"SW\"\n  }\n}\n\nresource \"aws_dynamodb_tag\" \"example\" {\n  resource_arn = replace(aws_dynamodb_table.example.arn, data.aws_region.current.name, data.aws_region.alternate.name)\n  key          = \"Architect\"\n  value        = \"Gigi\"\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "billing_mode",
+      "description": "(Optional) Controls how you are charged for read and write throughput and how you manage capacity. The valid values are `PROVISIONED` and `PAY_PER_REQUEST`. Defaults to `PROVISIONED`.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "deletion_protection_enabled",
+      "description": "(Optional) Enables deletion protection for table. Defaults to `false`.",
+      "required": false,
+      "type": "bool"
+    },
+    {
+      "name": "hash_key",
+      "description": "(Required, Forces new resource) Attribute to use as the hash (partition) key. Must also be defined as an `attribute`. See below.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "name",
+      "description": "(Required) Unique within a region name of the table. Optional arguments:",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "range_key",
+      "description": "(Optional, Forces new resource) Attribute to use as the range (sort) key. Must also be defined as an `attribute`, see below.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "read_capacity",
+      "description": "(Optional) Number of read units for this table. If the `billing_mode` is `PROVISIONED`, this field is required.",
+      "required": false,
+      "type": "number"
+    },
+    {
+      "name": "restore_date_time",
+      "description": "(Optional) Time of the point-in-time recovery point to restore.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "restore_source_name",
+      "description": "(Optional) Name of the table to restore. Must match the name of an existing table.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "restore_source_table_arn",
+      "description": "(Optional) ARN of the source table to restore. Must be supplied for cross-region restores.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "restore_to_latest_time",
+      "description": "(Optional) If set, restores table to the most recent point-in-time recovery point.",
+      "required": false,
+      "type": "bool"
+    },
+    {
+      "name": "stream_enabled",
+      "description": "(Optional) Whether Streams are enabled.",
+      "required": false,
+      "type": "bool"
+    },
+    {
+      "name": "stream_view_type",
+      "description": "(Optional) When an item in the table is modified, StreamViewType determines what information is written to the table's stream. Valid values are `KEYS_ONLY`, `NEW_IMAGE`, `OLD_IMAGE`, `NEW_AND_OLD_IMAGES`.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "table_class",
+      "description": "(Optional) Storage class of the table. Valid values are `STANDARD` and `STANDARD_INFREQUENT_ACCESS`. Default value is `STANDARD`.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "tags",
+      "description": "(Optional) A map of tags to populate on the created table. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "map(string)"
+    },
+    {
+      "name": "tags_all",
+      "description": "",
+      "required": false,
+      "type": "map(string)"
+    },
+    {
+      "name": "write_capacity",
+      "description": "(Optional) Number of write units for this table. If the `billing_mode` is `PROVISIONED`, this field is required.",
+      "required": false,
+      "type": "number"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "attribute",
+      "description": "(Required) Set of nested attribute definitions. Only required for `hash_key` and `range_key` attributes. See below.",
+      "cardinality": [
+        0,
+        0
+      ],
+      "arguments": [
+        {
+          "name": "name",
+          "description": "(Required) Name of the attribute",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "type",
+          "description": "(Required) Attribute type. Valid values are `S` (string), `N` (number), `B` (binary).",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "name": "global_secondary_index",
+      "description": "(Optional) Describe a GSI for the table; subject to the normal limits on the number of GSIs, projected attributes, etc. See below.",
+      "cardinality": [
+        0,
+        0
+      ],
+      "arguments": [
+        {
+          "name": "hash_key",
+          "description": "(Required) Name of the hash key in the index; must be defined as an attribute in the resource.",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "description": "(Required) Name of the index.",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "non_key_attributes",
+          "description": "(Optional) Only required with `INCLUDE` as a projection type; a list of attributes to project into the index. These do not need to be defined as attributes on the table.",
+          "required": false,
+          "type": "set(string)"
+        },
+        {
+          "name": "projection_type",
+          "description": "(Required) One of `ALL`, `INCLUDE` or `KEYS_ONLY` where `ALL` projects every attribute into the index, `KEYS_ONLY` projects into the index only the table and index hash_key and sort_key attributes , `INCLUDE` projects into the index all of the attributes that are defined in `non_key_attributes` in addition to the attributes that that`KEYS_ONLY` project.",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "range_key",
+          "description": "(Optional) Name of the range key; must be defined",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "read_capacity",
+          "description": "(Optional) Number of read units for this index. Must be set if billing_mode is set to PROVISIONED.",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "write_capacity",
+          "description": "(Optional) Number of write units for this index. Must be set if billing_mode is set to PROVISIONED.",
+          "required": false,
+          "type": "number"
+        }
+      ],
+      "blocks": [
+        {
+          "name": "on_demand_throughput",
+          "description": "(Optional) Sets the maximum number of read and write units for the specified on-demand table. See below.",
+          "cardinality": [
+            0,
+            1
+          ],
+          "arguments": [
+            {
+              "name": "max_read_request_units",
+              "description": "(Optional) Maximum number of read request units for the specified table. To specify set the value greater than or equal to 1. To remove set the value to -1.",
+              "required": false,
+              "type": "number"
+            },
+            {
+              "name": "max_write_request_units",
+              "description": "(Optional) Maximum number of write request units for the specified table. To specify set the value greater than or equal to 1. To remove set the value to -1.",
+              "required": false,
+              "type": "number"
+            }
+          ],
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "name": "import_table",
+      "description": "(Optional) Import Amazon S3 data into a new table. See below.",
+      "cardinality": [
+        0,
+        1
+      ],
+      "arguments": [
+        {
+          "name": "input_compression_type",
+          "description": "(Optional) Type of compression to be used on the input coming from the imported table. Valid values are `GZIP`, `ZSTD` and `NONE`.",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "input_format",
+          "description": "(Required) The format of the source data. Valid values are `CSV`, `DYNAMODB_JSON`, and `ION`.",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "blocks": [
+        {
+          "name": "input_format_options",
+          "description": "(Optional) Describe the format options for the data that was imported into the target table. There is one value, `csv`. See below.",
+          "cardinality": [
+            0,
+            1
+          ],
+          "arguments": [],
+          "blocks": [
+            {
+              "name": "csv",
+              "description": "(Optional) This block contains the processing options for the CSV file being imported:`delimiter` - (Optional) The delimiter used for separating items in the CSV file being imported. `header_list` - (Optional) List of the headers used to specify a common header for all source CSV files being imported.",
+              "cardinality": [
+                0,
+                1
+              ],
+              "arguments": [
+                {
+                  "name": "delimiter",
+                  "description": "(Optional) The delimiter used for separating items in the CSV file being imported.",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "name": "header_list",
+                  "description": "(Optional) List of the headers used to specify a common header for all source CSV files being imported.",
+                  "required": false,
+                  "type": "set(string)"
+                }
+              ],
+              "blocks": []
+            }
+          ]
+        },
+        {
+          "name": "s3_bucket_source",
+          "description": "(Required) Values for the S3 bucket the source file is imported from. See below.",
+          "cardinality": [
+            1,
+            1
+          ],
+          "arguments": [
+            {
+              "name": "bucket",
+              "description": "(Required) The S3 bucket that is being imported from.",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "bucket_owner",
+              "description": "",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "key_prefix",
+              "description": "(Optional) The key prefix shared by all S3 Objects that are being imported.",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "name": "local_secondary_index",
+      "description": "(Optional, Forces new resource) Describe an LSI on the table; these can only be allocated at creation so you cannot change this definition after you have created the resource. See below.",
+      "cardinality": [
+        0,
+        0
+      ],
+      "arguments": [
+        {
+          "name": "name",
+          "description": "(Required) Name of the index",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "non_key_attributes",
+          "description": "(Optional) Only required with `INCLUDE` as a projection type; a list of attributes to project into the index. These do not need to be defined as attributes on the table.",
+          "required": false,
+          "type": "list(string)"
+        },
+        {
+          "name": "projection_type",
+          "description": "(Required) One of `ALL`, `INCLUDE` or `KEYS_ONLY` where `ALL` projects every attribute into the index, `KEYS_ONLY` projects into the index only the table and index hash_key and sort_key attributes , `INCLUDE` projects into the index all of the attributes that are defined in `non_key_attributes` in addition to the attributes that that`KEYS_ONLY` project.",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "range_key",
+          "description": "(Required) Name of the range key.",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "name": "on_demand_throughput",
+      "description": "(Optional) Sets the maximum number of read and write units for the specified on-demand table. See below.",
+      "cardinality": [
+        0,
+        1
+      ],
+      "arguments": [
+        {
+          "name": "max_read_request_units",
+          "description": "(Optional) Maximum number of read request units for the specified table. To specify set the value greater than or equal to 1. To remove set the value to -1.",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "max_write_request_units",
+          "description": "(Optional) Maximum number of write request units for the specified table. To specify set the value greater than or equal to 1. To remove set the value to -1.",
+          "required": false,
+          "type": "number"
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "name": "point_in_time_recovery",
+      "description": "(Optional) Enable point-in-time recovery options. See below.",
+      "cardinality": [
+        0,
+        1
+      ],
+      "arguments": [
+        {
+          "name": "enabled",
+          "description": "(Required) Whether to enable point-in-time recovery. It can take 10 minutes to enable for new tables. If the `point_in_time_recovery` block is not provided, this defaults to `false`.",
+          "required": true,
+          "type": "bool"
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "name": "replica",
+      "description": "(Optional) Configuration block(s) with DynamoDB Global Tables V2 (version 2019.11.21) replication configurations. See below.",
+      "cardinality": [
+        0,
+        0
+      ],
+      "arguments": [
+        {
+          "name": "arn",
+          "description": "",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "kms_key_arn",
+          "description": "(Optional) ARN of the CMK that should be used for the AWS KMS encryption. This argument should only be used if the key is different from the default KMS-managed DynamoDB key, `alias/aws/dynamodb`. Note: This attribute will not be populated with the ARN of default keys. Note: Changing this value will recreate the replica.",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "point_in_time_recovery",
+          "description": "(Optional) Whether to enable Point In Time Recovery for the replica. Default is `false`.",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "name": "propagate_tags",
+          "description": "(Optional) Whether to propagate the global table's tags to a replica. Default is `false`. Changes to tags only move in one direction: from global (source) to replica. Tag drift on a replica will not trigger an update. Tag changes on the global table are propagated to replicas. Changing from `true` to `false` on a subsequent `apply` leaves replica tags as-is and no longer manages them.",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "name": "region_name",
+          "description": "(Required) Region name of the replica.",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "stream_arn",
+          "description": "",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "stream_label",
+          "description": "",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "name": "server_side_encryption",
+      "description": "(Optional) Encryption at rest options. AWS DynamoDB tables are automatically encrypted at rest with an AWS-owned Customer Master Key if this argument isn't specified. Must be supplied for cross-region restores. See below.",
+      "cardinality": [
+        0,
+        1
+      ],
+      "arguments": [
+        {
+          "name": "enabled",
+          "description": "(Required) Whether or not to enable encryption at rest using an AWS managed KMS customer master key (CMK). If `enabled` is `false` then server-side encryption is set to AWS-owned key (shown as `DEFAULT` in the AWS console). Potentially confusingly, if `enabled` is `true` and no `kms_key_arn` is specified then server-side encryption is set to the default KMS-managed key (shown as `KMS` in the AWS console). The AWS KMS documentation explains the difference between AWS-owned and KMS-managed keys.",
+          "required": true,
+          "type": "bool"
+        },
+        {
+          "name": "kms_key_arn",
+          "description": "(Optional) ARN of the CMK that should be used for the AWS KMS encryption. This argument should only be used if the key is different from the default KMS-managed DynamoDB key, `alias/aws/dynamodb`. Note: This attribute will not be populated with the ARN of default keys.",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "name": "timeouts",
+      "description": "",
+      "cardinality": [
+        0,
+        0
+      ],
+      "arguments": [
+        {
+          "name": "create",
+          "description": "",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "delete",
+          "description": "",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "update",
+          "description": "",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "name": "ttl",
+      "description": "(Optional) Configuration block for TTL. See below.",
+      "cardinality": [
+        0,
+        1
+      ],
+      "arguments": [
+        {
+          "name": "attribute_name",
+          "description": "(Optional) Name of the table attribute to store the TTL timestamp in. Required if `enabled` is `true`, must not be set otherwise.",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "enabled",
+          "description": "(Optional) Whether TTL is enabled. Default value is `false`.",
+          "required": false,
+          "type": "bool"
+        }
+      ],
+      "blocks": []
+    }
+  ],
+  "attributes": [
+    {
+      "name": "arn",
+      "description": "ARN of the table",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "stream_arn",
+      "description": "ARN of the Table Stream. Only available when `stream_enabled = true`",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "stream_label",
+      "description": "Timestamp, in ISO 8601 format, for this stream. Note that this timestamp is not a unique identifier for the stream on its own. However, the combination of AWS customer ID, table name and this field is guaranteed to be unique. It can be used for creating CloudWatch Alarms. Only available when `stream_enabled = true`.",
+      "optional": false,
+      "type": "string"
+    }
+  ]
+}

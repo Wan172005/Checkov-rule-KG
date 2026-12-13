@@ -1,0 +1,48 @@
+{
+  "resource_name": "Resource: aws_elasticache_user",
+  "description": "Provides an ElastiCache user resource.",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_elasticache_user\" \"test\" {\n  user_id       = \"testUserId\"\n  user_name     = \"testUserName\"\n  access_string = \"on ~app::* -@all +@read +@hash +@bitmap +@geo -setbit -bitfield -hset -hsetnx -hmset -hincrby -hincrbyfloat -hdel -bitop -geoadd -georadius -georadiusbymember\"\n  engine        = \"redis\"\n  passwords     = [\"password123456789\"]\n}"
+    },
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_elasticache_user\" \"test\" {\n  user_id       = \"testUserId\"\n  user_name     = \"testUserName\"\n  access_string = \"on ~* +@all\"\n  engine        = \"redis\"\n\n  authentication_mode {\n    type = \"iam\"\n  }\n}"
+    },
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_elasticache_user\" \"test\" {\n  user_id       = \"testUserId\"\n  user_name     = \"testUserName\"\n  access_string = \"on ~* +@all\"\n  engine        = \"redis\"\n\n  authentication_mode {\n    type      = \"password\"\n    passwords = [\"password1\", \"password2\"]\n  }\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_elasticache_user.my_user\n  id = \"userId1\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_elasticache_user.my_user userId1"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "access_string",
+      "required": true,
+      "description": "- (Required) Access permissions string used for this user. See Specifying Permissions Using an Access String for more details."
+    },
+    {
+      "name": "engine",
+      "required": true,
+      "description": "- (Required) The current supported values are redis, valkey (case insensitive)."
+    },
+    {
+      "name": "user_id",
+      "required": true,
+      "description": "- (Required) The ID of the user."
+    },
+    {
+      "name": "user_name",
+      "required": true,
+      "description": "- (Required) The username of the user."
+    }
+  ]
+}

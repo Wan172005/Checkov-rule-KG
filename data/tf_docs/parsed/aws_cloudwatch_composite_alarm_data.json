@@ -1,0 +1,80 @@
+{
+  "resource_name": "Resource: aws_cloudwatch_composite_alarm",
+  "description": "Provides a CloudWatch Composite Alarm resource.",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_cloudwatch_composite_alarm\" \"example\" {\n  alarm_description = \"This is a composite alarm!\"\n  alarm_name        = \"example-composite-alarm\"\n\n  alarm_actions = aws_sns_topic.example.arn\n  ok_actions    = aws_sns_topic.example.arn\n\n  alarm_rule = <<EOF\nALARM(${aws_cloudwatch_metric_alarm.alpha.alarm_name}) OR\nALARM(${aws_cloudwatch_metric_alarm.bravo.alarm_name})\nEOF\n\n  actions_suppressor {\n    alarm            = \"suppressor-alarm\"\n    extension_period = 10\n    wait_period      = 20\n  }\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_cloudwatch_composite_alarm.test\n  id = \"my-alarm\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_cloudwatch_composite_alarm.test my-alarm"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "actions_enabled",
+      "required": false,
+      "description": "- (Optional, Forces new resource) Indicates whether actions should be executed during any changes to the alarm state of the composite alarm. Defaults to true."
+    },
+    {
+      "name": "actions_suppressor",
+      "required": true,
+      "description": "- (Optional) Actions will be suppressed if the suppressor alarm is in the ALARM state.\nalarm - (Required) Can be an AlarmName or an Amazon Resource Name (ARN) from an existing alarm.\nextension_period - (Required) The maximum time in seconds that the composite alarm waits after suppressor alarm goes out of the ALARM state. After this time, the composite alarm performs its actions.\nwait_period - (Required) The maximum time in seconds that the composite alarm waits for the suppressor alarm to go into the ALARM state. After this time, the composite alarm performs its actions."
+    },
+    {
+      "name": "alarm",
+      "required": true,
+      "description": "- (Required) Can be an AlarmName or an Amazon Resource Name (ARN) from an existing alarm."
+    },
+    {
+      "name": "extension_period",
+      "required": true,
+      "description": "- (Required) The maximum time in seconds that the composite alarm waits after suppressor alarm goes out of the ALARM state. After this time, the composite alarm performs its actions."
+    },
+    {
+      "name": "wait_period",
+      "required": true,
+      "description": "- (Required) The maximum time in seconds that the composite alarm waits for the suppressor alarm to go into the ALARM state. After this time, the composite alarm performs its actions."
+    },
+    {
+      "name": "alarm_actions",
+      "required": false,
+      "description": "- (Optional) The set of actions to execute when this alarm transitions to the ALARM state from any other state. Each action is specified as an ARN. Up to 5 actions are allowed."
+    },
+    {
+      "name": "alarm_description",
+      "required": false,
+      "description": "- (Optional) The description for the composite alarm."
+    },
+    {
+      "name": "alarm_name",
+      "required": true,
+      "description": "- (Required) The name for the composite alarm. This name must be unique within the region."
+    },
+    {
+      "name": "alarm_rule",
+      "required": true,
+      "description": "- (Required) An expression that specifies which other alarms are to be evaluated to determine this composite alarm's state. For syntax, see Creating a Composite Alarm. The maximum length is 10240 characters."
+    },
+    {
+      "name": "insufficient_data_actions",
+      "required": false,
+      "description": "- (Optional) The set of actions to execute when this alarm transitions to the INSUFFICIENT_DATA state from any other state. Each action is specified as an ARN. Up to 5 actions are allowed."
+    },
+    {
+      "name": "ok_actions",
+      "required": false,
+      "description": "- (Optional) The set of actions to execute when this alarm transitions to an OK state from any other state. Each action is specified as an ARN. Up to 5 actions are allowed."
+    },
+    {
+      "name": "tags",
+      "required": false,
+      "description": "- (Optional) A map of tags to associate with the alarm. Up to 50 tags are allowed. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level."
+    }
+  ]
+}

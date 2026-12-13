@@ -1,0 +1,30 @@
+{
+  "resource_name": "Resource: aws_elasticache_user_group",
+  "description": "Provides an ElastiCache user group resource.",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_elasticache_user\" \"test\" {\n  user_id       = \"testUserId\"\n  user_name     = \"default\"\n  access_string = \"on ~app::* -@all +@read +@hash +@bitmap +@geo -setbit -bitfield -hset -hsetnx -hmset -hincrby -hincrbyfloat -hdel -bitop -geoadd -georadius -georadiusbymember\"\n  engine        = \"redis\"\n  passwords     = [\"password123456789\"]\n}\n\nresource \"aws_elasticache_user_group\" \"test\" {\n  engine        = \"redis\"\n  user_group_id = \"userGroupId\"\n  user_ids      = [aws_elasticache_user.test.user_id]\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_elasticache_user_group.my_user_group\n  id = \"userGoupId1\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_elasticache_user_group.my_user_group userGoupId1"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "engine",
+      "required": true,
+      "description": "- (Required) The current supported value are redis, valkey (case insensitive)."
+    },
+    {
+      "name": "user_group_id",
+      "required": true,
+      "description": "- (Required) The ID of the user group."
+    }
+  ]
+}

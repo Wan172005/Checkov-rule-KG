@@ -1,0 +1,40 @@
+{
+  "resource": {
+    "name": "aws_iam_group_membership",
+    "description": "Multiple aws_iam_group_membership resources with the same group name will produce inconsistent behavior! Provides a top level resource to manage IAM Group membership for IAM Users. For more information on managing IAM Groups or IAM Users, see IAM Groups or IAM Users aws_iam_group_membership will conflict with itself if used more than once with the same group. To non-exclusively manage the users in a group, see the aws_iam_user_group_membership resource."
+  },
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_iam_group_membership\" \"team\" {\n  name = \"tf-testing-group-membership\"\n\n  users = [\n    aws_iam_user.user_one.name,\n    aws_iam_user.user_two.name,\n  ]\n\n  group = aws_iam_group.group.name\n}\n\nresource \"aws_iam_group\" \"group\" {\n  name = \"test-group\"\n}\n\nresource \"aws_iam_user\" \"user_one\" {\n  name = \"test-user\"\n}\n\nresource \"aws_iam_user\" \"user_two\" {\n  name = \"test-user-two\"\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "group",
+      "description": "\u2013 (Required) The IAM Group name to attach the list of `users` to",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "name",
+      "description": "(Required) The name to identify the Group Membership",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "users",
+      "description": "(Required) A list of IAM User names to associate with the Group",
+      "required": true,
+      "type": "set(string)"
+    }
+  ],
+  "blocks": [],
+  "attributes": []
+}

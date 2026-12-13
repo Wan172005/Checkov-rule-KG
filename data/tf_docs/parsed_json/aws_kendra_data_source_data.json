@@ -1,0 +1,496 @@
+{
+  "resource": {
+    "name": "aws_kendra_data_source",
+    "description": "Terraform resource for managing an AWS Kendra Data Source."
+  },
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_kendra_data_source\" \"example\" {\n  index_id      = aws_kendra_index.example.id\n  name          = \"example\"\n  description   = \"example\"\n  language_code = \"en\"\n  type          = \"CUSTOM\"\n\n  tags = {\n    \"hello\" = \"world\"\n  }\n}"
+    },
+    {
+      "title": "S3 Connector - With Schedule",
+      "code": "resource \"aws_kendra_data_source\" \"example\" {\n  index_id = aws_kendra_index.example.id\n  name     = \"example\"\n  type     = \"S3\"\n  role_arn = aws_iam_role.example.arn\n  schedule = \"cron(9 10 1 * ? *)\"\n\n  configuration {\n    s3_configuration {\n      bucket_name = aws_s3_bucket.example.id\n    }\n  }\n}"
+    },
+    {
+      "title": "S3 Connector - With Access Control List",
+      "code": "resource \"aws_kendra_data_source\" \"example\" {\n  index_id = aws_kendra_index.example.id\n  name     = \"example\"\n  type     = \"S3\"\n  role_arn = aws_iam_role.example.arn\n\n  configuration {\n    s3_configuration {\n      bucket_name = aws_s3_bucket.example.id\n\n      access_control_list_configuration {\n        key_path = \"s3://${aws_s3_bucket.example.id}/path-1\"\n      }\n    }\n  }\n}"
+    },
+    {
+      "title": "S3 Connector - With Documents Metadata Configuration",
+      "code": "resource \"aws_kendra_data_source\" \"example\" {\n  index_id = aws_kendra_index.example.id\n  name     = \"example\"\n  type     = \"S3\"\n  role_arn = aws_iam_role.example.arn\n\n  configuration {\n    s3_configuration {\n      bucket_name        = aws_s3_bucket.example.id\n      exclusion_patterns = [\"example\"]\n      inclusion_patterns = [\"hello\"]\n      inclusion_prefixes = [\"world\"]\n\n      documents_metadata_configuration {\n        s3_prefix = \"example\"\n      }\n    }\n  }\n}"
+    },
+    {
+      "title": "Web Crawler Connector - With Seed URLs",
+      "code": "resource \"aws_kendra_data_source\" \"example\" {\n  index_id = aws_kendra_index.example.id\n  name     = \"example\"\n  type     = \"WEBCRAWLER\"\n  role_arn = aws_iam_role.example.arn\n\n  configuration {\n    web_crawler_configuration {\n      urls {\n        seed_url_configuration {\n          seed_urls = [\n            \"REPLACE_WITH_YOUR_URL\"\n          ]\n        }\n      }\n    }\n  }\n}"
+    },
+    {
+      "title": "Web Crawler Connector - With Site Maps",
+      "code": "resource \"aws_kendra_data_source\" \"example\" {\n  index_id = aws_kendra_index.example.id\n  name     = \"example\"\n  type     = \"WEBCRAWLER\"\n  role_arn = aws_iam_role.example.arn\n\n  configuration {\n    web_crawler_configuration {\n      urls {\n        site_maps_configuration {\n          site_maps = [\n            \"REPLACE_WITH_YOUR_URL\"\n          ]\n        }\n      }\n    }\n  }\n}"
+    },
+    {
+      "title": "Web Crawler Connector - With Web Crawler Mode",
+      "code": "resource \"aws_kendra_data_source\" \"example\" {\n  index_id = aws_kendra_index.example.id\n  name     = \"example\"\n  type     = \"WEBCRAWLER\"\n  role_arn = aws_iam_role.example.arn\n\n  configuration {\n    web_crawler_configuration {\n      urls {\n        seed_url_configuration {\n          web_crawler_mode = \"SUBDOMAINS\"\n\n          seed_urls = [\n            \"REPLACE_WITH_YOUR_URL\"\n          ]\n        }\n      }\n    }\n  }\n}"
+    },
+    {
+      "title": "Web Crawler Connector - With Authentication Configuration",
+      "code": "resource \"aws_kendra_data_source\" \"example\" {\n  depends_on = [\n    aws_secretsmanager_secret_version.example\n  ]\n\n  index_id = aws_kendra_index.example.id\n  name     = \"example\"\n  type     = \"WEBCRAWLER\"\n  role_arn = aws_iam_role.example.arn\n\n  configuration {\n    web_crawler_configuration {\n      authentication_configuration {\n        basic_authentication {\n          credentials = aws_secretsmanager_secret.example.arn\n          host        = \"a.example.com\"\n          port        = \"443\"\n        }\n      }\n\n      urls {\n        seed_url_configuration {\n          seed_urls = [\n            \"REPLACE_WITH_YOUR_URL\"\n          ]\n        }\n      }\n    }\n  }\n}"
+    },
+    {
+      "title": "Web Crawler Connector - With Crawl Depth",
+      "code": "resource \"aws_kendra_data_source\" \"example\" {\n  index_id = aws_kendra_index.example.id\n  name     = \"example\"\n  type     = \"WEBCRAWLER\"\n  role_arn = aws_iam_role.example.arn\n\n  configuration {\n    web_crawler_configuration {\n      crawl_depth = 3\n\n      urls {\n        seed_url_configuration {\n          seed_urls = [\n            \"REPLACE_WITH_YOUR_URL\"\n          ]\n        }\n      }\n    }\n  }\n}"
+    },
+    {
+      "title": "Web Crawler Connector - With Max Links Per Page",
+      "code": "resource \"aws_kendra_data_source\" \"example\" {\n  index_id = aws_kendra_index.example.id\n  name     = \"example\"\n  type     = \"WEBCRAWLER\"\n  role_arn = aws_iam_role.example.arn\n\n  configuration {\n    web_crawler_configuration {\n      max_links_per_page = 100\n\n      urls {\n        seed_url_configuration {\n          seed_urls = [\n            \"REPLACE_WITH_YOUR_URL\"\n          ]\n        }\n      }\n    }\n  }\n}"
+    },
+    {
+      "title": "Web Crawler Connector - With Max Urls Per Minute Crawl Rate",
+      "code": "resource \"aws_kendra_data_source\" \"example\" {\n  index_id = aws_kendra_index.example.id\n  name     = \"example\"\n  type     = \"WEBCRAWLER\"\n  role_arn = aws_iam_role.example.arn\n\n  configuration {\n    web_crawler_configuration {\n      max_urls_per_minute_crawl_rate = 300\n\n      urls {\n        seed_url_configuration {\n          seed_urls = [\n            \"REPLACE_WITH_YOUR_URL\"\n          ]\n        }\n      }\n    }\n  }\n}"
+    },
+    {
+      "title": "Web Crawler Connector - With Proxy Configuration",
+      "code": "resource \"aws_kendra_data_source\" \"example\" {\n  depends_on = [\n    aws_secretsmanager_secret_version.example\n  ]\n\n  index_id = aws_kendra_index.example.id\n  name     = \"example\"\n  type     = \"WEBCRAWLER\"\n  role_arn = aws_iam_role.example.arn\n\n  configuration {\n    web_crawler_configuration {\n      proxy_configuration {\n        credentials = aws_secretsmanager_secret.example.arn\n        host        = \"a.example.com\"\n        port        = \"443\"\n      }\n\n      urls {\n        seed_url_configuration {\n          seed_urls = [\n            \"REPLACE_WITH_YOUR_URL\"\n          ]\n        }\n      }\n    }\n  }\n}"
+    },
+    {
+      "title": "Web Crawler Connector - With URL Exclusion and Inclusion Patterns",
+      "code": "resource \"aws_kendra_data_source\" \"example\" {\n  index_id = aws_kendra_index.example.id\n  name     = \"example\"\n  type     = \"WEBCRAWLER\"\n  role_arn = aws_iam_role.example.arn\n\n  configuration {\n    web_crawler_configuration {\n      url_exclusion_patterns = [\"example\"]\n      url_inclusion_patterns = [\"hello\"]\n\n      urls {\n        seed_url_configuration {\n          seed_urls = [\n            \"REPLACE_WITH_YOUR_URL\"\n          ]\n        }\n      }\n    }\n  }\n}"
+    },
+    {
+      "title": "Web Crawler Connector - With WEBCRAWLERV2 Template",
+      "code": "resource \"aws_kendra_data_source\" \"example\" {\n  index_id = aws_kendra_index.example.id\n  name     = \"example\"\n  type     = \"TEMPLATE\"\n  role_arn = aws_iam_role.example.arn\n\n  configuration {\n    template_configuration {\n      template = jsonencode({\n        connectionConfiguration = {\n          repositoryEndpointMetadata = {\n            seedUrlConnections = [\n              {\n                seedUrl = \"https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/kendra_index\"\n              },\n            ]\n          }\n        }\n        additionalProperties = {\n          inclusionURLIndexPatterns = [\n            \"https:\\\\/\\\\/registry[.]terraform[.]io\\\\/providers\\\\/hashicorp\\\\/aws\\\\/latest\\\\/docs\\\\/resources\\\\/kendra_index\",\n          ]\n        }\n        version  = \"1.0.0\"\n        syncMode = \"FULL_CRAWL\"\n        type     = \"WEBCRAWLERV2\"\n      })\n    }\n  }\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "index_id",
+      "description": "- (Required, Forces new resource) The identifier of the index for your Amazon Kendra data source.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "name",
+      "description": "- (Required) A name for your data source connector.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "role_arn",
+      "description": "- (Required, Optional in one scenario) The Amazon Resource Name (ARN) of a role with permission to access the data source connector. For more information, see IAM roles for Amazon Kendra. You can't specify the role_arn parameter when the type parameter is set to CUSTOM. The role_arn parameter is required for all other data sources.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "type",
+      "description": "- (Required, Forces new resource) The type of data source repository. For an updated list of values, refer to Valid Values for Type.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "configuration",
+      "description": "- (Optional) A block with the configuration information to connect to your Data Source repository. You can't specify the configuration block when the type parameter is set to CUSTOM. Detailed below.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "s3_configuration",
+          "description": "- (Deprecated, Required if type is set to S3) A block that provides the configuration information to connect to an Amazon S3 bucket as your data source. Detailed below.",
+          "required": true,
+          "type": "block",
+          "arguments": [
+            {
+              "name": "access_control_list_configuration",
+              "description": "- (Optional) A block that provides the path to the S3 bucket that contains the user context filtering files for the data source. For the format of the file, see Access control for S3 data sources. Detailed below.",
+              "required": false,
+              "type": "block",
+              "arguments": [
+                {
+                  "name": "key_path",
+                  "description": "- (Optional) Path to the AWS S3 bucket that contains the ACL files.",
+                  "required": false,
+                  "type": "argument"
+                }
+              ]
+            },
+            {
+              "name": "bucket_name",
+              "description": "- (Required) The name of the bucket that contains the documents.",
+              "required": true,
+              "type": "argument"
+            },
+            {
+              "name": "documents_metadata_configuration",
+              "description": "- (Optional) A block that defines the Document metadata files that contain information such as the document access control information, source URI, document author, and custom attributes. Each metadata file contains metadata about a single document. Detailed below.",
+              "required": false,
+              "type": "block",
+              "arguments": [
+                {
+                  "name": "s3_prefix",
+                  "description": "- (Optional) A prefix used to filter metadata configuration files in the AWS S3 bucket. The S3 bucket might contain multiple metadata files. Use s3_prefix to include only the desired metadata files.",
+                  "required": false,
+                  "type": "argument"
+                }
+              ]
+            },
+            {
+              "name": "exclusion_patterns",
+              "description": "- (Optional) A list of glob patterns for documents that should not be indexed. If a document that matches an inclusion prefix or inclusion pattern also matches an exclusion pattern, the document is not indexed. Refer to Exclusion Patterns for more examples.",
+              "required": false,
+              "type": "argument"
+            },
+            {
+              "name": "inclusion_patterns",
+              "description": "- (Optional) A list of glob patterns for documents that should be indexed. If a document that matches an inclusion pattern also matches an exclusion pattern, the document is not indexed. Refer to Inclusion Patterns for more examples.",
+              "required": false,
+              "type": "argument"
+            },
+            {
+              "name": "inclusion_prefixes",
+              "description": "- (Optional) A list of S3 prefixes for the documents that should be included in the index.",
+              "required": false,
+              "type": "argument"
+            }
+          ]
+        },
+        {
+          "name": "template_configuration",
+          "description": "- (Required if type is set to TEMPLATE) A block that provides the configuration information required for Amazon Kendra Web Crawler. Detailed below.",
+          "required": true,
+          "type": "block",
+          "arguments": [
+            {
+              "name": "template",
+              "description": "- (Required) JSON string containing a data source template schema.",
+              "required": true,
+              "type": "argument"
+            }
+          ]
+        },
+        {
+          "name": "web_crawler_configuration",
+          "description": "- (Deprecated, Required if type is set to WEBCRAWLER) A block that provides the configuration information required for Amazon Kendra Web Crawler. Detailed below.",
+          "required": true,
+          "type": "block",
+          "arguments": [
+            {
+              "name": "authentication_configuration",
+              "description": "- (Optional) A block with the configuration information required to connect to websites using authentication. You can connect to websites using basic authentication of user name and password. You use a secret in AWS Secrets Manager to store your authentication credentials. You must provide the website host name and port number. For example, the host name of https://a.example.com/page1.html is \"a.example.com\" and the port is 443, the standard port for HTTPS. Detailed below.",
+              "required": false,
+              "type": "block",
+              "arguments": [
+                {
+                  "name": "basic_authentication",
+                  "description": "- (Optional) The list of configuration information that's required to connect to and crawl a website host using basic authentication credentials. The list includes the name and port number of the website host. Detailed below.",
+                  "required": false,
+                  "type": "block",
+                  "arguments": [
+                    {
+                      "name": "credentials",
+                      "description": "- (Required) Your secret ARN, which you can create in AWS Secrets Manager. You use a secret if basic authentication credentials are required to connect to a website. The secret stores your credentials of user name and password.",
+                      "required": true,
+                      "type": "argument"
+                    },
+                    {
+                      "name": "host",
+                      "description": "- (Required) The name of the website host you want to connect to using authentication credentials. For example, the host name of https://a.example.com/page1.html is \"a.example.com\".",
+                      "required": true,
+                      "type": "argument"
+                    },
+                    {
+                      "name": "port",
+                      "description": "- (Required) The port number of the website host you want to connect to using authentication credentials. For example, the port for https://a.example.com/page1.html is 443, the standard port for HTTPS.",
+                      "required": true,
+                      "type": "argument"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "crawl_depth",
+              "description": "- (Optional) Specifies the number of levels in a website that you want to crawl. The first level begins from the website seed or starting point URL. For example, if a website has 3 levels \u2013 index level (i.e. seed in this example), sections level, and subsections level \u2013 and you are only interested in crawling information up to the sections level (i.e. levels 0-1), you can set your depth to 1. The default crawl depth is set to 2. Minimum value of 0. Maximum value of 10.",
+              "required": false,
+              "type": "argument"
+            },
+            {
+              "name": "max_content_size_per_page_in_mega_bytes",
+              "description": "- (Optional) The maximum size (in MB) of a webpage or attachment to crawl. Files larger than this size (in MB) are skipped/not crawled. The default maximum size of a webpage or attachment is set to 50 MB. Minimum value of 1.0e-06. Maximum value of 50.",
+              "required": false,
+              "type": "argument"
+            },
+            {
+              "name": "max_links_per_page",
+              "description": "- (Optional) The maximum number of URLs on a webpage to include when crawling a website. This number is per webpage. As a website\u2019s webpages are crawled, any URLs the webpages link to are also crawled. URLs on a webpage are crawled in order of appearance. The default maximum links per page is 100. Minimum value of 1. Maximum value of 1000.",
+              "required": false,
+              "type": "argument"
+            },
+            {
+              "name": "max_urls_per_minute_crawl_rate",
+              "description": "- (Optional) The maximum number of URLs crawled per website host per minute. The default maximum number of URLs crawled per website host per minute is 300. Minimum value of 1. Maximum value of 300.",
+              "required": false,
+              "type": "argument"
+            },
+            {
+              "name": "proxy_configuration",
+              "description": "- (Optional) Configuration information required to connect to your internal websites via a web proxy. You must provide the website host name and port number. For example, the host name of https://a.example.com/page1.html is \"a.example.com\" and the port is 443, the standard port for HTTPS. Web proxy credentials are optional and you can use them to connect to a web proxy server that requires basic authentication. To store web proxy credentials, you use a secret in AWS Secrets Manager. Detailed below.",
+              "required": false,
+              "type": "block",
+              "arguments": []
+            },
+            {
+              "name": "url_exclusion_patterns",
+              "description": "- (Optional) A list of regular expression patterns to exclude certain URLs to crawl. URLs that match the patterns are excluded from the index. URLs that don't match the patterns are included in the index. If a URL matches both an inclusion and exclusion pattern, the exclusion pattern takes precedence and the URL file isn't included in the index. Array Members: Minimum number of 0 items. Maximum number of 100 items. Length Constraints: Minimum length of 1. Maximum length of 150.",
+              "required": false,
+              "type": "argument"
+            },
+            {
+              "name": "url_inclusion_patterns",
+              "description": "- (Optional) A list of regular expression patterns to include certain URLs to crawl. URLs that match the patterns are included in the index. URLs that don't match the patterns are excluded from the index. If a URL matches both an inclusion and exclusion pattern, the exclusion pattern takes precedence and the URL file isn't included in the index. Array Members: Minimum number of 0 items. Maximum number of 100 items. Length Constraints: Minimum length of 1. Maximum length of 150.",
+              "required": false,
+              "type": "argument"
+            },
+            {
+              "name": "urls",
+              "description": "- (Required) A block that specifies the seed or starting point URLs of the websites or the sitemap URLs of the websites you want to crawl. You can include website subdomains. You can list up to 100 seed URLs and up to 3 sitemap URLs. You can only crawl websites that use the secure communication protocol, Hypertext Transfer Protocol Secure (HTTPS). If you receive an error when crawling a website, it could be that the website is blocked from crawling. When selecting websites to index, you must adhere to the Amazon Acceptable Use Policy and all other Amazon terms. Remember that you must only use Amazon Kendra Web Crawler to index your own webpages, or webpages that you have authorization to index. Detailed below.",
+              "required": true,
+              "type": "block",
+              "arguments": [
+                {
+                  "name": "seed_url_configuration",
+                  "description": "- (Optional) A block that specifies the configuration of the seed or starting point URLs of the websites you want to crawl. You can choose to crawl only the website host names, or the website host names with subdomains, or the website host names with subdomains and other domains that the webpages link to. You can list up to 100 seed URLs. Detailed below.",
+                  "required": false,
+                  "type": "block",
+                  "arguments": [
+                    {
+                      "name": "seed_urls",
+                      "description": "- (Required) The list of seed or starting point URLs of the websites you want to crawl. The list can include a maximum of 100 seed URLs. Array Members: Minimum number of 0 items. Maximum number of 100 items. Length Constraints: Minimum length of 1. Maximum length of 2048.",
+                      "required": true,
+                      "type": "argument"
+                    },
+                    {
+                      "name": "web_crawler_mode",
+                      "description": "- (Optional) The default mode is set to HOST_ONLY. You can choose one of the following modes:\nHOST_ONLY \u2013 crawl only the website host names. For example, if the seed URL is \"abc.example.com\", then only URLs with host name \"abc.example.com\" are crawled.\nSUBDOMAINS \u2013 crawl the website host names with subdomains. For example, if the seed URL is \"abc.example.com\", then \"a.abc.example.com\" and \"b.abc.example.com\" are also crawled.\nEVERYTHING \u2013 crawl the website host names with subdomains and other domains that the webpages link to.",
+                      "required": false,
+                      "type": "argument",
+                      "options": [
+                        "HOST_ONLY",
+                        "SUBDOMAINS",
+                        "EVERYTHING"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "site_maps_configuration",
+                  "description": "- (Optional) A block that specifies the configuration of the sitemap URLs of the websites you want to crawl. Only URLs belonging to the same website host names are crawled. You can list up to 3 sitemap URLs. Detailed below.",
+                  "required": false,
+                  "type": "block",
+                  "arguments": [
+                    {
+                      "name": "site_maps",
+                      "description": "- (Required) The list of sitemap URLs of the websites you want to crawl. The list can include a maximum of 3 sitemap URLs.",
+                      "required": true,
+                      "type": "argument"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "custom_document_enrichment_configuration",
+      "description": "- (Optional) A block with the configuration information for altering document metadata and content during the document ingestion process. For more information on how to create, modify and delete document metadata, or make other content alterations when you ingest documents into Amazon Kendra, see Customizing document metadata during the ingestion process. Detailed below.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "inline_configurations",
+          "description": "- (Optional) Configuration information to alter document attributes or metadata fields and content when ingesting documents into Amazon Kendra. Minimum number of 0 items. Maximum number of 100 items. Detailed below.",
+          "required": false,
+          "type": "block",
+          "arguments": [
+            {
+              "name": "condition",
+              "description": "- (Optional) Configuration of the condition used for the target document attribute or metadata field when ingesting documents into Amazon Kendra. See condition.",
+              "required": false,
+              "type": "block",
+              "arguments": [
+                {
+                  "name": "condition_document_attribute_key",
+                  "description": "- (Required) The identifier of the document attribute used for the condition. For example, _source_uri could be an identifier for the attribute or metadata field that contains source URIs associated with the documents. Amazon Kendra currently does not support _document_body as an attribute key used for the condition.",
+                  "required": true,
+                  "type": "argument"
+                },
+                {
+                  "name": "condition_on_value",
+                  "description": "- (Optional) The value used by the operator. For example, you can specify the value 'financial' for strings in the _source_uri field that partially match or contain this value. See condition_on_value.",
+                  "required": false,
+                  "type": "block",
+                  "arguments": [
+                    {
+                      "name": "date_value",
+                      "description": "- (Optional) A date expressed as an ISO 8601 string. It is important for the time zone to be included in the ISO 8601 date-time format. As of this writing only UTC is supported. For example, 2012-03-25T12:30:10+00:00.",
+                      "required": false,
+                      "type": "argument"
+                    },
+                    {
+                      "name": "long_value",
+                      "description": "- (Optional) A long integer value.",
+                      "required": false,
+                      "type": "argument"
+                    },
+                    {
+                      "name": "string_list_value",
+                      "description": "- (Optional) A list of strings.",
+                      "required": false,
+                      "type": "argument"
+                    },
+                    {
+                      "name": "string",
+                      "description": "- (Optional) A string, such as \"department\".",
+                      "required": false,
+                      "type": "argument"
+                    }
+                  ]
+                },
+                {
+                  "name": "operator",
+                  "description": "- (Required) The condition operator. For example, you can use Contains to partially match a string. Valid Values: GreaterThan | GreaterThanOrEquals | LessThan | LessThanOrEquals | Equals | NotEquals | Contains | NotContains | Exists | NotExists | BeginsWith.",
+                  "required": true,
+                  "type": "argument"
+                }
+              ]
+            },
+            {
+              "name": "document_content_deletion",
+              "description": "- (Optional) TRUE to delete content if the condition used for the target attribute is met.",
+              "required": false,
+              "type": "argument"
+            },
+            {
+              "name": "target",
+              "description": "- (Optional) Configuration of the target document attribute or metadata field when ingesting documents into Amazon Kendra. You can also include a value. Detailed below.",
+              "required": false,
+              "type": "block",
+              "arguments": [
+                {
+                  "name": "target_document_attribute_key",
+                  "description": "- (Optional) The identifier of the target document attribute or metadata field. For example, 'Department' could be an identifier for the target attribute or metadata field that includes the department names associated with the documents.",
+                  "required": false,
+                  "type": "argument"
+                },
+                {
+                  "name": "target_document_attribute_value",
+                  "description": "- (Optional) The target value you want to create for the target attribute. For example, 'Finance' could be the target value for the target attribute key 'Department'. See target_document_attribute_value.",
+                  "required": false,
+                  "type": "block",
+                  "arguments": []
+                },
+                {
+                  "name": "target_document_attribute_value_deletion",
+                  "description": "- (Optional) TRUE to delete the existing target value for your specified target attribute key. You cannot create a target value and set this to TRUE. To create a target value (TargetDocumentAttributeValue), set this to FALSE.",
+                  "required": false,
+                  "type": "argument"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "post_extraction_hook_configuration",
+          "description": "- (Optional) A block that specifies the configuration information for invoking a Lambda function in AWS Lambda on the structured documents with their metadata and text extracted. You can use a Lambda function to apply advanced logic for creating, modifying, or deleting document metadata and content. For more information, see Advanced data manipulation. Detailed below.",
+          "required": false,
+          "type": "block",
+          "arguments": [
+            {
+              "name": "invocation_condition",
+              "description": "- (Optional) A block that specifies the condition used for when a Lambda function should be invoked. For example, you can specify a condition that if there are empty date-time values, then Amazon Kendra should invoke a function that inserts the current date-time. See invocation_condition.",
+              "required": false,
+              "type": "block",
+              "arguments": []
+            },
+            {
+              "name": "lambda_arn",
+              "description": "- (Required) The Amazon Resource Name (ARN) of a Lambda Function that can manipulate your document metadata fields or attributes and content.",
+              "required": true,
+              "type": "argument"
+            },
+            {
+              "name": "s3_bucket",
+              "description": "- (Required) Stores the original, raw documents or the structured, parsed documents before and after altering them. For more information, see Data contracts for Lambda functions.",
+              "required": true,
+              "type": "argument"
+            }
+          ]
+        },
+        {
+          "name": "pre_extraction_hook_configuration",
+          "description": "- (Optional) Configuration information for invoking a Lambda function in AWS Lambda on the original or raw documents before extracting their metadata and text. You can use a Lambda function to apply advanced logic for creating, modifying, or deleting document metadata and content. For more information, see Advanced data manipulation. Detailed below.",
+          "required": false,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "description",
+      "description": "- (Optional) A description for the Data Source connector.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "language_code",
+      "description": "- (Optional) The code for a language. This allows you to support a language for all documents when creating the Data Source connector. English is supported by default. For more information on supported languages, including their codes, see Adding documents in languages other than English.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "schedule",
+      "description": "- (Optional) Sets the frequency for Amazon Kendra to check the documents in your Data Source repository and update the index. If you don't set a schedule Amazon Kendra will not periodically update the index. You can call the StartDataSourceSyncJob API to update the index.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "tags",
+      "description": "- (Optional) Key-value map of resource tags. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "arn",
+      "description": "- ARN of the Data Source."
+    },
+    {
+      "name": "created_at",
+      "description": "- The Unix time stamp of when the Data Source was created."
+    },
+    {
+      "name": "data_source_id",
+      "description": "- The unique identifiers of the Data Source."
+    },
+    {
+      "name": "error_message",
+      "description": "- When the Status field value is FAILED, contains a description of the error that caused the Data Source to fail."
+    },
+    {
+      "name": "id",
+      "description": "- The unique identifiers of the Data Source and index separated by a slash (/)."
+    },
+    {
+      "name": "status",
+      "description": "- The current status of the Data Source. When the status is ACTIVE the Data Source is ready to use. When the status is FAILED, the error_message field contains the reason that the Data Source failed."
+    },
+    {
+      "name": "updated_at",
+      "description": "- The Unix time stamp of when the Data Source was last updated."
+    },
+    {
+      "name": "tags_all",
+      "description": "- A map of tags assigned to the resource, including those inherited from the provider default_tags configuration block."
+    }
+  ]
+}

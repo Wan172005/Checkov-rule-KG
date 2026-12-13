@@ -1,0 +1,213 @@
+{
+  "resource": {
+    "name": "aws_backup_plan",
+    "description": "Provides an AWS Backup plan resource."
+  },
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_backup_plan\" \"example\" {\n  name = \"tf_example_backup_plan\"\n\n  rule {\n    rule_name         = \"tf_example_backup_rule\"\n    target_vault_name = aws_backup_vault.test.name\n    schedule          = \"cron(0 12 * * ? *)\"\n\n    lifecycle {\n      delete_after = 14\n    }\n  }\n\n  advanced_backup_setting {\n    backup_options = {\n      WindowsVSS = \"enabled\"\n    }\n    resource_type = \"EC2\"\n  }\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "name",
+      "description": "(Required) The display name of a backup plan.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "tags",
+      "description": "(Optional) Metadata that you can assign to help organize the plans you create. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "map(string)"
+    },
+    {
+      "name": "tags_all",
+      "description": "",
+      "required": false,
+      "type": "map(string)"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "advanced_backup_setting",
+      "description": "(Optional) An object that specifies backup options for each resource type.",
+      "cardinality": [
+        0,
+        0
+      ],
+      "arguments": [
+        {
+          "name": "backup_options",
+          "description": "",
+          "required": true,
+          "type": "map(string)"
+        },
+        {
+          "name": "resource_type",
+          "description": "",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "name": "rule",
+      "description": "(Required) A rule object that specifies a scheduled task that is used to back up a selection of resources.",
+      "cardinality": [
+        1,
+        0
+      ],
+      "arguments": [
+        {
+          "name": "completion_window",
+          "description": "",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "enable_continuous_backup",
+          "description": "",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "name": "recovery_point_tags",
+          "description": "",
+          "required": false,
+          "type": "map(string)"
+        },
+        {
+          "name": "rule_name",
+          "description": "",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "schedule",
+          "description": "",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "schedule_expression_timezone",
+          "description": "",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "start_window",
+          "description": "",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "target_vault_name",
+          "description": "",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "blocks": [
+        {
+          "name": "copy_action",
+          "description": "",
+          "cardinality": [
+            0,
+            0
+          ],
+          "arguments": [
+            {
+              "name": "destination_vault_arn",
+              "description": "",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "blocks": [
+            {
+              "name": "lifecycle",
+              "description": "",
+              "cardinality": [
+                0,
+                1
+              ],
+              "arguments": [
+                {
+                  "name": "cold_storage_after",
+                  "description": "",
+                  "required": false,
+                  "type": "number"
+                },
+                {
+                  "name": "delete_after",
+                  "description": "",
+                  "required": false,
+                  "type": "number"
+                },
+                {
+                  "name": "opt_in_to_archive_for_supported_resources",
+                  "description": "",
+                  "required": false,
+                  "type": "bool"
+                }
+              ],
+              "blocks": []
+            }
+          ]
+        },
+        {
+          "name": "lifecycle",
+          "description": "",
+          "cardinality": [
+            0,
+            1
+          ],
+          "arguments": [
+            {
+              "name": "cold_storage_after",
+              "description": "",
+              "required": false,
+              "type": "number"
+            },
+            {
+              "name": "delete_after",
+              "description": "",
+              "required": false,
+              "type": "number"
+            },
+            {
+              "name": "opt_in_to_archive_for_supported_resources",
+              "description": "",
+              "required": false,
+              "type": "bool"
+            }
+          ],
+          "blocks": []
+        }
+      ]
+    }
+  ],
+  "attributes": [
+    {
+      "name": "arn",
+      "description": "The ARN of the backup plan.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "version",
+      "description": "Unique, randomly generated, Unicode, UTF-8 encoded string that serves as the version ID of the backup plan.",
+      "optional": false,
+      "type": "string"
+    }
+  ]
+}

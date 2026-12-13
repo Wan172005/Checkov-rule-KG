@@ -1,0 +1,870 @@
+{
+    "attributes": [
+        {
+            "name": "acceleration_status",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "acl",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "arn",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "bucket",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "bucket_domain_name",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "bucket_prefix",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "bucket_regional_domain_name",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "force_destroy",
+            "type": "bool",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "hosted_zone_id",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "id",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "object_lock_enabled",
+            "type": "bool",
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "policy",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "region",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "request_payer",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "tags",
+            "type": "map(string)",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "tags_all",
+            "type": "map(string)",
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "website_domain",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "website_endpoint",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        }
+    ],
+    "block_types": [
+        {
+            "type_name": "cors_rule",
+            "attributes": [
+                {
+                    "name": "allowed_headers",
+                    "type": "list(string)",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "allowed_methods",
+                    "type": "list(string)",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "allowed_origins",
+                    "type": "list(string)",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "expose_headers",
+                    "type": "list(string)",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "max_age_seconds",
+                    "type": "number",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 0
+        },
+        {
+            "type_name": "grant",
+            "attributes": [
+                {
+                    "name": "id",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "permissions",
+                    "type": "set(string)",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "type",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "uri",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [],
+            "nesting": 4,
+            "min_items": 0,
+            "max_items": 0
+        },
+        {
+            "type_name": "lifecycle_rule",
+            "attributes": [
+                {
+                    "name": "abort_incomplete_multipart_upload_days",
+                    "type": "number",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "enabled",
+                    "type": "bool",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "id",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": true,
+                    "sensitive": false
+                },
+                {
+                    "name": "prefix",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "tags",
+                    "type": "map(string)",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [
+                {
+                    "type_name": "expiration",
+                    "attributes": [
+                        {
+                            "name": "date",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "days",
+                            "type": "number",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "expired_object_delete_marker",
+                            "type": "bool",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "noncurrent_version_expiration",
+                    "attributes": [
+                        {
+                            "name": "days",
+                            "type": "number",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "noncurrent_version_transition",
+                    "attributes": [
+                        {
+                            "name": "days",
+                            "type": "number",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "storage_class",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [],
+                    "nesting": 4,
+                    "min_items": 0,
+                    "max_items": 0
+                },
+                {
+                    "type_name": "transition",
+                    "attributes": [
+                        {
+                            "name": "date",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "days",
+                            "type": "number",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "storage_class",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [],
+                    "nesting": 4,
+                    "min_items": 0,
+                    "max_items": 0
+                }
+            ],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 0
+        },
+        {
+            "type_name": "logging",
+            "attributes": [
+                {
+                    "name": "target_bucket",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "target_prefix",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "object_lock_configuration",
+            "attributes": [
+                {
+                    "name": "object_lock_enabled",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [
+                {
+                    "type_name": "rule",
+                    "attributes": [],
+                    "block_types": [
+                        {
+                            "type_name": "default_retention",
+                            "attributes": [
+                                {
+                                    "name": "days",
+                                    "type": "number",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "mode",
+                                    "type": "string",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "years",
+                                    "type": "number",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [],
+                            "nesting": 3,
+                            "min_items": 1,
+                            "max_items": 1
+                        }
+                    ],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                }
+            ],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "replication_configuration",
+            "attributes": [
+                {
+                    "name": "role",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [
+                {
+                    "type_name": "rules",
+                    "attributes": [
+                        {
+                            "name": "delete_marker_replication_status",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "id",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "prefix",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "priority",
+                            "type": "number",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "status",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [
+                        {
+                            "type_name": "destination",
+                            "attributes": [
+                                {
+                                    "name": "account_id",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "bucket",
+                                    "type": "string",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "replica_kms_key_id",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "storage_class",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [
+                                {
+                                    "type_name": "access_control_translation",
+                                    "attributes": [
+                                        {
+                                            "name": "owner",
+                                            "type": "string",
+                                            "required": true,
+                                            "optional": false,
+                                            "computed": false,
+                                            "sensitive": false
+                                        }
+                                    ],
+                                    "block_types": [],
+                                    "nesting": 3,
+                                    "min_items": 0,
+                                    "max_items": 1
+                                },
+                                {
+                                    "type_name": "metrics",
+                                    "attributes": [
+                                        {
+                                            "name": "minutes",
+                                            "type": "number",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": false,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "status",
+                                            "type": "string",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": false,
+                                            "sensitive": false
+                                        }
+                                    ],
+                                    "block_types": [],
+                                    "nesting": 3,
+                                    "min_items": 0,
+                                    "max_items": 1
+                                },
+                                {
+                                    "type_name": "replication_time",
+                                    "attributes": [
+                                        {
+                                            "name": "minutes",
+                                            "type": "number",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": false,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "status",
+                                            "type": "string",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": false,
+                                            "sensitive": false
+                                        }
+                                    ],
+                                    "block_types": [],
+                                    "nesting": 3,
+                                    "min_items": 0,
+                                    "max_items": 1
+                                }
+                            ],
+                            "nesting": 3,
+                            "min_items": 1,
+                            "max_items": 1
+                        },
+                        {
+                            "type_name": "filter",
+                            "attributes": [
+                                {
+                                    "name": "prefix",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "tags",
+                                    "type": "map(string)",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [],
+                            "nesting": 3,
+                            "min_items": 0,
+                            "max_items": 1
+                        },
+                        {
+                            "type_name": "source_selection_criteria",
+                            "attributes": [],
+                            "block_types": [
+                                {
+                                    "type_name": "sse_kms_encrypted_objects",
+                                    "attributes": [
+                                        {
+                                            "name": "enabled",
+                                            "type": "bool",
+                                            "required": true,
+                                            "optional": false,
+                                            "computed": false,
+                                            "sensitive": false
+                                        }
+                                    ],
+                                    "block_types": [],
+                                    "nesting": 3,
+                                    "min_items": 0,
+                                    "max_items": 1
+                                }
+                            ],
+                            "nesting": 3,
+                            "min_items": 0,
+                            "max_items": 1
+                        }
+                    ],
+                    "nesting": 4,
+                    "min_items": 1,
+                    "max_items": 0
+                }
+            ],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "server_side_encryption_configuration",
+            "attributes": [],
+            "block_types": [
+                {
+                    "type_name": "rule",
+                    "attributes": [
+                        {
+                            "name": "bucket_key_enabled",
+                            "type": "bool",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [
+                        {
+                            "type_name": "apply_server_side_encryption_by_default",
+                            "attributes": [
+                                {
+                                    "name": "kms_master_key_id",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "sse_algorithm",
+                                    "type": "string",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [],
+                            "nesting": 3,
+                            "min_items": 1,
+                            "max_items": 1
+                        }
+                    ],
+                    "nesting": 3,
+                    "min_items": 1,
+                    "max_items": 1
+                }
+            ],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "timeouts",
+            "attributes": [
+                {
+                    "name": "create",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "delete",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "read",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "update",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [],
+            "nesting": 1,
+            "min_items": 0,
+            "max_items": 0
+        },
+        {
+            "type_name": "versioning",
+            "attributes": [
+                {
+                    "name": "enabled",
+                    "type": "bool",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "mfa_delete",
+                    "type": "bool",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "website",
+            "attributes": [
+                {
+                    "name": "error_document",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "index_document",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "redirect_all_requests_to",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "routing_rules",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        }
+    ]
+}

@@ -1,0 +1,30 @@
+{
+  "resource_name": "Resource: aws_s3_bucket_policy",
+  "description": "Attaches a policy to an S3 bucket resource.",
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_s3_bucket\" \"example\" {\n  bucket = \"my-tf-test-bucket\"\n}\n\nresource \"aws_s3_bucket_policy\" \"allow_access_from_another_account\" {\n  bucket = aws_s3_bucket.example.id\n  policy = data.aws_iam_policy_document.allow_access_from_another_account.json\n}\n\ndata \"aws_iam_policy_document\" \"allow_access_from_another_account\" {\n  statement {\n    principals {\n      type        = \"AWS\"\n      identifiers = [\"123456789012\"]\n    }\n\n    actions = [\n      \"s3:GetObject\",\n      \"s3:ListBucket\",\n    ]\n\n    resources = [\n      aws_s3_bucket.example.arn,\n      \"${aws_s3_bucket.example.arn}/*\",\n    ]\n  }\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_s3_bucket_policy.allow_access_from_another_account\n  id = \"my-tf-test-bucket\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_s3_bucket_policy.allow_access_from_another_account my-tf-test-bucket"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "bucket",
+      "required": true,
+      "description": "- (Required) Name of the bucket to which to apply the policy."
+    },
+    {
+      "name": "policy",
+      "required": true,
+      "description": "- (Required) Text of the policy. Although this is a bucket policy rather than an IAM policy, the aws_iam_policy_document data source may be used, so long as it specifies a principal. For more information about building AWS IAM policy documents with Terraform, see the AWS IAM Policy Document Guide. Note: Bucket policies are limited to 20 KB in size."
+    }
+  ]
+}

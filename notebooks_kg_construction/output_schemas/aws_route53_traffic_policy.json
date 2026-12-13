@@ -1,0 +1,59 @@
+{
+  "resource": {
+    "name": "aws_route53_traffic_policy",
+    "description": "Manages a Route53 Traffic Policy."
+  },
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_route53_traffic_policy\" \"example\" {\n  name     = \"example\"\n  comment  = \"example comment\"\n  document = <<EOF\n{\n  \"AWSPolicyFormatVersion\": \"2015-10-01\",\n  \"RecordType\": \"A\",\n  \"Endpoints\": {\n    \"endpoint-start-NkPh\": {\n      \"Type\": \"value\",\n      \"Value\": \"10.0.0.2\"\n    }\n  },\n  \"StartEndpoint\": \"endpoint-start-NkPh\"\n}\nEOF\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "comment",
+      "description": "(Optional) Comment for the traffic policy.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "document",
+      "description": "(Required) Policy document. This is a JSON formatted string. For more information about building Route53 traffic policy documents, see the AWS Route53 Traffic Policy document format The following arguments are optional:",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "name",
+      "description": "(Required) Name of the traffic policy.",
+      "required": true,
+      "type": "string"
+    }
+  ],
+  "blocks": [],
+  "attributes": [
+    {
+      "name": "arn",
+      "description": "Amazon Resource Name (ARN) of the traffic policy.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "type",
+      "description": "DNS type of the resource record sets that Amazon Route 53 creates when you use a traffic policy to create a traffic policy instance.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "version",
+      "description": "Version number of the traffic policy. This value is automatically incremented by AWS after each update of this resource.",
+      "optional": false,
+      "type": "number"
+    }
+  ]
+}

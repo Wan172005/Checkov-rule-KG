@@ -1,0 +1,216 @@
+{
+  "resource": {
+    "name": "aws_lex_intent",
+    "description": "Provides an Amazon Lex Intent resource. For more information see\nAmazon Lex: How It Works"
+  },
+  "examples": [
+    {
+      "title": "Example",
+      "code": "resource \"aws_lex_intent\" \"order_flowers_intent\" {\n  confirmation_prompt {\n    max_attempts = 2\n\n    message {\n      content      = \"Okay, your {FlowerType} will be ready for pickup by {PickupTime} on {PickupDate}.  Does this sound okay?\"\n      content_type = \"PlainText\"\n    }\n  }\n\n  create_version = false\n  name           = \"OrderFlowers\"\n  description    = \"Intent to order a bouquet of flowers for pick up\"\n\n  fulfillment_activity {\n    type = \"ReturnIntent\"\n  }\n\n  rejection_statement {\n    message {\n      content      = \"Okay, I will not place your order.\"\n      content_type = \"PlainText\"\n    }\n  }\n\n  sample_utterances = [\n    \"I would like to order some flowers\",\n    \"I would like to pick up flowers\",\n  ]\n\n  slot {\n    description = \"The type of flowers to pick up\"\n    name        = \"FlowerType\"\n    priority    = 1\n\n    sample_utterances = [\n      \"I would like to order {FlowerType}\",\n    ]\n\n    slot_constraint   = \"Required\"\n    slot_type         = \"FlowerTypes\"\n    slot_type_version = \"$$LATEST\"\n\n    value_elicitation_prompt {\n      max_attempts = 2\n\n      message {\n        content      = \"What type of flowers would you like to order?\"\n        content_type = \"PlainText\"\n      }\n    }\n  }\n\n  slot {\n    description = \"The date to pick up the flowers\"\n    name        = \"PickupDate\"\n    priority    = 2\n\n    sample_utterances = [\n      \"I would like to order {FlowerType}\",\n    ]\n\n    slot_constraint   = \"Required\"\n    slot_type         = \"AMAZON.DATE\"\n    slot_type_version = \"$$LATEST\"\n\n    value_elicitation_prompt {\n      max_attempts = 2\n\n      message {\n        content      = \"What day do you want the {FlowerType} to be picked up?\"\n        content_type = \"PlainText\"\n      }\n    }\n  }\n\n  slot {\n    description = \"The time to pick up the flowers\"\n    name        = \"PickupTime\"\n    priority    = 3\n\n    sample_utterances = [\n      \"I would like to order {FlowerType}\",\n    ]\n\n    slot_constraint   = \"Required\"\n    slot_type         = \"AMAZON.TIME\"\n    slot_type_version = \"$$LATEST\"\n\n    value_elicitation_prompt {\n      max_attempts = 2\n\n      message {\n        content      = \"Pick up the {FlowerType} at what time on {PickupDate}?\"\n        content_type = \"PlainText\"\n      }\n    }\n  }\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "conclusion_statement",
+      "description": "- (Optional) The statement that you want Amazon Lex to convey to the user\nafter the intent is successfully fulfilled by the Lambda function. This element is relevant only if\nyou provide a Lambda function in the fulfillment_activity. If you return the intent to the client\napplication, you can't specify this element. The follow_up_prompt and conclusion_statement are\nmutually exclusive. You can specify only one. Attributes are documented under statement.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "confirmation_prompt",
+      "description": "- (Optional) Prompts the user to confirm the intent. This question should\nhave a yes or no answer. You you must provide both the rejection_statement and confirmation_prompt,\nor neither. Attributes are documented under prompt.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "create_version",
+      "description": "- (Optional) Determines if a new slot type version is created when the initial\nresource is created and on each update. Defaults to false.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "description",
+      "description": "- (Optional) A description of the intent. Must be less than or equal to 200 characters in length.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "dialog_code_hook",
+      "description": "- (Optional) Specifies a Lambda function to invoke for each user input. You can\ninvoke this Lambda function to personalize user interaction. Attributes are documented under code_hook.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "follow_up_prompt",
+      "description": "- (Optional) Amazon Lex uses this prompt to solicit additional activity after\nfulfilling an intent. For example, after the OrderPizza intent is fulfilled, you might prompt the\nuser to order a drink. The follow_up_prompt field and the conclusion_statement field are mutually\nexclusive. You can specify only one. Attributes are documented under follow_up_prompt.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "prompt",
+          "description": "- (Required) Prompts for information from the user. Attributes are documented under prompt.",
+          "required": true,
+          "type": "block",
+          "arguments": [
+            {
+              "name": "max_attempts",
+              "description": "- (Required) The number of times to prompt the user for information. Must be a number between 1 and 5 (inclusive).",
+              "required": true,
+              "type": "argument"
+            },
+            {
+              "name": "message",
+              "description": "- (Required) A set of messages, each of which provides a message string and its type.\nYou can specify the message string in plain text or in Speech Synthesis Markup Language (SSML).\nAttributes are documented under message. Must contain between 1 and 15 messages.",
+              "required": true,
+              "type": "block",
+              "arguments": [
+                {
+                  "name": "content",
+                  "description": "- (Required) The text of the message. Must be less than or equal to 1000 characters in length.",
+                  "required": true,
+                  "type": "argument"
+                },
+                {
+                  "name": "content_type",
+                  "description": "- (Required) The content type of the message string.",
+                  "required": true,
+                  "type": "argument"
+                },
+                {
+                  "name": "group_number",
+                  "description": "- (Optional) Identifies the message group that the message belongs to. When a group\nis assigned to a message, Amazon Lex returns one message from each group in the response. Must be a number between 1 and 5 (inclusive).",
+                  "required": false,
+                  "type": "argument"
+                }
+              ]
+            },
+            {
+              "name": "response_card",
+              "description": "- (Optional) The response card. Amazon Lex will substitute session attributes and\nslot values into the response card. For more information, see\nExample: Using a Response Card. Must be less than or equal to 50000 characters in length.",
+              "required": false,
+              "type": "argument"
+            }
+          ]
+        },
+        {
+          "name": "rejection_statement",
+          "description": "- (Optional) If the user answers \"no\" to the question defined in the prompt field,\nAmazon Lex responds with this statement to acknowledge that the intent was canceled. Attributes are\ndocumented below under statement.",
+          "required": false,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "fulfillment_activity",
+      "description": "- (Required) Describes how the intent is fulfilled. For example, after a\nuser provides all of the information for a pizza order, fulfillment_activity defines how the bot\nplaces an order with a local pizza store. Attributes are documented under fulfillment_activity.",
+      "required": true,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "type",
+          "description": "- (Required) How the intent should be fulfilled, either by running a Lambda function or by\nreturning the slot data to the client application. Type can be either ReturnIntent or CodeHook, as documented here.",
+          "required": true,
+          "type": "argument"
+        },
+        {
+          "name": "code_hook",
+          "description": "- (Optional) A description of the Lambda function that is run to fulfill the intent.\nRequired if type is CodeHook. Attributes are documented under code_hook.",
+          "required": true,
+          "type": "block",
+          "arguments": [
+            {
+              "name": "message_version",
+              "description": "- (Required) The version of the request-response that you want Amazon Lex to use\nto invoke your Lambda function. For more information, see\nUsing Lambda Functions. Must be less than or equal to 5 characters in length.",
+              "required": true,
+              "type": "argument"
+            },
+            {
+              "name": "uri",
+              "description": "- (Required) The Amazon Resource Name (ARN) of the Lambda function.",
+              "required": true,
+              "type": "argument"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "name",
+      "description": "- (Required) The name of the intent, not case sensitive. Must be less than or equal to 100 characters in length.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "parent_intent_signature",
+      "description": "- (Optional) A unique identifier for the built-in intent to base this\nintent on. To find the signature for an intent, see\nStandard Built-in Intents\nin the Alexa Skills Kit.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "sample_utterances",
+      "description": "- (Optional) An array of utterances (strings) that a user might say to signal\nthe intent. For example, \"I want {PizzaSize} pizza\", \"Order {Quantity} {PizzaSize} pizzas\".\nIn each utterance, a slot name is enclosed in curly braces. Must have between 1 and 10 items in the list, and each item must be less than or equal to 200 characters in length.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "slot",
+      "description": "- (Optional) An list of intent slots. At runtime, Amazon Lex elicits required slot values\nfrom the user using prompts defined in the slots. Attributes are documented under slot.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "slot_constraint",
+          "description": "- (Required) Specifies whether the slot is required or optional.",
+          "required": true,
+          "type": "argument"
+        },
+        {
+          "name": "priority",
+          "description": "- (Optional) Directs Lex the order in which to elicit this slot value from the user.\nFor example, if the intent has two slots with priorities 1 and 2, AWS Lex first elicits a value for\nthe slot with priority 1. If multiple slots share the same priority, the order in which Lex elicits\nvalues is arbitrary. Must be between 1 and 100.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "slot_type",
+          "description": "- (Optional) The type of the slot, either a custom slot type that you defined or one of\nthe built-in slot types. Must be less than or equal to 100 characters in length.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "slot_type_version",
+          "description": "- (Optional) The version of the slot type. Must be less than or equal to 64 characters in length.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "value_elicitation_prompt",
+          "description": "- (Optional) The prompt that Amazon Lex uses to elicit the slot value\nfrom the user. Attributes are documented under prompt.",
+          "required": false,
+          "type": "argument"
+        }
+      ]
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "arn",
+      "description": "- The ARN of the Lex intent."
+    },
+    {
+      "name": "checksum",
+      "description": "- Checksum identifying the version of the intent that was created. The checksum is not\nincluded as an argument because the resource will add it automatically when updating the intent."
+    },
+    {
+      "name": "created_date",
+      "description": "- The date when the intent version was created."
+    },
+    {
+      "name": "last_updated_date",
+      "description": "- The date when the $LATEST version of this intent was updated."
+    },
+    {
+      "name": "version",
+      "description": "- The version of the bot."
+    }
+  ]
+}

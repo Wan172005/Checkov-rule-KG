@@ -1,0 +1,34 @@
+{
+  "resource": {
+    "name": "aws_lightsail_bucket_resource_access",
+    "description": "Provides a lightsail resource access to a bucket."
+  },
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_lightsail_bucket\" \"test\" {\n  name      = \"mytestbucket\"\n  bundle_id = \"small_1_0\"\n}\n\nresource \"aws_lightsail_instance\" \"test\" {\n  name              = \"mytestinstance\"\n  availability_zone = \"us-east-1b\"\n  blueprint_id      = \"amazon_linux_2\"\n  bundle_id         = \"nano_3_0\"\n}\n\nresource \"aws_lightsail_bucket_resource_access\" \"test\" {\n  bucket_name   = aws_lightsail_bucket_resource_access.test.id\n  resource_name = aws_lightsail_instance.id\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "bucket_name",
+      "description": "(Required) The name of the bucket to grant access to.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "resource_name",
+      "description": "(Required) The name of the resource to be granted bucket access.",
+      "required": true,
+      "type": "string"
+    }
+  ],
+  "blocks": [],
+  "attributes": []
+}

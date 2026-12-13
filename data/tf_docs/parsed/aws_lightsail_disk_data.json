@@ -1,0 +1,40 @@
+{
+  "resource_name": "Resource: aws_lightsail_disk",
+  "description": "Provides a Lightsail Disk resource.",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "data \"aws_availability_zones\" \"available\" {\n  state = \"available\"\n\n  filter {\n    name   = \"opt-in-status\"\n    values = [\"opt-in-not-required\"]\n  }\n}\n\nresource \"aws_lightsail_disk\" \"test\" {\n  name              = \"test\"\n  size_in_gb        = 8\n  availability_zone = data.aws_availability_zones.available.names[0]\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_lightsail_disk.test\n  id = \"test\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_lightsail_disk.test test"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "required": true,
+      "description": "- (Required) The name of the disk."
+    },
+    {
+      "name": "size_in_gb",
+      "required": true,
+      "description": "- (Required) The size of the disk in GB."
+    },
+    {
+      "name": "availability_zone",
+      "required": true,
+      "description": "- (Required) The Availability Zone in which to create your disk."
+    },
+    {
+      "name": "tags",
+      "required": false,
+      "description": "- (Optional) A map of tags to assign to the resource. To create a key-only tag, use an empty string as the value. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level."
+    }
+  ]
+}

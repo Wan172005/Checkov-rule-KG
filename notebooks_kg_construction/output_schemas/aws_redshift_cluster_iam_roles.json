@@ -1,0 +1,70 @@
+{
+  "resource": {
+    "name": "aws_redshift_cluster_iam_roles",
+    "description": "Provides a Redshift Cluster IAM Roles resource. A Redshift cluster's default IAM role can be managed both by this resource's default_iam_role_arn argument and the aws_redshift_cluster resource's default_iam_role_arn argument. Do not configure different values for both arguments. Doing so will cause a conflict of default IAM roles."
+  },
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_redshift_cluster_iam_roles\" \"example\" {\n  cluster_identifier = aws_redshift_cluster.example.cluster_identifier\n  iam_role_arns      = [aws_iam_role.example.arn]\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "cluster_identifier",
+      "description": "(Required) The name of the Redshift Cluster IAM Roles.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "default_iam_role_arn",
+      "description": "(Optional) The Amazon Resource Name (ARN) for the IAM role that was set as default for the cluster when the cluster was created.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "iam_role_arns",
+      "description": "(Optional) A list of IAM Role ARNs to associate with the cluster. A Maximum of 10 can be associated to the cluster at any time.",
+      "required": false,
+      "type": "set(string)"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "timeouts",
+      "description": "",
+      "cardinality": [
+        0,
+        0
+      ],
+      "arguments": [
+        {
+          "name": "create",
+          "description": "",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "delete",
+          "description": "",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "update",
+          "description": "",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    }
+  ],
+  "attributes": []
+}

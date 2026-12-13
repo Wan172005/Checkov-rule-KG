@@ -1,0 +1,52 @@
+{
+  "resource": {
+    "name": "aws_lb_target_group_attachment",
+    "description": "Provides the ability to register instances and containers with an Application Load Balancer (ALB) or Network Load Balancer (NLB) target group. For attaching resources with Elastic Load Balancer (ELB), see the aws_elb_attachment resource."
+  },
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_lb_target_group_attachment\" \"test\" {\n  target_group_arn = aws_lb_target_group.test.arn\n  target_id        = aws_instance.test.id\n  port             = 80\n}\n\nresource \"aws_lb_target_group\" \"test\" {\n  # ... other configuration ...\n}\n\nresource \"aws_instance\" \"test\" {\n  # ... other configuration ...\n}"
+    },
+    {
+      "title": "Lambda Target",
+      "code": "resource \"aws_lambda_permission\" \"with_lb\" {\n  statement_id  = \"AllowExecutionFromlb\"\n  action        = \"lambda:InvokeFunction\"\n  function_name = aws_lambda_function.test.function_name\n  principal     = \"elasticloadbalancing.amazonaws.com\"\n  source_arn    = aws_lb_target_group.test.arn\n}\n\nresource \"aws_lb_target_group\" \"test\" {\n  name        = \"test\"\n  target_type = \"lambda\"\n}\n\nresource \"aws_lambda_function\" \"test\" {\n  # ... other configuration ...\n}\n\nresource \"aws_lb_target_group_attachment\" \"test\" {\n  target_group_arn = aws_lb_target_group.test.arn\n  target_id        = aws_lambda_function.test.arn\n  depends_on       = [aws_lambda_permission.with_lb]\n}"
+    },
+    {
+      "title": "Registering Multiple Targets",
+      "code": "resource \"aws_instance\" \"example\" {\n  count = 3\n  # ... other configuration ...\n}\n\nresource \"aws_lb_target_group\" \"example\" {\n  # ... other configuration ...\n}\n\nresource \"aws_lb_target_group_attachment\" \"example\" {\n  # covert a list of instance objects to a map with instance ID as the key, and an instance\n  # object as the value.\n  for_each = {\n    for k, v in aws_instance.example :\n    k => v\n  }\n\n  target_group_arn = aws_lb_target_group.example.arn\n  target_id        = each.value.id\n  port             = 80\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "target_group_arn",
+      "description": "- (Required) The ARN of the target group with which to register targets.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "target_id",
+      "description": "The ID of the target. This is the Instance ID for an instance, or the container ID for an ECS container. If the target type is ip, specify an IP address. If the target type is lambda, specify the Lambda function ARN. If the target type is alb, specify the ALB ARN.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "availability_zone",
+      "description": "- (Optional) The Availability Zone where the IP address of the target is to be registered. If the private IP address is outside of the VPC scope, this value must be set to all.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "port",
+      "description": "- (Optional) The port on which targets receive traffic.",
+      "required": false,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "id",
+      "description": "- A unique identifier for the attachment."
+    }
+  ]
+}

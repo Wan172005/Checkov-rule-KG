@@ -1,0 +1,58 @@
+{
+  "resource": {
+    "name": "aws_elasticache_user_group_association",
+    "description": "Associate an existing ElastiCache user and an existing user group. Terraform will detect changes in the aws_elasticache_user_group since aws_elasticache_user_group_association changes the user IDs associated with the user group. You can ignore these changes with the lifecycle ignore_changes meta argument as shown in the example."
+  },
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_elasticache_user\" \"default\" {\n  user_id       = \"defaultUserID\"\n  user_name     = \"default\"\n  access_string = \"on ~app::* -@all +@read +@hash +@bitmap +@geo -setbit -bitfield -hset -hsetnx -hmset -hincrby -hincrbyfloat -hdel -bitop -geoadd -georadius -georadiusbymember\"\n  engine        = \"REDIS\"\n  passwords     = [\"password123456789\"]\n}\n\nresource \"aws_elasticache_user_group\" \"example\" {\n  engine        = \"REDIS\"\n  user_group_id = \"userGroupId\"\n  user_ids      = [aws_elasticache_user.default.user_id]\n\n  lifecycle {\n    ignore_changes = [user_ids]\n  }\n}\n\nresource \"aws_elasticache_user\" \"example\" {\n  user_id       = \"exampleUserID\"\n  user_name     = \"exampleuser\"\n  access_string = \"on ~app::* -@all +@read +@hash +@bitmap +@geo -setbit -bitfield -hset -hsetnx -hmset -hincrby -hincrbyfloat -hdel -bitop -geoadd -georadius -georadiusbymember\"\n  engine        = \"REDIS\"\n  passwords     = [\"password123456789\"]\n}\n\nresource \"aws_elasticache_user_group_association\" \"example\" {\n  user_group_id = aws_elasticache_user_group.example.user_group_id\n  user_id       = aws_elasticache_user.example.user_id\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "user_group_id",
+      "description": "(Required) ID of the user group.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "user_id",
+      "description": "(Required) ID of the user to associated with the user group.",
+      "required": true,
+      "type": "string"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "timeouts",
+      "description": "",
+      "cardinality": [
+        0,
+        0
+      ],
+      "arguments": [
+        {
+          "name": "create",
+          "description": "",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "delete",
+          "description": "",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    }
+  ],
+  "attributes": []
+}

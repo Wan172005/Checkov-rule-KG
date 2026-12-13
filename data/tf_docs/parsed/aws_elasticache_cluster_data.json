@@ -1,0 +1,61 @@
+{
+  "resource_name": "Resource: aws_elasticache_cluster",
+  "description": "Provides an ElastiCache Cluster resource, which manages either a\nMemcached cluster, a\nsingle-node Redis instance, or a\n[read replica in a Redis (Cluster Mode Enabled) replication group].",
+  "examples": [
+    {
+      "title": "Memcached Cluster",
+      "code": "resource \"aws_elasticache_cluster\" \"example\" {\n  cluster_id           = \"cluster-example\"\n  engine               = \"memcached\"\n  node_type            = \"cache.m4.large\"\n  num_cache_nodes      = 2\n  parameter_group_name = \"default.memcached1.4\"\n  port                 = 11211\n}"
+    },
+    {
+      "title": "Redis Instance",
+      "code": "resource \"aws_elasticache_cluster\" \"example\" {\n  cluster_id           = \"cluster-example\"\n  engine               = \"redis\"\n  node_type            = \"cache.m4.large\"\n  num_cache_nodes      = 1\n  parameter_group_name = \"default.redis3.2\"\n  engine_version       = \"3.2.10\"\n  port                 = 6379\n}"
+    },
+    {
+      "title": "Redis Cluster Mode Disabled Read Replica Instance",
+      "code": "resource \"aws_elasticache_cluster\" \"replica\" {\n  cluster_id           = \"cluster-example\"\n  replication_group_id = aws_elasticache_replication_group.example.id\n}"
+    },
+    {
+      "title": "Redis Log Delivery configuration",
+      "code": "resource \"aws_elasticache_cluster\" \"test\" {\n  cluster_id        = \"mycluster\"\n  engine            = \"redis\"\n  node_type         = \"cache.t3.micro\"\n  num_cache_nodes   = 1\n  port              = 6379\n  apply_immediately = true\n  log_delivery_configuration {\n    destination      = aws_cloudwatch_log_group.example.name\n    destination_type = \"cloudwatch-logs\"\n    log_format       = \"text\"\n    log_type         = \"slow-log\"\n  }\n  log_delivery_configuration {\n    destination      = aws_kinesis_firehose_delivery_stream.example.name\n    destination_type = \"kinesis-firehose\"\n    log_format       = \"json\"\n    log_type         = \"engine-log\"\n  }\n}"
+    },
+    {
+      "title": "Elasticache Cluster in Outpost",
+      "code": "data \"aws_outposts_outposts\" \"example\" {}\n\ndata \"aws_outposts_outpost\" \"example\" {\n  id = tolist(data.aws_outposts_outposts.example.ids)[0]\n}\n\nresource \"aws_vpc\" \"example\" {\n  cidr_block = \"10.0.0.0/16\"\n}\n\nresource \"aws_subnet\" \"example\" {\n  vpc_id     = aws_vpc.example.id\n  cidr_block = \"10.0.1.0/24\"\n\n  tags = {\n    Name = \"my-subnet\"\n  }\n}\n\nresource \"aws_elasticache_subnet_group\" \"example\" {\n  name       = \"my-cache-subnet\"\n  subnet_ids = [aws_subnet.example.id]\n}\n\nresource \"aws_elasticache_cluster\" \"example\" {\n  cluster_id = \"cluster-example\"\n  # Note that ElastiCache for Outposts only supports `single-outpost` currently\n  outpost_mode          = \"single-outpost\"\n  preferred_outpost_arn = data.aws_outposts_outpost.example.arn\n  engine                = \"memcached\"\n  # Note that ElastiCache for Outposts only supports M5 and R5 node families currently\n  node_type            = \"cache.r5.large\"\n  num_cache_nodes      = 2\n  parameter_group_name = \"default.memcached1.4\"\n  port                 = 11211\n  subnet_group_name    = aws_elasticache_subnet_group.example.name\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_elasticache_cluster.my_cluster\n  id = \"my_cluster\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_elasticache_cluster.my_cluster my_cluster"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "cluster_id",
+      "required": true,
+      "description": "\u2013 (Required) Group identifier. ElastiCache converts this name to lowercase. Changing this value will re-create the resource."
+    },
+    {
+      "name": "engine",
+      "required": false,
+      "description": "\u2013 (Optional, Required if replication_group_id is not specified) Name of the cache engine to be used for this cache cluster. Valid values are memcached and redis."
+    },
+    {
+      "name": "node_type",
+      "required": false,
+      "description": "\u2013 (Required unless replication_group_id is provided) The instance class used.\nSee AWS documentation for information on supported node types for Redis and guidance on selecting node types for Redis.\nSee AWS documentation for information on supported node types for Memcached and guidance on selecting node types for Memcached.\nFor Memcached, changing this value will re-create the resource."
+    },
+    {
+      "name": "num_cache_nodes",
+      "required": false,
+      "description": "\u2013 (Required unless replication_group_id is provided) The initial number of cache nodes that the cache cluster will have. For Redis, this value must be 1. For Memcached, this value must be between 1 and 40. If this number is reduced on subsequent runs, the highest numbered nodes will be removed."
+    },
+    {
+      "name": "parameter_group_name",
+      "required": false,
+      "description": "\u2013 (Required unless replication_group_id is provided) The name of the parameter group to associate with this cache cluster."
+    }
+  ]
+}

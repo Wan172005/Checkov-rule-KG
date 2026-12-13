@@ -1,0 +1,608 @@
+{
+    "attributes": [
+        {
+            "name": "arn",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "checksum",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "create_version",
+            "type": "bool",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "created_date",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "description",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "id",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "last_updated_date",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "name",
+            "type": "string",
+            "required": true,
+            "optional": false,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "parent_intent_signature",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "sample_utterances",
+            "type": "set(string)",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "version",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        }
+    ],
+    "block_types": [
+        {
+            "type_name": "conclusion_statement",
+            "attributes": [
+                {
+                    "name": "response_card",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [
+                {
+                    "type_name": "message",
+                    "attributes": [
+                        {
+                            "name": "content",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "content_type",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "group_number",
+                            "type": "number",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [],
+                    "nesting": 4,
+                    "min_items": 1,
+                    "max_items": 15
+                }
+            ],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "confirmation_prompt",
+            "attributes": [
+                {
+                    "name": "max_attempts",
+                    "type": "number",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "response_card",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [
+                {
+                    "type_name": "message",
+                    "attributes": [
+                        {
+                            "name": "content",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "content_type",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "group_number",
+                            "type": "number",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [],
+                    "nesting": 4,
+                    "min_items": 1,
+                    "max_items": 15
+                }
+            ],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "dialog_code_hook",
+            "attributes": [
+                {
+                    "name": "message_version",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "uri",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "follow_up_prompt",
+            "attributes": [],
+            "block_types": [
+                {
+                    "type_name": "prompt",
+                    "attributes": [
+                        {
+                            "name": "max_attempts",
+                            "type": "number",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "response_card",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [
+                        {
+                            "type_name": "message",
+                            "attributes": [
+                                {
+                                    "name": "content",
+                                    "type": "string",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "content_type",
+                                    "type": "string",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "group_number",
+                                    "type": "number",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [],
+                            "nesting": 4,
+                            "min_items": 1,
+                            "max_items": 15
+                        }
+                    ],
+                    "nesting": 3,
+                    "min_items": 1,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "rejection_statement",
+                    "attributes": [
+                        {
+                            "name": "response_card",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [
+                        {
+                            "type_name": "message",
+                            "attributes": [
+                                {
+                                    "name": "content",
+                                    "type": "string",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "content_type",
+                                    "type": "string",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "group_number",
+                                    "type": "number",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [],
+                            "nesting": 4,
+                            "min_items": 1,
+                            "max_items": 15
+                        }
+                    ],
+                    "nesting": 3,
+                    "min_items": 1,
+                    "max_items": 1
+                }
+            ],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "fulfillment_activity",
+            "attributes": [
+                {
+                    "name": "type",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [
+                {
+                    "type_name": "code_hook",
+                    "attributes": [
+                        {
+                            "name": "message_version",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "uri",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                }
+            ],
+            "nesting": 3,
+            "min_items": 1,
+            "max_items": 1
+        },
+        {
+            "type_name": "rejection_statement",
+            "attributes": [
+                {
+                    "name": "response_card",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [
+                {
+                    "type_name": "message",
+                    "attributes": [
+                        {
+                            "name": "content",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "content_type",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "group_number",
+                            "type": "number",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [],
+                    "nesting": 4,
+                    "min_items": 1,
+                    "max_items": 15
+                }
+            ],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "slot",
+            "attributes": [
+                {
+                    "name": "description",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "name",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "priority",
+                    "type": "number",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "response_card",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "sample_utterances",
+                    "type": "list(string)",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "slot_constraint",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "slot_type",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "slot_type_version",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [
+                {
+                    "type_name": "value_elicitation_prompt",
+                    "attributes": [
+                        {
+                            "name": "max_attempts",
+                            "type": "number",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "response_card",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [
+                        {
+                            "type_name": "message",
+                            "attributes": [
+                                {
+                                    "name": "content",
+                                    "type": "string",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "content_type",
+                                    "type": "string",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "group_number",
+                                    "type": "number",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [],
+                            "nesting": 4,
+                            "min_items": 1,
+                            "max_items": 15
+                        }
+                    ],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                }
+            ],
+            "nesting": 4,
+            "min_items": 0,
+            "max_items": 100
+        },
+        {
+            "type_name": "timeouts",
+            "attributes": [
+                {
+                    "name": "create",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "delete",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "update",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [],
+            "nesting": 1,
+            "min_items": 0,
+            "max_items": 0
+        }
+    ]
+}

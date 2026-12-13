@@ -1,0 +1,30 @@
+{
+  "resource_name": "Resource: aws_dynamodb_global_table",
+  "description": "Manages DynamoDB Global Tables V1 (version 2017.11.29). These are layered on top of existing DynamoDB Tables.",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "provider \"aws\" {\n  alias  = \"us-east-1\"\n  region = \"us-east-1\"\n}\n\nprovider \"aws\" {\n  alias  = \"us-west-2\"\n  region = \"us-west-2\"\n}\n\nresource \"aws_dynamodb_table\" \"us-east-1\" {\n  provider = aws.us-east-1\n\n  hash_key         = \"myAttribute\"\n  name             = \"myTable\"\n  stream_enabled   = true\n  stream_view_type = \"NEW_AND_OLD_IMAGES\"\n  read_capacity    = 1\n  write_capacity   = 1\n\n  attribute {\n    name = \"myAttribute\"\n    type = \"S\"\n  }\n}\n\nresource \"aws_dynamodb_table\" \"us-west-2\" {\n  provider = aws.us-west-2\n\n  hash_key         = \"myAttribute\"\n  name             = \"myTable\"\n  stream_enabled   = true\n  stream_view_type = \"NEW_AND_OLD_IMAGES\"\n  read_capacity    = 1\n  write_capacity   = 1\n\n  attribute {\n    name = \"myAttribute\"\n    type = \"S\"\n  }\n}\n\nresource \"aws_dynamodb_global_table\" \"myTable\" {\n  depends_on = [\n    aws_dynamodb_table.us-east-1,\n    aws_dynamodb_table.us-west-2,\n  ]\n  provider = aws.us-east-1\n\n  name = \"myTable\"\n\n  replica {\n    region_name = \"us-east-1\"\n  }\n\n  replica {\n    region_name = \"us-west-2\"\n  }\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_dynamodb_global_table.MyTable\n  id = \"MyTable\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_dynamodb_global_table.MyTable MyTable"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "required": true,
+      "description": "- (Required) The name of the global table. Must match underlying DynamoDB Table names in all regions."
+    },
+    {
+      "name": "replica",
+      "required": true,
+      "description": "- (Required) Underlying DynamoDB Table. At least 1 replica must be defined. See below."
+    }
+  ]
+}

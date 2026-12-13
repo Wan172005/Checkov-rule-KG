@@ -1,0 +1,21 @@
+{
+    "attributes": [
+        {
+            "name": "id",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "triggers",
+            "type": "map(string)",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        }
+    ],
+    "block_types": []
+}

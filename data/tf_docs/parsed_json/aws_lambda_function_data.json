@@ -1,0 +1,402 @@
+{
+  "resource": {
+    "name": "aws_lambda_function",
+    "description": "Provides a Lambda Function resource. Lambda allows you to trigger execution of code in response to events in AWS, enabling serverless backend solutions. The Lambda Function itself includes source code and runtime configuration."
+  },
+  "examples": [
+    {
+      "title": "Basic Example",
+      "code": "data \"aws_iam_policy_document\" \"assume_role\" {\n  statement {\n    effect = \"Allow\"\n\n    principals {\n      type        = \"Service\"\n      identifiers = [\"lambda.amazonaws.com\"]\n    }\n\n    actions = [\"sts:AssumeRole\"]\n  }\n}\n\nresource \"aws_iam_role\" \"iam_for_lambda\" {\n  name               = \"iam_for_lambda\"\n  assume_role_policy = data.aws_iam_policy_document.assume_role.json\n}\n\ndata \"archive_file\" \"lambda\" {\n  type        = \"zip\"\n  source_file = \"lambda.js\"\n  output_path = \"lambda_function_payload.zip\"\n}\n\nresource \"aws_lambda_function\" \"test_lambda\" {\n  # If the file is not in the current working directory you will need to include a\n  # path.module in the filename.\n  filename      = \"lambda_function_payload.zip\"\n  function_name = \"lambda_function_name\"\n  role          = aws_iam_role.iam_for_lambda.arn\n  handler       = \"index.test\"\n\n  source_code_hash = data.archive_file.lambda.output_base64sha256\n\n  runtime = \"nodejs18.x\"\n\n  environment {\n    variables = {\n      foo = \"bar\"\n    }\n  }\n}"
+    },
+    {
+      "title": "Lambda Layers",
+      "code": "resource \"aws_lambda_layer_version\" \"example\" {\n  # ... other configuration ...\n}\n\nresource \"aws_lambda_function\" \"example\" {\n  # ... other configuration ...\n  layers = [aws_lambda_layer_version.example.arn]\n}"
+    },
+    {
+      "title": "Lambda Ephemeral Storage",
+      "code": "data \"aws_iam_policy_document\" \"assume_role\" {\n  statement {\n    effect = \"Allow\"\n\n    principals {\n      type        = \"Service\"\n      identifiers = [\"lambda.amazonaws.com\"]\n    }\n\n    actions = [\"sts:AssumeRole\"]\n  }\n}\n\nresource \"aws_iam_role\" \"iam_for_lambda\" {\n  name               = \"iam_for_lambda\"\n  assume_role_policy = data.aws_iam_policy_document.assume_role.json\n}\n\nresource \"aws_lambda_function\" \"test_lambda\" {\n  filename      = \"lambda_function_payload.zip\"\n  function_name = \"lambda_function_name\"\n  role          = aws_iam_role.iam_for_lambda.arn\n  handler       = \"index.test\"\n  runtime       = \"nodejs18.x\"\n\n  ephemeral_storage {\n    size = 10240 # Min 512 MB and the Max 10240 MB\n  }\n}"
+    },
+    {
+      "title": "Lambda File Systems",
+      "code": "# A lambda function connected to an EFS file system\nresource \"aws_lambda_function\" \"example\" {\n  # ... other configuration ...\n\n  file_system_config {\n    # EFS file system access point ARN\n    arn = aws_efs_access_point.access_point_for_lambda.arn\n\n    # Local mount path inside the lambda function. Must start with '/mnt/'.\n    local_mount_path = \"/mnt/efs\"\n  }\n\n  vpc_config {\n    # Every subnet should be able to reach an EFS mount target in the same Availability Zone. Cross-AZ mounts are not permitted.\n    subnet_ids         = [aws_subnet.subnet_for_lambda.id]\n    security_group_ids = [aws_security_group.sg_for_lambda.id]\n  }\n\n  # Explicitly declare dependency on EFS mount target.\n  # When creating or updating Lambda functions, mount target must be in 'available' lifecycle state.\n  depends_on = [aws_efs_mount_target.alpha]\n}\n\n# EFS file system\nresource \"aws_efs_file_system\" \"efs_for_lambda\" {\n  tags = {\n    Name = \"efs_for_lambda\"\n  }\n}\n\n# Mount target connects the file system to the subnet\nresource \"aws_efs_mount_target\" \"alpha\" {\n  file_system_id  = aws_efs_file_system.efs_for_lambda.id\n  subnet_id       = aws_subnet.subnet_for_lambda.id\n  security_groups = [aws_security_group.sg_for_lambda.id]\n}\n\n# EFS access point used by lambda file system\nresource \"aws_efs_access_point\" \"access_point_for_lambda\" {\n  file_system_id = aws_efs_file_system.efs_for_lambda.id\n\n  root_directory {\n    path = \"/lambda\"\n    creation_info {\n      owner_gid   = 1000\n      owner_uid   = 1000\n      permissions = \"777\"\n    }\n  }\n\n  posix_user {\n    gid = 1000\n    uid = 1000\n  }\n}"
+    },
+    {
+      "title": "CloudWatch Logging and Permissions",
+      "code": "variable \"lambda_function_name\" {\n  default = \"lambda_function_name\"\n}\n\nresource \"aws_lambda_function\" \"test_lambda\" {\n  function_name = var.lambda_function_name\n\n  # Advanced logging controls (optional)\n  logging_config {\n    log_format = \"Text\"\n  }\n\n  # ... other configuration ...\n  depends_on = [\n    aws_iam_role_policy_attachment.lambda_logs,\n    aws_cloudwatch_log_group.example,\n  ]\n}\n\n# This is to optionally manage the CloudWatch Log Group for the Lambda Function.\n# If skipping this resource configuration, also add \"logs:CreateLogGroup\" to the IAM policy below.\nresource \"aws_cloudwatch_log_group\" \"example\" {\n  name              = \"/aws/lambda/${var.lambda_function_name}\"\n  retention_in_days = 14\n}\n\n# See also the following AWS managed policy: AWSLambdaBasicExecutionRole\ndata \"aws_iam_policy_document\" \"lambda_logging\" {\n  statement {\n    effect = \"Allow\"\n\n    actions = [\n      \"logs:CreateLogGroup\",\n      \"logs:CreateLogStream\",\n      \"logs:PutLogEvents\",\n    ]\n\n    resources = [\"arn:aws:logs:*:*:*\"]\n  }\n}\n\nresource \"aws_iam_policy\" \"lambda_logging\" {\n  name        = \"lambda_logging\"\n  path        = \"/\"\n  description = \"IAM policy for logging from a lambda\"\n  policy      = data.aws_iam_policy_document.lambda_logging.json\n}\n\nresource \"aws_iam_role_policy_attachment\" \"lambda_logs\" {\n  role       = aws_iam_role.iam_for_lambda.name\n  policy_arn = aws_iam_policy.lambda_logging.arn\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "function_name",
+      "description": "- (Required) Unique name for your Lambda Function.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "role",
+      "description": "- (Required) Amazon Resource Name (ARN) of the function's execution role. The role provides the function's identity and access to AWS services and resources.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "architectures",
+      "description": "- (Optional) Instruction set architecture for your Lambda function. Valid values are [\"x86_64\"] and [\"arm64\"]. Default is [\"x86_64\"]. Removing this attribute, function's architecture stay the same.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "code_signing_config_arn",
+      "description": "- (Optional) To enable code signing for this function, specify the ARN of a code-signing configuration. A code-signing configuration includes a set of signing profiles, which define the trusted publishers for this function.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "dead_letter_config",
+      "description": "- (Optional) Configuration block. Detailed below.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "target_arn",
+          "description": "- (Required) ARN of an SNS topic or SQS queue to notify when an invocation fails. If this option is used, the function's IAM role must be granted suitable access to write to the target object, which means allowing either the sns:Publish or sqs:SendMessage action on this ARN, depending on which service is targeted.",
+          "required": true,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "description",
+      "description": "- (Optional) Description of what your Lambda Function does.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "environment",
+      "description": "- (Optional) Configuration block. Detailed below.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "variables",
+          "description": "- (Optional) Map of environment variables that are accessible from the function code during execution. If provided at least one key must be present.",
+          "required": false,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "ephemeral_storage",
+      "description": "- (Optional) The amount of Ephemeral storage(/tmp) to allocate for the Lambda Function in MB. This parameter is used to expand the total amount of Ephemeral storage available, beyond the default amount of 512MB. Detailed below.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "size",
+          "description": "- (Required) The size of the Lambda function Ephemeral storage(/tmp) represented in MB. The minimum supported ephemeral_storage value defaults to 512MB and the maximum supported value is 10240MB.",
+          "required": true,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "file_system_config",
+      "description": "- (Optional) Configuration block. Detailed below.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "arn",
+          "description": "- (Required) Amazon Resource Name (ARN) of the Amazon EFS Access Point that provides access to the file system.",
+          "required": true,
+          "type": "argument"
+        },
+        {
+          "name": "local_mount_path",
+          "description": "- (Required) Path where the function can access the file system, starting with /mnt/.",
+          "required": true,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "filename",
+      "description": "- (Optional) Path to the function's deployment package within the local filesystem. Exactly one of filename, image_uri, or s3_bucket must be specified.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "handler",
+      "description": "- (Optional) Function entrypoint in your code.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "image_config",
+      "description": "- (Optional) Configuration block. Detailed below.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "command",
+          "description": "- (Optional) Parameters that you want to pass in with entry_point.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "entry_point",
+          "description": "- (Optional) Entry point to your application, which is typically the location of the runtime executable.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "working_directory",
+          "description": "- (Optional) Working directory.",
+          "required": false,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "image_uri",
+      "description": "- (Optional) ECR image URI containing the function's deployment package. Exactly one of filename, image_uri,  or s3_bucket must be specified.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "kms_key_arn",
+      "description": "- (Optional) Amazon Resource Name (ARN) of the AWS Key Management Service (KMS) key that is used to encrypt environment variables. If this configuration is not provided when environment variables are in use, AWS Lambda uses a default service key. If this configuration is provided when environment variables are not in use, the AWS Lambda API does not save this configuration and Terraform will show a perpetual difference of adding the key. To fix the perpetual difference, remove this configuration.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "layers",
+      "description": "- (Optional) List of Lambda Layer Version ARNs (maximum of 5) to attach to your Lambda Function. See Lambda Layers",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "logging_config",
+      "description": "- (Optional) Configuration block used to specify advanced logging settings. Detailed below.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "application_log_level",
+          "description": "- (Optional) for JSON structured logs, choose the detail level of the logs your application sends to CloudWatch when using supported logging libraries.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "log_format",
+          "description": "- (Required) select between Text and structured JSON format for your function's logs.",
+          "required": true,
+          "type": "argument"
+        },
+        {
+          "name": "log_group",
+          "description": "- (Optional) the CloudWatch log group your function sends logs to.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "system_log_level",
+          "description": "- (optional) for JSON structured logs, choose the detail level of the Lambda platform event logs sent to CloudWatch, such as ERROR, DEBUG, or INFO.",
+          "required": false,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "memory_size",
+      "description": "- (Optional) Amount of memory in MB your Lambda Function can use at runtime. Defaults to 128. See Limits",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "package_type",
+      "description": "- (Optional) Lambda deployment package type. Valid values are Zip and Image. Defaults to Zip.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "publish",
+      "description": "- (Optional) Whether to publish creation/change as new Lambda Function Version. Defaults to false.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "reserved_concurrent_executions",
+      "description": "- (Optional) Amount of reserved concurrent executions for this lambda function. A value of 0 disables lambda from being triggered and -1 removes any concurrency limitations. Defaults to Unreserved Concurrency Limits -1. See Managing Concurrency",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "replace_security_groups_on_destroy",
+      "description": "- (Optional) Whether to replace the security groups on the function's VPC configuration prior to destruction.\nRemoving these security group associations prior to function destruction can speed up security group deletion times of AWS's internal cleanup operations.\nBy default, the security groups will be replaced with the default security group in the function's configured VPC.\nSet the replacement_security_group_ids attribute to use a custom list of security groups for replacement.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "replacement_security_group_ids",
+      "description": "- (Optional) List of security group IDs to assign to the function's VPC configuration prior to destruction.\nreplace_security_groups_on_destroy must be set to true to use this attribute.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "runtime",
+      "description": "- (Optional) Identifier of the function's runtime. See Runtimes for valid values.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "s3_bucket",
+      "description": "- (Optional) S3 bucket location containing the function's deployment package. This bucket must reside in the same AWS region where you are creating the Lambda function. Exactly one of filename, image_uri, or s3_bucket must be specified. When s3_bucket is set, s3_key is required.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "s3_key",
+      "description": "- (Optional) S3 key of an object containing the function's deployment package. When s3_bucket is set, s3_key is required.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "s3_object_version",
+      "description": "- (Optional) Object version containing the function's deployment package. Conflicts with filename and image_uri.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "skip_destroy",
+      "description": "- (Optional) Set to true if you do not wish the function to be deleted at destroy time, and instead just remove the function from the Terraform state.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "source_code_hash",
+      "description": "- (Optional) Virtual attribute used to trigger replacement when source code changes. Must be set to a base64-encoded SHA256 hash of the package file specified with either filename or s3_key. The usual way to set this is filebase64sha256(\"file.zip\") (Terraform 0.11.12 and later) or base64sha256(file(\"file.zip\")) (Terraform 0.11.11 and earlier), where \"file.zip\" is the local filename of the lambda function source archive.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "snap_start",
+      "description": "- (Optional) Snap start settings block. Detailed below.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "apply_on",
+          "description": "- (Required) Conditions where snap start is enabled. Valid values are PublishedVersions.",
+          "required": true,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "tags",
+      "description": "- (Optional) Map of tags to assign to the object. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "timeout",
+      "description": "- (Optional) Amount of time your Lambda Function has to run in seconds. Defaults to 3. See Limits.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "tracing_config",
+      "description": "- (Optional) Configuration block. Detailed below.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "mode",
+          "description": "- (Required) Whether to sample and trace a subset of incoming requests with AWS X-Ray. Valid values are PassThrough and Active. If PassThrough, Lambda will only trace the request from an upstream service if it contains a tracing header with \"sampled=1\". If Active, Lambda will respect any tracing header it receives from an upstream service. If no tracing header is received, Lambda will call X-Ray for a tracing decision.",
+          "required": true,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "vpc_config",
+      "description": "- (Optional) Configuration block. Detailed below.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "ipv6_allowed_for_dual_stack",
+          "description": "- (Optional) Allows outbound IPv6 traffic on VPC functions that are connected to dual-stack subnets. Default is false.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "security_group_ids",
+          "description": "- (Required) List of security group IDs associated with the Lambda function.",
+          "required": true,
+          "type": "argument"
+        },
+        {
+          "name": "subnet_ids",
+          "description": "- (Required) List of subnet IDs associated with the Lambda function.",
+          "required": true,
+          "type": "argument"
+        }
+      ]
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "arn",
+      "description": "- Amazon Resource Name (ARN) identifying your Lambda Function."
+    },
+    {
+      "name": "code_sha256",
+      "description": "- Base64-encoded representation of raw SHA-256 sum of the zip file."
+    },
+    {
+      "name": "invoke_arn",
+      "description": "- ARN to be used for invoking Lambda Function from API Gateway - to be used in aws_api_gateway_integration's uri."
+    },
+    {
+      "name": "last_modified",
+      "description": "- Date this resource was last modified."
+    },
+    {
+      "name": "qualified_arn",
+      "description": "- ARN identifying your Lambda Function Version (if versioning is enabled via publish = true)."
+    },
+    {
+      "name": "qualified_invoke_arn",
+      "description": "- Qualified ARN (ARN with lambda version number) to be used for invoking Lambda Function from API Gateway - to be used in aws_api_gateway_integration's uri."
+    },
+    {
+      "name": "signing_job_arn",
+      "description": "- ARN of the signing job."
+    },
+    {
+      "name": "signing_profile_version_arn",
+      "description": "- ARN of the signing profile version."
+    },
+    {
+      "name": "snap_start.optimization_status",
+      "description": "- Optimization status of the snap start configuration. Valid values are On and Off."
+    },
+    {
+      "name": "source_code_size",
+      "description": "- Size in bytes of the function .zip file."
+    },
+    {
+      "name": "tags_all",
+      "description": "- A map of tags assigned to the resource, including those inherited from the provider default_tags configuration block."
+    },
+    {
+      "name": "version",
+      "description": "- Latest published version of your Lambda Function."
+    },
+    {
+      "name": "vpc_config.vpc_id",
+      "description": "- ID of the VPC."
+    }
+  ]
+}

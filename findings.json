@@ -1,0 +1,332 @@
+[
+  {
+    "case": "0",
+    "rule_id": "CKV2_AWS_38",
+    "resource": "aws_route53_zone.primary"
+  },
+  {
+    "case": "1",
+    "rule_id": "CKV2_AWS_11",
+    "resource": "aws_vpc.alternate"
+  },
+  {
+    "case": "1",
+    "rule_id": "CKV2_AWS_11",
+    "resource": "aws_vpc.example"
+  },
+  {
+    "case": "1",
+    "rule_id": "CKV2_AWS_12",
+    "resource": "aws_vpc.alternate"
+  },
+  {
+    "case": "1",
+    "rule_id": "CKV2_AWS_12",
+    "resource": "aws_vpc.example"
+  },
+  {
+    "case": "2",
+    "rule_id": "CKV2_AWS_38",
+    "resource": "aws_route53_zone.primary"
+  },
+  {
+    "case": "2",
+    "rule_id": "CKV2_AWS_39",
+    "resource": "aws_route53_zone.primary"
+  },
+  {
+    "case": "4",
+    "rule_id": "CKV2_AWS_11",
+    "resource": "aws_vpc.main"
+  },
+  {
+    "case": "4",
+    "rule_id": "CKV2_AWS_12",
+    "resource": "aws_vpc.main"
+  },
+  {
+    "case": "4",
+    "rule_id": "CKV2_AWS_38",
+    "resource": "aws_route53_zone.public"
+  },
+  {
+    "case": "4",
+    "rule_id": "CKV2_AWS_39",
+    "resource": "aws_route53_zone.public"
+  },
+  {
+    "case": "9",
+    "rule_id": "CKV2_AWS_6",
+    "resource": "aws_s3_bucket.sample_bucket"
+  },
+  {
+    "case": "9",
+    "rule_id": "CKV2_AWS_61",
+    "resource": "aws_s3_bucket.sample_bucket"
+  },
+  {
+    "case": "9",
+    "rule_id": "CKV2_AWS_62",
+    "resource": "aws_s3_bucket.sample_bucket"
+  },
+  {
+    "case": "9",
+    "rule_id": "CKV_AWS_144",
+    "resource": "aws_s3_bucket.sample_bucket"
+  },
+  {
+    "case": "9",
+    "rule_id": "CKV_AWS_145",
+    "resource": "aws_s3_bucket.sample_bucket"
+  },
+  {
+    "case": "9",
+    "rule_id": "CKV_AWS_18",
+    "resource": "aws_s3_bucket.sample_bucket"
+  },
+  {
+    "case": "9",
+    "rule_id": "CKV_AWS_21",
+    "resource": "aws_s3_bucket.sample_bucket"
+  },
+  {
+    "case": "106",
+    "rule_id": "CKV2_AWS_61",
+    "resource": "aws_s3_bucket.backstage"
+  },
+  {
+    "case": "106",
+    "rule_id": "CKV2_AWS_62",
+    "resource": "aws_s3_bucket.backstage"
+  },
+  {
+    "case": "106",
+    "rule_id": "CKV_AWS_144",
+    "resource": "aws_s3_bucket.backstage"
+  },
+  {
+    "case": "106",
+    "rule_id": "CKV_AWS_145",
+    "resource": "aws_s3_bucket.backstage"
+  },
+  {
+    "case": "106",
+    "rule_id": "CKV_AWS_18",
+    "resource": "aws_s3_bucket.backstage"
+  },
+  {
+    "case": "106",
+    "rule_id": "CKV_AWS_21",
+    "resource": "aws_s3_bucket.backstage"
+  },
+  {
+    "case": "109",
+    "rule_id": "CKV2_AWS_6",
+    "resource": "aws_s3_bucket.wellcomecollection-platform-infra"
+  },
+  {
+    "case": "109",
+    "rule_id": "CKV2_AWS_62",
+    "resource": "aws_s3_bucket.wellcomecollection-platform-infra"
+  },
+  {
+    "case": "109",
+    "rule_id": "CKV_AWS_144",
+    "resource": "aws_s3_bucket.wellcomecollection-platform-infra"
+  },
+  {
+    "case": "109",
+    "rule_id": "CKV_AWS_145",
+    "resource": "aws_s3_bucket.wellcomecollection-platform-infra"
+  },
+  {
+    "case": "109",
+    "rule_id": "CKV_AWS_18",
+    "resource": "aws_s3_bucket.wellcomecollection-platform-infra"
+  },
+  {
+    "case": "117",
+    "rule_id": "CKV2_AWS_6",
+    "resource": "aws_s3_bucket.bucket"
+  },
+  {
+    "case": "117",
+    "rule_id": "CKV2_AWS_61",
+    "resource": "aws_s3_bucket.bucket"
+  },
+  {
+    "case": "117",
+    "rule_id": "CKV_AWS_144",
+    "resource": "aws_s3_bucket.bucket"
+  },
+  {
+    "case": "117",
+    "rule_id": "CKV_AWS_145",
+    "resource": "aws_s3_bucket.bucket"
+  },
+  {
+    "case": "117",
+    "rule_id": "CKV_AWS_18",
+    "resource": "aws_s3_bucket.bucket"
+  },
+  {
+    "case": "117",
+    "rule_id": "CKV_AWS_21",
+    "resource": "aws_s3_bucket.bucket"
+  },
+  {
+    "case": "121",
+    "rule_id": "CKV2_AWS_6",
+    "resource": "aws_s3_bucket.example"
+  },
+  {
+    "case": "121",
+    "rule_id": "CKV2_AWS_6",
+    "resource": "aws_s3_bucket.log_bucket"
+  },
+  {
+    "case": "121",
+    "rule_id": "CKV2_AWS_61",
+    "resource": "aws_s3_bucket.example"
+  },
+  {
+    "case": "121",
+    "rule_id": "CKV2_AWS_61",
+    "resource": "aws_s3_bucket.log_bucket"
+  },
+  {
+    "case": "121",
+    "rule_id": "CKV2_AWS_62",
+    "resource": "aws_s3_bucket.example"
+  },
+  {
+    "case": "121",
+    "rule_id": "CKV2_AWS_62",
+    "resource": "aws_s3_bucket.log_bucket"
+  },
+  {
+    "case": "121",
+    "rule_id": "CKV_AWS_144",
+    "resource": "aws_s3_bucket.example"
+  },
+  {
+    "case": "121",
+    "rule_id": "CKV_AWS_144",
+    "resource": "aws_s3_bucket.log_bucket"
+  },
+  {
+    "case": "121",
+    "rule_id": "CKV_AWS_145",
+    "resource": "aws_s3_bucket.example"
+  },
+  {
+    "case": "121",
+    "rule_id": "CKV_AWS_145",
+    "resource": "aws_s3_bucket.log_bucket"
+  },
+  {
+    "case": "121",
+    "rule_id": "CKV_AWS_21",
+    "resource": "aws_s3_bucket.example"
+  },
+  {
+    "case": "121",
+    "rule_id": "CKV_AWS_21",
+    "resource": "aws_s3_bucket.log_bucket"
+  },
+  {
+    "case": "286",
+    "rule_id": "CKV2_AWS_61",
+    "resource": "aws_s3_bucket.example"
+  },
+  {
+    "case": "286",
+    "rule_id": "CKV2_AWS_62",
+    "resource": "aws_s3_bucket.example"
+  },
+  {
+    "case": "286",
+    "rule_id": "CKV_AWS_144",
+    "resource": "aws_s3_bucket.example"
+  },
+  {
+    "case": "286",
+    "rule_id": "CKV_AWS_145",
+    "resource": "aws_s3_bucket.example"
+  },
+  {
+    "case": "286",
+    "rule_id": "CKV_AWS_18",
+    "resource": "aws_s3_bucket.example"
+  },
+  {
+    "case": "286",
+    "rule_id": "CKV_AWS_21",
+    "resource": "aws_s3_bucket.example"
+  },
+  {
+    "case": "290",
+    "rule_id": "CKV2_AWS_6",
+    "resource": "aws_s3_bucket.example"
+  },
+  {
+    "case": "290",
+    "rule_id": "CKV2_AWS_61",
+    "resource": "aws_s3_bucket.example"
+  },
+  {
+    "case": "290",
+    "rule_id": "CKV2_AWS_62",
+    "resource": "aws_s3_bucket.example"
+  },
+  {
+    "case": "290",
+    "rule_id": "CKV_AWS_144",
+    "resource": "aws_s3_bucket.example"
+  },
+  {
+    "case": "290",
+    "rule_id": "CKV_AWS_145",
+    "resource": "aws_s3_bucket.example"
+  },
+  {
+    "case": "290",
+    "rule_id": "CKV_AWS_18",
+    "resource": "aws_s3_bucket.example"
+  },
+  {
+    "case": "291",
+    "rule_id": "CKV2_AWS_6",
+    "resource": "aws_s3_bucket.example"
+  },
+  {
+    "case": "291",
+    "rule_id": "CKV2_AWS_61",
+    "resource": "aws_s3_bucket.example"
+  },
+  {
+    "case": "291",
+    "rule_id": "CKV2_AWS_62",
+    "resource": "aws_s3_bucket.example"
+  },
+  {
+    "case": "291",
+    "rule_id": "CKV_AWS_144",
+    "resource": "aws_s3_bucket.example"
+  },
+  {
+    "case": "291",
+    "rule_id": "CKV_AWS_145",
+    "resource": "aws_s3_bucket.example"
+  },
+  {
+    "case": "291",
+    "rule_id": "CKV_AWS_18",
+    "resource": "aws_s3_bucket.example"
+  },
+  {
+    "case": "291",
+    "rule_id": "CKV_AWS_21",
+    "resource": "aws_s3_bucket.example"
+  }
+]

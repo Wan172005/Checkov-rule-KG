@@ -1,0 +1,30 @@
+{
+  "resource_name": "Resource: aws_chime_voice_connector",
+  "description": "Enables you to connect your phone system to the telephone network at a substantial cost savings by using SIP trunking.",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_chime_voice_connector\" \"test\" {\n  name               = \"connector-test-1\"\n  require_encryption = true\n  aws_region         = \"us-east-1\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_chime_voice_connector.test\n  id = \"example\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_chime_voice_connector.test example"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "required": true,
+      "description": "- (Required) The name of the Amazon Chime Voice Connector."
+    },
+    {
+      "name": "require_encryption",
+      "required": true,
+      "description": "- (Required) When enabled, requires encryption for the Amazon Chime Voice Connector."
+    }
+  ]
+}

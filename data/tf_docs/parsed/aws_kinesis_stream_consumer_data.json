@@ -1,0 +1,30 @@
+{
+  "resource_name": "Resource: aws_kinesis_stream_consumer",
+  "description": "Provides a resource to manage a Kinesis Stream Consumer.",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_kinesis_stream\" \"example\" {\n  name        = \"example-stream\"\n  shard_count = 1\n}\n\nresource \"aws_kinesis_stream_consumer\" \"example\" {\n  name       = \"example-consumer\"\n  stream_arn = aws_kinesis_stream.example.arn\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_kinesis_stream_consumer.example\n  id = \"arn:aws:kinesis:us-west-2:123456789012:stream/example/consumer/example:1616044553\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_kinesis_stream_consumer.example arn:aws:kinesis:us-west-2:123456789012:stream/example/consumer/example:1616044553"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "required": false,
+      "description": "- (Required, Forces new resource) Name of the stream consumer."
+    },
+    {
+      "name": "stream_arn",
+      "required": false,
+      "description": "\u2013 (Required, Forces new resource) Amazon Resource Name (ARN) of the data stream the consumer is registered with."
+    }
+  ]
+}

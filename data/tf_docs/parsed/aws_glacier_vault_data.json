@@ -1,0 +1,40 @@
+{
+  "resource_name": "Resource: aws_glacier_vault",
+  "description": "Provides a Glacier Vault Resource. You can refer to the Glacier Developer Guide for a full explanation of the Glacier Vault functionality",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_sns_topic\" \"aws_sns_topic\" {\n  name = \"glacier-sns-topic\"\n}\n\ndata \"aws_iam_policy_document\" \"my_archive\" {\n  statement {\n    sid    = \"add-read-only-perm\"\n    effect = \"Allow\"\n\n    principals {\n      type        = \"*\"\n      identifiers = [\"*\"]\n    }\n\n    actions = [\n      \"glacier:InitiateJob\",\n      \"glacier:GetJobOutput\",\n    ]\n\n    resources = [\"arn:aws:glacier:eu-west-1:432981146916:vaults/MyArchive\"]\n  }\n}\n\nresource \"aws_glacier_vault\" \"my_archive\" {\n  name = \"MyArchive\"\n\n  notification {\n    sns_topic = aws_sns_topic.aws_sns_topic.arn\n    events    = [\"ArchiveRetrievalCompleted\", \"InventoryRetrievalCompleted\"]\n  }\n\n  access_policy = data.aws_iam_policy_document.my_archive.json\n\n  tags = {\n    Test = \"MyArchive\"\n  }\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_glacier_vault.archive\n  id = \"my_archive\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_glacier_vault.archive my_archive"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "required": true,
+      "description": "- (Required) The name of the Vault. Names can be between 1 and 255 characters long and the valid characters are a-z, A-Z, 0-9, '_' (underscore), '-' (hyphen), and '.' (period)."
+    },
+    {
+      "name": "access_policy",
+      "required": false,
+      "description": "- (Optional) The policy document. This is a JSON formatted string.\nThe heredoc syntax or file function is helpful here. Use the Glacier Developer Guide for more information on Glacier Vault Policy"
+    },
+    {
+      "name": "notification",
+      "required": false,
+      "description": "- (Optional) The notifications for the Vault. Fields documented below."
+    },
+    {
+      "name": "tags",
+      "required": false,
+      "description": "- (Optional) A map of tags to assign to the resource. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level."
+    }
+  ]
+}

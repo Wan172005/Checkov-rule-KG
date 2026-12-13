@@ -1,0 +1,39 @@
+{
+  "resource_name": "Resource: aws_sagemaker_code_repository",
+  "description": "Provides a SageMaker AI Code Repository resource.",
+  "examples": [
+    {
+      "title": "Basic usage",
+      "code": "resource \"aws_sagemaker_code_repository\" \"example\" {\n  code_repository_name = \"example\"\n\n  git_config {\n    repository_url = \"https://github.com/hashicorp/terraform-provider-aws.git\"\n  }\n}"
+    },
+    {
+      "title": "Example with Secret",
+      "code": "resource \"aws_secretsmanager_secret\" \"example\" {\n  name = \"example\"\n}\n\nresource \"aws_secretsmanager_secret_version\" \"example\" {\n  secret_id     = aws_secretsmanager_secret.example.id\n  secret_string = jsonencode({ username = \"example\", password = \"example\" })\n}\n\nresource \"aws_sagemaker_code_repository\" \"example\" {\n  code_repository_name = \"example\"\n\n  git_config {\n    repository_url = \"https://github.com/hashicorp/terraform-provider-aws.git\"\n    secret_arn     = aws_secretsmanager_secret.example.arn\n  }\n\n  depends_on = [aws_secretsmanager_secret_version.example]\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_sagemaker_code_repository.test_code_repository\n  id = \"my-code-repo\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_sagemaker_code_repository.test_code_repository my-code-repo"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "code_repository_name",
+      "required": true,
+      "description": "- (Required) The name of the Code Repository (must be unique)."
+    },
+    {
+      "name": "git_config",
+      "required": true,
+      "description": "- (Required) Specifies details about the repository. see Git Config details below."
+    },
+    {
+      "name": "tags",
+      "required": false,
+      "description": "- (Optional) A map of tags to assign to the resource. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level."
+    }
+  ]
+}

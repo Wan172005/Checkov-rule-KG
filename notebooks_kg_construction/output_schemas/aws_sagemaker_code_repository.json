@@ -1,0 +1,81 @@
+{
+  "resource": {
+    "name": "aws_sagemaker_code_repository",
+    "description": "Provides a SageMaker AI Code Repository resource."
+  },
+  "examples": [
+    {
+      "title": "Basic usage",
+      "code": "resource \"aws_sagemaker_code_repository\" \"example\" {\n  code_repository_name = \"example\"\n\n  git_config {\n    repository_url = \"https://github.com/hashicorp/terraform-provider-aws.git\"\n  }\n}"
+    },
+    {
+      "title": "Example with Secret",
+      "code": "resource \"aws_secretsmanager_secret\" \"example\" {\n  name = \"example\"\n}\n\nresource \"aws_secretsmanager_secret_version\" \"example\" {\n  secret_id     = aws_secretsmanager_secret.example.id\n  secret_string = jsonencode({ username = \"example\", password = \"example\" })\n}\n\nresource \"aws_sagemaker_code_repository\" \"example\" {\n  code_repository_name = \"example\"\n\n  git_config {\n    repository_url = \"https://github.com/hashicorp/terraform-provider-aws.git\"\n    secret_arn     = aws_secretsmanager_secret.example.arn\n  }\n\n  depends_on = [aws_secretsmanager_secret_version.example]\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "code_repository_name",
+      "description": "(Required) The name of the Code Repository (must be unique).",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "tags",
+      "description": "(Optional) A map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "map(string)"
+    },
+    {
+      "name": "tags_all",
+      "description": "",
+      "required": false,
+      "type": "map(string)"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "git_config",
+      "description": "(Required) Specifies details about the repository. see Git Config details below.",
+      "cardinality": [
+        1,
+        1
+      ],
+      "arguments": [
+        {
+          "name": "branch",
+          "description": "(Optional) The default branch for the Git repository.",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "repository_url",
+          "description": "(Required) The URL where the Git repository is located.",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "secret_arn",
+          "description": "(Optional) The Amazon Resource Name (ARN) of the AWS Secrets Manager secret that contains the credentials used to access the git repository. The secret must have a staging label of AWSCURRENT and must be in the following format: `{\"username\": UserName, \"password\": Password}`",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    }
+  ],
+  "attributes": [
+    {
+      "name": "arn",
+      "description": "The Amazon Resource Name (ARN) assigned by AWS to this Code Repository.",
+      "optional": false,
+      "type": "string"
+    }
+  ]
+}

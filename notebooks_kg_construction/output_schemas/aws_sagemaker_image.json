@@ -1,0 +1,65 @@
+{
+  "resource": {
+    "name": "aws_sagemaker_image",
+    "description": "Provides a SageMaker AI Image resource."
+  },
+  "examples": [
+    {
+      "title": "Basic usage",
+      "code": "resource \"aws_sagemaker_image\" \"example\" {\n  image_name = \"example\"\n  role_arn   = aws_iam_role.test.arn\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "description",
+      "description": "(Optional) The description of the image.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "display_name",
+      "description": "(Optional) The display name of the image. When the image is added to a domain (must be unique to the domain).",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "image_name",
+      "description": "(Required) The name of the image. Must be unique to your account.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "role_arn",
+      "description": "(Required) The Amazon Resource Name (ARN) of an IAM role that enables Amazon SageMaker AI to perform tasks on your behalf.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "tags",
+      "description": "(Optional) A map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "map(string)"
+    },
+    {
+      "name": "tags_all",
+      "description": "",
+      "required": false,
+      "type": "map(string)"
+    }
+  ],
+  "blocks": [],
+  "attributes": [
+    {
+      "name": "arn",
+      "description": "The Amazon Resource Name (ARN) assigned by AWS to this Image.",
+      "optional": false,
+      "type": "string"
+    }
+  ]
+}

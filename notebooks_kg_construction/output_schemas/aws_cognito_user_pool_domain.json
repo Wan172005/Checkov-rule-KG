@@ -1,0 +1,81 @@
+{
+  "resource": {
+    "name": "aws_cognito_user_pool_domain",
+    "description": "Provides a Cognito User Pool Domain resource."
+  },
+  "examples": [
+    {
+      "title": "Amazon Cognito domain",
+      "code": "resource \"aws_cognito_user_pool_domain\" \"main\" {\n  domain       = \"example-domain\"\n  user_pool_id = aws_cognito_user_pool.example.id\n}\n\nresource \"aws_cognito_user_pool\" \"example\" {\n  name = \"example-pool\"\n}"
+    },
+    {
+      "title": "Custom Cognito domain",
+      "code": "resource \"aws_cognito_user_pool_domain\" \"main\" {\n  domain          = \"auth.example.com\"\n  certificate_arn = aws_acm_certificate.cert.arn\n  user_pool_id    = aws_cognito_user_pool.example.id\n}\n\nresource \"aws_cognito_user_pool\" \"example\" {\n  name = \"example-pool\"\n}\n\ndata \"aws_route53_zone\" \"example\" {\n  name = \"example.com\"\n}\n\nresource \"aws_route53_record\" \"auth-cognito-A\" {\n  name    = aws_cognito_user_pool_domain.main.domain\n  type    = \"A\"\n  zone_id = data.aws_route53_zone.example.zone_id\n  alias {\n    evaluate_target_health = false\n\n    name    = aws_cognito_user_pool_domain.main.cloudfront_distribution\n    zone_id = aws_cognito_user_pool_domain.main.cloudfront_distribution_zone_id\n  }\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "certificate_arn",
+      "description": "(Optional) The ARN of an ISSUED ACM certificate in us-east-1 for a custom domain.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "domain",
+      "description": "(Required) For custom domains, this is the fully-qualified domain name, such as auth.example.com. For Amazon Cognito prefix domains, this is the prefix alone, such as auth.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "user_pool_id",
+      "description": "(Required) The user pool ID.",
+      "required": true,
+      "type": "string"
+    }
+  ],
+  "blocks": [],
+  "attributes": [
+    {
+      "name": "aws_account_id",
+      "description": "The AWS account ID for the user pool owner.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "cloudfront_distribution",
+      "description": "The Amazon CloudFront endpoint (e.g. `dpp0gtxikpq3y.cloudfront.net`) that you use as the target of the alias that you set up with your Domain Name Service (DNS) provider.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "cloudfront_distribution_arn",
+      "description": "The URL of the CloudFront distribution. This is required to generate the ALIAS `aws_route53_record`",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "cloudfront_distribution_zone_id",
+      "description": "The Route 53 hosted zone ID of the CloudFront distribution.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "s3_bucket",
+      "description": "The S3 bucket where the static files for this domain are stored.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "version",
+      "description": "The app version.",
+      "optional": false,
+      "type": "string"
+    }
+  ]
+}

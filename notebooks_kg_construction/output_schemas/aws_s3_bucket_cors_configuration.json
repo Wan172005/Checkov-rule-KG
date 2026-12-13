@@ -1,0 +1,82 @@
+{
+  "resource": {
+    "name": "aws_s3_bucket_cors_configuration",
+    "description": "Provides an S3 bucket CORS configuration resource. For more information about CORS, go to Enabling Cross-Origin Resource Sharing in the Amazon S3 User Guide. S3 Buckets only support a single CORS configuration. Declaring multiple aws_s3_bucket_cors_configuration resources to the same S3 Bucket will cause a perpetual difference in configuration. This resource cannot be used with S3 directory buckets."
+  },
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_s3_bucket\" \"example\" {\n  bucket = \"mybucket\"\n}\n\nresource \"aws_s3_bucket_cors_configuration\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n\n  cors_rule {\n    allowed_headers = [\"*\"]\n    allowed_methods = [\"PUT\", \"POST\"]\n    allowed_origins = [\"https://s3-website-test.hashicorp.com\"]\n    expose_headers  = [\"ETag\"]\n    max_age_seconds = 3000\n  }\n\n  cors_rule {\n    allowed_methods = [\"GET\"]\n    allowed_origins = [\"*\"]\n  }\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "bucket",
+      "description": "(Required, Forces new resource) Name of the bucket.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "expected_bucket_owner",
+      "description": "(Optional, Forces new resource) Account ID of the expected bucket owner.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "cors_rule",
+      "description": "(Required) Set of origins and methods (cross-origin access that you want to allow). See below. You can configure up to 100 rules.",
+      "cardinality": [
+        1,
+        100
+      ],
+      "arguments": [
+        {
+          "name": "allowed_headers",
+          "description": "(Optional) Set of Headers that are specified in the `Access-Control-Request-Headers` header.",
+          "required": false,
+          "type": "set(string)"
+        },
+        {
+          "name": "allowed_methods",
+          "description": "(Required) Set of HTTP methods that you allow the origin to execute. Valid values are `GET`, `PUT`, `HEAD`, `POST`, and `DELETE`.",
+          "required": true,
+          "type": "set(string)"
+        },
+        {
+          "name": "allowed_origins",
+          "description": "(Required) Set of origins you want customers to be able to access the bucket from.",
+          "required": true,
+          "type": "set(string)"
+        },
+        {
+          "name": "expose_headers",
+          "description": "(Optional) Set of headers in the response that you want customers to be able to access from their applications (for example, from a JavaScript `XMLHttpRequest` object).",
+          "required": false,
+          "type": "set(string)"
+        },
+        {
+          "name": "id",
+          "description": "(Optional) Unique identifier for the rule. The value cannot be longer than 255 characters.",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "max_age_seconds",
+          "description": "(Optional) Time in seconds that your browser is to cache the preflight response for the specified resource.",
+          "required": false,
+          "type": "number"
+        }
+      ],
+      "blocks": []
+    }
+  ],
+  "attributes": []
+}

@@ -1,0 +1,111 @@
+{
+  "resource_name": "Resource: aws_lightsail_database",
+  "description": "Provides a Lightsail Database. Amazon Lightsail is a service to provide easy virtual private servers\nwith custom software already setup. See What is Amazon Lightsail?\nfor more information.",
+  "examples": [
+    {
+      "title": "Basic mysql blueprint",
+      "code": "resource \"aws_lightsail_database\" \"test\" {\n  relational_database_name = \"test\"\n  availability_zone        = \"us-east-1a\"\n  master_database_name     = \"testdatabasename\"\n  master_password          = \"testdatabasepassword\"\n  master_username          = \"test\"\n  blueprint_id             = \"mysql_8_0\"\n  bundle_id                = \"micro_1_0\"\n}"
+    },
+    {
+      "title": "Basic postrgres blueprint",
+      "code": "resource \"aws_lightsail_database\" \"test\" {\n  relational_database_name = \"test\"\n  availability_zone        = \"us-east-1a\"\n  master_database_name     = \"testdatabasename\"\n  master_password          = \"testdatabasepassword\"\n  master_username          = \"test\"\n  blueprint_id             = \"postgres_12\"\n  bundle_id                = \"micro_1_0\"\n}"
+    },
+    {
+      "title": "Custom backup and maintenance windows",
+      "code": "resource \"aws_lightsail_database\" \"test\" {\n  relational_database_name     = \"test\"\n  availability_zone            = \"us-east-1a\"\n  master_database_name         = \"testdatabasename\"\n  master_password              = \"testdatabasepassword\"\n  master_username              = \"test\"\n  blueprint_id                 = \"postgres_12\"\n  bundle_id                    = \"micro_1_0\"\n  preferred_backup_window      = \"16:00-16:30\"\n  preferred_maintenance_window = \"Tue:17:00-Tue:17:30\"\n}"
+    },
+    {
+      "title": "Final Snapshots",
+      "code": "resource \"aws_lightsail_database\" \"test\" {\n  relational_database_name     = \"test\"\n  availability_zone            = \"us-east-1a\"\n  master_database_name         = \"testdatabasename\"\n  master_password              = \"testdatabasepassword\"\n  master_username              = \"test\"\n  blueprint_id                 = \"postgres_12\"\n  bundle_id                    = \"micro_1_0\"\n  preferred_backup_window      = \"16:00-16:30\"\n  preferred_maintenance_window = \"Tue:17:00-Tue:17:30\"\n  final_snapshot_name          = \"MyFinalSnapshot\"\n}"
+    },
+    {
+      "title": "Apply Immediately",
+      "code": "resource \"aws_lightsail_database\" \"test\" {\n  relational_database_name = \"test\"\n  availability_zone        = \"us-east-1a\"\n  master_database_name     = \"testdatabasename\"\n  master_password          = \"testdatabasepassword\"\n  master_username          = \"test\"\n  blueprint_id             = \"postgres_12\"\n  bundle_id                = \"micro_1_0\"\n  apply_immediately        = true\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_lightsail_database.foo\n  id = \"bar\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_lightsail_database.foo 'bar'"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "relational_database_name",
+      "required": true,
+      "description": "- (Required) The name to use for your new Lightsail database resource. Names be unique within each AWS Region in your Lightsail account."
+    },
+    {
+      "name": "availability_zone",
+      "required": false,
+      "description": "- The Availability Zone in which to create your new database. Use the us-east-2a case-sensitive format."
+    },
+    {
+      "name": "master_database_name",
+      "required": true,
+      "description": "- (Required) The name of the master database created when the Lightsail database resource is created."
+    },
+    {
+      "name": "master_password",
+      "required": false,
+      "description": "- (Sensitive) The password for the master user of your new database. The password can include any printable ASCII character except \"/\", \"\"\", or \"@\"."
+    },
+    {
+      "name": "master_username",
+      "required": false,
+      "description": "- The master user name for your new database."
+    },
+    {
+      "name": "blueprint_id",
+      "required": true,
+      "description": "- (Required) The blueprint ID for your new database. A blueprint describes the major engine version of a database. You can get a list of database blueprints IDs by using the AWS CLI command: aws lightsail get-relational-database-blueprints"
+    },
+    {
+      "name": "bundle_id",
+      "required": true,
+      "description": "- (Required)  The bundle ID for your new database. A bundle describes the performance specifications for your database (see list below). You can get a list of database bundle IDs by using the AWS CLI command: aws lightsail get-relational-database-bundles."
+    },
+    {
+      "name": "preferred_backup_window",
+      "required": false,
+      "description": "- The daily time range during which automated backups are created for your new database if automated backups are enabled. Must be in the hh24:mi-hh24:mi format. Example: 16:00-16:30. Specified in Coordinated Universal Time (UTC)."
+    },
+    {
+      "name": "preferred_maintenance_window",
+      "required": false,
+      "description": "- The weekly time range during which system maintenance can occur on your new database. Must be in the ddd:hh24:mi-ddd:hh24:mi format. Specified in Coordinated Universal Time (UTC). Example: Tue:17:00-Tue:17:30"
+    },
+    {
+      "name": "publicly_accessible",
+      "required": false,
+      "description": "- Specifies the accessibility options for your new database. A value of true specifies a database that is available to resources outside of your Lightsail account. A value of false specifies a database that is available only to your Lightsail resources in the same region as your database."
+    },
+    {
+      "name": "apply_immediately",
+      "required": false,
+      "description": "- When true , applies changes immediately. When false , applies changes during the preferred maintenance window. Some changes may cause an outage."
+    },
+    {
+      "name": "backup_retention_enabled",
+      "required": false,
+      "description": "- When true, enables automated backup retention for your database. When false, disables automated backup retention for your database. Disabling backup retention deletes all automated database backups. Before disabling this, you may want to create a snapshot of your database."
+    },
+    {
+      "name": "skip_final_snapshot",
+      "required": false,
+      "description": "- Determines whether a final database snapshot is created before your database is deleted. If true is specified, no database snapshot is created. If false is specified, a database snapshot is created before your database is deleted. You must specify the final relational database snapshot name parameter if the skip final snapshot parameter is false."
+    },
+    {
+      "name": "final_snapshot_name",
+      "required": false,
+      "description": "- (Required unless skip_final_snapshot = true) The name of the database snapshot created if skip final snapshot is false, which is the default value for that parameter."
+    },
+    {
+      "name": "tags",
+      "required": false,
+      "description": "- (Optional) A map of tags to assign to the resource. To create a key-only tag, use an empty string as the value."
+    }
+  ]
+}

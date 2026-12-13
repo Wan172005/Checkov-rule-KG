@@ -1,0 +1,47 @@
+{
+  "resource": {
+    "name": "aws_lightsail_static_ip",
+    "description": "Allocates a static IP address. Lightsail is currently only supported in a limited number of AWS Regions, please see \"Regions and Availability Zones in Amazon Lightsail\" for more details"
+  },
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_lightsail_static_ip\" \"test\" {\n  name = \"example\"\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "name",
+      "description": "(Required) The name for the allocated static IP",
+      "required": true,
+      "type": "string"
+    }
+  ],
+  "blocks": [],
+  "attributes": [
+    {
+      "name": "arn",
+      "description": "The ARN of the Lightsail static IP",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "ip_address",
+      "description": "The allocated static IP address",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "support_code",
+      "description": "The support code.",
+      "optional": false,
+      "type": "string"
+    }
+  ]
+}

@@ -1,0 +1,757 @@
+{
+  "resource": {
+    "name": "aws_ec2_fleet",
+    "description": "Provides a resource to manage EC2 Fleets."
+  },
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_ec2_fleet\" \"example\" {\n  launch_template_config {\n    launch_template_specification {\n      launch_template_id = aws_launch_template.example.id\n      version            = aws_launch_template.example.latest_version\n    }\n  }\n\n  target_capacity_specification {\n    default_target_capacity_type = \"spot\"\n    total_target_capacity        = 5\n  }\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "context",
+      "description": "(Optional) Reserved.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "excess_capacity_termination_policy",
+      "description": "(Optional) Whether running instances should be terminated if the total target capacity of the EC2 Fleet is decreased below the current size of the EC2. Valid values: `no-termination`, `termination`. Defaults to `termination`. Supported only for fleets of type `maintain`.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "fleet_state",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "fulfilled_capacity",
+      "description": "",
+      "required": false,
+      "type": "number"
+    },
+    {
+      "name": "fulfilled_on_demand_capacity",
+      "description": "",
+      "required": false,
+      "type": "number"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "replace_unhealthy_instances",
+      "description": "(Optional) Whether EC2 Fleet should replace unhealthy instances. Defaults to `false`. Supported only for fleets of type `maintain`.",
+      "required": false,
+      "type": "bool"
+    },
+    {
+      "name": "tags",
+      "description": "(Optional) Map of Fleet tags. To tag instances at launch, specify the tags in the Launch Template. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "map(string)"
+    },
+    {
+      "name": "tags_all",
+      "description": "",
+      "required": false,
+      "type": "map(string)"
+    },
+    {
+      "name": "terminate_instances",
+      "description": "(Optional) Whether to terminate instances for an EC2 Fleet if it is deleted successfully. Defaults to `false`.",
+      "required": false,
+      "type": "bool"
+    },
+    {
+      "name": "terminate_instances_with_expiration",
+      "description": "(Optional) Whether running instances should be terminated when the EC2 Fleet expires. Defaults to `false`.",
+      "required": false,
+      "type": "bool"
+    },
+    {
+      "name": "type",
+      "description": "(Optional) The type of request. Indicates whether the EC2 Fleet only requests the target capacity, or also attempts to maintain it. Valid values: `maintain`, `request`, `instant`. Defaults to `maintain`.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "valid_from",
+      "description": "(Optional) The start date and time of the request, in UTC format (for example, YYYY-MM-DDTHH:MM:SSZ). The default is to start fulfilling the request immediately.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "valid_until",
+      "description": "(Optional) The end date and time of the request, in UTC format (for example, YYYY-MM-DDTHH:MM:SSZ). At this point, no new EC2 Fleet requests are placed or able to fulfill the request. If no value is specified, the request remains until you cancel it.",
+      "required": false,
+      "type": "string"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "fleet_instance_set",
+      "description": "",
+      "cardinality": [
+        0,
+        0
+      ],
+      "arguments": [
+        {
+          "name": "instance_ids",
+          "description": "",
+          "required": false,
+          "type": "list(string)"
+        },
+        {
+          "name": "instance_type",
+          "description": "",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "lifecycle",
+          "description": "",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "platform",
+          "description": "",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "name": "launch_template_config",
+      "description": "(Required) Nested argument containing EC2 Launch Template configurations. Defined below.",
+      "cardinality": [
+        1,
+        50
+      ],
+      "arguments": [],
+      "blocks": [
+        {
+          "name": "launch_template_specification",
+          "description": "(Optional) Nested argument containing EC2 Launch Template to use. Defined below.",
+          "cardinality": [
+            0,
+            1
+          ],
+          "arguments": [
+            {
+              "name": "launch_template_id",
+              "description": "(Optional) The ID of the launch template.",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "launch_template_name",
+              "description": "(Optional) The name of the launch template.",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "version",
+              "description": "(Required) The launch template version number, `$Latest`, or `$Default.`",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "name": "override",
+          "description": "(Optional) Nested argument(s) containing parameters to override the same parameters in the Launch Template. Defined below.",
+          "cardinality": [
+            0,
+            300
+          ],
+          "arguments": [
+            {
+              "name": "availability_zone",
+              "description": "(Optional) Availability Zone in which to launch the instances.",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "instance_type",
+              "description": "(Optional) Instance type.",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "max_price",
+              "description": "(Optional) Maximum price per unit hour that you are willing to pay for a Spot Instance.",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "priority",
+              "description": "(Optional) Priority for the launch template override. If `on_demand_options` `allocation_strategy` is set to `prioritized`, EC2 Fleet uses priority to determine which launch template override to use first in fulfilling On-Demand capacity. The highest priority is launched first. The lower the number, the higher the priority. If no number is set, the launch template override has the lowest priority. Valid values are whole numbers starting at 0.",
+              "required": false,
+              "type": "number"
+            },
+            {
+              "name": "subnet_id",
+              "description": "(Optional) ID of the subnet in which to launch the instances.",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "weighted_capacity",
+              "description": "(Optional) Number of units provided by the specified instance type.",
+              "required": false,
+              "type": "number"
+            }
+          ],
+          "blocks": [
+            {
+              "name": "instance_requirements",
+              "description": "(Optional) Override the instance type in the Launch Template with instance types that satisfy the requirements.",
+              "cardinality": [
+                0,
+                1
+              ],
+              "arguments": [
+                {
+                  "name": "accelerator_manufacturers",
+                  "description": "(Optional) List of accelerator manufacturer names. Default is any manufacturer.",
+                  "required": false,
+                  "type": "set(string)"
+                },
+                {
+                  "name": "accelerator_names",
+                  "description": "(Optional) List of accelerator names. Default is any acclerator.",
+                  "required": false,
+                  "type": "set(string)"
+                },
+                {
+                  "name": "accelerator_types",
+                  "description": "(Optional) The accelerator types that must be on the instance type. Default is any accelerator type.",
+                  "required": false,
+                  "type": "set(string)"
+                },
+                {
+                  "name": "allowed_instance_types",
+                  "description": "(Optional) The instance types to apply your specified attributes against. All other instance types are ignored, even if they match your specified attributes. You can use strings with one or more wild cards,represented by an asterisk (*). The following are examples: `c5*`, `m5a.*`, `r*`, `*3*`. For example, if you specify `c5*`, you are excluding the entire C5 instance family, which includes all C5a and C5n instance types. If you specify `m5a.*`, you are excluding all the M5a instance types, but not the M5n instance types. Maximum of 400 entries in the list; each entry is limited to 30 characters. Default is no excluded instance types. Default is any instance type. If you specify `AllowedInstanceTypes`, you can't specify `ExcludedInstanceTypes`.",
+                  "required": false,
+                  "type": "set(string)"
+                },
+                {
+                  "name": "bare_metal",
+                  "description": "(Optional) Indicate whether bare metal instace types should be `included`, `excluded`, or `required`. Default is `excluded`.",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "name": "burstable_performance",
+                  "description": "(Optional) Indicates whether burstable performance T instance types are `included`, `excluded`, or `required`. Default is `excluded`.",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "name": "cpu_manufacturers",
+                  "description": "(Optional) The CPU manufacturers to include. Default is any manufacturer. ~> NOTE: Don't confuse the CPU hardware manufacturer with the CPU hardware architecture. Instances will be launched with a compatible CPU architecture based on the Amazon Machine Image (AMI) that you specify in your launch template.",
+                  "required": false,
+                  "type": "set(string)"
+                },
+                {
+                  "name": "excluded_instance_types",
+                  "description": "(Optional) The instance types to exclude. You can use strings with one or more wild cards, represented by an asterisk (*). The following are examples: `c5*`, `m5a.*`, `r*`, `*3*`. For example, if you specify `c5*`, you are excluding the entire C5 instance family, which includes all C5a and C5n instance types. If you specify `m5a.*`, you are excluding all the M5a instance types, but not the M5n instance types. Maximum of 400 entries in the list; each entry is limited to 30 characters. Default is no excluded instance types. If you specify `AllowedInstanceTypes`, you can't specify `ExcludedInstanceTypes`.",
+                  "required": false,
+                  "type": "set(string)"
+                },
+                {
+                  "name": "instance_generations",
+                  "description": "(Optional) Indicates whether current or previous generation instance types are included. The current generation instance types are recommended for use. Valid values are `current` and `previous`. Default is `current` and `previous` generation instance types.",
+                  "required": false,
+                  "type": "set(string)"
+                },
+                {
+                  "name": "local_storage",
+                  "description": "(Optional) Indicate whether instance types with local storage volumes are `included`, `excluded`, or `required`. Default is `included`.",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "name": "local_storage_types",
+                  "description": "(Optional) List of local storage type names. Valid values are `hdd` and `ssd`. Default any storage type.",
+                  "required": false,
+                  "type": "set(string)"
+                },
+                {
+                  "name": "max_spot_price_as_percentage_of_optimal_on_demand_price",
+                  "description": "(Optional) The price protection threshold for Spot Instances. This is the maximum you\u2019ll pay for a Spot Instance, expressed as a percentage higher than the cheapest M, C, or R instance type with your specified attributes. When Amazon EC2 Auto Scaling selects instance types with your attributes, we will exclude instance types whose price is higher than your threshold. The parameter accepts an integer, which Amazon EC2 Auto Scaling interprets as a percentage. To turn off price protection, specify a high value, such as 999999. Conflicts with `spot_max_price_percentage_over_lowest_price`",
+                  "required": false,
+                  "type": "number"
+                },
+                {
+                  "name": "on_demand_max_price_percentage_over_lowest_price",
+                  "description": "(Optional) The price protection threshold for On-Demand Instances. This is the maximum you\u2019ll pay for an On-Demand Instance, expressed as a percentage higher than the cheapest M, C, or R instance type with your specified attributes. When Amazon EC2 Auto Scaling selects instance types with your attributes, we will exclude instance types whose price is higher than your threshold. The parameter accepts an integer, which Amazon EC2 Auto Scaling interprets as a percentage. To turn off price protection, specify a high value, such as 999999. Default is 20. If you set `target_capacity_unit_type` to `vcpu` or `memory-mib`, the price protection threshold is applied based on the per-vCPU or per-memory price instead of the per-instance price.",
+                  "required": false,
+                  "type": "number"
+                },
+                {
+                  "name": "require_hibernate_support",
+                  "description": "(Optional) Indicate whether instance types must support On-Demand Instance Hibernation, either `true` or `false`. Default is `false`.",
+                  "required": false,
+                  "type": "bool"
+                },
+                {
+                  "name": "spot_max_price_percentage_over_lowest_price",
+                  "description": "(Optional) The price protection threshold for Spot Instances. This is the maximum you\u2019ll pay for a Spot Instance, expressed as a percentage higher than the cheapest M, C, or R instance type with your specified attributes. When Amazon EC2 Auto Scaling selects instance types with your attributes, we will exclude instance types whose price is higher than your threshold. The parameter accepts an integer, which Amazon EC2 Auto Scaling interprets as a percentage. To turn off price protection, specify a high value, such as 999999. Default is 100. Conflicts with `max_spot_price_as_percentage_of_optimal_on_demand_price` If you set DesiredCapacityType to vcpu or memory-mib, the price protection threshold is applied based on the per vCPU or per memory price instead of the per instance price.",
+                  "required": false,
+                  "type": "number"
+                }
+              ],
+              "blocks": [
+                {
+                  "name": "accelerator_count",
+                  "description": "(Optional) Block describing the minimum and maximum number of accelerators (GPUs, FPGAs, or AWS Inferentia chips). Default is no minimum or maximum limits. `min` - (Optional) Minimum. `max` - (Optional) Maximum. Set to `0` to exclude instance types with accelerators.",
+                  "cardinality": [
+                    0,
+                    1
+                  ],
+                  "arguments": [
+                    {
+                      "name": "max",
+                      "description": "(Optional) The maximum number of vCPUs. To specify no maximum limit, omit this parameter.",
+                      "required": false,
+                      "type": "number"
+                    },
+                    {
+                      "name": "min",
+                      "description": "(Required) The minimum number of vCPUs. To specify no minimum limit, specify `0`.",
+                      "required": false,
+                      "type": "number"
+                    }
+                  ],
+                  "blocks": []
+                },
+                {
+                  "name": "accelerator_total_memory_mib",
+                  "description": "(Optional) Block describing the minimum and maximum total memory of the accelerators. Default is no minimum or maximum. `min` - (Optional) The minimum amount of accelerator memory, in MiB. To specify no minimum limit, omit this parameter. `max` - (Optional) The maximum amount of accelerator memory, in MiB. To specify no maximum limit, omit this parameter.",
+                  "cardinality": [
+                    0,
+                    1
+                  ],
+                  "arguments": [
+                    {
+                      "name": "max",
+                      "description": "(Optional) The maximum number of vCPUs. To specify no maximum limit, omit this parameter.",
+                      "required": false,
+                      "type": "number"
+                    },
+                    {
+                      "name": "min",
+                      "description": "(Required) The minimum number of vCPUs. To specify no minimum limit, specify `0`.",
+                      "required": false,
+                      "type": "number"
+                    }
+                  ],
+                  "blocks": []
+                },
+                {
+                  "name": "baseline_ebs_bandwidth_mbps",
+                  "description": "(Optional) Block describing the minimum and maximum baseline EBS bandwidth, in Mbps. Default is no minimum or maximum. `min` - (Optional) The minimum baseline bandwidth, in Mbps. To specify no minimum limit, omit this parameter.. `max` - (Optional) The maximum baseline bandwidth, in Mbps. To specify no maximum limit, omit this parameter..",
+                  "cardinality": [
+                    0,
+                    1
+                  ],
+                  "arguments": [
+                    {
+                      "name": "max",
+                      "description": "(Optional) The maximum number of vCPUs. To specify no maximum limit, omit this parameter.",
+                      "required": false,
+                      "type": "number"
+                    },
+                    {
+                      "name": "min",
+                      "description": "(Required) The minimum number of vCPUs. To specify no minimum limit, specify `0`.",
+                      "required": false,
+                      "type": "number"
+                    }
+                  ],
+                  "blocks": []
+                },
+                {
+                  "name": "memory_gib_per_vcpu",
+                  "description": "(Optional) Block describing the minimum and maximum amount of memory (GiB) per vCPU. Default is no minimum or maximum. `min` - (Optional) The minimum amount of memory per vCPU, in GiB. To specify no minimum limit, omit this parameter. `max` - (Optional) The maximum amount of memory per vCPU, in GiB. To specify no maximum limit, omit this parameter.",
+                  "cardinality": [
+                    0,
+                    1
+                  ],
+                  "arguments": [
+                    {
+                      "name": "max",
+                      "description": "(Optional) The maximum number of vCPUs. To specify no maximum limit, omit this parameter.",
+                      "required": false,
+                      "type": "number"
+                    },
+                    {
+                      "name": "min",
+                      "description": "(Required) The minimum number of vCPUs. To specify no minimum limit, specify `0`.",
+                      "required": false,
+                      "type": "number"
+                    }
+                  ],
+                  "blocks": []
+                },
+                {
+                  "name": "memory_mib",
+                  "description": "(Required) The minimum and maximum amount of memory per vCPU, in GiB. Default is no minimum or maximum limits. `min` - (Required) The minimum amount of memory, in MiB. To specify no minimum limit, specify `0`. `max` - (Optional) The maximum amount of memory, in MiB. To specify no maximum limit, omit this parameter.",
+                  "cardinality": [
+                    1,
+                    1
+                  ],
+                  "arguments": [
+                    {
+                      "name": "max",
+                      "description": "(Optional) The maximum number of vCPUs. To specify no maximum limit, omit this parameter.",
+                      "required": false,
+                      "type": "number"
+                    },
+                    {
+                      "name": "min",
+                      "description": "(Required) The minimum number of vCPUs. To specify no minimum limit, specify `0`.",
+                      "required": true,
+                      "type": "number"
+                    }
+                  ],
+                  "blocks": []
+                },
+                {
+                  "name": "network_bandwidth_gbps",
+                  "description": "(Optional) The minimum and maximum amount of network bandwidth, in gigabits per second (Gbps). Default is No minimum or maximum. `min` - (Optional) The minimum amount of network bandwidth, in Gbps. To specify no minimum limit, omit this parameter. `max` - (Optional) The maximum amount of network bandwidth, in Gbps. To specify no maximum limit, omit this parameter.",
+                  "cardinality": [
+                    0,
+                    1
+                  ],
+                  "arguments": [
+                    {
+                      "name": "max",
+                      "description": "(Optional) The maximum number of vCPUs. To specify no maximum limit, omit this parameter.",
+                      "required": false,
+                      "type": "number"
+                    },
+                    {
+                      "name": "min",
+                      "description": "(Required) The minimum number of vCPUs. To specify no minimum limit, specify `0`.",
+                      "required": false,
+                      "type": "number"
+                    }
+                  ],
+                  "blocks": []
+                },
+                {
+                  "name": "network_interface_count",
+                  "description": "(Optional) Block describing the minimum and maximum number of network interfaces. Default is no minimum or maximum. `min` - (Optional) The minimum number of network interfaces. To specify no minimum limit, omit this parameter. `max` - (Optional) The maximum number of network interfaces. To specify no maximum limit, omit this parameter.",
+                  "cardinality": [
+                    0,
+                    1
+                  ],
+                  "arguments": [
+                    {
+                      "name": "max",
+                      "description": "(Optional) The maximum number of vCPUs. To specify no maximum limit, omit this parameter.",
+                      "required": false,
+                      "type": "number"
+                    },
+                    {
+                      "name": "min",
+                      "description": "(Required) The minimum number of vCPUs. To specify no minimum limit, specify `0`.",
+                      "required": false,
+                      "type": "number"
+                    }
+                  ],
+                  "blocks": []
+                },
+                {
+                  "name": "total_local_storage_gb",
+                  "description": "(Optional) Block describing the minimum and maximum total local storage (GB). Default is no minimum or maximum. `min` - (Optional) The minimum amount of total local storage, in GB. To specify no minimum limit, omit this parameter. `max` - (Optional) The maximum amount of total local storage, in GB. To specify no maximum limit, omit this parameter.",
+                  "cardinality": [
+                    0,
+                    1
+                  ],
+                  "arguments": [
+                    {
+                      "name": "max",
+                      "description": "(Optional) The maximum number of vCPUs. To specify no maximum limit, omit this parameter.",
+                      "required": false,
+                      "type": "number"
+                    },
+                    {
+                      "name": "min",
+                      "description": "(Required) The minimum number of vCPUs. To specify no minimum limit, specify `0`.",
+                      "required": false,
+                      "type": "number"
+                    }
+                  ],
+                  "blocks": []
+                },
+                {
+                  "name": "vcpu_count",
+                  "description": "(Required) Block describing the minimum and maximum number of vCPUs. Default is no maximum. `min` - (Required) The minimum number of vCPUs. To specify no minimum limit, specify `0`. `max` - (Optional) The maximum number of vCPUs. To specify no maximum limit, omit this parameter.",
+                  "cardinality": [
+                    1,
+                    1
+                  ],
+                  "arguments": [
+                    {
+                      "name": "max",
+                      "description": "(Optional) The maximum number of vCPUs. To specify no maximum limit, omit this parameter.",
+                      "required": false,
+                      "type": "number"
+                    },
+                    {
+                      "name": "min",
+                      "description": "(Required) The minimum number of vCPUs. To specify no minimum limit, specify `0`.",
+                      "required": true,
+                      "type": "number"
+                    }
+                  ],
+                  "blocks": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "on_demand_options",
+      "description": "(Optional) Nested argument containing On-Demand configurations. Defined below.",
+      "cardinality": [
+        0,
+        1
+      ],
+      "arguments": [
+        {
+          "name": "allocation_strategy",
+          "description": "(Optional) The order of the launch template overrides to use in fulfilling On-Demand capacity. Valid values: `lowestPrice`, `prioritized`. Default: `lowestPrice`.",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "max_total_price",
+          "description": "(Optional) The maximum amount per hour for On-Demand Instances that you're willing to pay.",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "min_target_capacity",
+          "description": "(Optional) The minimum target capacity for On-Demand Instances in the fleet. If the minimum target capacity is not reached, the fleet launches no instances. Supported only for fleets of type `instant`. If you specify `min_target_capacity`, at least one of the following must be specified: `single_availability_zone` or `single_instance_type`.",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "single_availability_zone",
+          "description": "(Optional) Indicates that the fleet launches all On-Demand Instances into a single Availability Zone. Supported only for fleets of type `instant`.",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "name": "single_instance_type",
+          "description": "(Optional) Indicates that the fleet uses a single instance type to launch all On-Demand Instances in the fleet. Supported only for fleets of type `instant`. allocation_strategy - (Optional) The order of the launch template overrides to use in fulfilling On-Demand capacity. Valid values: lowestPrice, prioritized. Default: lowestPrice. capacity_reservation_options (Optional) The strategy for using unused Capacity Reservations for fulfilling On-Demand capacity. Supported only for fleets of type instant.",
+          "required": false,
+          "type": "bool"
+        }
+      ],
+      "blocks": [
+        {
+          "name": "capacity_reservation_options",
+          "description": "(Optional) The strategy for using unused Capacity Reservations for fulfilling On-Demand capacity. Supported only for fleets of type `instant`. `usage_strategy` - (Optional) Indicates whether to use unused Capacity Reservations for fulfilling On-Demand capacity. Valid values: `use-capacity-reservations-first`.",
+          "cardinality": [
+            0,
+            1
+          ],
+          "arguments": [
+            {
+              "name": "usage_strategy",
+              "description": "(Optional) Indicates whether to use unused Capacity Reservations for fulfilling On-Demand capacity. Valid values: `use-capacity-reservations-first`. max_total_price - (Optional) The maximum amount per hour for On-Demand Instances that you're willing to pay. min_target_capacity - (Optional) The minimum target capacity for On-Demand Instances in the fleet. If the minimum target capacity is not reached, the fleet launches no instances. Supported only for fleets of type instant. If you specify min_target_capacity, at least one of the following must be specified: single_availability_zone or single_instance_type. single_availability_zone - (Optional) Indicates that the fleet launches all On-Demand Instances into a single Availability Zone. Supported only for fleets of type instant. single_instance_type - (Optional) Indicates that the fleet uses a single instance type to launch all On-Demand Instances in the fleet. Supported only for fleets of type instant.",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "name": "spot_options",
+      "description": "(Optional) Nested argument containing Spot configurations. Defined below.",
+      "cardinality": [
+        0,
+        1
+      ],
+      "arguments": [
+        {
+          "name": "allocation_strategy",
+          "description": "(Optional) How to allocate the target capacity across the Spot pools. Valid values: `diversified`, `lowestPrice`, `capacity-optimized`, `capacity-optimized-prioritized` and `price-capacity-optimized`. Default: `lowestPrice`.",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "instance_interruption_behavior",
+          "description": "(Optional) Behavior when a Spot Instance is interrupted. Valid values: `hibernate`, `stop`, `terminate`. Default: `terminate`.",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "instance_pools_to_use_count",
+          "description": "(Optional) Number of Spot pools across which to allocate your target Spot capacity. Valid only when Spot `allocation_strategy` is set to `lowestPrice`. Default: `1`.",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "max_total_price",
+          "description": "(Optional) The maximum amount per hour for Spot Instances that you're willing to pay.",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "min_target_capacity",
+          "description": "(Optional) The minimum target capacity for Spot Instances in the fleet. If the minimum target capacity is not reached, the fleet launches no instances. Supported only for fleets of type `instant`.",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "single_availability_zone",
+          "description": "(Optional) Indicates that the fleet launches all Spot Instances into a single Availability Zone. Supported only for fleets of type `instant`.",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "name": "single_instance_type",
+          "description": "(Optional) Indicates that the fleet uses a single instance type to launch all Spot Instances in the fleet. Supported only for fleets of type `instant`.",
+          "required": false,
+          "type": "bool"
+        }
+      ],
+      "blocks": [
+        {
+          "name": "maintenance_strategies",
+          "description": "(Optional) Nested argument containing maintenance strategies for managing your Spot Instances that are at an elevated risk of being interrupted. Defined below.",
+          "cardinality": [
+            0,
+            1
+          ],
+          "arguments": [],
+          "blocks": [
+            {
+              "name": "capacity_rebalance",
+              "description": "(Optional) Nested argument containing the capacity rebalance for your fleet request. Defined below.",
+              "cardinality": [
+                0,
+                1
+              ],
+              "arguments": [
+                {
+                  "name": "replacement_strategy",
+                  "description": "(Optional) The replacement strategy to use. Only available for fleets of `type` set to `maintain`. Valid values: `launch`.",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "name": "termination_delay",
+                  "description": "",
+                  "required": false,
+                  "type": "number"
+                }
+              ],
+              "blocks": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "target_capacity_specification",
+      "description": "(Required) Nested argument containing target capacity configurations. Defined below.",
+      "cardinality": [
+        1,
+        1
+      ],
+      "arguments": [
+        {
+          "name": "default_target_capacity_type",
+          "description": "(Required) Default target capacity type. Valid values: `on-demand`, `spot`.",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "on_demand_target_capacity",
+          "description": "(Optional) The number of On-Demand units to request.",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "spot_target_capacity",
+          "description": "(Optional) The number of Spot units to request.",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "target_capacity_unit_type",
+          "description": "(Optional) The unit for the target capacity. If you specify `target_capacity_unit_type`, `instance_requirements` must be specified.",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "total_target_capacity",
+          "description": "(Required) The number of units to request, filled using `default_target_capacity_type`. default_target_capacity_type - (Required) Default target capacity type. Valid values: on-demand, spot. on_demand_target_capacity - (Optional) The number of On-Demand units to request. spot_target_capacity - (Optional) The number of Spot units to request. target_capacity_unit_type - (Optional) The unit for the target capacity. If you specify target_capacity_unit_type, instance_requirements must be specified. total_target_capacity - (Required) The number of units to request, filled using default_target_capacity_type.",
+          "required": true,
+          "type": "number"
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "name": "timeouts",
+      "description": "",
+      "cardinality": [
+        0,
+        0
+      ],
+      "arguments": [
+        {
+          "name": "create",
+          "description": "",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "delete",
+          "description": "",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "update",
+          "description": "",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    }
+  ],
+  "attributes": [
+    {
+      "name": "arn",
+      "description": "The ARN of the fleet",
+      "optional": false,
+      "type": "string"
+    }
+  ]
+}

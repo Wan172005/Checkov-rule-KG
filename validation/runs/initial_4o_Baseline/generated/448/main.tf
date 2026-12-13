@@ -1,0 +1,18 @@
+provider "aws" {
+  region = "us-west-2"
+}
+
+resource "aws_vpc" "main" {
+  cidr_block = "192.168.0.0/16"
+}
+
+resource "aws_dhcp_options" "custom" {
+  domain_name              = "windomain.local"
+  domain_name_servers      = ["192.168.56.102", "8.8.8.8"]
+  netbios_name_servers      = ["192.168.56.102"]
+}
+
+resource "aws_vpc_dhcp_options_association" "main" {
+  vpc_id          = aws_vpc.main.id
+  dhcp_options_id = aws_dhcp_options.custom.id
+}

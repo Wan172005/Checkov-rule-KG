@@ -1,0 +1,551 @@
+{
+    "attributes": [
+        {
+            "name": "arn",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "domain_id",
+            "type": "string",
+            "required": true,
+            "optional": false,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "home_efs_file_system_uid",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "id",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "space_display_name",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "space_name",
+            "type": "string",
+            "required": true,
+            "optional": false,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "tags",
+            "type": "map(string)",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "tags_all",
+            "type": "map(string)",
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "url",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        }
+    ],
+    "block_types": [
+        {
+            "type_name": "ownership_settings",
+            "attributes": [
+                {
+                    "name": "owner_user_profile_name",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "space_settings",
+            "attributes": [
+                {
+                    "name": "app_type",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [
+                {
+                    "type_name": "code_editor_app_settings",
+                    "attributes": [],
+                    "block_types": [
+                        {
+                            "type_name": "app_lifecycle_management",
+                            "attributes": [],
+                            "block_types": [
+                                {
+                                    "type_name": "idle_settings",
+                                    "attributes": [
+                                        {
+                                            "name": "idle_timeout_in_minutes",
+                                            "type": "number",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": false,
+                                            "sensitive": false
+                                        }
+                                    ],
+                                    "block_types": [],
+                                    "nesting": 3,
+                                    "min_items": 0,
+                                    "max_items": 1
+                                }
+                            ],
+                            "nesting": 3,
+                            "min_items": 0,
+                            "max_items": 1
+                        },
+                        {
+                            "type_name": "default_resource_spec",
+                            "attributes": [
+                                {
+                                    "name": "instance_type",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "lifecycle_config_arn",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "sagemaker_image_arn",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "sagemaker_image_version_alias",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "sagemaker_image_version_arn",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [],
+                            "nesting": 3,
+                            "min_items": 1,
+                            "max_items": 1
+                        }
+                    ],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "custom_file_system",
+                    "attributes": [],
+                    "block_types": [
+                        {
+                            "type_name": "efs_file_system",
+                            "attributes": [
+                                {
+                                    "name": "file_system_id",
+                                    "type": "string",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [],
+                            "nesting": 3,
+                            "min_items": 1,
+                            "max_items": 1
+                        }
+                    ],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 0
+                },
+                {
+                    "type_name": "jupyter_lab_app_settings",
+                    "attributes": [],
+                    "block_types": [
+                        {
+                            "type_name": "app_lifecycle_management",
+                            "attributes": [],
+                            "block_types": [
+                                {
+                                    "type_name": "idle_settings",
+                                    "attributes": [
+                                        {
+                                            "name": "idle_timeout_in_minutes",
+                                            "type": "number",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": false,
+                                            "sensitive": false
+                                        }
+                                    ],
+                                    "block_types": [],
+                                    "nesting": 3,
+                                    "min_items": 0,
+                                    "max_items": 1
+                                }
+                            ],
+                            "nesting": 3,
+                            "min_items": 0,
+                            "max_items": 1
+                        },
+                        {
+                            "type_name": "code_repository",
+                            "attributes": [
+                                {
+                                    "name": "repository_url",
+                                    "type": "string",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [],
+                            "nesting": 4,
+                            "min_items": 0,
+                            "max_items": 10
+                        },
+                        {
+                            "type_name": "default_resource_spec",
+                            "attributes": [
+                                {
+                                    "name": "instance_type",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "lifecycle_config_arn",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "sagemaker_image_arn",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "sagemaker_image_version_alias",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "sagemaker_image_version_arn",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [],
+                            "nesting": 3,
+                            "min_items": 1,
+                            "max_items": 1
+                        }
+                    ],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "jupyter_server_app_settings",
+                    "attributes": [
+                        {
+                            "name": "lifecycle_config_arns",
+                            "type": "set(string)",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [
+                        {
+                            "type_name": "code_repository",
+                            "attributes": [
+                                {
+                                    "name": "repository_url",
+                                    "type": "string",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [],
+                            "nesting": 4,
+                            "min_items": 0,
+                            "max_items": 10
+                        },
+                        {
+                            "type_name": "default_resource_spec",
+                            "attributes": [
+                                {
+                                    "name": "instance_type",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "lifecycle_config_arn",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "sagemaker_image_arn",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "sagemaker_image_version_alias",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "sagemaker_image_version_arn",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [],
+                            "nesting": 3,
+                            "min_items": 1,
+                            "max_items": 1
+                        }
+                    ],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "kernel_gateway_app_settings",
+                    "attributes": [
+                        {
+                            "name": "lifecycle_config_arns",
+                            "type": "set(string)",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [
+                        {
+                            "type_name": "custom_image",
+                            "attributes": [
+                                {
+                                    "name": "app_image_config_name",
+                                    "type": "string",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "image_name",
+                                    "type": "string",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "image_version_number",
+                                    "type": "number",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [],
+                            "nesting": 3,
+                            "min_items": 0,
+                            "max_items": 200
+                        },
+                        {
+                            "type_name": "default_resource_spec",
+                            "attributes": [
+                                {
+                                    "name": "instance_type",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "lifecycle_config_arn",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "sagemaker_image_arn",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "sagemaker_image_version_alias",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "sagemaker_image_version_arn",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [],
+                            "nesting": 3,
+                            "min_items": 1,
+                            "max_items": 1
+                        }
+                    ],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "space_storage_settings",
+                    "attributes": [],
+                    "block_types": [
+                        {
+                            "type_name": "ebs_storage_settings",
+                            "attributes": [
+                                {
+                                    "name": "ebs_volume_size_in_gb",
+                                    "type": "number",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [],
+                            "nesting": 3,
+                            "min_items": 1,
+                            "max_items": 1
+                        }
+                    ],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                }
+            ],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "space_sharing_settings",
+            "attributes": [
+                {
+                    "name": "sharing_type",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        }
+    ]
+}

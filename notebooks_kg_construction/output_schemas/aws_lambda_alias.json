@@ -1,0 +1,77 @@
+{
+  "resource": {
+    "name": "aws_lambda_alias",
+    "description": "Creates a Lambda function alias. Creates an alias that points to the specified Lambda function version. For information about Lambda and how to use it, see What is AWS Lambda? For information about function aliases, see CreateAlias and AliasRoutingConfiguration in the API docs."
+  },
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_lambda_alias\" \"test_lambda_alias\" {\n  name             = \"my_alias\"\n  description      = \"a sample description\"\n  function_name    = aws_lambda_function.lambda_function_test.arn\n  function_version = \"1\"\n\n  routing_config {\n    additional_version_weights = {\n      \"2\" = 0.5\n    }\n  }\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "description",
+      "description": "(Optional) Description of the alias.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "function_name",
+      "description": "(Required) Lambda Function name or ARN.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "function_version",
+      "description": "(Required) Lambda function version for which you are creating the alias. Pattern: `(\\$LATEST|[0-9]+)`.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "name",
+      "description": "(Required) Name for the alias you are creating. Pattern: `(?!^[0-9]+$)([a-zA-Z0-9-_]+)`",
+      "required": true,
+      "type": "string"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "routing_config",
+      "description": "(Optional) The Lambda alias' route configuration settings. Fields documented below  routing_config supports the following arguments:",
+      "cardinality": [
+        0,
+        1
+      ],
+      "arguments": [
+        {
+          "name": "additional_version_weights",
+          "description": "(Optional) A map that defines the proportion of events that should be sent to different versions of a lambda function.",
+          "required": false,
+          "type": "map(number)"
+        }
+      ],
+      "blocks": []
+    }
+  ],
+  "attributes": [
+    {
+      "name": "arn",
+      "description": "The Amazon Resource Name (ARN) identifying your Lambda function alias.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "invoke_arn",
+      "description": "The ARN to be used for invoking Lambda Function from API Gateway - to be used in `aws_api_gateway_integration`'s `uri`",
+      "optional": false,
+      "type": "string"
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "resource": {
+    "name": "aws_lightsail_instance",
+    "description": "Provides a Lightsail Instance. Amazon Lightsail is a service to provide easy virtual private servers\nwith custom software already setup. See What is Amazon Lightsail?\nfor more information."
+  },
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "# Create a new GitLab Lightsail Instance\nresource \"aws_lightsail_instance\" \"gitlab_test\" {\n  name              = \"custom_gitlab\"\n  availability_zone = \"us-east-1b\"\n  blueprint_id      = \"amazon_linux_2\"\n  bundle_id         = \"nano_3_0\"\n  key_pair_name     = \"some_key_name\"\n  tags = {\n    foo = \"bar\"\n  }\n}"
+    },
+    {
+      "title": "Example With User Data",
+      "code": "resource \"aws_lightsail_instance\" \"custom\" {\n  name              = \"custom\"\n  availability_zone = \"us-east-1b\"\n  blueprint_id      = \"amazon_linux_2\"\n  bundle_id         = \"nano_3_0\"\n  user_data         = \"sudo yum install -y httpd && sudo systemctl start httpd && sudo systemctl enable httpd && echo '<h1>Deployed via Terraform</h1>' | sudo tee /var/www/html/index.html\"\n}"
+    },
+    {
+      "title": "Enable Auto Snapshots",
+      "code": "resource \"aws_lightsail_instance\" \"test\" {\n  name              = \"custom_instance\"\n  availability_zone = \"us-east-1b\"\n  blueprint_id      = \"amazon_linux_2\"\n  bundle_id         = \"nano_3_0\"\n  add_on {\n    type          = \"AutoSnapshot\"\n    snapshot_time = \"06:00\"\n    status        = \"Enabled\"\n  }\n  tags = {\n    foo = \"bar\"\n  }\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "name",
+      "description": "- (Required) The name of the Lightsail Instance. Names must be unique within each AWS Region in your Lightsail account.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "availability_zone",
+      "description": "- (Required) The Availability Zone in which to create your instance. A\nlist of available zones can be obtained using the AWS CLI command:\naws lightsail get-regions --include-availability-zones.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "blueprint_id",
+      "description": "- (Required) The ID for a virtual private server image. A list of available\nblueprint IDs can be obtained using the AWS CLI command:\naws lightsail get-blueprints.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "bundle_id",
+      "description": "- (Required) The bundle of specification information. A list of available\nbundle IDs can be obtained using the AWS CLI command:\naws lightsail get-bundles.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "key_pair_name",
+      "description": "- (Optional) The name of your key pair. Created in the\nLightsail console (cannot use aws_key_pair at this time)",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "user_data",
+      "description": "- (Optional) Single lined launch script as a string to configure server with additional user data",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "ip_address_type",
+      "description": "- (Optional) The IP address type of the Lightsail Instance. Valid Values: dualstack,  ipv4, and ipv6.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "add_on",
+      "description": "- (Optional) The add-on configuration for the instance. Detailed below.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "type",
+          "description": "- (Required) The add-on type. There is currently only one valid type AutoSnapshot.",
+          "required": true,
+          "type": "argument"
+        },
+        {
+          "name": "snapshot_time",
+          "description": "- (Required) The daily time when an automatic snapshot will be created. Must be in HH:00 format, and in an hourly increment and specified in Coordinated Universal Time (UTC). The snapshot will be automatically created between the time specified and up to 45 minutes after.",
+          "required": true,
+          "type": "argument"
+        },
+        {
+          "name": "status",
+          "description": "- (Required) The status of the add-on. Valid Values: Enabled, Disabled.",
+          "required": true,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "tags",
+      "description": "- (Optional) A map of tags to assign to the resource. To create a key-only tag, use an empty string as the value. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "id",
+      "description": "- The ARN of the Lightsail instance (matches arn)."
+    },
+    {
+      "name": "arn",
+      "description": "- The ARN of the Lightsail instance (matches id)."
+    },
+    {
+      "name": "created_at",
+      "description": "- The timestamp when the instance was created."
+    },
+    {
+      "name": "cpu_count",
+      "description": "- The number of vCPUs the instance has."
+    },
+    {
+      "name": "ram_size",
+      "description": "- The amount of RAM in GB on the instance (e.g., 1.0)."
+    },
+    {
+      "name": "ipv6_addresses",
+      "description": "- List of IPv6 addresses for the Lightsail instance."
+    },
+    {
+      "name": "private_ip_address",
+      "description": "- The private IP address of the instance."
+    },
+    {
+      "name": "public_ip_address",
+      "description": "- The public IP address of the instance."
+    },
+    {
+      "name": "is_static_ip",
+      "description": "- A Boolean value indicating whether this instance has a static IP assigned to it."
+    },
+    {
+      "name": "username",
+      "description": "- The user name for connecting to the instance (e.g., ec2-user)."
+    },
+    {
+      "name": "tags_all",
+      "description": "- A map of tags assigned to the resource, including those inherited from the provider default_tags configuration block."
+    }
+  ]
+}

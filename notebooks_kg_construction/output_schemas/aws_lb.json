@@ -1,0 +1,344 @@
+{
+  "resource": {
+    "name": "aws_lb",
+    "description": "Provides a Load Balancer resource. aws_alb is known as aws_lb. The functionality is identical."
+  },
+  "examples": [
+    {
+      "title": "Application Load Balancer",
+      "code": "resource \"aws_lb\" \"test\" {\n  name               = \"test-lb-tf\"\n  internal           = false\n  load_balancer_type = \"application\"\n  security_groups    = [aws_security_group.lb_sg.id]\n  subnets            = [for subnet in aws_subnet.public : subnet.id]\n\n  enable_deletion_protection = true\n\n  access_logs {\n    bucket  = aws_s3_bucket.lb_logs.id\n    prefix  = \"test-lb\"\n    enabled = true\n  }\n\n  tags = {\n    Environment = \"production\"\n  }\n}"
+    },
+    {
+      "title": "Network Load Balancer",
+      "code": "resource \"aws_lb\" \"test\" {\n  name               = \"test-lb-tf\"\n  internal           = false\n  load_balancer_type = \"network\"\n  subnets            = [for subnet in aws_subnet.public : subnet.id]\n\n  enable_deletion_protection = true\n\n  tags = {\n    Environment = \"production\"\n  }\n}"
+    },
+    {
+      "title": "Specifying Elastic IPs",
+      "code": "resource \"aws_lb\" \"example\" {\n  name               = \"example\"\n  load_balancer_type = \"network\"\n\n  subnet_mapping {\n    subnet_id     = aws_subnet.example1.id\n    allocation_id = aws_eip.example1.id\n  }\n\n  subnet_mapping {\n    subnet_id     = aws_subnet.example2.id\n    allocation_id = aws_eip.example2.id\n  }\n}"
+    },
+    {
+      "title": "Specifying private IP addresses for an internal-facing load balancer",
+      "code": "resource \"aws_lb\" \"example\" {\n  name               = \"example\"\n  load_balancer_type = \"network\"\n\n  subnet_mapping {\n    subnet_id            = aws_subnet.example1.id\n    private_ipv4_address = \"10.0.1.15\"\n  }\n\n  subnet_mapping {\n    subnet_id            = aws_subnet.example2.id\n    private_ipv4_address = \"10.0.2.15\"\n  }\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "client_keep_alive",
+      "description": "(Optional) Client keep alive value in seconds. The valid range is 60-604800 seconds. The default is 3600 seconds.",
+      "required": false,
+      "type": "number"
+    },
+    {
+      "name": "customer_owned_ipv4_pool",
+      "description": "(Optional) ID of the customer owned ipv4 pool to use for this load balancer.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "desync_mitigation_mode",
+      "description": "(Optional) How the load balancer handles requests that might pose a security risk to an application due to HTTP desync. Valid values are `monitor`, `defensive` (default), `strictest`.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "dns_record_client_routing_policy",
+      "description": "(Optional) How traffic is distributed among the load balancer Availability Zones. Possible values are `any_availability_zone` (default), `availability_zone_affinity`, or `partial_availability_zone_affinity`. See Availability Zone DNS affinity for additional details. Only valid for `network` type load balancers.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "drop_invalid_header_fields",
+      "description": "(Optional) Whether HTTP headers with header fields that are not valid are removed by the load balancer (true) or routed to targets (false). The default is false. Elastic Load Balancing requires that message header names contain only alphanumeric characters and hyphens. Only valid for Load Balancers of type `application`.",
+      "required": false,
+      "type": "bool"
+    },
+    {
+      "name": "enable_cross_zone_load_balancing",
+      "description": "(Optional) If true, cross-zone load balancing of the load balancer will be enabled. For `network` and `gateway` type load balancers, this feature is disabled by default (`false`). For `application` load balancer this feature is always enabled (`true`) and cannot be disabled. Defaults to `false`.",
+      "required": false,
+      "type": "bool"
+    },
+    {
+      "name": "enable_deletion_protection",
+      "description": "(Optional) If true, deletion of the load balancer will be disabled via the AWS API. This will prevent Terraform from deleting the load balancer. Defaults to `false`.",
+      "required": false,
+      "type": "bool"
+    },
+    {
+      "name": "enable_http2",
+      "description": "(Optional) Whether HTTP/2 is enabled in `application` load balancers. Defaults to `true`.",
+      "required": false,
+      "type": "bool"
+    },
+    {
+      "name": "enable_tls_version_and_cipher_suite_headers",
+      "description": "(Optional) Whether the two headers (`x-amzn-tls-version` and `x-amzn-tls-cipher-suite`), which contain information about the negotiated TLS version and cipher suite, are added to the client request before sending it to the target. Only valid for Load Balancers of type `application`. Defaults to `false`",
+      "required": false,
+      "type": "bool"
+    },
+    {
+      "name": "enable_waf_fail_open",
+      "description": "(Optional) Whether to allow a WAF-enabled load balancer to route requests to targets if it is unable to forward the request to AWS WAF. Defaults to `false`.",
+      "required": false,
+      "type": "bool"
+    },
+    {
+      "name": "enable_xff_client_port",
+      "description": "(Optional) Whether the X-Forwarded-For header should preserve the source port that the client used to connect to the load balancer in `application` load balancers. Defaults to `false`.",
+      "required": false,
+      "type": "bool"
+    },
+    {
+      "name": "enable_zonal_shift",
+      "description": "(Optional) Whether zonal shift is enabled. Defaults to `false`.",
+      "required": false,
+      "type": "bool"
+    },
+    {
+      "name": "enforce_security_group_inbound_rules_on_private_link_traffic",
+      "description": "(Optional) Whether inbound security group rules are enforced for traffic originating from a PrivateLink. Only valid for Load Balancers of type `network`. The possible values are `on` and `off`.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "idle_timeout",
+      "description": "(Optional) Time in seconds that the connection is allowed to be idle. Only valid for Load Balancers of type `application`. Default: 60.",
+      "required": false,
+      "type": "number"
+    },
+    {
+      "name": "internal",
+      "description": "(Optional) If true, the LB will be internal. Defaults to `false`.",
+      "required": false,
+      "type": "bool"
+    },
+    {
+      "name": "ip_address_type",
+      "description": "(Optional) Type of IP addresses used by the subnets for your load balancer. The possible values depend upon the load balancer type: `ipv4` (all load balancer types), `dualstack` (all load balancer types), and `dualstack-without-public-ipv4` (type `application` only).",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "load_balancer_type",
+      "description": "(Optional) Type of load balancer to create. Possible values are `application`, `gateway`, or `network`. The default value is `application`.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "name",
+      "description": "(Optional) Name of the LB. This name must be unique within your AWS account, can have a maximum of 32 characters, must contain only alphanumeric characters or hyphens, and must not begin or end with a hyphen. If not specified, Terraform will autogenerate a name beginning with `tf-lb`.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "name_prefix",
+      "description": "(Optional) Creates a unique name beginning with the specified prefix. Conflicts with `name`.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "preserve_host_header",
+      "description": "(Optional) Whether the Application Load Balancer should preserve the Host header in the HTTP request and send it to the target without any change. Defaults to `false`.",
+      "required": false,
+      "type": "bool"
+    },
+    {
+      "name": "security_groups",
+      "description": "(Optional) List of security group IDs to assign to the LB. Only valid for Load Balancers of type `application` or `network`. For load balancers of type `network` security groups cannot be added if none are currently present, and cannot all be removed once added. If either of these conditions are met, this will force a recreation of the resource.",
+      "required": false,
+      "type": "set(string)"
+    },
+    {
+      "name": "subnets",
+      "description": "(Optional) List of subnet IDs to attach to the LB. For Load Balancers of type `network` subnets can only be added (see Availability Zones), deleting a subnet for load balancers of type `network` will force a recreation of the resource.",
+      "required": false,
+      "type": "set(string)"
+    },
+    {
+      "name": "tags",
+      "description": "(Optional) Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "map(string)"
+    },
+    {
+      "name": "tags_all",
+      "description": "",
+      "required": false,
+      "type": "map(string)"
+    },
+    {
+      "name": "xff_header_processing_mode",
+      "description": "(Optional) Determines how the load balancer modifies the `X-Forwarded-For` header in the HTTP request before sending the request to the target. The possible values are `append`, `preserve`, and `remove`. Only valid for Load Balancers of type `application`. The default is `append`.",
+      "required": false,
+      "type": "string"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "access_logs",
+      "description": "(Optional) Access Logs block. See below.",
+      "cardinality": [
+        0,
+        1
+      ],
+      "arguments": [
+        {
+          "name": "bucket",
+          "description": "(Required) S3 bucket name to store the logs in.",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "enabled",
+          "description": "(Optional) Boolean to enable / disable `access_logs`. Defaults to `false`, even when `bucket` is specified.",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "name": "prefix",
+          "description": "(Optional) S3 bucket prefix. Logs are stored in the root if not configured.",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "name": "connection_logs",
+      "description": "(Optional) Connection Logs block. See below. Only valid for Load Balancers of type `application`.",
+      "cardinality": [
+        0,
+        1
+      ],
+      "arguments": [
+        {
+          "name": "bucket",
+          "description": "(Required) S3 bucket name to store the logs in.",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "enabled",
+          "description": "(Optional) Boolean to enable / disable `connection_logs`. Defaults to `false`, even when `bucket` is specified.",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "name": "prefix",
+          "description": "(Optional) S3 bucket prefix. Logs are stored in the root if not configured.",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "name": "subnet_mapping",
+      "description": "(Optional) Subnet mapping block. See below. For Load Balancers of type `network` subnet mappings can only be added.",
+      "cardinality": [
+        0,
+        0
+      ],
+      "arguments": [
+        {
+          "name": "allocation_id",
+          "description": "(Optional) Allocation ID of the Elastic IP address for an internet-facing load balancer.",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "ipv6_address",
+          "description": "(Optional) IPv6 address. You associate IPv6 CIDR blocks with your VPC and choose the subnets where you launch both internet-facing and internal Application Load Balancers or Network Load Balancers.",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "outpost_id",
+          "description": "",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "private_ipv4_address",
+          "description": "(Optional) Private IPv4 address for an internal load balancer.",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "subnet_id",
+          "description": "(Required) ID of the subnet of which to attach to the load balancer. You can specify only one subnet per Availability Zone.",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "name": "timeouts",
+      "description": "",
+      "cardinality": [
+        0,
+        0
+      ],
+      "arguments": [
+        {
+          "name": "create",
+          "description": "",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "delete",
+          "description": "",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "update",
+          "description": "",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    }
+  ],
+  "attributes": [
+    {
+      "name": "arn",
+      "description": "ARN of the load balancer (matches `id`).",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "arn_suffix",
+      "description": "ARN suffix for use with CloudWatch Metrics.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "dns_name",
+      "description": "DNS name of the load balancer.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "vpc_id",
+      "description": "",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "zone_id",
+      "description": "Canonical hosted zone ID of the load balancer (to be used in a Route 53 Alias record).",
+      "optional": false,
+      "type": "string"
+    }
+  ]
+}

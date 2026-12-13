@@ -1,0 +1,90 @@
+{
+  "resource": {
+    "name": "aws_mskconnect_custom_plugin",
+    "description": "Provides an Amazon MSK Connect Custom Plugin Resource."
+  },
+  "examples": [
+    {
+      "title": "Basic configuration",
+      "code": "resource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example\"\n}\n\nresource \"aws_s3_object\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n  key    = \"debezium.zip\"\n  source = \"debezium.zip\"\n}\n\nresource \"aws_mskconnect_custom_plugin\" \"example\" {\n  name         = \"debezium-example\"\n  content_type = \"ZIP\"\n  location {\n    s3 {\n      bucket_arn = aws_s3_bucket.example.arn\n      file_key   = aws_s3_object.example.key\n    }\n  }\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "name",
+      "description": "- (Required, Forces new resource) The name of the custom plugin..",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "content_type",
+      "description": "- (Required, Forces new resource) The type of the plugin file. Allowed values are ZIP and JAR.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "location",
+      "description": "- (Required, Forces new resource) Information about the location of a custom plugin. See location Block for details.",
+      "required": true,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "s3",
+          "description": "- (Required, Forces new resource) Information of the plugin file stored in Amazon S3. See s3 Block for details..",
+          "required": true,
+          "type": "block",
+          "arguments": [
+            {
+              "name": "bucket_arn",
+              "description": "- (Required, Forces new resource) The Amazon Resource Name (ARN) of an S3 bucket.",
+              "required": true,
+              "type": "argument"
+            },
+            {
+              "name": "file_key",
+              "description": "- (Required, Forces new resource) The file key for an object in an S3 bucket.",
+              "required": true,
+              "type": "argument"
+            },
+            {
+              "name": "object_version",
+              "description": "- (Optional, Forces new resource) The version of an object in an S3 bucket.",
+              "required": false,
+              "type": "argument"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tags",
+      "description": "- (Optional) A map of tags to assign to the resource. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "description",
+      "description": "- (Optional, Forces new resource) A summary description of the custom plugin.",
+      "required": false,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "arn",
+      "description": "- the Amazon Resource Name (ARN) of the custom plugin."
+    },
+    {
+      "name": "latest_revision",
+      "description": "- an ID of the latest successfully created revision of the custom plugin."
+    },
+    {
+      "name": "state",
+      "description": "- the state of the custom plugin."
+    },
+    {
+      "name": "tags_all",
+      "description": "- A map of tags assigned to the resource, including those inherited from the provider default_tags configuration block."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "resource": {
+    "name": "aws_kinesis_stream_consumer",
+    "description": "Provides a resource to manage a Kinesis Stream Consumer."
+  },
+  "examples": [
+    {
+      "title": "Example",
+      "code": "resource \"aws_kinesis_stream\" \"example\" {\n  name        = \"example-stream\"\n  shard_count = 1\n}\n\nresource \"aws_kinesis_stream_consumer\" \"example\" {\n  name       = \"example-consumer\"\n  stream_arn = aws_kinesis_stream.example.arn\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "name",
+      "description": "- (Required, Forces new resource) Name of the stream consumer.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "stream_arn",
+      "description": "\u2013 (Required, Forces new resource) Amazon Resource Name (ARN) of the data stream the consumer is registered with.",
+      "required": true,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "arn",
+      "description": "- Amazon Resource Name (ARN) of the stream consumer."
+    },
+    {
+      "name": "creation_timestamp",
+      "description": "- Approximate timestamp in RFC3339 format of when the stream consumer was created."
+    },
+    {
+      "name": "id",
+      "description": "- Amazon Resource Name (ARN) of the stream consumer."
+    }
+  ]
+}

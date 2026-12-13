@@ -1,0 +1,58 @@
+{
+  "resource_name": "Resource: aws_route53_zone",
+  "description": "Manages a Route53 Hosted Zone. For managing Domain Name System Security Extensions (DNSSEC), see the aws_route53_key_signing_key and aws_route53_hosted_zone_dnssec resources.",
+  "examples": [
+    {
+      "title": "Public Zone",
+      "code": "resource \"aws_route53_zone\" \"primary\" {\n  name = \"example.com\"\n}"
+    },
+    {
+      "title": "Public Subdomain Zone",
+      "code": "resource \"aws_route53_zone\" \"main\" {\n  name = \"example.com\"\n}\n\nresource \"aws_route53_zone\" \"dev\" {\n  name = \"dev.example.com\"\n\n  tags = {\n    Environment = \"dev\"\n  }\n}\n\nresource \"aws_route53_record\" \"dev-ns\" {\n  zone_id = aws_route53_zone.main.zone_id\n  name    = \"dev.example.com\"\n  type    = \"NS\"\n  ttl     = \"30\"\n  records = aws_route53_zone.dev.name_servers\n}"
+    },
+    {
+      "title": "Private Zone",
+      "code": "resource \"aws_route53_zone\" \"private\" {\n  name = \"example.com\"\n\n  vpc {\n    vpc_id = aws_vpc.example.id\n  }\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_route53_zone.myzone\n  id = \"Z1D633PJN98FT9\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_route53_zone.myzone Z1D633PJN98FT9"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "required": true,
+      "description": "- (Required) This is the name of the hosted zone."
+    },
+    {
+      "name": "comment",
+      "required": false,
+      "description": "- (Optional) A comment for the hosted zone. Defaults to 'Managed by Terraform'."
+    },
+    {
+      "name": "delegation_set_id",
+      "required": false,
+      "description": "- (Optional) The ID of the reusable delegation set whose NS records you want to assign to the hosted zone. Conflicts with vpc as delegation sets can only be used for public zones."
+    },
+    {
+      "name": "force_destroy",
+      "required": false,
+      "description": "- (Optional) Whether to destroy all records (possibly managed outside of Terraform) in the zone when destroying the zone."
+    },
+    {
+      "name": "tags",
+      "required": false,
+      "description": "- (Optional) A map of tags to assign to the zone. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level."
+    },
+    {
+      "name": "vpc",
+      "required": false,
+      "description": "- (Optional) Configuration block(s) specifying VPC(s) to associate with a private hosted zone. Conflicts with the delegation_set_id argument in this resource and any aws_route53_zone_association resource specifying the same zone ID. Detailed below."
+    }
+  ]
+}

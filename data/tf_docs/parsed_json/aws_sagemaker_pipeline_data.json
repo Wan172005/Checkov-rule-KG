@@ -1,0 +1,104 @@
+{
+  "resource": {
+    "name": "aws_sagemaker_pipeline",
+    "description": "Provides a SageMaker AI Pipeline resource."
+  },
+  "examples": [
+    {
+      "title": "Basic usage",
+      "code": "resource \"aws_sagemaker_pipeline\" \"example\" {\n  pipeline_name         = \"example\"\n  pipeline_display_name = \"example\"\n  role_arn              = aws_iam_role.example.arn\n\n  pipeline_definition = jsonencode({\n    Version = \"2020-12-01\"\n    Steps = [{\n      Name = \"Test\"\n      Type = \"Fail\"\n      Arguments = {\n        ErrorMessage = \"test\"\n      }\n    }]\n  })\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "pipeline_name",
+      "description": "- (Required) The name of the pipeline.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "pipeline_description",
+      "description": "- (Optional) A description of the pipeline.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "pipeline_display_name",
+      "description": "- (Required) The display name of the pipeline.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "pipeline_definition",
+      "description": "- (Optional) The JSON pipeline definition of the pipeline.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "pipeline_definition_s3_location",
+      "description": "- (Optional) The location of the pipeline definition stored in Amazon S3. If specified, SageMaker AI will retrieve the pipeline definition from this location. see Pipeline Definition S3 Location details below.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "bucket",
+          "description": "- (Required) Name of the S3 bucket.",
+          "required": true,
+          "type": "argument"
+        },
+        {
+          "name": "object_key",
+          "description": "- (Required) The object key (or key name) uniquely identifies the object in an S3 bucket.",
+          "required": true,
+          "type": "argument"
+        },
+        {
+          "name": "version_id",
+          "description": "- (Optional) Version Id of the pipeline definition file. If not specified, Amazon SageMaker AI will retrieve the latest version.",
+          "required": false,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "role_arn",
+      "description": "- (Required) The ARN of the IAM role the pipeline will execute as.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "parallelism_configuration",
+      "description": "- (Optional) This is the configuration that controls the parallelism of the pipeline. If specified, it applies to all runs of this pipeline by default. see Parallelism Configuration details below.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "max_parallel_execution_steps",
+          "description": "- (Required) The max number of steps that can be executed in parallel.",
+          "required": true,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "tags",
+      "description": "- (Optional) A map of tags to assign to the resource. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "id",
+      "description": "- The name of the Pipeline."
+    },
+    {
+      "name": "arn",
+      "description": "- The Amazon Resource Name (ARN) assigned by AWS to this Pipeline."
+    },
+    {
+      "name": "tags_all",
+      "description": "- A map of tags assigned to the resource, including those inherited from the provider default_tags configuration block."
+    }
+  ]
+}

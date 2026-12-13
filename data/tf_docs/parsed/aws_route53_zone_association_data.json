@@ -1,0 +1,43 @@
+{
+  "resource_name": "Resource: aws_route53_zone_association",
+  "description": "Manages a Route53 Hosted Zone VPC association. VPC associations can only be made on private zones. See the aws_route53_vpc_association_authorization resource for setting up cross-account associations.",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_vpc\" \"primary\" {\n  cidr_block           = \"10.6.0.0/16\"\n  enable_dns_hostnames = true\n  enable_dns_support   = true\n}\n\nresource \"aws_vpc\" \"secondary\" {\n  cidr_block           = \"10.7.0.0/16\"\n  enable_dns_hostnames = true\n  enable_dns_support   = true\n}\n\nresource \"aws_route53_zone\" \"example\" {\n  name = \"example.com\"\n\n  # NOTE: The aws_route53_zone vpc argument accepts multiple configuration\n  #       blocks. The below usage of the single vpc configuration, the\n  #       lifecycle configuration, and the aws_route53_zone_association\n  #       resource is for illustrative purposes (e.g., for a separate\n  #       cross-account authorization process, which is not shown here).\n  vpc {\n    vpc_id = aws_vpc.primary.id\n  }\n\n  lifecycle {\n    ignore_changes = [vpc]\n  }\n}\n\nresource \"aws_route53_zone_association\" \"secondary\" {\n  zone_id = aws_route53_zone.example.zone_id\n  vpc_id  = aws_vpc.secondary.id\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_route53_zone_association.example\n  id = \"Z123456ABCDEFG:vpc-12345678\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_route53_zone_association.example\n  id = \"Z123456ABCDEFG:vpc-12345678:us-east-2\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_route53_zone_association.example Z123456ABCDEFG:vpc-12345678"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_route53_zone_association.example Z123456ABCDEFG:vpc-12345678:us-east-2"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "zone_id",
+      "required": true,
+      "description": "- (Required) The private hosted zone to associate."
+    },
+    {
+      "name": "vpc_id",
+      "required": true,
+      "description": "- (Required) The VPC to associate with the private hosted zone."
+    },
+    {
+      "name": "vpc_region",
+      "required": false,
+      "description": "- (Optional) The VPC's region. Defaults to the region of the AWS provider."
+    }
+  ]
+}

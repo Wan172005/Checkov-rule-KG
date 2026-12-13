@@ -1,0 +1,64 @@
+{
+  "resource": {
+    "name": "aws_glacier_vault",
+    "description": "Provides a Glacier Vault Resource. You can refer to the Glacier Developer Guide for a full explanation of the Glacier Vault functionality"
+  },
+  "examples": [
+    {
+      "title": "Example",
+      "code": "resource \"aws_sns_topic\" \"aws_sns_topic\" {\n  name = \"glacier-sns-topic\"\n}\n\ndata \"aws_iam_policy_document\" \"my_archive\" {\n  statement {\n    sid    = \"add-read-only-perm\"\n    effect = \"Allow\"\n\n    principals {\n      type        = \"*\"\n      identifiers = [\"*\"]\n    }\n\n    actions = [\n      \"glacier:InitiateJob\",\n      \"glacier:GetJobOutput\",\n    ]\n\n    resources = [\"arn:aws:glacier:eu-west-1:432981146916:vaults/MyArchive\"]\n  }\n}\n\nresource \"aws_glacier_vault\" \"my_archive\" {\n  name = \"MyArchive\"\n\n  notification {\n    sns_topic = aws_sns_topic.aws_sns_topic.arn\n    events    = [\"ArchiveRetrievalCompleted\", \"InventoryRetrievalCompleted\"]\n  }\n\n  access_policy = data.aws_iam_policy_document.my_archive.json\n\n  tags = {\n    Test = \"MyArchive\"\n  }\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "name",
+      "description": "- (Required) The name of the Vault. Names can be between 1 and 255 characters long and the valid characters are a-z, A-Z, 0-9, '_' (underscore), '-' (hyphen), and '.' (period).",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "access_policy",
+      "description": "- (Optional) The policy document. This is a JSON formatted string.\nThe heredoc syntax or file function is helpful here. Use the Glacier Developer Guide for more information on Glacier Vault Policy",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "notification",
+      "description": "- (Optional) The notifications for the Vault. Fields documented below.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "tags",
+      "description": "- (Optional) A map of tags to assign to the resource. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "events",
+      "description": "- (Required) You can configure a vault to publish a notification for ArchiveRetrievalCompleted and InventoryRetrievalCompleted events.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "sns_topic",
+      "description": "- (Required) The SNS Topic ARN.",
+      "required": true,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "location",
+      "description": "- The URI of the vault that was created."
+    },
+    {
+      "name": "arn",
+      "description": "- The ARN of the vault."
+    },
+    {
+      "name": "tags_all",
+      "description": "- A map of tags assigned to the resource, including those inherited from the provider default_tags configuration block."
+    }
+  ]
+}

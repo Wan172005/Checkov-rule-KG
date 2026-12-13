@@ -1,0 +1,35 @@
+{
+  "resource_name": "Resource: aws_elastic_beanstalk_application",
+  "description": "Provides an Elastic Beanstalk Application Resource. Elastic Beanstalk allows\nyou to deploy and manage applications in the AWS cloud without worrying about\nthe infrastructure that runs those applications.",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_elastic_beanstalk_application\" \"tftest\" {\n  name        = \"tf-test-name\"\n  description = \"tf-test-desc\"\n\n  appversion_lifecycle {\n    service_role          = aws_iam_role.beanstalk_service.arn\n    max_count             = 128\n    delete_source_from_s3 = true\n  }\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_elastic_beanstalk_application.tf_test\n  id = \"tf-test-name\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_elastic_beanstalk_application.tf_test tf-test-name"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "required": true,
+      "description": "- (Required) The name of the application, must be unique within your account"
+    },
+    {
+      "name": "description",
+      "required": false,
+      "description": "- (Optional) Short description of the application"
+    },
+    {
+      "name": "tags",
+      "required": false,
+      "description": "- (Optional) Key-value map of tags for the Elastic Beanstalk Application. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level."
+    }
+  ]
+}

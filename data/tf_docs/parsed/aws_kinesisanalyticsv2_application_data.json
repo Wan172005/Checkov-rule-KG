@@ -1,0 +1,78 @@
+{
+  "resource_name": "Resource: aws_kinesisanalyticsv2_application",
+  "description": "Manages a Kinesis Analytics v2 Application.\nThis resource can be used to manage both Kinesis Data Analytics for SQL applications and Kinesis Data Analytics for Apache Flink applications.",
+  "examples": [
+    {
+      "title": "Apache Flink Application",
+      "code": "resource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example-flink-application\"\n}\n\nresource \"aws_s3_object\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n  key    = \"example-flink-application\"\n  source = \"flink-app.jar\"\n}\n\nresource \"aws_kinesisanalyticsv2_application\" \"example\" {\n  name                   = \"example-flink-application\"\n  runtime_environment    = \"FLINK-1_8\"\n  service_execution_role = aws_iam_role.example.arn\n\n  application_configuration {\n    application_code_configuration {\n      code_content {\n        s3_content_location {\n          bucket_arn = aws_s3_bucket.example.arn\n          file_key   = aws_s3_object.example.key\n        }\n      }\n\n      code_content_type = \"ZIPFILE\"\n    }\n\n    environment_properties {\n      property_group {\n        property_group_id = \"PROPERTY-GROUP-1\"\n\n        property_map = {\n          Key1 = \"Value1\"\n        }\n      }\n\n      property_group {\n        property_group_id = \"PROPERTY-GROUP-2\"\n\n        property_map = {\n          KeyA = \"ValueA\"\n          KeyB = \"ValueB\"\n        }\n      }\n    }\n\n    flink_application_configuration {\n      checkpoint_configuration {\n        configuration_type = \"DEFAULT\"\n      }\n\n      monitoring_configuration {\n        configuration_type = \"CUSTOM\"\n        log_level          = \"DEBUG\"\n        metrics_level      = \"TASK\"\n      }\n\n      parallelism_configuration {\n        auto_scaling_enabled = true\n        configuration_type   = \"CUSTOM\"\n        parallelism          = 10\n        parallelism_per_kpu  = 4\n      }\n    }\n  }\n\n  tags = {\n    Environment = \"test\"\n  }\n}"
+    },
+    {
+      "title": "SQL Application",
+      "code": "resource \"aws_cloudwatch_log_group\" \"example\" {\n  name = \"example-sql-application\"\n}\n\nresource \"aws_cloudwatch_log_stream\" \"example\" {\n  name           = \"example-sql-application\"\n  log_group_name = aws_cloudwatch_log_group.example.name\n}\n\nresource \"aws_kinesisanalyticsv2_application\" \"example\" {\n  name                   = \"example-sql-application\"\n  runtime_environment    = \"SQL-1_0\"\n  service_execution_role = aws_iam_role.example.arn\n\n  application_configuration {\n    application_code_configuration {\n      code_content {\n        text_content = \"SELECT 1;\\n\"\n      }\n\n      code_content_type = \"PLAINTEXT\"\n    }\n\n    sql_application_configuration {\n      input {\n        name_prefix = \"PREFIX_1\"\n\n        input_parallelism {\n          count = 3\n        }\n\n        input_schema {\n          record_column {\n            name     = \"COLUMN_1\"\n            sql_type = \"VARCHAR(8)\"\n            mapping  = \"MAPPING-1\"\n          }\n\n          record_column {\n            name     = \"COLUMN_2\"\n            sql_type = \"DOUBLE\"\n          }\n\n          record_encoding = \"UTF-8\"\n\n          record_format {\n            record_format_type = \"CSV\"\n\n            mapping_parameters {\n              csv_mapping_parameters {\n                record_column_delimiter = \",\"\n                record_row_delimiter    = \"\\n\"\n              }\n            }\n          }\n        }\n\n        kinesis_streams_input {\n          resource_arn = aws_kinesis_stream.example.arn\n        }\n      }\n\n      output {\n        name = \"OUTPUT_1\"\n\n        destination_schema {\n          record_format_type = \"JSON\"\n        }\n\n        lambda_output {\n          resource_arn = aws_lambda_function.example.arn\n        }\n      }\n\n      output {\n        name = \"OUTPUT_2\"\n\n        destination_schema {\n          record_format_type = \"CSV\"\n        }\n\n        kinesis_firehose_output {\n          resource_arn = aws_kinesis_firehose_delivery_stream.example.arn\n        }\n      }\n\n      reference_data_source {\n        table_name = \"TABLE-1\"\n\n        reference_schema {\n          record_column {\n            name     = \"COLUMN_1\"\n            sql_type = \"INTEGER\"\n          }\n\n          record_format {\n            record_format_type = \"JSON\"\n\n            mapping_parameters {\n              json_mapping_parameters {\n                record_row_path = \"$\"\n              }\n            }\n          }\n        }\n\n        s3_reference_data_source {\n          bucket_arn = aws_s3_bucket.example.arn\n          file_key   = \"KEY-1\"\n        }\n      }\n    }\n  }\n\n  cloudwatch_logging_options {\n    log_stream_arn = aws_cloudwatch_log_stream.example.arn\n  }\n}"
+    },
+    {
+      "title": "VPC Configuration",
+      "code": "resource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example-flink-application\"\n}\n\nresource \"aws_s3_object\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n  key    = \"example-flink-application\"\n  source = \"flink-app.jar\"\n}\n\nresource \"aws_kinesisanalyticsv2_application\" \"example\" {\n  name                   = \"example-flink-application\"\n  runtime_environment    = \"FLINK-1_8\"\n  service_execution_role = aws_iam_role.example.arn\n\n  application_configuration {\n    application_code_configuration {\n      code_content {\n        s3_content_location {\n          bucket_arn = aws_s3_bucket.example.arn\n          file_key   = aws_s3_object.example.key\n        }\n      }\n\n      code_content_type = \"ZIPFILE\"\n    }\n\n    vpc_configuration {\n      security_group_ids = [aws_security_group.example[0].id, aws_security_group.example[1].id]\n      subnet_ids         = [aws_subnet.example.id]\n    }\n  }\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_kinesisanalyticsv2_application.example\n  id = \"arn:aws:kinesisanalytics:us-west-2:123456789012:application/example-sql-application\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_kinesisanalyticsv2_application.example arn:aws:kinesisanalytics:us-west-2:123456789012:application/example-sql-application"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "required": true,
+      "description": "- (Required) The name of the application."
+    },
+    {
+      "name": "runtime_environment",
+      "required": true,
+      "description": "- (Required) The runtime environment for the application. Valid values: SQL-1_0, FLINK-1_6, FLINK-1_8, FLINK-1_11, FLINK-1_13, FLINK-1_15, FLINK-1_18, FLINK-1_19."
+    },
+    {
+      "name": "service_execution_role",
+      "required": true,
+      "description": "- (Required) The ARN of the IAM role used by the application to access Kinesis data streams, Kinesis Data Firehose delivery streams, Amazon S3 objects, and other external resources."
+    },
+    {
+      "name": "application_configuration",
+      "required": false,
+      "description": "- (Optional) The application's configuration"
+    },
+    {
+      "name": "application_mode",
+      "required": false,
+      "description": "- (Optional) The application's mode. Valid values are STREAMING, INTERACTIVE."
+    },
+    {
+      "name": "cloudwatch_logging_options",
+      "required": false,
+      "description": "- (Optional) A CloudWatch log stream to monitor application configuration errors."
+    },
+    {
+      "name": "description",
+      "required": false,
+      "description": "- (Optional) A summary description of the application."
+    },
+    {
+      "name": "force_stop",
+      "required": false,
+      "description": "- (Optional) Whether to force stop an unresponsive Flink-based application."
+    },
+    {
+      "name": "start_application",
+      "required": false,
+      "description": "- (Optional) Whether to start or stop the application."
+    },
+    {
+      "name": "tags",
+      "required": false,
+      "description": "- (Optional) A map of tags to assign to the application. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level."
+    }
+  ]
+}

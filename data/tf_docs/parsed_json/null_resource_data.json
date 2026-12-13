@@ -1,0 +1,14 @@
+{
+  "resource": {
+    "name": "null_resource",
+    "description": "The null_resource resource implements the standard resource lifecycle but takes no further action. On Terraform 1.4 and later, use the terraform_data resource type instead. Terraform 1.9 and later support the moved configuration block from null_resource to terraform_data."
+  },
+  "examples": [
+    {
+      "title": "Example",
+      "code": "resource \"aws_instance\" \"cluster\" {\n  count         = 3\n  ami           = \"ami-0dcc1e21636832c5d\"\n  instance_type = \"m5.large\"\n\n  # ...\n}\n\n# The primary use-case for the null resource is as a do-nothing container\n# for arbitrary actions taken by a provisioner.\n#\n# In this example, three EC2 instances are created and then a\n# null_resource instance is used to gather data about all three\n# and execute a single action that affects them all. Due to the triggers\n# map, the null_resource will be replaced each time the instance ids\n# change, and thus the remote-exec provisioner will be re-run.\nresource \"null_resource\" \"cluster\" {\n  # Changes to any instance of the cluster requires re-provisioning\n  triggers = {\n    cluster_instance_ids = join(\",\", aws_instance.cluster[*].id)\n  }\n\n  # Bootstrap script can run on any instance of the cluster\n  # So we just choose the first in this case\n  connection {\n    host = element(aws_instance.cluster[*].public_ip, 0)\n  }\n\n  provisioner \"remote-exec\" {\n    # Bootstrap script called with private_ip of each node in the cluster\n    inline = [\n      \"bootstrap-cluster.sh ${join(\" \",\n      aws_instance.cluster[*].private_ip)}\",\n    ]\n  }\n}"
+    }
+  ],
+  "argument_reference": [],
+  "attribute_reference": []
+}

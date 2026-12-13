@@ -1,0 +1,210 @@
+{
+  "resource": {
+    "name": "aws_sns_topic",
+    "description": "Provides an SNS topic resource"
+  },
+  "examples": [
+    {
+      "title": "Example",
+      "code": "resource \"aws_sns_topic\" \"user_updates\" {\n  name = \"user-updates-topic\"\n}"
+    },
+    {
+      "title": "Example with Delivery Policy",
+      "code": "resource \"aws_sns_topic\" \"user_updates\" {\n  name            = \"user-updates-topic\"\n  delivery_policy = <<EOF\n{\n  \"http\": {\n    \"defaultHealthyRetryPolicy\": {\n      \"minDelayTarget\": 20,\n      \"maxDelayTarget\": 20,\n      \"numRetries\": 3,\n      \"numMaxDelayRetries\": 0,\n      \"numNoDelayRetries\": 0,\n      \"numMinDelayRetries\": 0,\n      \"backoffFunction\": \"linear\"\n    },\n    \"disableSubscriptionOverrides\": false,\n    \"defaultThrottlePolicy\": {\n      \"maxReceivesPerSecond\": 1\n    }\n  }\n}\nEOF\n}"
+    },
+    {
+      "title": "Example with Server-side encryption (SSE)",
+      "code": "resource \"aws_sns_topic\" \"user_updates\" {\n  name              = \"user-updates-topic\"\n  kms_master_key_id = \"alias/aws/sns\"\n}"
+    },
+    {
+      "title": "Example with First-In-First-Out (FIFO)",
+      "code": "resource \"aws_sns_topic\" \"user_updates\" {\n  name                        = \"user-updates-topic.fifo\"\n  fifo_topic                  = true\n  content_based_deduplication = true\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "name",
+      "description": "- (Optional) The name of the topic. Topic names must be made up of only uppercase and lowercase ASCII letters, numbers, underscores, and hyphens, and must be between 1 and 256 characters long. For a FIFO (first-in-first-out) topic, the name must end with the .fifo suffix. If omitted, Terraform will assign a random, unique name. Conflicts with name_prefix",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "name_prefix",
+      "description": "- (Optional) Creates a unique name beginning with the specified prefix. Conflicts with name",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "display_name",
+      "description": "- (Optional) The display name for the topic",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "policy",
+      "description": "- (Optional) The fully-formed AWS policy as JSON. For more information about building AWS IAM policy documents with Terraform, see the AWS IAM Policy Document Guide.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "delivery_policy",
+      "description": "- (Optional) The SNS delivery policy. More details in the AWS documentation.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "application_success_feedback_role_arn",
+      "description": "- (Optional) The IAM role permitted to receive success feedback for this topic",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "application_success_feedback_sample_rate",
+      "description": "- (Optional) Percentage of success to sample",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "application_failure_feedback_role_arn",
+      "description": "- (Optional) IAM role for failure feedback",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "http_success_feedback_role_arn",
+      "description": "- (Optional) The IAM role permitted to receive success feedback for this topic",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "http_success_feedback_sample_rate",
+      "description": "- (Optional) Percentage of success to sample",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "http_failure_feedback_role_arn",
+      "description": "- (Optional) IAM role for failure feedback",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "kms_master_key_id",
+      "description": "- (Optional) The ID of an AWS-managed customer master key (CMK) for Amazon SNS or a custom CMK. For more information, see Key Terms",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "signature_version",
+      "description": "- (Optional) If SignatureVersion should be 1 (SHA1) or 2 (SHA256). The signature version corresponds to the hashing algorithm used while creating the signature of the notifications, subscription confirmations, or unsubscribe confirmation messages sent by Amazon SNS.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "tracing_config",
+      "description": "- (Optional) Tracing mode of an Amazon SNS topic. Valid values: \"PassThrough\", \"Active\".",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "fifo_topic",
+      "description": "- (Optional) Boolean indicating whether or not to create a FIFO (first-in-first-out) topic. FIFO topics can't deliver messages to customer managed endpoints, such as email addresses, mobile apps, SMS, or HTTP(S) endpoints. These endpoint types aren't guaranteed to preserve strict message ordering. Default is false.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "archive_policy",
+      "description": "- (Optional) The message archive policy for FIFO topics. More details in the AWS documentation.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "content_based_deduplication",
+      "description": "- (Optional) Enables content-based deduplication for FIFO topics. For more information, see the related documentation",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "lambda_success_feedback_role_arn",
+      "description": "- (Optional) The IAM role permitted to receive success feedback for this topic",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "lambda_success_feedback_sample_rate",
+      "description": "- (Optional) Percentage of success to sample",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "lambda_failure_feedback_role_arn",
+      "description": "- (Optional) IAM role for failure feedback",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "sqs_success_feedback_role_arn",
+      "description": "- (Optional) The IAM role permitted to receive success feedback for this topic",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "sqs_success_feedback_sample_rate",
+      "description": "- (Optional) Percentage of success to sample",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "sqs_failure_feedback_role_arn",
+      "description": "- (Optional) IAM role for failure feedback",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "firehose_success_feedback_role_arn",
+      "description": "- (Optional) The IAM role permitted to receive success feedback for this topic",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "firehose_success_feedback_sample_rate",
+      "description": "- (Optional) Percentage of success to sample",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "firehose_failure_feedback_role_arn",
+      "description": "- (Optional) IAM role for failure feedback",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "tags",
+      "description": "- (Optional) Key-value map of resource tags. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "id",
+      "description": "- The ARN of the SNS topic"
+    },
+    {
+      "name": "arn",
+      "description": "- The ARN of the SNS topic, as a more obvious property (clone of id)"
+    },
+    {
+      "name": "beginning_archive_time",
+      "description": "- The oldest timestamp at which a FIFO topic subscriber can start a replay."
+    },
+    {
+      "name": "owner",
+      "description": "- The AWS Account ID of the SNS topic owner"
+    },
+    {
+      "name": "tags_all",
+      "description": "- A map of tags assigned to the resource, including those inherited from the provider default_tags configuration block."
+    }
+  ]
+}

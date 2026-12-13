@@ -1,0 +1,71 @@
+{
+  "resource": {
+    "name": "aws_lightsail_disk",
+    "description": "Provides a Lightsail Disk resource."
+  },
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "data \"aws_availability_zones\" \"available\" {\n  state = \"available\"\n\n  filter {\n    name   = \"opt-in-status\"\n    values = [\"opt-in-not-required\"]\n  }\n}\n\nresource \"aws_lightsail_disk\" \"test\" {\n  name              = \"test\"\n  size_in_gb        = 8\n  availability_zone = data.aws_availability_zones.available.names[0]\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "availability_zone",
+      "description": "(Required) The Availability Zone in which to create your disk.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "name",
+      "description": "(Required) The name of the disk.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "size_in_gb",
+      "description": "(Required) The size of the disk in GB.",
+      "required": true,
+      "type": "number"
+    },
+    {
+      "name": "tags",
+      "description": "(Optional) A map of tags to assign to the resource. To create a key-only tag, use an empty string as the value. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "map(string)"
+    },
+    {
+      "name": "tags_all",
+      "description": "",
+      "required": false,
+      "type": "map(string)"
+    }
+  ],
+  "blocks": [],
+  "attributes": [
+    {
+      "name": "arn",
+      "description": "The ARN of the Lightsail disk.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "created_at",
+      "description": "The timestamp when the disk was created.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "support_code",
+      "description": "The support code for the disk. Include this code in your email to support when you have questions about a disk in Lightsail. This code enables our support team to look up your Lightsail information more easily.",
+      "optional": false,
+      "type": "string"
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "resource_name": "Resource: aws_kinesis_firehose_delivery_stream",
+  "description": "Provides a Kinesis Firehose Delivery Stream resource. Amazon Kinesis Firehose is a fully managed, elastic service to easily deliver real-time data streams to destinations such as Amazon S3 , Amazon Redshift and Snowflake.",
+  "examples": [
+    {
+      "title": "Extended S3 Destination",
+      "code": "resource \"aws_kinesis_firehose_delivery_stream\" \"extended_s3_stream\" {\n  name        = \"terraform-kinesis-firehose-extended-s3-test-stream\"\n  destination = \"extended_s3\"\n\n  extended_s3_configuration {\n    role_arn   = aws_iam_role.firehose_role.arn\n    bucket_arn = aws_s3_bucket.bucket.arn\n\n    processing_configuration {\n      enabled = \"true\"\n\n      processors {\n        type = \"Lambda\"\n\n        parameters {\n          parameter_name  = \"LambdaArn\"\n          parameter_value = \"${aws_lambda_function.lambda_processor.arn}:$LATEST\"\n        }\n      }\n    }\n  }\n}\n\nresource \"aws_s3_bucket\" \"bucket\" {\n  bucket = \"tf-test-bucket\"\n}\n\nresource \"aws_s3_bucket_acl\" \"bucket_acl\" {\n  bucket = aws_s3_bucket.bucket.id\n  acl    = \"private\"\n}\n\ndata \"aws_iam_policy_document\" \"firehose_assume_role\" {\n  statement {\n    effect = \"Allow\"\n\n    principals {\n      type        = \"Service\"\n      identifiers = [\"firehose.amazonaws.com\"]\n    }\n\n    actions = [\"sts:AssumeRole\"]\n  }\n}\n\nresource \"aws_iam_role\" \"firehose_role\" {\n  name               = \"firehose_test_role\"\n  assume_role_policy = data.aws_iam_policy_document.firehose_assume_role.json\n}\n\ndata \"aws_iam_policy_document\" \"lambda_assume_role\" {\n  statement {\n    effect = \"Allow\"\n\n    principals {\n      type        = \"Service\"\n      identifiers = [\"lambda.amazonaws.com\"]\n    }\n\n    actions = [\"sts:AssumeRole\"]\n  }\n}\n\nresource \"aws_iam_role\" \"lambda_iam\" {\n  name               = \"lambda_iam\"\n  assume_role_policy = data.aws_iam_policy_document.lambda_assume_role.json\n}\n\nresource \"aws_lambda_function\" \"lambda_processor\" {\n  filename      = \"lambda.zip\"\n  function_name = \"firehose_lambda_processor\"\n  role          = aws_iam_role.lambda_iam.arn\n  handler       = \"exports.handler\"\n  runtime       = \"nodejs20.x\"\n}"
+    },
+    {
+      "title": "Extended S3 Destination with dynamic partitioning",
+      "code": "resource \"aws_kinesis_firehose_delivery_stream\" \"extended_s3_stream\" {\n  name        = \"terraform-kinesis-firehose-extended-s3-test-stream\"\n  destination = \"extended_s3\"\n\n  extended_s3_configuration {\n    role_arn   = aws_iam_role.firehose_role.arn\n    bucket_arn = aws_s3_bucket.bucket.arn\n\n    buffering_size = 64\n\n    # https://docs.aws.amazon.com/firehose/latest/dev/dynamic-partitioning.html\n    dynamic_partitioning_configuration {\n      enabled = \"true\"\n    }\n\n    # Example prefix using partitionKeyFromQuery, applicable to JQ processor\n    prefix              = \"data/customer_id=!{partitionKeyFromQuery:customer_id}/year=!{timestamp:yyyy}/month=!{timestamp:MM}/day=!{timestamp:dd}/hour=!{timestamp:HH}/\"\n    error_output_prefix = \"errors/year=!{timestamp:yyyy}/month=!{timestamp:MM}/day=!{timestamp:dd}/hour=!{timestamp:HH}/!{firehose:error-output-type}/\"\n\n    processing_configuration {\n      enabled = \"true\"\n\n      # Multi-record deaggregation processor example\n      processors {\n        type = \"RecordDeAggregation\"\n        parameters {\n          parameter_name  = \"SubRecordType\"\n          parameter_value = \"JSON\"\n        }\n      }\n\n      # New line delimiter processor example\n      processors {\n        type = \"AppendDelimiterToRecord\"\n      }\n\n      # JQ processor example\n      processors {\n        type = \"MetadataExtraction\"\n        parameters {\n          parameter_name  = \"JsonParsingEngine\"\n          parameter_value = \"JQ-1.6\"\n        }\n        parameters {\n          parameter_name  = \"MetadataExtractionQuery\"\n          parameter_value = \"{customer_id:.customer_id}\"\n        }\n      }\n    }\n  }\n}"
+    },
+    {
+      "title": "Extended S3 Destination with dynamic partitioning",
+      "code": "resource \"aws_kinesis_firehose_delivery_stream\" \"extended_s3_stream\" {\n  name        = \"terraform-kinesis-firehose-extended-s3-test-stream\"\n  destination = \"extended_s3\"\n  extended_s3_configuration {\n    role_arn       = aws_iam_role.firehose_role.arn\n    bucket_arn     = aws_s3_bucket.bucket.arn\n    buffering_size = 64\n    # https://docs.aws.amazon.com/firehose/latest/dev/dynamic-partitioning.html\n    dynamic_partitioning_configuration {\n      enabled = \"true\"\n    }\n    # Example prefix using partitionKeyFromQuery, applicable to JQ processor\n    prefix              = \"data/store_id=!{partitionKeyFromQuery:store_id}/customer_id=!{partitionKeyFromQuery:customer_id}/year=!{timestamp:yyyy}/month=!{timestamp:MM}/day=!{timestamp:dd}/hour=!{timestamp:HH}/\"\n    error_output_prefix = \"errors/year=!{timestamp:yyyy}/month=!{timestamp:MM}/day=!{timestamp:dd}/hour=!{timestamp:HH}/!{firehose:error-output-type}/\"\n    processing_configuration {\n      enabled = \"true\"\n      # JQ processor example\n      processors {\n        type = \"MetadataExtraction\"\n        parameters {\n          parameter_name  = \"JsonParsingEngine\"\n          parameter_value = \"JQ-1.6\"\n        }\n        parameters {\n          parameter_name  = \"MetadataExtractionQuery\"\n          parameter_value = \"{store_id:.store_id,customer_id:.customer_id}\"\n        }\n      }\n    }\n  }\n}"
+    },
+    {
+      "title": "Redshift Destination",
+      "code": "resource \"aws_redshift_cluster\" \"test_cluster\" {\n  cluster_identifier = \"tf-redshift-cluster\"\n  database_name      = \"test\"\n  master_username    = \"testuser\"\n  master_password    = \"T3stPass\"\n  node_type          = \"dc1.large\"\n  cluster_type       = \"single-node\"\n}\n\nresource \"aws_kinesis_firehose_delivery_stream\" \"test_stream\" {\n  name        = \"terraform-kinesis-firehose-test-stream\"\n  destination = \"redshift\"\n\n  redshift_configuration {\n    role_arn           = aws_iam_role.firehose_role.arn\n    cluster_jdbcurl    = \"jdbc:redshift://${aws_redshift_cluster.test_cluster.endpoint}/${aws_redshift_cluster.test_cluster.database_name}\"\n    username           = \"testuser\"\n    password           = \"T3stPass\"\n    data_table_name    = \"test-table\"\n    copy_options       = \"delimiter '|'\" # the default delimiter\n    data_table_columns = \"test-col\"\n    s3_backup_mode     = \"Enabled\"\n\n    s3_configuration {\n      role_arn           = aws_iam_role.firehose_role.arn\n      bucket_arn         = aws_s3_bucket.bucket.arn\n      buffering_size     = 10\n      buffering_interval = 400\n      compression_format = \"GZIP\"\n    }\n\n    s3_backup_configuration {\n      role_arn           = aws_iam_role.firehose_role.arn\n      bucket_arn         = aws_s3_bucket.bucket.arn\n      buffering_size     = 15\n      buffering_interval = 300\n      compression_format = \"GZIP\"\n    }\n  }\n}"
+    },
+    {
+      "title": "Elasticsearch Destination",
+      "code": "resource \"aws_elasticsearch_domain\" \"test_cluster\" {\n  domain_name = \"firehose-es-test\"\n}\n\nresource \"aws_kinesis_firehose_delivery_stream\" \"test_stream\" {\n  name        = \"terraform-kinesis-firehose-test-stream\"\n  destination = \"elasticsearch\"\n\n  elasticsearch_configuration {\n    domain_arn = aws_elasticsearch_domain.test_cluster.arn\n    role_arn   = aws_iam_role.firehose_role.arn\n    index_name = \"test\"\n    type_name  = \"test\"\n\n    s3_configuration {\n      role_arn           = aws_iam_role.firehose_role.arn\n      bucket_arn         = aws_s3_bucket.bucket.arn\n      buffering_size     = 10\n      buffering_interval = 400\n      compression_format = \"GZIP\"\n    }\n\n    processing_configuration {\n      enabled = \"true\"\n\n      processors {\n        type = \"Lambda\"\n\n        parameters {\n          parameter_name  = \"LambdaArn\"\n          parameter_value = \"${aws_lambda_function.lambda_processor.arn}:$LATEST\"\n        }\n      }\n    }\n  }\n}"
+    },
+    {
+      "title": "Elasticsearch Destination With VPC",
+      "code": "resource \"aws_elasticsearch_domain\" \"test_cluster\" {\n  domain_name = \"es-test\"\n\n  cluster_config {\n    instance_count         = 2\n    zone_awareness_enabled = true\n    instance_type          = \"t2.small.elasticsearch\"\n  }\n\n  ebs_options {\n    ebs_enabled = true\n    volume_size = 10\n  }\n\n  vpc_options {\n    security_group_ids = [aws_security_group.first.id]\n    subnet_ids         = [aws_subnet.first.id, aws_subnet.second.id]\n  }\n}\n\ndata \"aws_iam_policy_document\" \"firehose-elasticsearch\" {\n  statement {\n    effect  = \"Allow\"\n    actions = [\"es:*\"]\n\n    resources = [\n      aws_elasticsearch_domain.test_cluster.arn,\n      \"${aws_elasticsearch_domain.test_cluster.arn}/*\",\n    ]\n  }\n\n  statement {\n    effect = \"Allow\"\n\n    actions = [\n      \"ec2:DescribeVpcs\",\n      \"ec2:DescribeVpcAttribute\",\n      \"ec2:DescribeSubnets\",\n      \"ec2:DescribeSecurityGroups\",\n      \"ec2:DescribeNetworkInterfaces\",\n      \"ec2:CreateNetworkInterface\",\n      \"ec2:CreateNetworkInterfacePermission\",\n      \"ec2:DeleteNetworkInterface\",\n    ]\n\n    resources = [\"*\"]\n  }\n}\n\nresource \"aws_iam_role_policy\" \"firehose-elasticsearch\" {\n  name   = \"elasticsearch\"\n  role   = aws_iam_role.firehose.id\n  policy = data.aws_iam_policy_document.firehose-elasticsearch.json\n}\n\nresource \"aws_kinesis_firehose_delivery_stream\" \"test\" {\n  depends_on = [aws_iam_role_policy.firehose-elasticsearch]\n\n  name        = \"terraform-kinesis-firehose-es\"\n  destination = \"elasticsearch\"\n\n  elasticsearch_configuration {\n    domain_arn = aws_elasticsearch_domain.test_cluster.arn\n    role_arn   = aws_iam_role.firehose.arn\n    index_name = \"test\"\n    type_name  = \"test\"\n\n    s3_configuration {\n      role_arn   = aws_iam_role.firehose.arn\n      bucket_arn = aws_s3_bucket.bucket.arn\n    }\n\n    vpc_config {\n      subnet_ids         = [aws_subnet.first.id, aws_subnet.second.id]\n      security_group_ids = [aws_security_group.first.id]\n      role_arn           = aws_iam_role.firehose.arn\n    }\n  }\n}"
+    },
+    {
+      "title": "OpenSearch Destination",
+      "code": "resource \"aws_opensearch_domain\" \"test_cluster\" {\n  domain_name = \"firehose-os-test\"\n}\n\nresource \"aws_kinesis_firehose_delivery_stream\" \"test_stream\" {\n  name        = \"terraform-kinesis-firehose-test-stream\"\n  destination = \"opensearch\"\n\n  opensearch_configuration {\n    domain_arn = aws_opensearch_domain.test_cluster.arn\n    role_arn   = aws_iam_role.firehose_role.arn\n    index_name = \"test\"\n\n    s3_configuration {\n      role_arn           = aws_iam_role.firehose_role.arn\n      bucket_arn         = aws_s3_bucket.bucket.arn\n      buffering_size     = 10\n      buffering_interval = 400\n      compression_format = \"GZIP\"\n    }\n\n    processing_configuration {\n      enabled = \"true\"\n\n      processors {\n        type = \"Lambda\"\n\n        parameters {\n          parameter_name  = \"LambdaArn\"\n          parameter_value = \"${aws_lambda_function.lambda_processor.arn}:$LATEST\"\n        }\n      }\n    }\n  }\n}"
+    },
+    {
+      "title": "OpenSearch Destination With VPC",
+      "code": "resource \"aws_opensearch_domain\" \"test_cluster\" {\n  domain_name = \"es-test\"\n\n  cluster_config {\n    instance_count         = 2\n    zone_awareness_enabled = true\n    instance_type          = \"m4.large.search\"\n  }\n\n  ebs_options {\n    ebs_enabled = true\n    volume_size = 10\n  }\n\n  vpc_options {\n    security_group_ids = [aws_security_group.first.id]\n    subnet_ids         = [aws_subnet.first.id, aws_subnet.second.id]\n  }\n}\n\nresource \"aws_iam_role_policy\" \"firehose-opensearch\" {\n  name   = \"opensearch\"\n  role   = aws_iam_role.firehose.id\n  policy = <<EOF\n{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Effect\": \"Allow\",\n      \"Action\": [\n        \"es:*\"\n      ],\n      \"Resource\": [\n        \"${aws_opensearch_domain.test_cluster.arn}\",\n        \"${aws_opensearch_domain.test_cluster.arn}/*\"\n      ]\n        },\n        {\n          \"Effect\": \"Allow\",\n          \"Action\": [\n            \"ec2:DescribeVpcs\",\n            \"ec2:DescribeVpcAttribute\",\n            \"ec2:DescribeSubnets\",\n            \"ec2:DescribeSecurityGroups\",\n            \"ec2:DescribeNetworkInterfaces\",\n            \"ec2:CreateNetworkInterface\",\n            \"ec2:CreateNetworkInterfacePermission\",\n            \"ec2:DeleteNetworkInterface\"\n          ],\n          \"Resource\": [\n            \"*\"\n          ]\n        }\n  ]\n}\nEOF\n}\n\nresource \"aws_kinesis_firehose_delivery_stream\" \"test\" {\n  depends_on = [aws_iam_role_policy.firehose-opensearch]\n\n  name        = \"terraform-kinesis-firehose-os\"\n  destination = \"opensearch\"\n\n  opensearch_configuration {\n    domain_arn = aws_opensearch_domain.test_cluster.arn\n    role_arn   = aws_iam_role.firehose.arn\n    index_name = \"test\"\n\n    s3_configuration {\n      role_arn   = aws_iam_role.firehose.arn\n      bucket_arn = aws_s3_bucket.bucket.arn\n    }\n\n    vpc_config {\n      subnet_ids         = [aws_subnet.first.id, aws_subnet.second.id]\n      security_group_ids = [aws_security_group.first.id]\n      role_arn           = aws_iam_role.firehose.arn\n    }\n  }\n}"
+    },
+    {
+      "title": "OpenSearch Serverless Destination",
+      "code": "resource \"aws_opensearchserverless_collection\" \"test_collection\" {\n  name = \"firehose-osserverless-test\"\n}\n\nresource \"aws_kinesis_firehose_delivery_stream\" \"test_stream\" {\n  name        = \"terraform-kinesis-firehose-test-stream\"\n  destination = \"opensearchserverless\"\n\n  opensearchserverless_configuration {\n    collection_endpoint = aws_opensearchserverless_collection.test_collection.collection_endpoint\n    role_arn            = aws_iam_role.firehose_role.arn\n    index_name          = \"test\"\n\n    s3_configuration {\n      role_arn           = aws_iam_role.firehose_role.arn\n      bucket_arn         = aws_s3_bucket.bucket.arn\n      buffering_size     = 10\n      buffering_interval = 400\n      compression_format = \"GZIP\"\n    }\n\n    processing_configuration {\n      enabled = \"true\"\n\n      processors {\n        type = \"Lambda\"\n\n        parameters {\n          parameter_name  = \"LambdaArn\"\n          parameter_value = \"${aws_lambda_function.lambda_processor.arn}:$LATEST\"\n        }\n      }\n    }\n  }\n}"
+    },
+    {
+      "title": "Iceberg Destination",
+      "code": "data \"aws_caller_identity\" \"current\" {}\ndata \"aws_partition\" \"current\" {}\ndata \"aws_region\" \"current\" {}\n\nresource \"aws_s3_bucket\" \"bucket\" {\n  bucket        = \"test-bucket\"\n  force_destroy = true\n}\n\nresource \"aws_glue_catalog_database\" \"test\" {\n  name = \"test\"\n}\n\nresource \"aws_glue_catalog_table\" \"test\" {\n  name          = \"test\"\n  database_name = aws_glue_catalog_database.test.name\n  parameters = {\n    format = \"parquet\"\n  }\n\n  table_type = \"EXTERNAL_TABLE\"\n\n  open_table_format_input {\n    iceberg_input {\n      metadata_operation = \"CREATE\"\n      version            = 2\n    }\n  }\n\n  storage_descriptor {\n    location = \"s3://${aws_s3_bucket.bucket.id}\"\n\n    columns {\n      name = \"my_column_1\"\n      type = \"int\"\n    }\n  }\n}\n\nresource \"aws_kinesis_firehose_delivery_stream\" \"test_stream\" {\n  name        = \"terraform-kinesis-firehose-test-stream\"\n  destination = \"iceberg\"\n\n  iceberg_configuration {\n    role_arn           = aws_iam_role.firehose_role.arn\n    catalog_arn        = \"arn:${data.aws_partition.current.partition}:glue:${data.aws_region.current.name}:${data.aws_caller_identity.current.account_id}:catalog\"\n    buffering_size     = 10\n    buffering_interval = 400\n\n    s3_configuration {\n      role_arn   = aws_iam_role.firehose_role.arn\n      bucket_arn = aws_s3_bucket.bucket.arn\n    }\n\n    destination_table_configuration {\n      database_name = aws_glue_catalog_database.test.name\n      table_name    = aws_glue_catalog_table.test.name\n    }\n\n    processing_configuration {\n      enabled = \"true\"\n\n      processors {\n        type = \"Lambda\"\n\n        parameters {\n          parameter_name  = \"LambdaArn\"\n          parameter_value = \"${aws_lambda_function.lambda_processor.arn}:$LATEST\"\n        }\n      }\n    }\n  }\n}"
+    },
+    {
+      "title": "Splunk Destination",
+      "code": "resource \"aws_kinesis_firehose_delivery_stream\" \"test_stream\" {\n  name        = \"terraform-kinesis-firehose-test-stream\"\n  destination = \"splunk\"\n\n  splunk_configuration {\n    hec_endpoint               = \"https://http-inputs-mydomain.splunkcloud.com:443\"\n    hec_token                  = \"51D4DA16-C61B-4F5F-8EC7-ED4301342A4A\"\n    hec_acknowledgment_timeout = 600\n    hec_endpoint_type          = \"Event\"\n    s3_backup_mode             = \"FailedEventsOnly\"\n\n    s3_configuration {\n      role_arn           = aws_iam_role.firehose.arn\n      bucket_arn         = aws_s3_bucket.bucket.arn\n      buffering_size     = 10\n      buffering_interval = 400\n      compression_format = \"GZIP\"\n    }\n  }\n}"
+    },
+    {
+      "title": "HTTP Endpoint (e.g., New Relic) Destination",
+      "code": "resource \"aws_kinesis_firehose_delivery_stream\" \"test_stream\" {\n  name        = \"terraform-kinesis-firehose-test-stream\"\n  destination = \"http_endpoint\"\n\n  http_endpoint_configuration {\n    url                = \"https://aws-api.newrelic.com/firehose/v1\"\n    name               = \"New Relic\"\n    access_key         = \"my-key\"\n    buffering_size     = 15\n    buffering_interval = 600\n    role_arn           = aws_iam_role.firehose.arn\n    s3_backup_mode     = \"FailedDataOnly\"\n\n    s3_configuration {\n      role_arn           = aws_iam_role.firehose.arn\n      bucket_arn         = aws_s3_bucket.bucket.arn\n      buffering_size     = 10\n      buffering_interval = 400\n      compression_format = \"GZIP\"\n    }\n\n    request_configuration {\n      content_encoding = \"GZIP\"\n\n      common_attributes {\n        name  = \"testname\"\n        value = \"testvalue\"\n      }\n\n      common_attributes {\n        name  = \"testname2\"\n        value = \"testvalue2\"\n      }\n    }\n  }\n}"
+    },
+    {
+      "title": "Snowflake Destination",
+      "code": "resource \"aws_kinesis_firehose_delivery_stream\" \"example_snowflake_destination\" {\n  name        = \"example-snowflake-destination\"\n  destination = \"snowflake\"\n\n  snowflake_configuration {\n    account_url        = \"https://example.snowflakecomputing.com\"\n    buffering_size     = 15\n    buffering_interval = 600\n    database           = \"example-db\"\n    private_key        = \"...\"\n    role_arn           = aws_iam_role.firehose.arn\n    schema             = \"example-schema\"\n    table              = \"example-table\"\n    user               = \"example-usr\"\n\n    s3_configuration {\n      role_arn           = aws_iam_role.firehose.arn\n      bucket_arn         = aws_s3_bucket.bucket.arn\n      buffering_size     = 10\n      buffering_interval = 400\n      compression_format = \"GZIP\"\n    }\n  }\n}"
+    },
+    {
+      "title": "data_format_conversion_configuration block",
+      "code": "resource \"aws_kinesis_firehose_delivery_stream\" \"example\" {\n  # ... other configuration ...\n  extended_s3_configuration {\n    # Must be at least 64\n    buffering_size = 128\n\n    # ... other configuration ...\n    data_format_conversion_configuration {\n      input_format_configuration {\n        deserializer {\n          hive_json_ser_de {}\n        }\n      }\n\n      output_format_configuration {\n        serializer {\n          orc_ser_de {}\n        }\n      }\n\n      schema_configuration {\n        database_name = aws_glue_catalog_table.example.database_name\n        role_arn      = aws_iam_role.example.arn\n        table_name    = aws_glue_catalog_table.example.name\n      }\n    }\n  }\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_kinesis_firehose_delivery_stream.foo\n  id = \"arn:aws:firehose:us-east-1:XXX:deliverystream/example\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_kinesis_firehose_delivery_stream.foo arn:aws:firehose:us-east-1:XXX:deliverystream/example"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "required": true,
+      "description": "- (Required) A name to identify the stream. This is unique to the AWS account and region the Stream is created in. When using for WAF logging, name must be prefixed with aws-waf-logs-. See AWS Documentation for more details."
+    },
+    {
+      "name": "tags",
+      "required": false,
+      "description": "- (Optional) A map of tags to assign to the resource. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level."
+    },
+    {
+      "name": "kinesis_source_configuration",
+      "required": false,
+      "description": "- (Optional) The stream and role Amazon Resource Names (ARNs) for a Kinesis data stream used as the source for a delivery stream. See kinesis_source_configuration block below for details."
+    },
+    {
+      "name": "msk_source_configuration",
+      "required": false,
+      "description": "- (Optional) The configuration for the Amazon MSK cluster to be used as the source for a delivery stream. See msk_source_configuration block below for details."
+    },
+    {
+      "name": "server_side_encryption",
+      "required": false,
+      "description": "- (Optional) Encrypt at rest options. See server_side_encryption block below for details.\nNOTE: Server-side encryption should not be enabled when a kinesis stream is configured as the source of the firehose delivery stream."
+    },
+    {
+      "name": "destination",
+      "required": true,
+      "description": "\u2013 (Required) This is the destination to where the data is delivered. The only options are s3 (Deprecated, use extended_s3 instead), extended_s3, redshift, elasticsearch, splunk, http_endpoint, opensearch, opensearchserverless and snowflake."
+    },
+    {
+      "name": "elasticsearch_configuration",
+      "required": false,
+      "description": "- (Optional) Configuration options when destination is elasticsearch. See elasticsearch_configuration block below for details."
+    },
+    {
+      "name": "extended_s3_configuration",
+      "required": false,
+      "description": "- (Optional, only Required when destination is extended_s3) Enhanced configuration options for the s3 destination. See extended_s3_configuration block below for details."
+    },
+    {
+      "name": "http_endpoint_configuration",
+      "required": false,
+      "description": "- (Optional) Configuration options when destination is http_endpoint. Requires the user to also specify an s3_configuration block.  See http_endpoint_configuration block below for details."
+    },
+    {
+      "name": "iceberg_configuration",
+      "required": false,
+      "description": "- (Optional) Configuration options when destination is iceberg. See iceberg_configuration block below for details."
+    },
+    {
+      "name": "opensearch_configuration",
+      "required": false,
+      "description": "- (Optional) Configuration options when destination is opensearch. See opensearch_configuration block below for details."
+    },
+    {
+      "name": "opensearchserverless_configuration",
+      "required": false,
+      "description": "- (Optional) Configuration options when destination is opensearchserverless. See opensearchserverless_configuration block below for details."
+    },
+    {
+      "name": "redshift_configuration",
+      "required": false,
+      "description": "- (Optional) Configuration options when destination is redshift. Requires the user to also specify an s3_configuration block. See redshift_configuration block below for details."
+    },
+    {
+      "name": "snowflake_configuration",
+      "required": false,
+      "description": "- (Optional) Configuration options when destination is snowflake. See snowflake_configuration block below for details."
+    },
+    {
+      "name": "splunk_configuration",
+      "required": false,
+      "description": "- (Optional) Configuration options when destination is splunk. See splunk_configuration block below for details."
+    }
+  ]
+}

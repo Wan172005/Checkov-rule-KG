@@ -1,0 +1,48 @@
+{
+  "resource": {
+    "name": "aws_glacier_vault_lock",
+    "description": "Manages a Glacier Vault Lock. You can refer to the Glacier Developer Guide for a full explanation of the Glacier Vault Lock functionality."
+  },
+  "examples": [
+    {
+      "title": "Testing Glacier Vault Lock Policy",
+      "code": "resource \"aws_glacier_vault\" \"example\" {\n  name = \"example\"\n}\n\ndata \"aws_iam_policy_document\" \"example\" {\n  statement {\n    actions   = [\"glacier:DeleteArchive\"]\n    effect    = \"Deny\"\n    resources = [aws_glacier_vault.example.arn]\n\n    condition {\n      test     = \"NumericLessThanEquals\"\n      variable = \"glacier:ArchiveAgeinDays\"\n      values   = [\"365\"]\n    }\n  }\n}\n\nresource \"aws_glacier_vault_lock\" \"example\" {\n  complete_lock = false\n  policy        = data.aws_iam_policy_document.example.json\n  vault_name    = aws_glacier_vault.example.name\n}"
+    },
+    {
+      "title": "Permanently Applying Glacier Vault Lock Policy",
+      "code": "resource \"aws_glacier_vault_lock\" \"example\" {\n  complete_lock = true\n  policy        = data.aws_iam_policy_document.example.json\n  vault_name    = aws_glacier_vault.example.name\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "complete_lock",
+      "description": "- (Required) Boolean whether to permanently apply this Glacier Lock Policy. Once completed, this cannot be undone. If set to false, the Glacier Lock Policy remains in a testing mode for 24 hours. After that time, the Glacier Lock Policy is automatically removed by Glacier and the Terraform resource will show as needing recreation. Changing this from false to true will show as resource recreation, which is expected. Changing this from true to false is not possible unless the Glacier Vault is recreated at the same time.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "policy",
+      "description": "- (Required) JSON string containing the IAM policy to apply as the Glacier Vault Lock policy.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "vault_name",
+      "description": "- (Required) The name of the Glacier Vault.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "ignore_deletion_error",
+      "description": "- (Optional) Allow Terraform to ignore the error returned when attempting to delete the Glacier Lock Policy. This can be used to delete or recreate the Glacier Vault via Terraform, for example, if the Glacier Vault Lock policy permits that action. This should only be used in conjunction with complete_lock being set to true.",
+      "required": false,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "id",
+      "description": "- Glacier Vault name."
+    }
+  ]
+}

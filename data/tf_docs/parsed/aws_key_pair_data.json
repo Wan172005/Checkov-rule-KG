@@ -1,0 +1,40 @@
+{
+  "resource_name": "Resource: aws_key_pair",
+  "description": "Provides an EC2 key pair resource. A key pair is used to control login access to EC2 instances.",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_key_pair\" \"deployer\" {\n  key_name   = \"deployer-key\"\n  public_key = \"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQD3F6tyPEFEzV0LX3X8BsXdMsQz1x2cEikKDEY0aIj41qgxMCP/iteneqXSIFZBp5vizPvaoIR3Um9xK7PGoW8giupGn+EPuxIA4cDM4vzOqOkiMPhz5XK0whEjkVzTo4+S0puvDZuwIsdiW9mxhJc7tgBNL0cYlWSYVkz4G/fslNfRPW5mYAM49f4fhtxPb5ok4Q2Lg9dPKVHO/Bgeu5woMc7RY0p1ej6D4CKFE6lymSDJpW0YHX/wqE9+cfEauh7xZcG0q9t2ta6F6fmX0agvpFyZo8aFbXeUBr7osSCJNgvavWbM/06niWrOvYX2xwWdhXmXSrbX8ZbabVohBK41 email@example.com\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_key_pair.deployer\n  id = \"deployer-key\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_key_pair.deployer deployer-key"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "key_name",
+      "required": false,
+      "description": "- (Optional) The name for the key pair. If neither key_name nor key_name_prefix is provided, Terraform will create a unique key name using the prefix terraform-."
+    },
+    {
+      "name": "key_name_prefix",
+      "required": false,
+      "description": "- (Optional) Creates a unique name beginning with the specified prefix. Conflicts with key_name. If neither key_name nor key_name_prefix is provided, Terraform will create a unique key name using the prefix terraform-."
+    },
+    {
+      "name": "public_key",
+      "required": true,
+      "description": "- (Required) The public key material."
+    },
+    {
+      "name": "tags",
+      "required": false,
+      "description": "- (Optional) Key-value map of resource tags. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level."
+    }
+  ]
+}

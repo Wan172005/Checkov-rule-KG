@@ -1,0 +1,32 @@
+{
+  "resource": {
+    "name": "aws_lightsail_static_ip_attachment",
+    "description": "Provides a static IP address attachment - relationship between a Lightsail static IP & Lightsail instance."
+  },
+  "examples": [
+    {
+      "title": "Example",
+      "code": "resource \"aws_lightsail_static_ip_attachment\" \"test\" {\n  static_ip_name = aws_lightsail_static_ip.test.id\n  instance_name  = aws_lightsail_instance.test.id\n}\n\nresource \"aws_lightsail_static_ip\" \"test\" {\n  name = \"example\"\n}\n\nresource \"aws_lightsail_instance\" \"test\" {\n  name              = \"example\"\n  availability_zone = \"us-east-1b\"\n  blueprint_id      = \"string\"\n  bundle_id         = \"string\"\n  key_pair_name     = \"some_key_name\"\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "static_ip_name",
+      "description": "- (Required) The name of the allocated static IP",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "instance_name",
+      "description": "- (Required) The name of the Lightsail instance to attach the IP to",
+      "required": true,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "ip_address",
+      "description": "- The allocated static IP address"
+    }
+  ]
+}

@@ -1,0 +1,811 @@
+{
+  "resource": {
+    "name": "aws_codebuild_project",
+    "description": "Provides a CodeBuild Project resource. See also the aws_codebuild_webhook resource, which manages the webhook to the source (e.g., the \"rebuild every time a code change is pushed\" option in the CodeBuild web console)."
+  },
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example\"\n}\n\nresource \"aws_s3_bucket_acl\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n  acl    = \"private\"\n}\n\ndata \"aws_iam_policy_document\" \"assume_role\" {\n  statement {\n    effect = \"Allow\"\n\n    principals {\n      type        = \"Service\"\n      identifiers = [\"codebuild.amazonaws.com\"]\n    }\n\n    actions = [\"sts:AssumeRole\"]\n  }\n}\n\nresource \"aws_iam_role\" \"example\" {\n  name               = \"example\"\n  assume_role_policy = data.aws_iam_policy_document.assume_role.json\n}\n\ndata \"aws_iam_policy_document\" \"example\" {\n  statement {\n    effect = \"Allow\"\n\n    actions = [\n      \"logs:CreateLogGroup\",\n      \"logs:CreateLogStream\",\n      \"logs:PutLogEvents\",\n    ]\n\n    resources = [\"*\"]\n  }\n\n  statement {\n    effect = \"Allow\"\n\n    actions = [\n      \"ec2:CreateNetworkInterface\",\n      \"ec2:DescribeDhcpOptions\",\n      \"ec2:DescribeNetworkInterfaces\",\n      \"ec2:DeleteNetworkInterface\",\n      \"ec2:DescribeSubnets\",\n      \"ec2:DescribeSecurityGroups\",\n      \"ec2:DescribeVpcs\",\n    ]\n\n    resources = [\"*\"]\n  }\n\n  statement {\n    effect    = \"Allow\"\n    actions   = [\"ec2:CreateNetworkInterfacePermission\"]\n    resources = [\"arn:aws:ec2:us-east-1:123456789012:network-interface/*\"]\n\n    condition {\n      test     = \"StringEquals\"\n      variable = \"ec2:Subnet\"\n\n      values = [\n        aws_subnet.example1.arn,\n        aws_subnet.example2.arn,\n      ]\n    }\n\n    condition {\n      test     = \"StringEquals\"\n      variable = \"ec2:AuthorizedService\"\n      values   = [\"codebuild.amazonaws.com\"]\n    }\n  }\n\n  statement {\n    effect  = \"Allow\"\n    actions = [\"s3:*\"]\n    resources = [\n      aws_s3_bucket.example.arn,\n      \"${aws_s3_bucket.example.arn}/*\",\n    ]\n  }\n\n  statement {\n    effect = \"Allow\"\n    actions = [\n      \"codeconnections:GetConnectionToken\",\n      \"codeconnections:GetConnection\"\n    ]\n    resources = [\"arn:aws:codestar-connections:us-east-1:123456789012:connection/guid-string\"]\n  }\n}\n\nresource \"aws_iam_role_policy\" \"example\" {\n  role   = aws_iam_role.example.name\n  policy = data.aws_iam_policy_document.example.json\n}\n\nresource \"aws_codebuild_project\" \"example\" {\n  name          = \"test-project\"\n  description   = \"test_codebuild_project\"\n  build_timeout = 5\n  service_role  = aws_iam_role.example.arn\n\n  artifacts {\n    type = \"NO_ARTIFACTS\"\n  }\n\n  cache {\n    type     = \"S3\"\n    location = aws_s3_bucket.example.bucket\n  }\n\n  environment {\n    compute_type                = \"BUILD_GENERAL1_SMALL\"\n    image                       = \"aws/codebuild/amazonlinux2-x86_64-standard:4.0\"\n    type                        = \"LINUX_CONTAINER\"\n    image_pull_credentials_type = \"CODEBUILD\"\n\n    environment_variable {\n      name  = \"SOME_KEY1\"\n      value = \"SOME_VALUE1\"\n    }\n\n    environment_variable {\n      name  = \"SOME_KEY2\"\n      value = \"SOME_VALUE2\"\n      type  = \"PARAMETER_STORE\"\n    }\n  }\n\n  logs_config {\n    cloudwatch_logs {\n      group_name  = \"log-group\"\n      stream_name = \"log-stream\"\n    }\n\n    s3_logs {\n      status   = \"ENABLED\"\n      location = \"${aws_s3_bucket.example.id}/build-log\"\n    }\n  }\n\n  source {\n    type            = \"GITHUB\"\n    location        = \"https://github.com/mitchellh/packer.git\"\n    git_clone_depth = 1\n\n    git_submodules_config {\n      fetch_submodules = true\n    }\n  }\n\n  source_version = \"master\"\n\n  vpc_config {\n    vpc_id = aws_vpc.example.id\n\n    subnets = [\n      aws_subnet.example1.id,\n      aws_subnet.example2.id,\n    ]\n\n    security_group_ids = [\n      aws_security_group.example1.id,\n      aws_security_group.example2.id,\n    ]\n  }\n\n  tags = {\n    Environment = \"Test\"\n  }\n}\n\nresource \"aws_codebuild_project\" \"project-with-cache\" {\n  name           = \"test-project-cache\"\n  description    = \"test_codebuild_project_cache\"\n  build_timeout  = 5\n  queued_timeout = 5\n\n  service_role = aws_iam_role.example.arn\n\n  artifacts {\n    type = \"NO_ARTIFACTS\"\n  }\n\n  cache {\n    type  = \"LOCAL\"\n    modes = [\"LOCAL_DOCKER_LAYER_CACHE\", \"LOCAL_SOURCE_CACHE\"]\n  }\n\n  environment {\n    compute_type                = \"BUILD_GENERAL1_SMALL\"\n    image                       = \"aws/codebuild/amazonlinux2-x86_64-standard:4.0\"\n    type                        = \"LINUX_CONTAINER\"\n    image_pull_credentials_type = \"CODEBUILD\"\n\n    environment_variable {\n      name  = \"SOME_KEY1\"\n      value = \"SOME_VALUE1\"\n    }\n  }\n\n  source {\n    type            = \"GITHUB\"\n    location        = \"https://github.com/mitchellh/packer.git\"\n    git_clone_depth = 1\n  }\n\n  tags = {\n    Environment = \"Test\"\n  }\n}\n\nresource \"aws_codebuild_project\" \"project-using-github-app\" {\n  name         = \"project-using-github-app\"\n  description  = \"gets_source_from_github_via_the_github_app\"\n  service_role = aws_iam_role.example.arn\n\n  artifacts {\n    type = \"NO_ARTIFACTS\"\n  }\n\n  environment {\n    compute_type                = \"BUILD_GENERAL1_SMALL\"\n    image                       = \"aws/codebuild/amazonlinux2-x86_64-standard:4.0\"\n    type                        = \"LINUX_CONTAINER\"\n    image_pull_credentials_type = \"CODEBUILD\"\n  }\n\n  source {\n    type     = \"GITHUB\"\n    location = \"https://github.com/example/example.git\"\n    auth {\n      type     = \"CODECONNECTIONS\"\n      resource = \"arn:aws:codestar-connections:us-east-1:123456789012:connection/guid-string\"\n    }\n  }\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "badge_enabled",
+      "description": "(Optional) Generates a publicly-accessible URL for the projects build badge. Available as `badge_url` attribute when enabled.",
+      "required": false,
+      "type": "bool"
+    },
+    {
+      "name": "build_timeout",
+      "description": "(Optional) Number of minutes, from 5 to 2160 (36 hours), for AWS CodeBuild to wait until timing out any related build that does not get marked as completed. The default is 60 minutes. The `build_timeout` property is not available on the `Lambda` compute type.",
+      "required": false,
+      "type": "number"
+    },
+    {
+      "name": "concurrent_build_limit",
+      "description": "(Optional) Specify a maximum number of concurrent builds for the project. The value specified must be greater than 0 and less than the account concurrent running builds limit.",
+      "required": false,
+      "type": "number"
+    },
+    {
+      "name": "description",
+      "description": "(Optional) Short description of the project.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "encryption_key",
+      "description": "(Optional) AWS Key Management Service (AWS KMS) customer master key (CMK) to be used for encrypting the build project's build output artifacts.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "name",
+      "description": "(Required) Project's name.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "project_visibility",
+      "description": "(Optional) Specifies the visibility of the project's builds. Possible values are: `PUBLIC_READ` and `PRIVATE`. Default value is `PRIVATE`.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "queued_timeout",
+      "description": "(Optional) Number of minutes, from 5 to 480 (8 hours), a build is allowed to be queued before it times out. The default is 8 hours. The `queued_timeout` property is not available on the `Lambda` compute type.",
+      "required": false,
+      "type": "number"
+    },
+    {
+      "name": "resource_access_role",
+      "description": "(Optional) The ARN of the IAM role that enables CodeBuild to access the CloudWatch Logs and Amazon S3 artifacts for the project's builds in order to display them publicly. Only applicable if `project_visibility` is `PUBLIC_READ`.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "service_role",
+      "description": "(Required) Amazon Resource Name (ARN) of the AWS Identity and Access Management (IAM) role that enables AWS CodeBuild to interact with dependent AWS services on behalf of the AWS account.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "source_version",
+      "description": "(Optional) Version of the build input to be built for this project. If not specified, the latest version is used.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "tags",
+      "description": "(Optional) Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "map(string)"
+    },
+    {
+      "name": "tags_all",
+      "description": "",
+      "required": false,
+      "type": "map(string)"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "artifacts",
+      "description": "(Required) Configuration block. Detailed below.",
+      "cardinality": [
+        1,
+        1
+      ],
+      "arguments": [
+        {
+          "name": "artifact_identifier",
+          "description": "(Optional) Artifact identifier. Must be the same specified inside the AWS CodeBuild build specification.",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "bucket_owner_access",
+          "description": "(Optional) Specifies the bucket owner's access for objects that another account uploads to their Amazon S3 bucket. By default, only the account that uploads the objects to the bucket has access to these objects. This property allows you to give the bucket owner access to these objects. Valid values are `NONE`, `READ_ONLY`, and `FULL`. your CodeBuild service role must have the `s3:PutBucketAcl` permission. This permission allows CodeBuild to modify the access control list for the bucket.",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "encryption_disabled",
+          "description": "(Optional) Whether to disable encrypting output artifacts. If `type` is set to `NO_ARTIFACTS`, this value is ignored. Defaults to `false`.",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "name": "location",
+          "description": "(Optional) Information about the build output artifact location. If `type` is set to `CODEPIPELINE` or `NO_ARTIFACTS`, this value is ignored. If `type` is set to `S3`, this is the name of the output bucket.",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "description": "(Optional) Name of the project. If `type` is set to `S3`, this is the name of the output artifact object",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "namespace_type",
+          "description": "(Optional) Namespace to use in storing build artifacts. If `type` is set to `S3`, then valid values are `BUILD_ID`, `NONE`.",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "override_artifact_name",
+          "description": "(Optional) Whether a name specified in the build specification overrides the artifact name.",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "name": "packaging",
+          "description": "(Optional) Type of build output artifact to create. If `type` is set to `S3`, valid values are `NONE`, `ZIP`",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "path",
+          "description": "(Optional) If `type` is set to `S3`, this is the path to the output artifact.",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "type",
+          "description": "(Required) Build output artifact's type. Valid values: `CODEPIPELINE`, `NO_ARTIFACTS`, `S3`.",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "name": "build_batch_config",
+      "description": "(Optional) Defines the batch build options for the project.",
+      "cardinality": [
+        0,
+        1
+      ],
+      "arguments": [
+        {
+          "name": "combine_artifacts",
+          "description": "(Optional) Specifies if the build artifacts for the batch build should be combined into a single artifact location.",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "name": "service_role",
+          "description": "(Required) Specifies the service role ARN for the batch build project.",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "timeout_in_mins",
+          "description": "(Optional) Specifies the maximum amount of time, in minutes, that the batch build must be completed in.",
+          "required": false,
+          "type": "number"
+        }
+      ],
+      "blocks": [
+        {
+          "name": "restrictions",
+          "description": "(Optional) Configuration block specifying the restrictions for the batch build. Detailed below.",
+          "cardinality": [
+            0,
+            1
+          ],
+          "arguments": [
+            {
+              "name": "compute_types_allowed",
+              "description": "(Optional) An array of strings that specify the compute types that are allowed for the batch build. See Build environment compute types in the AWS CodeBuild User Guide for these values.",
+              "required": false,
+              "type": "list(string)"
+            },
+            {
+              "name": "maximum_builds_allowed",
+              "description": "(Optional) Specifies the maximum number of builds allowed.",
+              "required": false,
+              "type": "number"
+            }
+          ],
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "name": "cache",
+      "description": "(Optional) Configuration block. Detailed below.",
+      "cardinality": [
+        0,
+        1
+      ],
+      "arguments": [
+        {
+          "name": "location",
+          "description": "(Required when cache type is `S3`) Location where the AWS CodeBuild project stores cached resources. For type `S3`, the value must be a valid S3 bucket name/prefix.",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "modes",
+          "description": "(Required when cache type is `LOCAL`) Specifies settings that AWS CodeBuild uses to store and reuse build dependencies. Valid values: `LOCAL_SOURCE_CACHE`, `LOCAL_DOCKER_LAYER_CACHE`, `LOCAL_CUSTOM_CACHE`.",
+          "required": false,
+          "type": "list(string)"
+        },
+        {
+          "name": "type",
+          "description": "(Optional) Type of storage that will be used for the AWS CodeBuild project cache. Valid values: `NO_CACHE`, `LOCAL`, `S3`. Defaults to `NO_CACHE`.",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "name": "environment",
+      "description": "(Required) Configuration block. Detailed below.",
+      "cardinality": [
+        1,
+        1
+      ],
+      "arguments": [
+        {
+          "name": "certificate",
+          "description": "(Optional) ARN of the S3 bucket, path prefix and object key that contains the PEM-encoded certificate.",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "compute_type",
+          "description": "(Required) Information about the compute resources the build project will use. Valid values: `BUILD_GENERAL1_SMALL`, `BUILD_GENERAL1_MEDIUM`, `BUILD_GENERAL1_LARGE`, `BUILD_GENERAL1_2XLARGE`, `BUILD_LAMBDA_1GB`, `BUILD_LAMBDA_2GB`, `BUILD_LAMBDA_4GB`, `BUILD_LAMBDA_8GB`, `BUILD_LAMBDA_10GB`. `BUILD_GENERAL1_SMALL` is only valid if `type` is set to `LINUX_CONTAINER`. When `type` is set to `LINUX_GPU_CONTAINER`, `compute_type` must be `BUILD_GENERAL1_LARGE`. When `type` is set to `LINUX_LAMBDA_CONTAINER` or `ARM_LAMBDA_CONTAINER`, `compute_type` must be `BUILD_LAMBDA_XGB`.`",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "image",
+          "description": "(Required) Docker image to use for this build project. Valid values include Docker images provided by CodeBuild ( e.g `aws/codebuild/amazonlinux2-x86_64-standard:4.0`), Docker Hub images (e.g., `hashicorp/terraform:latest`), and full Docker repository URIs such as those for ECR (e.g., `137112412989.dkr.ecr.us-west-2.amazonaws.com/amazonlinux:latest`).",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "image_pull_credentials_type",
+          "description": "(Optional) Type of credentials AWS CodeBuild uses to pull images in your build. Valid values: `CODEBUILD`, `SERVICE_ROLE`. When you use a cross-account or private registry image, you must use SERVICE_ROLE credentials. When you use an AWS CodeBuild curated image, you must use CodeBuild credentials. Defaults to `CODEBUILD`.",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "privileged_mode",
+          "description": "(Optional) Whether to enable running the Docker daemon inside a Docker container. Defaults to `false`.",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "name": "type",
+          "description": "(Required) Type of build environment to use for related builds. Valid values: `LINUX_CONTAINER`, `LINUX_GPU_CONTAINER`, `WINDOWS_CONTAINER` (deprecated), `WINDOWS_SERVER_2019_CONTAINER`, `ARM_CONTAINER`, `LINUX_LAMBDA_CONTAINER`, `ARM_LAMBDA_CONTAINER`. For additional information, see the CodeBuild User Guide.",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "blocks": [
+        {
+          "name": "environment_variable",
+          "description": "(Optional) Configuration block. Detailed below.",
+          "cardinality": [
+            0,
+            0
+          ],
+          "arguments": [
+            {
+              "name": "name",
+              "description": "(Required) Environment variable's name or key.",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "type",
+              "description": "(Optional) Type of environment variable. Valid values: `PARAMETER_STORE`, `PLAINTEXT`, `SECRETS_MANAGER`.",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "value",
+              "description": "(Required) Environment variable's value.",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "name": "fleet",
+          "description": "(Optional) Configuration block. Detailed below.",
+          "cardinality": [
+            0,
+            1
+          ],
+          "arguments": [
+            {
+              "name": "fleet_arn",
+              "description": "(Optional) Compute fleet ARN for the build project.",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "name": "registry_credential",
+          "description": "(Optional) Configuration block. Detailed below.",
+          "cardinality": [
+            0,
+            1
+          ],
+          "arguments": [
+            {
+              "name": "credential",
+              "description": "(Required) ARN or name of credentials created using AWS Secrets Manager.",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "credential_provider",
+              "description": "(Required) Service that created the credentials to access a private Docker registry. Valid value: `SECRETS_MANAGER` (AWS Secrets Manager).",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "name": "file_system_locations",
+      "description": "(Optional) A set of file system locations to mount inside the build. File system locations are documented below.",
+      "cardinality": [
+        0,
+        0
+      ],
+      "arguments": [
+        {
+          "name": "identifier",
+          "description": "(Optional) The name used to access a file system created by Amazon EFS. CodeBuild creates an environment variable by appending the identifier in all capital letters to CODEBUILD_. For example, if you specify my-efs for identifier, a new environment variable is create named CODEBUILD_MY-EFS.",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "location",
+          "description": "(Optional) A string that specifies the location of the file system created by Amazon EFS. Its format is `efs-dns-name:/directory-path`.",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "mount_options",
+          "description": "(Optional) The mount options for a file system created by AWS EFS.",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "mount_point",
+          "description": "(Optional) The location in the container where you mount the file system.",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "type",
+          "description": "(Optional) The type of the file system. The one supported type is `EFS`.",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "name": "logs_config",
+      "description": "(Optional) Configuration block. Detailed below.",
+      "cardinality": [
+        0,
+        1
+      ],
+      "arguments": [],
+      "blocks": [
+        {
+          "name": "cloudwatch_logs",
+          "description": "(Optional) Configuration block. Detailed below.",
+          "cardinality": [
+            0,
+            1
+          ],
+          "arguments": [
+            {
+              "name": "group_name",
+              "description": "(Optional) Group name of the logs in CloudWatch Logs.",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "status",
+              "description": "(Optional) Current status of logs in CloudWatch Logs for a build project. Valid values: `ENABLED`, `DISABLED`. Defaults to `ENABLED`.",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "stream_name",
+              "description": "(Optional) Prefix of the log stream name of the logs in CloudWatch Logs.",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "name": "s3_logs",
+          "description": "(Optional) Configuration block. Detailed below.",
+          "cardinality": [
+            0,
+            1
+          ],
+          "arguments": [
+            {
+              "name": "bucket_owner_access",
+              "description": "(Optional) Specifies the bucket owner's access for objects that another account uploads to their Amazon S3 bucket. By default, only the account that uploads the objects to the bucket has access to these objects. This property allows you to give the bucket owner access to these objects. Valid values are `NONE`, `READ_ONLY`, and `FULL`. your CodeBuild service role must have the `s3:PutBucketAcl` permission. This permission allows CodeBuild to modify the access control list for the bucket.",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "encryption_disabled",
+              "description": "(Optional) Whether to disable encrypting S3 logs. Defaults to `false`.",
+              "required": false,
+              "type": "bool"
+            },
+            {
+              "name": "location",
+              "description": "(Optional) Name of the S3 bucket and the path prefix for S3 logs. Must be set if status is `ENABLED`, otherwise it must be empty.",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "status",
+              "description": "(Optional) Current status of logs in S3 for a build project. Valid values: `ENABLED`, `DISABLED`. Defaults to `DISABLED`.",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "name": "secondary_artifacts",
+      "description": "(Optional) Configuration block. Detailed below.",
+      "cardinality": [
+        0,
+        12
+      ],
+      "arguments": [
+        {
+          "name": "artifact_identifier",
+          "description": "(Required) Artifact identifier. Must be the same specified inside the AWS CodeBuild build specification.",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "bucket_owner_access",
+          "description": "(Optional) Specifies the bucket owner's access for objects that another account uploads to their Amazon S3 bucket. By default, only the account that uploads the objects to the bucket has access to these objects. This property allows you to give the bucket owner access to these objects. Valid values are `NONE`, `READ_ONLY`, and `FULL`. The CodeBuild service role must have the `s3:PutBucketAcl` permission. This permission allows CodeBuild to modify the access control list for the bucket.",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "encryption_disabled",
+          "description": "(Optional) Whether to disable encrypting output artifacts. If `type` is set to `NO_ARTIFACTS`, this value is ignored. Defaults to `false`.",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "name": "location",
+          "description": "(Optional) Information about the build output artifact location. If `type` is set to `CODEPIPELINE` or `NO_ARTIFACTS`, this value is ignored if specified. If `type` is set to `S3`, this is the name of the output bucket. If `path` is not specified, `location` can specify the path of the output artifact in the output bucket.",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "description": "(Optional) Name of the project. If `type` is set to `CODEPIPELINE` or `NO_ARTIFACTS`, this value is ignored if specified. If `type` is set to `S3`, this is the name of the output artifact object.",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "namespace_type",
+          "description": "(Optional) Namespace to use in storing build artifacts. If `type` is set to `CODEPIPELINE` or `NO_ARTIFACTS`, this value is ignored if specified. If `type` is set to `S3`, valid values are `BUILD_ID` or `NONE`.",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "override_artifact_name",
+          "description": "(Optional) Whether a name specified in the build specification overrides the artifact name.",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "name": "packaging",
+          "description": "(Optional) Type of build output artifact to create. If `type` is set to `CODEPIPELINE` or `NO_ARTIFACTS`, this value is ignored if specified. If `type` is set to `S3`, valid values are `NONE` or `ZIP`.",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "path",
+          "description": "(Optional) Along with `namespace_type` and `name`, the pattern that AWS CodeBuild uses to name and store the output artifact. If `type` is set to `CODEPIPELINE` or `NO_ARTIFACTS`, this value is ignored if specified. If `type` is set to `S3`, this is the path to the output artifact.",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "type",
+          "description": "(Required) Build output artifact's type. Valid values `CODEPIPELINE`, `NO_ARTIFACTS`, and `S3`.",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "name": "secondary_source_version",
+      "description": "(Optional) Configuration block. Detailed below.",
+      "cardinality": [
+        0,
+        12
+      ],
+      "arguments": [
+        {
+          "name": "source_identifier",
+          "description": "(Required) An identifier for a source in the build project.",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "source_version",
+          "description": "(Required) The source version for the corresponding source identifier. See AWS docs for more details.",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "name": "secondary_sources",
+      "description": "(Optional) Configuration block. Detailed below.",
+      "cardinality": [
+        0,
+        12
+      ],
+      "arguments": [
+        {
+          "name": "buildspec",
+          "description": "(Optional) The build spec declaration to use for this build project's related builds. This must be set when `type` is `NO_SOURCE`. It can either be a path to a file residing in the repository to be built or a local file path leveraging the `file()` built-in.",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "git_clone_depth",
+          "description": "(Optional) Truncate git history to this many commits. Use `0` for a `Full` checkout which you need to run commands like `git branch --show-current`. See AWS CodePipeline User Guide: Tutorial: Use full clone with a GitHub pipeline source for details.",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "insecure_ssl",
+          "description": "(Optional) Ignore SSL warnings when connecting to source control.",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "name": "location",
+          "description": "(Optional) Location of the source code from git or s3.",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "report_build_status",
+          "description": "(Optional) Whether to report the status of a build's start and finish to your source provider. This option is valid only when your source provider is GitHub, GitHub Enterprise, GitLab, GitLab Self Managed, or Bitbucket.",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "name": "source_identifier",
+          "description": "(Required) An identifier for this project source. The identifier can only contain alphanumeric characters and underscores, and must be less than 128 characters in length.",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "type",
+          "description": "(Required) Type of repository that contains the source code to be built. Valid values: `BITBUCKET`, `CODECOMMIT`, `CODEPIPELINE`, `GITHUB`, `GITHUB_ENTERPRISE`, `GITLAB`, `GITLAB_SELF_MANAGED`, `NO_SOURCE`, `S3`.",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "blocks": [
+        {
+          "name": "build_status_config",
+          "description": "(Optional) Configuration block that contains information that defines how the build project reports the build status to the source provider. This option is only used when the source provider is GitHub, GitHub Enterprise, GitLab, GitLab Self Managed, or Bitbucket. `build_status_config` blocks are documented below.",
+          "cardinality": [
+            0,
+            1
+          ],
+          "arguments": [
+            {
+              "name": "context",
+              "description": "(Optional) Specifies the context of the build status CodeBuild sends to the source provider. The usage of this parameter depends on the source provider.",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "target_url",
+              "description": "(Optional) Specifies the target url of the build status CodeBuild sends to the source provider. The usage of this parameter depends on the source provider.",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "name": "git_submodules_config",
+          "description": "(Optional) Configuration block. Detailed below.",
+          "cardinality": [
+            0,
+            1
+          ],
+          "arguments": [
+            {
+              "name": "fetch_submodules",
+              "description": "(Required) Whether to fetch Git submodules for the AWS CodeBuild build project.",
+              "required": true,
+              "type": "bool"
+            }
+          ],
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "name": "source",
+      "description": "(Required) Configuration block. Detailed below.  The following arguments are optional:",
+      "cardinality": [
+        1,
+        1
+      ],
+      "arguments": [
+        {
+          "name": "buildspec",
+          "description": "(Optional) Build specification to use for this build project's related builds. This must be set when `type` is `NO_SOURCE`. Also, if a non-default buildspec file name or file path aside from the root is used, it must be specified.",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "git_clone_depth",
+          "description": "(Optional) Truncate git history to this many commits. Use `0` for a `Full` checkout which you need to run commands like `git branch --show-current`. See AWS CodePipeline User Guide: Tutorial: Use full clone with a GitHub pipeline source for details.",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "insecure_ssl",
+          "description": "(Optional) Ignore SSL warnings when connecting to source control.",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "name": "location",
+          "description": "(Optional) Location of the source code from git or s3.",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "report_build_status",
+          "description": "(Optional) Whether to report the status of a build's start and finish to your source provider. This option is valid only when your source provider is GitHub, GitHub Enterprise, GitLab, GitLab Self Managed, or Bitbucket.",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "name": "type",
+          "description": "(Required) Type of repository that contains the source code to be built. Valid values: `BITBUCKET`, `CODECOMMIT`, `CODEPIPELINE`, `GITHUB`, `GITHUB_ENTERPRISE`, `GITLAB`, `GITLAB_SELF_MANAGED`, `NO_SOURCE`, `S3`.",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "blocks": [
+        {
+          "name": "build_status_config",
+          "description": "(Optional) Configuration block that contains information that defines how the build project reports the build status to the source provider. This option is only used when the source provider is GitHub, GitHub Enterprise, GitLab, GitLab Self Managed, or Bitbucket. `build_status_config` blocks are documented below.",
+          "cardinality": [
+            0,
+            1
+          ],
+          "arguments": [
+            {
+              "name": "context",
+              "description": "(Optional) Specifies the context of the build status CodeBuild sends to the source provider. The usage of this parameter depends on the source provider.",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "target_url",
+              "description": "(Optional) Specifies the target url of the build status CodeBuild sends to the source provider. The usage of this parameter depends on the source provider.",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "name": "git_submodules_config",
+          "description": "(Optional) Configuration block. Detailed below.",
+          "cardinality": [
+            0,
+            1
+          ],
+          "arguments": [
+            {
+              "name": "fetch_submodules",
+              "description": "(Required) Whether to fetch Git submodules for the AWS CodeBuild build project.",
+              "required": true,
+              "type": "bool"
+            }
+          ],
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "name": "vpc_config",
+      "description": "(Optional) Configuration block. Detailed below.",
+      "cardinality": [
+        0,
+        1
+      ],
+      "arguments": [
+        {
+          "name": "security_group_ids",
+          "description": "(Required) Security group IDs to assign to running builds.",
+          "required": true,
+          "type": "set(string)"
+        },
+        {
+          "name": "subnets",
+          "description": "(Required) Subnet IDs within which to run builds.",
+          "required": true,
+          "type": "set(string)"
+        },
+        {
+          "name": "vpc_id",
+          "description": "(Required) ID of the VPC within which to run builds.",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    }
+  ],
+  "attributes": [
+    {
+      "name": "arn",
+      "description": "ARN of the CodeBuild project.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "badge_url",
+      "description": "URL of the build badge when `badge_enabled` is enabled.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "public_project_alias",
+      "description": "The project identifier used with the public build APIs.",
+      "optional": false,
+      "type": "string"
+    }
+  ]
+}

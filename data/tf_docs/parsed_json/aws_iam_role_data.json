@@ -1,0 +1,134 @@
+{
+  "resource": {
+    "name": "aws_iam_role",
+    "description": "Provides an IAM role."
+  },
+  "examples": [
+    {
+      "title": "Basic Example",
+      "code": "resource \"aws_iam_role\" \"test_role\" {\n  name = \"test_role\"\n\n  # Terraform's \"jsonencode\" function converts a\n  # Terraform expression result to valid JSON syntax.\n  assume_role_policy = jsonencode({\n    Version = \"2012-10-17\"\n    Statement = [\n      {\n        Action = \"sts:AssumeRole\"\n        Effect = \"Allow\"\n        Sid    = \"\"\n        Principal = {\n          Service = \"ec2.amazonaws.com\"\n        }\n      },\n    ]\n  })\n\n  tags = {\n    tag-key = \"tag-value\"\n  }\n}"
+    },
+    {
+      "title": "Example of Using Data Source for Assume Role Policy",
+      "code": "data \"aws_iam_policy_document\" \"instance_assume_role_policy\" {\n  statement {\n    actions = [\"sts:AssumeRole\"]\n\n    principals {\n      type        = \"Service\"\n      identifiers = [\"ec2.amazonaws.com\"]\n    }\n  }\n}\n\nresource \"aws_iam_role\" \"instance\" {\n  name               = \"instance_role\"\n  path               = \"/system/\"\n  assume_role_policy = data.aws_iam_policy_document.instance_assume_role_policy.json\n}"
+    },
+    {
+      "title": "Example of Exclusive Inline Policies",
+      "code": "resource \"aws_iam_role\" \"example\" {\n  name               = \"yak_role\"\n  assume_role_policy = data.aws_iam_policy_document.instance_assume_role_policy.json # (not shown)\n\n  inline_policy {\n    name = \"my_inline_policy\"\n\n    policy = jsonencode({\n      Version = \"2012-10-17\"\n      Statement = [\n        {\n          Action   = [\"ec2:Describe*\"]\n          Effect   = \"Allow\"\n          Resource = \"*\"\n        },\n      ]\n    })\n  }\n\n  inline_policy {\n    name   = \"policy-8675309\"\n    policy = data.aws_iam_policy_document.inline_policy.json\n  }\n}\n\ndata \"aws_iam_policy_document\" \"inline_policy\" {\n  statement {\n    actions   = [\"ec2:DescribeAccountAttributes\"]\n    resources = [\"*\"]\n  }\n}"
+    },
+    {
+      "title": "Example of Removing Inline Policies",
+      "code": "resource \"aws_iam_role\" \"example\" {\n  name               = \"yak_role\"\n  assume_role_policy = data.aws_iam_policy_document.instance_assume_role_policy.json # (not shown)\n\n  inline_policy {}\n}"
+    },
+    {
+      "title": "Example of Exclusive Managed Policies",
+      "code": "resource \"aws_iam_role\" \"example\" {\n  name                = \"yak_role\"\n  assume_role_policy  = data.aws_iam_policy_document.instance_assume_role_policy.json # (not shown)\n  managed_policy_arns = [aws_iam_policy.policy_one.arn, aws_iam_policy.policy_two.arn]\n}\n\nresource \"aws_iam_policy\" \"policy_one\" {\n  name = \"policy-618033\"\n\n  policy = jsonencode({\n    Version = \"2012-10-17\"\n    Statement = [\n      {\n        Action   = [\"ec2:Describe*\"]\n        Effect   = \"Allow\"\n        Resource = \"*\"\n      },\n    ]\n  })\n}\n\nresource \"aws_iam_policy\" \"policy_two\" {\n  name = \"policy-381966\"\n\n  policy = jsonencode({\n    Version = \"2012-10-17\"\n    Statement = [\n      {\n        Action   = [\"s3:ListAllMyBuckets\", \"s3:ListBucket\", \"s3:HeadBucket\"]\n        Effect   = \"Allow\"\n        Resource = \"*\"\n      },\n    ]\n  })\n}"
+    },
+    {
+      "title": "Example of Removing Managed Policies",
+      "code": "resource \"aws_iam_role\" \"example\" {\n  name                = \"yak_role\"\n  assume_role_policy  = data.aws_iam_policy_document.instance_assume_role_policy.json # (not shown)\n  managed_policy_arns = []\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "assume_role_policy",
+      "description": "- (Required) Policy that grants an entity permission to assume the role.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "description",
+      "description": "- (Optional) Description of the role.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "force_detach_policies",
+      "description": "- (Optional) Whether to force detaching any policies the role has before destroying it. Defaults to false.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "inline_policy",
+      "description": "- (Optional, Deprecated) Configuration block defining an exclusive set of IAM inline policies associated with the IAM role. See below. If no blocks are configured, Terraform will not manage any inline policies in this resource. Configuring one empty block (i.e., inline_policy {}) will cause Terraform to remove all inline policies added out of band on apply.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "name",
+          "description": "- (Required) Name of the role policy.",
+          "required": true,
+          "type": "argument"
+        },
+        {
+          "name": "policy",
+          "description": "- (Required) Policy document as a JSON formatted string. For more information about building IAM policy documents with Terraform, see the AWS IAM Policy Document Guide.",
+          "required": true,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "managed_policy_arns",
+      "description": "- (Optional, Deprecated) Set of exclusive IAM managed policy ARNs to attach to the IAM role. If this attribute is not configured, Terraform will ignore policy attachments to this resource. When configured, Terraform will align the role's managed policy attachments with this set by attaching or detaching managed policies. Configuring an empty set (i.e., managed_policy_arns = []) will cause Terraform to remove all managed policy attachments.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "max_session_duration",
+      "description": "- (Optional) Maximum session duration (in seconds) that you want to set for the specified role. If you do not specify a value for this setting, the default maximum of one hour is applied. This setting can have a value from 1 hour to 12 hours.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "name_prefix",
+      "description": "- (Optional, Forces new resource) Creates a unique friendly name beginning with the specified prefix. Conflicts with name.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "path",
+      "description": "- (Optional) Path to the role. See IAM Identifiers for more information.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "permissions_boundary",
+      "description": "- (Optional) ARN of the policy that is used to set the permissions boundary for the role.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "tags",
+      "description": "- Key-value mapping of tags for the IAM role. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "arn",
+      "description": "- Amazon Resource Name (ARN) specifying the role."
+    },
+    {
+      "name": "create_date",
+      "description": "- Creation date of the IAM role."
+    },
+    {
+      "name": "id",
+      "description": "- Name of the role."
+    },
+    {
+      "name": "name",
+      "description": "- Name of the role."
+    },
+    {
+      "name": "tags_all",
+      "description": "- A map of tags assigned to the resource, including those inherited from the provider default_tags configuration block."
+    },
+    {
+      "name": "unique_id",
+      "description": "- Stable and unique string identifying the role."
+    }
+  ]
+}

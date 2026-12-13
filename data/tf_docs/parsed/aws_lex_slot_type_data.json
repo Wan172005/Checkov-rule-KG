@@ -1,0 +1,45 @@
+{
+  "resource_name": "Resource: aws_lex_slot_type",
+  "description": "Provides an Amazon Lex Slot Type resource. For more information see\nAmazon Lex: How It Works",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_lex_slot_type\" \"flower_types\" {\n  create_version = true\n  description    = \"Types of flowers to order\"\n\n  enumeration_value {\n    synonyms = [\n      \"Lirium\",\n      \"Martagon\",\n    ]\n\n    value = \"lilies\"\n  }\n\n  enumeration_value {\n    synonyms = [\n      \"Eduardoregelia\",\n      \"Podonix\",\n    ]\n\n    value = \"tulips\"\n  }\n\n  name                     = \"FlowerTypes\"\n  value_selection_strategy = \"ORIGINAL_VALUE\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_lex_slot_type.flower_types\n  id = \"FlowerTypes\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_lex_slot_type.flower_types FlowerTypes"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "enumeration_value",
+      "required": true,
+      "description": "- (Required) A list of EnumerationValue objects that defines the values that\nthe slot type can take. Each value can have a list of synonyms, which are additional values that help\ntrain the machine learning model about the values that it resolves for a slot. Attributes are\ndocumented under enumeration_value."
+    },
+    {
+      "name": "name",
+      "required": true,
+      "description": "- (Required) The name of the slot type. The name is not case sensitive. Must be less than or equal to 100 characters in length."
+    },
+    {
+      "name": "create_version",
+      "required": false,
+      "description": "- (Optional)\nDetermines if a new slot type version is created when the initial resource is created and on each\nupdate. Defaults to false."
+    },
+    {
+      "name": "description",
+      "required": false,
+      "description": "- (Optional) A description of the slot type. Must be less than or equal to 200 characters in length."
+    },
+    {
+      "name": "value_selection_strategy",
+      "required": false,
+      "description": "- (Optional) Determines the slot resolution strategy that Amazon Lex\nuses to return slot type values. ORIGINAL_VALUE returns the value entered by the user if the user\nvalue is similar to the slot value. TOP_RESOLUTION returns the first value in the resolution list\nif there is a resolution list for the slot, otherwise null is returned. Defaults to ORIGINAL_VALUE."
+    }
+  ]
+}

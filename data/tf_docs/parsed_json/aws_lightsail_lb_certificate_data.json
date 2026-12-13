@@ -1,0 +1,56 @@
+{
+  "resource": {
+    "name": "aws_lightsail_lb_certificate",
+    "description": "Creates a Lightsail load balancer Certificate resource."
+  },
+  "examples": [
+    {
+      "title": "Example",
+      "code": "resource \"aws_lightsail_lb\" \"test\" {\n  name              = \"test-load-balancer\"\n  health_check_path = \"/\"\n  instance_port     = \"80\"\n  tags = {\n    foo = \"bar\"\n  }\n}\n\nresource \"aws_lightsail_lb_certificate\" \"test\" {\n  name        = \"test-load-balancer-certificate\"\n  lb_name     = aws_lightsail_lb.test.id\n  domain_name = \"test.com\"\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "domain_name",
+      "description": "- (Required) The domain name (e.g., example.com) for your SSL/TLS certificate.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "lb_name",
+      "description": "- (Required) The load balancer name where you want to create the SSL/TLS certificate.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "name",
+      "description": "- (Required) The SSL/TLS certificate name.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "subject_alternative_names",
+      "description": "- (Optional) Set of domains that should be SANs in the issued certificate. domain_name attribute is automatically added as a Subject Alternative Name.",
+      "required": false,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "id",
+      "description": "- A combination of attributes to create a unique id: lb_name,name"
+    },
+    {
+      "name": "arn",
+      "description": "- The ARN of the lightsail certificate."
+    },
+    {
+      "name": "created_at",
+      "description": "- The timestamp when the instance was created."
+    },
+    {
+      "name": "domain_validation_options",
+      "description": "- Set of domain validation objects which can be used to complete certificate validation. Can have more than one element, e.g., if SANs are defined."
+    }
+  ]
+}

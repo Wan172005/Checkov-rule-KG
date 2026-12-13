@@ -1,0 +1,18 @@
+provider "aws" {
+  region = "us-east-1"
+}
+
+resource "aws_dax_parameter_group" "example" {
+  name        = "example-dax-parameter-group"
+  description = "Custom parameter group for DAX cluster"
+
+  parameters {
+    name  = "query-ttl-millis"
+    value = "100000"
+  }
+
+  parameters {
+    name  = "record-ttl-millis"
+    value = "100000"
+  }
+}

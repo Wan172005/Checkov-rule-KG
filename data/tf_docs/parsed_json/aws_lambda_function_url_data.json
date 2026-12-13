@@ -1,0 +1,60 @@
+{
+  "resource": {
+    "name": "aws_lambda_function_url",
+    "description": "Provides information about a Lambda function URL."
+  },
+  "examples": [
+    {
+      "title": "Example",
+      "code": "variable \"function_name\" {\n  type = string\n}\n\ndata \"aws_lambda_function_url\" \"existing\" {\n  function_name = var.function_name\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "function_name",
+      "description": "- (Required) The name (or ARN) of the Lambda function.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "qualifier",
+      "description": "- (Optional) Alias name or \"$LATEST\".",
+      "required": false,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "authorization_type",
+      "description": "- Type of authentication that the function URL uses."
+    },
+    {
+      "name": "cors",
+      "description": "- The cross-origin resource sharing (CORS) settings for the function URL. See the aws_lambda_function_url resource documentation for more details."
+    },
+    {
+      "name": "creation_time",
+      "description": "- When the function URL was created, in ISO-8601 format."
+    },
+    {
+      "name": "function_arn",
+      "description": "- ARN of the function."
+    },
+    {
+      "name": "function_url",
+      "description": "- HTTP URL endpoint for the function in the format https://<url_id>.lambda-url.<region>.on.aws/."
+    },
+    {
+      "name": "invoke_mode",
+      "description": "- Whether the Lambda function responds in BUFFERED or RESPONSE_STREAM mode."
+    },
+    {
+      "name": "last_modified_time",
+      "description": "- When the function URL configuration was last updated, in ISO-8601 format."
+    },
+    {
+      "name": "url_id",
+      "description": "- Generated ID for the endpoint."
+    }
+  ]
+}

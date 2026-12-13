@@ -1,0 +1,64 @@
+{
+  "resource_name": "Resource: aws_s3_bucket_inventory",
+  "description": "Provides a S3 bucket inventory configuration resource.",
+  "examples": [
+    {
+      "title": "Add inventory configuration",
+      "code": "resource \"aws_s3_bucket\" \"test\" {\n  bucket = \"my-tf-test-bucket\"\n}\n\nresource \"aws_s3_bucket\" \"inventory\" {\n  bucket = \"my-tf-inventory-bucket\"\n}\n\nresource \"aws_s3_bucket_inventory\" \"test\" {\n  bucket = aws_s3_bucket.test.id\n  name   = \"EntireBucketDaily\"\n\n  included_object_versions = \"All\"\n\n  schedule {\n    frequency = \"Daily\"\n  }\n\n  destination {\n    bucket {\n      format     = \"ORC\"\n      bucket_arn = aws_s3_bucket.inventory.arn\n    }\n  }\n}"
+    },
+    {
+      "title": "Add inventory configuration with S3 object prefix",
+      "code": "resource \"aws_s3_bucket\" \"test\" {\n  bucket = \"my-tf-test-bucket\"\n}\n\nresource \"aws_s3_bucket\" \"inventory\" {\n  bucket = \"my-tf-inventory-bucket\"\n}\n\nresource \"aws_s3_bucket_inventory\" \"test-prefix\" {\n  bucket = aws_s3_bucket.test.id\n  name   = \"DocumentsWeekly\"\n\n  included_object_versions = \"All\"\n\n  schedule {\n    frequency = \"Daily\"\n  }\n\n  filter {\n    prefix = \"documents/\"\n  }\n\n  destination {\n    bucket {\n      format     = \"ORC\"\n      bucket_arn = aws_s3_bucket.inventory.arn\n      prefix     = \"inventory\"\n    }\n  }\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_s3_bucket_inventory.my-bucket-entire-bucket\n  id = \"my-bucket:EntireBucket\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_s3_bucket_inventory.my-bucket-entire-bucket my-bucket:EntireBucket"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "bucket",
+      "required": true,
+      "description": "- (Required) Name of the source bucket that inventory lists the objects for."
+    },
+    {
+      "name": "name",
+      "required": true,
+      "description": "- (Required) Unique identifier of the inventory configuration for the bucket."
+    },
+    {
+      "name": "included_object_versions",
+      "required": true,
+      "description": "- (Required) Object versions to include in the inventory list. Valid values: All, Current."
+    },
+    {
+      "name": "schedule",
+      "required": true,
+      "description": "- (Required) Specifies the schedule for generating inventory results (documented below)."
+    },
+    {
+      "name": "destination",
+      "required": true,
+      "description": "- (Required) Contains information about where to publish the inventory results (documented below)."
+    },
+    {
+      "name": "enabled",
+      "required": false,
+      "description": "- (Optional, Default: true) Specifies whether the inventory is enabled or disabled."
+    },
+    {
+      "name": "filter",
+      "required": false,
+      "description": "- (Optional) Specifies an inventory filter. The inventory only includes objects that meet the filter's criteria (documented below)."
+    },
+    {
+      "name": "optional_fields",
+      "required": false,
+      "description": "- (Optional) List of optional fields that are included in the inventory results. Please refer to the S3 documentation for more details."
+    }
+  ]
+}

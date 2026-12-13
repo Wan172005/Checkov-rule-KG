@@ -1,0 +1,91 @@
+{
+  "resource_name": "Resource: aws_eip",
+  "description": "Provides an Elastic IP resource.",
+  "examples": [
+    {
+      "title": "Single EIP associated with an instance",
+      "code": "resource \"aws_eip\" \"lb\" {\n  instance = aws_instance.web.id\n  domain   = \"vpc\"\n}"
+    },
+    {
+      "title": "Multiple EIPs associated with a single network interface",
+      "code": "resource \"aws_network_interface\" \"multi-ip\" {\n  subnet_id   = aws_subnet.main.id\n  private_ips = [\"10.0.0.10\", \"10.0.0.11\"]\n}\n\nresource \"aws_eip\" \"one\" {\n  domain                    = \"vpc\"\n  network_interface         = aws_network_interface.multi-ip.id\n  associate_with_private_ip = \"10.0.0.10\"\n}\n\nresource \"aws_eip\" \"two\" {\n  domain                    = \"vpc\"\n  network_interface         = aws_network_interface.multi-ip.id\n  associate_with_private_ip = \"10.0.0.11\"\n}"
+    },
+    {
+      "title": "Attaching an EIP to an Instance with a pre-assigned private ip (VPC Only)",
+      "code": "resource \"aws_vpc\" \"default\" {\n  cidr_block           = \"10.0.0.0/16\"\n  enable_dns_hostnames = true\n}\n\nresource \"aws_internet_gateway\" \"gw\" {\n  vpc_id = aws_vpc.default.id\n}\n\nresource \"aws_subnet\" \"tf_test_subnet\" {\n  vpc_id                  = aws_vpc.default.id\n  cidr_block              = \"10.0.0.0/24\"\n  map_public_ip_on_launch = true\n\n  depends_on = [aws_internet_gateway.gw]\n}\n\nresource \"aws_instance\" \"foo\" {\n  # us-west-2\n  ami           = \"ami-5189a661\"\n  instance_type = \"t2.micro\"\n\n  private_ip = \"10.0.0.12\"\n  subnet_id  = aws_subnet.tf_test_subnet.id\n}\n\nresource \"aws_eip\" \"bar\" {\n  domain = \"vpc\"\n\n  instance                  = aws_instance.foo.id\n  associate_with_private_ip = \"10.0.0.12\"\n  depends_on                = [aws_internet_gateway.gw]\n}"
+    },
+    {
+      "title": "Allocating EIP from the BYOIP pool",
+      "code": "resource \"aws_eip\" \"byoip-ip\" {\n  domain           = \"vpc\"\n  public_ipv4_pool = \"ipv4pool-ec2-012345\"\n}"
+    },
+    {
+      "title": "Allocating EIP from the IPAM Pool",
+      "code": "resource \"aws_eip\" \"ipam-ip\" {\n  domain       = \"vpc\"\n  ipam_pool_id = \"ipam-pool-07ccc86aa41bef7ce\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_eip.bar\n  id = \"eipalloc-00a10e96\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_eip.bar eipalloc-00a10e96"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "address",
+      "required": false,
+      "description": "- (Optional) IP address from an EC2 BYOIP pool. This option is only available for VPC EIPs."
+    },
+    {
+      "name": "associate_with_private_ip",
+      "required": false,
+      "description": "- (Optional) User-specified primary or secondary private IP address to associate with the Elastic IP address. If no private IP address is specified, the Elastic IP address is associated with the primary private IP address."
+    },
+    {
+      "name": "customer_owned_ipv4_pool",
+      "required": false,
+      "description": "- (Optional) ID  of a customer-owned address pool. For more on customer owned IP addressed check out Customer-owned IP addresses guide."
+    },
+    {
+      "name": "domain",
+      "required": false,
+      "description": "- (Optional) Indicates if this EIP is for use in VPC (vpc)."
+    },
+    {
+      "name": "instance",
+      "required": false,
+      "description": "- (Optional) EC2 instance ID."
+    },
+    {
+      "name": "ipam_pool_id",
+      "required": false,
+      "description": "- (Optional) The ID of an IPAM pool which has an Amazon-provided or BYOIP public IPv4 CIDR provisioned to it."
+    },
+    {
+      "name": "network_border_group",
+      "required": false,
+      "description": "- (Optional) Location from which the IP address is advertised. Use this parameter to limit the address to this location."
+    },
+    {
+      "name": "network_interface",
+      "required": false,
+      "description": "- (Optional) Network interface ID to associate with."
+    },
+    {
+      "name": "public_ipv4_pool",
+      "required": false,
+      "description": "- (Optional) EC2 IPv4 address pool identifier or amazon.\nThis option is only available for VPC EIPs."
+    },
+    {
+      "name": "tags",
+      "required": false,
+      "description": "- (Optional) Map of tags to assign to the resource. Tags can only be applied to EIPs in a VPC. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level."
+    },
+    {
+      "name": "vpc",
+      "required": false,
+      "description": "- (Optional Deprecated) Boolean if the EIP is in a VPC or not. Use domain instead.\nDefaults to true unless the region supports EC2-Classic."
+    }
+  ]
+}

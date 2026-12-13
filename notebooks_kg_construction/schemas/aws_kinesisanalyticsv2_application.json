@@ -1,0 +1,1051 @@
+{
+    "attributes": [
+        {
+            "name": "application_mode",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "arn",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "create_timestamp",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "description",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "force_stop",
+            "type": "bool",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "id",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "last_update_timestamp",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "name",
+            "type": "string",
+            "required": true,
+            "optional": false,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "runtime_environment",
+            "type": "string",
+            "required": true,
+            "optional": false,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "service_execution_role",
+            "type": "string",
+            "required": true,
+            "optional": false,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "start_application",
+            "type": "bool",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "status",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "tags",
+            "type": "map(string)",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "tags_all",
+            "type": "map(string)",
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "version_id",
+            "type": "number",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        }
+    ],
+    "block_types": [
+        {
+            "type_name": "application_configuration",
+            "attributes": [],
+            "block_types": [
+                {
+                    "type_name": "application_code_configuration",
+                    "attributes": [
+                        {
+                            "name": "code_content_type",
+                            "type": "string",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [
+                        {
+                            "type_name": "code_content",
+                            "attributes": [
+                                {
+                                    "name": "text_content",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [
+                                {
+                                    "type_name": "s3_content_location",
+                                    "attributes": [
+                                        {
+                                            "name": "bucket_arn",
+                                            "type": "string",
+                                            "required": true,
+                                            "optional": false,
+                                            "computed": false,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "file_key",
+                                            "type": "string",
+                                            "required": true,
+                                            "optional": false,
+                                            "computed": false,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "object_version",
+                                            "type": "string",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": false,
+                                            "sensitive": false
+                                        }
+                                    ],
+                                    "block_types": [],
+                                    "nesting": 3,
+                                    "min_items": 0,
+                                    "max_items": 1
+                                }
+                            ],
+                            "nesting": 3,
+                            "min_items": 0,
+                            "max_items": 1
+                        }
+                    ],
+                    "nesting": 3,
+                    "min_items": 1,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "application_snapshot_configuration",
+                    "attributes": [
+                        {
+                            "name": "snapshots_enabled",
+                            "type": "bool",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "environment_properties",
+                    "attributes": [],
+                    "block_types": [
+                        {
+                            "type_name": "property_group",
+                            "attributes": [
+                                {
+                                    "name": "property_group_id",
+                                    "type": "string",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "property_map",
+                                    "type": "map(string)",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [],
+                            "nesting": 4,
+                            "min_items": 1,
+                            "max_items": 50
+                        }
+                    ],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "flink_application_configuration",
+                    "attributes": [],
+                    "block_types": [
+                        {
+                            "type_name": "checkpoint_configuration",
+                            "attributes": [
+                                {
+                                    "name": "checkpoint_interval",
+                                    "type": "number",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": true,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "checkpointing_enabled",
+                                    "type": "bool",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": true,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "configuration_type",
+                                    "type": "string",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "min_pause_between_checkpoints",
+                                    "type": "number",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": true,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [],
+                            "nesting": 3,
+                            "min_items": 0,
+                            "max_items": 1
+                        },
+                        {
+                            "type_name": "monitoring_configuration",
+                            "attributes": [
+                                {
+                                    "name": "configuration_type",
+                                    "type": "string",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "log_level",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": true,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "metrics_level",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": true,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [],
+                            "nesting": 3,
+                            "min_items": 0,
+                            "max_items": 1
+                        },
+                        {
+                            "type_name": "parallelism_configuration",
+                            "attributes": [
+                                {
+                                    "name": "auto_scaling_enabled",
+                                    "type": "bool",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": true,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "configuration_type",
+                                    "type": "string",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "parallelism",
+                                    "type": "number",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": true,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "parallelism_per_kpu",
+                                    "type": "number",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": true,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [],
+                            "nesting": 3,
+                            "min_items": 0,
+                            "max_items": 1
+                        }
+                    ],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "run_configuration",
+                    "attributes": [],
+                    "block_types": [
+                        {
+                            "type_name": "application_restore_configuration",
+                            "attributes": [
+                                {
+                                    "name": "application_restore_type",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": true,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "snapshot_name",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [],
+                            "nesting": 3,
+                            "min_items": 0,
+                            "max_items": 1
+                        },
+                        {
+                            "type_name": "flink_run_configuration",
+                            "attributes": [
+                                {
+                                    "name": "allow_non_restored_state",
+                                    "type": "bool",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": true,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [],
+                            "nesting": 3,
+                            "min_items": 0,
+                            "max_items": 1
+                        }
+                    ],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "sql_application_configuration",
+                    "attributes": [],
+                    "block_types": [
+                        {
+                            "type_name": "input",
+                            "attributes": [
+                                {
+                                    "name": "in_app_stream_names",
+                                    "type": "list(string)",
+                                    "required": false,
+                                    "optional": false,
+                                    "computed": true,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "input_id",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": false,
+                                    "computed": true,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "name_prefix",
+                                    "type": "string",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [
+                                {
+                                    "type_name": "input_parallelism",
+                                    "attributes": [
+                                        {
+                                            "name": "count",
+                                            "type": "number",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": true,
+                                            "sensitive": false
+                                        }
+                                    ],
+                                    "block_types": [],
+                                    "nesting": 3,
+                                    "min_items": 0,
+                                    "max_items": 1
+                                },
+                                {
+                                    "type_name": "input_processing_configuration",
+                                    "attributes": [],
+                                    "block_types": [
+                                        {
+                                            "type_name": "input_lambda_processor",
+                                            "attributes": [
+                                                {
+                                                    "name": "resource_arn",
+                                                    "type": "string",
+                                                    "required": true,
+                                                    "optional": false,
+                                                    "computed": false,
+                                                    "sensitive": false
+                                                }
+                                            ],
+                                            "block_types": [],
+                                            "nesting": 3,
+                                            "min_items": 1,
+                                            "max_items": 1
+                                        }
+                                    ],
+                                    "nesting": 3,
+                                    "min_items": 0,
+                                    "max_items": 1
+                                },
+                                {
+                                    "type_name": "input_schema",
+                                    "attributes": [
+                                        {
+                                            "name": "record_encoding",
+                                            "type": "string",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": false,
+                                            "sensitive": false
+                                        }
+                                    ],
+                                    "block_types": [
+                                        {
+                                            "type_name": "record_column",
+                                            "attributes": [
+                                                {
+                                                    "name": "mapping",
+                                                    "type": "string",
+                                                    "required": false,
+                                                    "optional": true,
+                                                    "computed": false,
+                                                    "sensitive": false
+                                                },
+                                                {
+                                                    "name": "name",
+                                                    "type": "string",
+                                                    "required": true,
+                                                    "optional": false,
+                                                    "computed": false,
+                                                    "sensitive": false
+                                                },
+                                                {
+                                                    "name": "sql_type",
+                                                    "type": "string",
+                                                    "required": true,
+                                                    "optional": false,
+                                                    "computed": false,
+                                                    "sensitive": false
+                                                }
+                                            ],
+                                            "block_types": [],
+                                            "nesting": 3,
+                                            "min_items": 1,
+                                            "max_items": 1000
+                                        },
+                                        {
+                                            "type_name": "record_format",
+                                            "attributes": [
+                                                {
+                                                    "name": "record_format_type",
+                                                    "type": "string",
+                                                    "required": true,
+                                                    "optional": false,
+                                                    "computed": false,
+                                                    "sensitive": false
+                                                }
+                                            ],
+                                            "block_types": [
+                                                {
+                                                    "type_name": "mapping_parameters",
+                                                    "attributes": [],
+                                                    "block_types": [
+                                                        {
+                                                            "type_name": "csv_mapping_parameters",
+                                                            "attributes": [
+                                                                {
+                                                                    "name": "record_column_delimiter",
+                                                                    "type": "string",
+                                                                    "required": true,
+                                                                    "optional": false,
+                                                                    "computed": false,
+                                                                    "sensitive": false
+                                                                },
+                                                                {
+                                                                    "name": "record_row_delimiter",
+                                                                    "type": "string",
+                                                                    "required": true,
+                                                                    "optional": false,
+                                                                    "computed": false,
+                                                                    "sensitive": false
+                                                                }
+                                                            ],
+                                                            "block_types": [],
+                                                            "nesting": 3,
+                                                            "min_items": 0,
+                                                            "max_items": 1
+                                                        },
+                                                        {
+                                                            "type_name": "json_mapping_parameters",
+                                                            "attributes": [
+                                                                {
+                                                                    "name": "record_row_path",
+                                                                    "type": "string",
+                                                                    "required": true,
+                                                                    "optional": false,
+                                                                    "computed": false,
+                                                                    "sensitive": false
+                                                                }
+                                                            ],
+                                                            "block_types": [],
+                                                            "nesting": 3,
+                                                            "min_items": 0,
+                                                            "max_items": 1
+                                                        }
+                                                    ],
+                                                    "nesting": 3,
+                                                    "min_items": 1,
+                                                    "max_items": 1
+                                                }
+                                            ],
+                                            "nesting": 3,
+                                            "min_items": 1,
+                                            "max_items": 1
+                                        }
+                                    ],
+                                    "nesting": 3,
+                                    "min_items": 1,
+                                    "max_items": 1
+                                },
+                                {
+                                    "type_name": "input_starting_position_configuration",
+                                    "attributes": [
+                                        {
+                                            "name": "input_starting_position",
+                                            "type": "string",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": true,
+                                            "sensitive": false
+                                        }
+                                    ],
+                                    "block_types": [],
+                                    "nesting": 3,
+                                    "min_items": 0,
+                                    "max_items": 0
+                                },
+                                {
+                                    "type_name": "kinesis_firehose_input",
+                                    "attributes": [
+                                        {
+                                            "name": "resource_arn",
+                                            "type": "string",
+                                            "required": true,
+                                            "optional": false,
+                                            "computed": false,
+                                            "sensitive": false
+                                        }
+                                    ],
+                                    "block_types": [],
+                                    "nesting": 3,
+                                    "min_items": 0,
+                                    "max_items": 1
+                                },
+                                {
+                                    "type_name": "kinesis_streams_input",
+                                    "attributes": [
+                                        {
+                                            "name": "resource_arn",
+                                            "type": "string",
+                                            "required": true,
+                                            "optional": false,
+                                            "computed": false,
+                                            "sensitive": false
+                                        }
+                                    ],
+                                    "block_types": [],
+                                    "nesting": 3,
+                                    "min_items": 0,
+                                    "max_items": 1
+                                }
+                            ],
+                            "nesting": 3,
+                            "min_items": 0,
+                            "max_items": 1
+                        },
+                        {
+                            "type_name": "output",
+                            "attributes": [
+                                {
+                                    "name": "name",
+                                    "type": "string",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "output_id",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": false,
+                                    "computed": true,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [
+                                {
+                                    "type_name": "destination_schema",
+                                    "attributes": [
+                                        {
+                                            "name": "record_format_type",
+                                            "type": "string",
+                                            "required": true,
+                                            "optional": false,
+                                            "computed": false,
+                                            "sensitive": false
+                                        }
+                                    ],
+                                    "block_types": [],
+                                    "nesting": 3,
+                                    "min_items": 1,
+                                    "max_items": 1
+                                },
+                                {
+                                    "type_name": "kinesis_firehose_output",
+                                    "attributes": [
+                                        {
+                                            "name": "resource_arn",
+                                            "type": "string",
+                                            "required": true,
+                                            "optional": false,
+                                            "computed": false,
+                                            "sensitive": false
+                                        }
+                                    ],
+                                    "block_types": [],
+                                    "nesting": 3,
+                                    "min_items": 0,
+                                    "max_items": 1
+                                },
+                                {
+                                    "type_name": "kinesis_streams_output",
+                                    "attributes": [
+                                        {
+                                            "name": "resource_arn",
+                                            "type": "string",
+                                            "required": true,
+                                            "optional": false,
+                                            "computed": false,
+                                            "sensitive": false
+                                        }
+                                    ],
+                                    "block_types": [],
+                                    "nesting": 3,
+                                    "min_items": 0,
+                                    "max_items": 1
+                                },
+                                {
+                                    "type_name": "lambda_output",
+                                    "attributes": [
+                                        {
+                                            "name": "resource_arn",
+                                            "type": "string",
+                                            "required": true,
+                                            "optional": false,
+                                            "computed": false,
+                                            "sensitive": false
+                                        }
+                                    ],
+                                    "block_types": [],
+                                    "nesting": 3,
+                                    "min_items": 0,
+                                    "max_items": 1
+                                }
+                            ],
+                            "nesting": 4,
+                            "min_items": 0,
+                            "max_items": 3
+                        },
+                        {
+                            "type_name": "reference_data_source",
+                            "attributes": [
+                                {
+                                    "name": "reference_id",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": false,
+                                    "computed": true,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "table_name",
+                                    "type": "string",
+                                    "required": true,
+                                    "optional": false,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [
+                                {
+                                    "type_name": "reference_schema",
+                                    "attributes": [
+                                        {
+                                            "name": "record_encoding",
+                                            "type": "string",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": false,
+                                            "sensitive": false
+                                        }
+                                    ],
+                                    "block_types": [
+                                        {
+                                            "type_name": "record_column",
+                                            "attributes": [
+                                                {
+                                                    "name": "mapping",
+                                                    "type": "string",
+                                                    "required": false,
+                                                    "optional": true,
+                                                    "computed": false,
+                                                    "sensitive": false
+                                                },
+                                                {
+                                                    "name": "name",
+                                                    "type": "string",
+                                                    "required": true,
+                                                    "optional": false,
+                                                    "computed": false,
+                                                    "sensitive": false
+                                                },
+                                                {
+                                                    "name": "sql_type",
+                                                    "type": "string",
+                                                    "required": true,
+                                                    "optional": false,
+                                                    "computed": false,
+                                                    "sensitive": false
+                                                }
+                                            ],
+                                            "block_types": [],
+                                            "nesting": 3,
+                                            "min_items": 1,
+                                            "max_items": 1000
+                                        },
+                                        {
+                                            "type_name": "record_format",
+                                            "attributes": [
+                                                {
+                                                    "name": "record_format_type",
+                                                    "type": "string",
+                                                    "required": true,
+                                                    "optional": false,
+                                                    "computed": false,
+                                                    "sensitive": false
+                                                }
+                                            ],
+                                            "block_types": [
+                                                {
+                                                    "type_name": "mapping_parameters",
+                                                    "attributes": [],
+                                                    "block_types": [
+                                                        {
+                                                            "type_name": "csv_mapping_parameters",
+                                                            "attributes": [
+                                                                {
+                                                                    "name": "record_column_delimiter",
+                                                                    "type": "string",
+                                                                    "required": true,
+                                                                    "optional": false,
+                                                                    "computed": false,
+                                                                    "sensitive": false
+                                                                },
+                                                                {
+                                                                    "name": "record_row_delimiter",
+                                                                    "type": "string",
+                                                                    "required": true,
+                                                                    "optional": false,
+                                                                    "computed": false,
+                                                                    "sensitive": false
+                                                                }
+                                                            ],
+                                                            "block_types": [],
+                                                            "nesting": 3,
+                                                            "min_items": 0,
+                                                            "max_items": 1
+                                                        },
+                                                        {
+                                                            "type_name": "json_mapping_parameters",
+                                                            "attributes": [
+                                                                {
+                                                                    "name": "record_row_path",
+                                                                    "type": "string",
+                                                                    "required": true,
+                                                                    "optional": false,
+                                                                    "computed": false,
+                                                                    "sensitive": false
+                                                                }
+                                                            ],
+                                                            "block_types": [],
+                                                            "nesting": 3,
+                                                            "min_items": 0,
+                                                            "max_items": 1
+                                                        }
+                                                    ],
+                                                    "nesting": 3,
+                                                    "min_items": 1,
+                                                    "max_items": 1
+                                                }
+                                            ],
+                                            "nesting": 3,
+                                            "min_items": 1,
+                                            "max_items": 1
+                                        }
+                                    ],
+                                    "nesting": 3,
+                                    "min_items": 1,
+                                    "max_items": 1
+                                },
+                                {
+                                    "type_name": "s3_reference_data_source",
+                                    "attributes": [
+                                        {
+                                            "name": "bucket_arn",
+                                            "type": "string",
+                                            "required": true,
+                                            "optional": false,
+                                            "computed": false,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "file_key",
+                                            "type": "string",
+                                            "required": true,
+                                            "optional": false,
+                                            "computed": false,
+                                            "sensitive": false
+                                        }
+                                    ],
+                                    "block_types": [],
+                                    "nesting": 3,
+                                    "min_items": 1,
+                                    "max_items": 1
+                                }
+                            ],
+                            "nesting": 3,
+                            "min_items": 0,
+                            "max_items": 1
+                        }
+                    ],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "vpc_configuration",
+                    "attributes": [
+                        {
+                            "name": "security_group_ids",
+                            "type": "set(string)",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "subnet_ids",
+                            "type": "set(string)",
+                            "required": true,
+                            "optional": false,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "vpc_configuration_id",
+                            "type": "string",
+                            "required": false,
+                            "optional": false,
+                            "computed": true,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "vpc_id",
+                            "type": "string",
+                            "required": false,
+                            "optional": false,
+                            "computed": true,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                }
+            ],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "cloudwatch_logging_options",
+            "attributes": [
+                {
+                    "name": "cloudwatch_logging_option_id",
+                    "type": "string",
+                    "required": false,
+                    "optional": false,
+                    "computed": true,
+                    "sensitive": false
+                },
+                {
+                    "name": "log_stream_arn",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "timeouts",
+            "attributes": [
+                {
+                    "name": "create",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "delete",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "update",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [],
+            "nesting": 1,
+            "min_items": 0,
+            "max_items": 0
+        }
+    ]
+}

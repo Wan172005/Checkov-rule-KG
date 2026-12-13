@@ -1,0 +1,65 @@
+{
+  "resource_name": "Resource: aws_kinesis_stream",
+  "description": "Provides a Kinesis Stream resource. Amazon Kinesis is a managed service that\nscales elastically for real-time processing of streaming big data.",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_kinesis_stream\" \"test_stream\" {\n  name             = \"terraform-kinesis-test\"\n  shard_count      = 1\n  retention_period = 48\n\n  shard_level_metrics = [\n    \"IncomingBytes\",\n    \"OutgoingBytes\",\n  ]\n\n  stream_mode_details {\n    stream_mode = \"PROVISIONED\"\n  }\n\n  tags = {\n    Environment = \"test\"\n  }\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_kinesis_stream.test_stream\n  id = \"terraform-kinesis-test\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_kinesis_stream.test_stream terraform-kinesis-test"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "required": true,
+      "description": "- (Required) A name to identify the stream. This is unique to the AWS account and region the Stream is created in."
+    },
+    {
+      "name": "shard_count",
+      "required": false,
+      "description": "\u2013 (Optional) The number of shards that the stream will use. If the stream_mode is PROVISIONED, this field is required.\nAmazon has guidelines for specifying the Stream size that should be referenced when creating a Kinesis stream. See Amazon Kinesis Streams for more."
+    },
+    {
+      "name": "retention_period",
+      "required": false,
+      "description": "- (Optional) Length of time data records are accessible after they are added to the stream. The maximum value of a stream's retention period is 8760 hours. Minimum value is 24. Default is 24."
+    },
+    {
+      "name": "shard_level_metrics",
+      "required": false,
+      "description": "- (Optional) A list of shard-level CloudWatch metrics which can be enabled for the stream. See Monitoring with CloudWatch for more. Note that the value ALL should not be used; instead you should provide an explicit list of metrics you wish to enable."
+    },
+    {
+      "name": "enforce_consumer_deletion",
+      "required": false,
+      "description": "- (Optional) A boolean that indicates all registered consumers should be deregistered from the stream so that the stream can be destroyed without error. The default value is false."
+    },
+    {
+      "name": "encryption_type",
+      "required": false,
+      "description": "- (Optional) The encryption type to use. The only acceptable values are NONE or KMS. The default value is NONE."
+    },
+    {
+      "name": "kms_key_id",
+      "required": false,
+      "description": "- (Optional) The GUID for the customer-managed KMS key to use for encryption. You can also use a Kinesis-owned master key by specifying the alias alias/aws/kinesis."
+    },
+    {
+      "name": "stream_mode_details",
+      "required": false,
+      "description": "- (Optional) Indicates the capacity mode of the data stream. Detailed below."
+    },
+    {
+      "name": "tags",
+      "required": false,
+      "description": "- (Optional) A map of tags to assign to the resource. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level."
+    }
+  ]
+}

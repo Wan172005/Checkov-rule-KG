@@ -1,0 +1,695 @@
+{
+  "resource": {
+    "name": "aws_db_instance",
+    "description": "Provides an RDS instance resource.  A DB instance is an isolated database\nenvironment in the cloud.  A DB instance can contain multiple user-created\ndatabases."
+  },
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_db_instance\" \"default\" {\n  allocated_storage    = 10\n  db_name              = \"mydb\"\n  engine               = \"mysql\"\n  engine_version       = \"8.0\"\n  instance_class       = \"db.t3.micro\"\n  username             = \"foo\"\n  password             = \"foobarbaz\"\n  parameter_group_name = \"default.mysql8.0\"\n  skip_final_snapshot  = true\n}"
+    },
+    {
+      "title": "RDS Custom for Oracle Usage with Replica",
+      "code": "# Lookup the available instance classes for the custom engine for the region being operated in\ndata \"aws_rds_orderable_db_instance\" \"custom-oracle\" {\n  engine                     = \"custom-oracle-ee\" # CEV engine to be used\n  engine_version             = \"19.c.ee.002\"      # CEV engine version to be used\n  license_model              = \"bring-your-own-license\"\n  storage_type               = \"gp3\"\n  preferred_instance_classes = [\"db.r5.xlarge\", \"db.r5.2xlarge\", \"db.r5.4xlarge\"]\n}\n\n# The RDS instance resource requires an ARN. Look up the ARN of the KMS key associated with the CEV.\ndata \"aws_kms_key\" \"by_id\" {\n  key_id = \"example-ef278353ceba4a5a97de6784565b9f78\" # KMS key associated with the CEV\n}\n\nresource \"aws_db_instance\" \"default\" {\n  allocated_storage           = 50\n  auto_minor_version_upgrade  = false                         # Custom for Oracle does not support minor version upgrades\n  custom_iam_instance_profile = \"AWSRDSCustomInstanceProfile\" # Instance profile is required for Custom for Oracle. See: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/custom-setup-orcl.html#custom-setup-orcl.iam-vpc\n  backup_retention_period     = 7\n  db_subnet_group_name        = local.db_subnet_group_name\n  engine                      = data.aws_rds_orderable_db_instance.custom-oracle.engine\n  engine_version              = data.aws_rds_orderable_db_instance.custom-oracle.engine_version\n  identifier                  = \"ee-instance-demo\"\n  instance_class              = data.aws_rds_orderable_db_instance.custom-oracle.instance_class\n  kms_key_id                  = data.aws_kms_key.by_id.arn\n  license_model               = data.aws_rds_orderable_db_instance.custom-oracle.license_model\n  multi_az                    = false # Custom for Oracle does not support multi-az\n  password                    = \"avoid-plaintext-passwords\"\n  username                    = \"test\"\n  storage_encrypted           = true\n\n  timeouts {\n    create = \"3h\"\n    delete = \"3h\"\n    update = \"3h\"\n  }\n}\n\nresource \"aws_db_instance\" \"test-replica\" {\n  replicate_source_db         = aws_db_instance.default.identifier\n  replica_mode                = \"mounted\"\n  auto_minor_version_upgrade  = false\n  custom_iam_instance_profile = \"AWSRDSCustomInstanceProfile\" # Instance profile is required for Custom for Oracle. See: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/custom-setup-orcl.html#custom-setup-orcl.iam-vpc\n  backup_retention_period     = 7\n  identifier                  = \"ee-instance-replica\"\n  instance_class              = data.aws_rds_orderable_db_instance.custom-oracle.instance_class\n  kms_key_id                  = data.aws_kms_key.by_id.arn\n  multi_az                    = false # Custom for Oracle does not support multi-az\n  skip_final_snapshot         = true\n  storage_encrypted           = true\n\n  timeouts {\n    create = \"3h\"\n    delete = \"3h\"\n    update = \"3h\"\n  }\n}"
+    },
+    {
+      "title": "RDS Custom for SQL Server",
+      "code": "# Lookup the available instance classes for the custom engine for the region being operated in\ndata \"aws_rds_orderable_db_instance\" \"custom-sqlserver\" {\n  engine                     = \"custom-sqlserver-se\" # CEV engine to be used\n  engine_version             = \"15.00.4249.2.v1\"     # CEV engine version to be used\n  storage_type               = \"gp3\"\n  preferred_instance_classes = [\"db.r5.xlarge\", \"db.r5.2xlarge\", \"db.r5.4xlarge\"]\n}\n\n# The RDS instance resource requires an ARN. Look up the ARN of the KMS key.\ndata \"aws_kms_key\" \"by_id\" {\n  key_id = \"example-ef278353ceba4a5a97de6784565b9f78\" # KMS key\n}\n\nresource \"aws_db_instance\" \"example\" {\n  allocated_storage           = 500\n  auto_minor_version_upgrade  = false                                  # Custom for SQL Server does not support minor version upgrades\n  custom_iam_instance_profile = \"AWSRDSCustomSQLServerInstanceProfile\" # Instance profile is required for Custom for SQL Server. See: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/custom-setup-sqlserver.html#custom-setup-sqlserver.iam\n  backup_retention_period     = 7\n  db_subnet_group_name        = local.db_subnet_group_name # Copy the subnet group from the RDS Console\n  engine                      = data.aws_rds_orderable_db_instance.custom-sqlserver.engine\n  engine_version              = data.aws_rds_orderable_db_instance.custom-sqlserver.engine_version\n  identifier                  = \"sql-instance-demo\"\n  instance_class              = data.aws_rds_orderable_db_instance.custom-sqlserver.instance_class\n  kms_key_id                  = data.aws_kms_key.by_id.arn\n  multi_az                    = false # Custom for SQL Server does support multi-az\n  password                    = \"avoid-plaintext-passwords\"\n  storage_encrypted           = true\n  username                    = \"test\"\n\n  timeouts {\n    create = \"3h\"\n    delete = \"3h\"\n    update = \"3h\"\n  }\n}"
+    },
+    {
+      "title": "RDS Db2 Usage",
+      "code": "# Lookup the default version for the engine. Db2 Standard Edition is `db2-se`, Db2 Advanced Edition is `db2-ae`.\ndata \"aws_rds_engine_version\" \"default\" {\n  engine = \"db2-se\" #Standard Edition\n}\n\n# Lookup the available instance classes for the engine in the region being operated in\ndata \"aws_rds_orderable_db_instance\" \"example\" {\n  engine                     = data.aws_rds_engine_version.default.engine\n  engine_version             = data.aws_rds_engine_version.default.version\n  license_model              = \"bring-your-own-license\"\n  storage_type               = \"gp3\"\n  preferred_instance_classes = [\"db.t3.small\", \"db.r6i.large\", \"db.m6i.large\"]\n}\n\n# The RDS Db2 instance resource requires licensing information. Create a new parameter group using the default paramater group as a source, and set license information.\nresource \"aws_db_parameter_group\" \"example\" {\n  name   = \"db-db2-params\"\n  family = data.aws_rds_engine_version.default.parameter_group_family\n\n  parameter {\n    apply_method = \"immediate\"\n    name         = \"rds.ibm_customer_id\"\n    value        = 0000000000\n  }\n  parameter {\n    apply_method = \"immediate\"\n    name         = \"rds.ibm_site_id\"\n    value        = 0000000000\n  }\n}\n\n# Create the RDS Db2 instance, use the data sources defined to set attributes\nresource \"aws_db_instance\" \"example\" {\n  allocated_storage       = 100\n  backup_retention_period = 7\n  db_name                 = \"test\"\n  engine                  = data.aws_rds_orderable_db_instance.example.engine\n  engine_version          = data.aws_rds_orderable_db_instance.example.engine_version\n  identifier              = \"db2-instance-demo\"\n  instance_class          = data.aws_rds_orderable_db_instance.example.instance_class\n  parameter_group_name    = aws_db_parameter_group.example.name\n  password                = \"avoid-plaintext-passwords\"\n  username                = \"test\"\n}"
+    },
+    {
+      "title": "Storage Autoscaling",
+      "code": "resource \"aws_db_instance\" \"example\" {\n  # ... other configuration ...\n\n  allocated_storage     = 50\n  max_allocated_storage = 100\n}"
+    },
+    {
+      "title": "Managed Master Passwords via Secrets Manager, default KMS Key",
+      "code": "resource \"aws_db_instance\" \"default\" {\n  allocated_storage           = 10\n  db_name                     = \"mydb\"\n  engine                      = \"mysql\"\n  engine_version              = \"8.0\"\n  instance_class              = \"db.t3.micro\"\n  manage_master_user_password = true\n  username                    = \"foo\"\n  parameter_group_name        = \"default.mysql8.0\"\n}"
+    },
+    {
+      "title": "Managed Master Passwords via Secrets Manager, specific KMS Key",
+      "code": "resource \"aws_kms_key\" \"example\" {\n  description = \"Example KMS Key\"\n}\n\nresource \"aws_db_instance\" \"default\" {\n  allocated_storage             = 10\n  db_name                       = \"mydb\"\n  engine                        = \"mysql\"\n  engine_version                = \"8.0\"\n  instance_class                = \"db.t3.micro\"\n  manage_master_user_password   = true\n  master_user_secret_kms_key_id = aws_kms_key.example.key_id\n  username                      = \"foo\"\n  parameter_group_name          = \"default.mysql8.0\"\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "allocated_storage",
+      "description": "- (Required unless a snapshot_identifier or replicate_source_db is provided) The allocated storage in gibibytes. If max_allocated_storage is configured, this argument represents the initial storage allocation and differences from the configuration will be ignored automatically when Storage Autoscaling occurs. If replicate_source_db is set, the value is ignored during the creation of the instance.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "allow_major_version_upgrade",
+      "description": "- (Optional) Indicates that major version\nupgrades are allowed. Changing this parameter does not result in an outage and\nthe change is asynchronously applied as soon as possible.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "apply_immediately",
+      "description": "- (Optional) Specifies whether any database modifications\nare applied immediately, or during the next maintenance window. Default is\nfalse. See Amazon RDS Documentation for more\ninformation.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "auto_minor_version_upgrade",
+      "description": "- (Optional) Indicates that minor engine upgrades\nwill be applied automatically to the DB instance during the maintenance window.\nDefaults to true.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "availability_zone",
+      "description": "- (Optional) The AZ for the RDS instance.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "backup_retention_period",
+      "description": "- (Optional) The days to retain backups for.\nMust be between 0 and 35.\nDefault is 0.\nMust be greater than 0 if the database is used as a source for a Read Replica,\nuses low-downtime updates,\nor will use RDS Blue/Green deployments.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "backup_target",
+      "description": "- (Optional, Forces new resource) Specifies where automated backups and manual snapshots are stored. Possible values are region (default) and outposts. See Working with Amazon RDS on AWS Outposts for more information.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "backup_window",
+      "description": "- (Optional) The daily time range (in UTC) during which automated backups are created if they are enabled.\nExample: \"09:46-10:16\". Must not overlap with maintenance_window.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "blue_green_update",
+      "description": "- (Optional) Enables low-downtime updates using RDS Blue/Green deployments.\nSee blue_green_update below.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "enabled",
+          "description": "- (Optional) Enables low-downtime updates when true.\nDefault is false.",
+          "required": false,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "ca_cert_identifier",
+      "description": "- (Optional) The identifier of the CA certificate for the DB instance.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "character_set_name",
+      "description": "- (Optional) The character set name to use for DB encoding in Oracle and Microsoft SQL instances (collation).\nThis can't be changed.\nSee Oracle Character Sets Supported in Amazon RDS or\nServer-Level Collation for Microsoft SQL Server for more information.\nCannot be set  with replicate_source_db, restore_to_point_in_time, s3_import, or snapshot_identifier.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "copy_tags_to_snapshot",
+      "description": "\u2013 (Optional, boolean) Copy all Instance tags to snapshots. Default is false.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "custom_iam_instance_profile",
+      "description": "- (Optional) The instance profile associated with the underlying Amazon EC2 instance of an RDS Custom DB instance.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "database_insights_mode",
+      "description": "- (Optional) The mode of Database Insights that is enabled for the instance. Valid values: standard, advanced .",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "db_name",
+      "description": "- (Optional) The name of the database to create when the DB instance is created. If this parameter is not specified, no database is created in the DB instance. Note that this does not apply for Oracle or SQL Server engines. See the AWS documentation for more details on what applies for those engines. If you are providing an Oracle db name, it needs to be in all upper case. Cannot be specified for a replica.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "db_subnet_group_name",
+      "description": "- (Optional) Name of DB subnet group.\nDB instance will be created in the VPC associated with the DB subnet group.\nIf unspecified, will be created in the default Subnet Group.\nWhen working with read replicas created in the same region, defaults to the Subnet Group Name of the source DB.\nWhen working with read replicas created in a different region, defaults to the default Subnet Group.\nSee DBSubnetGroupName in API action CreateDBInstanceReadReplica for additional read replica constraints.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "dedicated_log_volume",
+      "description": "- (Optional, boolean) Use a dedicated log volume (DLV) for the DB instance. Requires Provisioned IOPS. See the AWS documentation for more details.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "delete_automated_backups",
+      "description": "- (Optional) Specifies whether to remove automated backups immediately after the DB instance is deleted. Default is true.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "deletion_protection",
+      "description": "- (Optional) If the DB instance should have deletion protection enabled. The database can't be deleted when this value is set to true. The default is false.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "domain",
+      "description": "- (Optional) The ID of the Directory Service Active Directory domain to create the instance in. Conflicts with domain_fqdn, domain_ou, domain_auth_secret_arn and a domain_dns_ips.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "domain_auth_secret_arn",
+      "description": "- (Optional, but required if domain_fqdn is provided) The ARN for the Secrets Manager secret with the self managed Active Directory credentials for the user joining the domain. Conflicts with domain and domain_iam_role_name.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "domain_dns_ips",
+      "description": "- (Optional, but required if domain_fqdn is provided)  The IPv4 DNS IP addresses of your primary and secondary self managed Active Directory domain controllers. Two IP addresses must be provided. If there isn't a secondary domain controller, use the IP address of the primary domain controller for both entries in the list. Conflicts with domain and domain_iam_role_name.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "domain_fqdn",
+      "description": "- (Optional) The fully qualified domain name (FQDN) of the self managed Active Directory domain. Conflicts with domain and domain_iam_role_name.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "domain_iam_role_name",
+      "description": "- (Optional, but required if domain is provided) The name of the IAM role to be used when making API calls to the Directory Service. Conflicts with domain_fqdn, domain_ou, domain_auth_secret_arn and a domain_dns_ips.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "domain_ou",
+      "description": "- (Optional, but required if domain_fqdn is provided) The self managed Active Directory organizational unit for your DB instance to join. Conflicts with domain and domain_iam_role_name.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "enabled_cloudwatch_logs_exports",
+      "description": "- (Optional) Set of log types to enable for exporting to CloudWatch logs. If omitted, no logs will be exported. For supported values, see the EnableCloudwatchLogsExports.member.N parameter in API action CreateDBInstance.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "engine",
+      "description": "- (Required unless a snapshot_identifier or replicate_source_db is provided) The database engine to use. For supported values, see the Engine parameter in API action CreateDBInstance. Note that for Amazon Aurora instances the engine must match the DB cluster's engine'. For information on the difference between the available Aurora MySQL engines see Comparison between Aurora MySQL 1 and Aurora MySQL 2 in the Amazon RDS User Guide.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "engine_version",
+      "description": "- (Optional) The engine version to use. If auto_minor_version_upgrade is enabled, you can provide a prefix of the version such as 8.0 (for 8.0.36). The actual engine version used is returned in the attribute engine_version_actual, see Attribute Reference below. For supported values, see the EngineVersion parameter in API action CreateDBInstance. Note that for Amazon Aurora instances the engine version must match the DB cluster's engine version'.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "engine_lifecycle_support",
+      "description": "- (Optional) The life cycle type for this DB instance. This setting applies only to RDS for MySQL and RDS for PostgreSQL. Valid values are open-source-rds-extended-support, open-source-rds-extended-support-disabled. Default value is open-source-rds-extended-support. [Using Amazon RDS Extended Support]: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "final_snapshot_identifier",
+      "description": "- (Optional) The name of your final DB snapshot\nwhen this DB instance is deleted. Must be provided if skip_final_snapshot is\nset to false. The value must begin with a letter, only contain alphanumeric characters and hyphens, and not end with a hyphen or contain two consecutive hyphens. Must not be provided when deleting a read replica.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "iam_database_authentication_enabled",
+      "description": "- (Optional) Specifies whether mappings of AWS Identity and Access Management (IAM) accounts to database\naccounts is enabled.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "identifier",
+      "description": "- (Optional) The name of the RDS instance, if omitted, Terraform will assign a random, unique identifier. Required if restore_to_point_in_time is specified.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "identifier_prefix",
+      "description": "- (Optional) Creates a unique identifier beginning with the specified prefix. Conflicts with identifier.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "instance_class",
+      "description": "- (Required) The instance type of the RDS instance.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "iops",
+      "description": "- (Optional) The amount of provisioned IOPS. Setting this implies a\nstorage_type of \"io1\" or \"io2\". Can only be set when storage_type is \"io1\", \"io2 or \"gp3\".\nCannot be specified for gp3 storage if the allocated_storage value is below a per-engine threshold.\nSee the RDS User Guide for details.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "kms_key_id",
+      "description": "- (Optional) The ARN for the KMS encryption key. If creating an\nencrypted replica, set this to the destination KMS ARN.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "license_model",
+      "description": "- (Optional, but required for some DB engines, i.e., Oracle SE1) License model information for this DB instance. Valid values for this field are as follows:\nRDS for MariaDB: general-public-license\nRDS for Microsoft SQL Server: license-included\nRDS for MySQL: general-public-license\nRDS for Oracle: bring-your-own-license | license-included\nRDS for PostgreSQL: postgresql-license",
+      "required": false,
+      "type": "argument",
+      "options": [
+        "general-public-license",
+        "license-included",
+        "general-public-license",
+        "bring-your-own-license | license-included",
+        "postgresql-license"
+      ]
+    },
+    {
+      "name": "maintenance_window",
+      "description": "- (Optional) The window to perform maintenance in.\nSyntax: \"ddd:hh24:mi-ddd:hh24:mi\". Eg: \"Mon:00:00-Mon:03:00\". See RDS\nMaintenance Window\ndocs\nfor more information.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "manage_master_user_password",
+      "description": "- (Optional) Set to true to allow RDS to manage the master user password in Secrets Manager. Cannot be set if password or password_wo is provided.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "master_user_secret_kms_key_id",
+      "description": "- (Optional) The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key. To use a KMS key in a different Amazon Web Services account, specify the key ARN or alias ARN. If not specified, the default KMS key for your Amazon Web Services account is used.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "max_allocated_storage",
+      "description": "- (Optional) Specifies the maximum storage (in GiB) that Amazon RDS can automatically scale to for this DB instance. By default, Storage Autoscaling is disabled. To enable Storage Autoscaling, set max_allocated_storage to greater than or equal to allocated_storage. Setting max_allocated_storage to 0 explicitly disables Storage Autoscaling. When configured, changes to allocated_storage will be automatically ignored as the storage can dynamically scale.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "monitoring_interval",
+      "description": "- (Optional) The interval, in seconds, between points\nwhen Enhanced Monitoring metrics are collected for the DB instance. To disable\ncollecting Enhanced Monitoring metrics, specify 0. The default is 0. Valid\nValues: 0, 1, 5, 10, 15, 30, 60.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "monitoring_role_arn",
+      "description": "- (Optional) The ARN for the IAM role that permits RDS\nto send enhanced monitoring metrics to CloudWatch Logs. You can find more\ninformation on the AWS\nDocumentation\nwhat IAM permissions are needed to allow Enhanced Monitoring for RDS Instances.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "multi_az",
+      "description": "- (Optional) Specifies if the RDS instance is multi-AZ",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "nchar_character_set_name",
+      "description": "- (Optional, Forces new resource) The national character set is used in the NCHAR, NVARCHAR2, and NCLOB data types for Oracle instances. This can't be changed. See Oracle Character Sets\nSupported in Amazon RDS.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "network_type",
+      "description": "- (Optional) The network type of the DB instance. Valid values: IPV4, DUAL.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "option_group_name",
+      "description": "- (Optional) Name of the DB option group to associate.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "parameter_group_name",
+      "description": "- (Optional) Name of the DB parameter group to associate.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "password",
+      "description": "- (Optional required unless manage_master_user_password is set to true, snapshot_identifier, replicate_source_db, or password_wo is provided) Password for the master DB user. Note that this may show up in logs, and it will be stored in the state file. Cannot be set if manage_master_user_password is set to true.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "password_wo",
+      "description": "- (Optional, Write-Only required unless manage_master_user_password is set to true, snapshot_identifier, replicate_source_db, or password is provided) Password for the master DB user. Note that this may show up in logs, and it will be stored in the state file. Cannot be set if manage_master_user_password is set to true.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "password_wo_version",
+      "description": "- (Optional) Used together with password_wo to trigger an update. Increment this value when an update to password_wo is required.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "performance_insights_enabled",
+      "description": "- (Optional) Specifies whether Performance Insights are enabled. Defaults to false.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "performance_insights_kms_key_id",
+      "description": "- (Optional) The ARN for the KMS key to encrypt Performance Insights data. When specifying performance_insights_kms_key_id, performance_insights_enabled needs to be set to true. Once KMS key is set, it can never be changed.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "performance_insights_retention_period",
+      "description": "- (Optional) Amount of time in days to retain Performance Insights data. Valid values are 7, 731 (2 years) or a multiple of 31. When specifying performance_insights_retention_period, performance_insights_enabled needs to be set to true. Defaults to '7'.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "port",
+      "description": "- (Optional) The port on which the DB accepts connections.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "publicly_accessible",
+      "description": "- (Optional) Bool to control if instance is publicly\naccessible. Default is false.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "replica_mode",
+      "description": "- (Optional) Specifies whether the replica is in either mounted or open-read-only mode. This attribute\nis only supported by Oracle instances. Oracle replicas operate in open-read-only mode unless otherwise specified. See Working with Oracle Read Replicas for more information.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "replicate_source_db",
+      "description": "- (Optional) Specifies that this resource is a Replica database, and to use this value as the source database.\nIf replicating an Amazon RDS Database Instance in the same region, use the identifier of the source DB, unless also specifying the db_subnet_group_name.\nIf specifying the db_subnet_group_name in the same region, use the arn of the source DB.\nIf replicating an Instance in a different region, use the arn of the source DB.\nNote that if you are creating a cross-region replica of an encrypted database you will also need to specify a kms_key_id.\nSee DB Instance Replication and Working with PostgreSQL and MySQL Read Replicas for more information on using Replication.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "upgrade_storage_config",
+      "description": "- (Optional) Whether to upgrade the storage file system configuration on the read replica.\nCan only be set with replicate_source_db.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "restore_to_point_in_time",
+      "description": "- (Optional, Forces new resource) A configuration block for restoring a DB instance to an arbitrary point in time.\nRequires the identifier argument to be set with the name of the new DB instance to be created.\nSee Restore To Point In Time below for details.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "restore_time",
+          "description": "- (Optional) The date and time to restore from. Value must be a time in Universal Coordinated Time (UTC) format and must be before the latest restorable time for the DB instance. Cannot be specified with use_latest_restorable_time.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "source_db_instance_identifier",
+          "description": "- (Optional) The identifier of the source DB instance from which to restore. Must match the identifier of an existing DB instance. Required if source_db_instance_automated_backups_arn or source_dbi_resource_id is not specified.",
+          "required": true,
+          "type": "argument"
+        },
+        {
+          "name": "source_db_instance_automated_backups_arn",
+          "description": "- (Optional) The ARN of the automated backup from which to restore. Required if source_db_instance_identifier or source_dbi_resource_id is not specified.",
+          "required": true,
+          "type": "argument"
+        },
+        {
+          "name": "source_dbi_resource_id",
+          "description": "- (Optional) The resource ID of the source DB instance from which to restore. Required if source_db_instance_identifier or source_db_instance_automated_backups_arn is not specified.",
+          "required": true,
+          "type": "argument"
+        },
+        {
+          "name": "use_latest_restorable_time",
+          "description": "- (Optional) A boolean value that indicates whether the DB instance is restored from the latest backup time. Defaults to false. Cannot be specified with restore_time.",
+          "required": false,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "s3_import",
+      "description": "- (Optional) Restore from a Percona Xtrabackup in S3.  See Importing Data into an Amazon RDS MySQL DB Instance",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "skip_final_snapshot",
+      "description": "- (Optional) Determines whether a final DB snapshot is\ncreated before the DB instance is deleted. If true is specified, no DBSnapshot\nis created. If false is specified, a DB snapshot is created before the DB\ninstance is deleted, using the value from final_snapshot_identifier. Default\nis false.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "snapshot_identifier",
+      "description": "- (Optional) Specifies whether or not to create this database from a snapshot.\nThis corresponds to the snapshot ID you'd find in the RDS console, e.g: rds:production-2015-06-26-06-05.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "storage_encrypted",
+      "description": "- (Optional) Specifies whether the DB instance is\nencrypted. Note that if you are creating a cross-region read replica this field\nis ignored and you should instead declare kms_key_id with a valid ARN. The\ndefault is false if not specified.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "storage_type",
+      "description": "- (Optional) One of \"standard\" (magnetic), \"gp2\" (general\npurpose SSD), \"gp3\" (general purpose SSD that needs iops independently)\n\"io1\" (provisioned IOPS SSD) or \"io2\" (block express storage provisioned IOPS\nSSD). The default is \"io1\" if iops is specified, \"gp2\" if not.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "storage_throughput",
+      "description": "- (Optional) The storage throughput value for the DB instance. Can only be set when storage_type is \"gp3\". Cannot be specified if the allocated_storage value is below a per-engine threshold. See the RDS User Guide for details.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "tags",
+      "description": "- (Optional) A map of tags to assign to the resource. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "timezone",
+      "description": "- (Optional) Time zone of the DB instance. timezone is currently\nonly supported by Microsoft SQL Server. The timezone can only be set on\ncreation. See MSSQL User\nGuide\nfor more information.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "username",
+      "description": "- (Required unless a snapshot_identifier or replicate_source_db\nis provided) Username for the master DB user. Cannot be specified for a replica.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "vpc_security_group_ids",
+      "description": "- (Optional) List of VPC security groups to\nassociate.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "customer_owned_ip_enabled",
+      "description": "- (Optional) Indicates whether to enable a customer-owned IP address (CoIP) for an RDS on Outposts DB instance. See CoIP for RDS on Outposts for more information.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "bucket_name",
+      "description": "- (Required) The bucket name where your backup is stored",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "bucket_prefix",
+      "description": "- (Optional) Can be blank, but is the path to your backup",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "ingestion_role",
+      "description": "- (Required) Role applied to load the data.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "source_engine",
+      "description": "- (Required, as of Feb 2018 only 'mysql' supported) Source engine for the backup",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "source_engine_version",
+      "description": "- (Required, as of Feb 2018 only '5.6' supported) Version of the source engine used to make the backup",
+      "required": true,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "address",
+      "description": "- The hostname of the RDS instance. See also endpoint and port."
+    },
+    {
+      "name": "arn",
+      "description": "- The ARN of the RDS instance."
+    },
+    {
+      "name": "allocated_storage",
+      "description": "- The amount of allocated storage."
+    },
+    {
+      "name": "availability_zone",
+      "description": "- The availability zone of the instance."
+    },
+    {
+      "name": "backup_retention_period",
+      "description": "- The backup retention period."
+    },
+    {
+      "name": "backup_window",
+      "description": "- The backup window."
+    },
+    {
+      "name": "ca_cert_identifier",
+      "description": "- Identifier of the CA certificate for the\nDB instance."
+    },
+    {
+      "name": "db_name",
+      "description": "- The database name."
+    },
+    {
+      "name": "domain",
+      "description": "- The ID of the Directory Service Active Directory domain the instance is joined to"
+    },
+    {
+      "name": "domain_auth_secret_arn",
+      "description": "- The ARN for the Secrets Manager secret with the self managed Active Directory credentials for the user joining the domain."
+    },
+    {
+      "name": "domain_dns_ips",
+      "description": "- The IPv4 DNS IP addresses of your primary and secondary self managed Active Directory domain controllers."
+    },
+    {
+      "name": "domain_fqdn",
+      "description": "- The fully qualified domain name (FQDN) of an self managed Active Directory domain."
+    },
+    {
+      "name": "domain_iam_role_name",
+      "description": "- The name of the IAM role to be used when making API calls to the Directory Service."
+    },
+    {
+      "name": "domain_ou",
+      "description": "- The self managed Active Directory organizational unit for your DB instance to join."
+    },
+    {
+      "name": "endpoint",
+      "description": "- The connection endpoint in address:port format."
+    },
+    {
+      "name": "engine",
+      "description": "- The database engine."
+    },
+    {
+      "name": "engine_version_actual",
+      "description": "- The running version of the database."
+    },
+    {
+      "name": "hosted_zone_id",
+      "description": "- The canonical hosted zone ID of the DB instance (to be used\nin a Route 53 Alias record)."
+    },
+    {
+      "name": "id",
+      "description": "- RDS DBI resource ID."
+    },
+    {
+      "name": "instance_class",
+      "description": "- The RDS instance class."
+    },
+    {
+      "name": "latest_restorable_time",
+      "description": "- The latest time, in UTC RFC3339 format, to which a database can be restored with point-in-time restore."
+    },
+    {
+      "name": "listener_endpoint",
+      "description": "- Specifies the listener connection endpoint for SQL Server Always On. See endpoint below."
+    },
+    {
+      "name": "maintenance_window",
+      "description": "- The instance maintenance window."
+    },
+    {
+      "name": "master_user_secret",
+      "description": "- A block that specifies the master user secret. Only available when manage_master_user_password is set to true. Documented below."
+    },
+    {
+      "name": "multi_az",
+      "description": "- If the RDS instance is multi AZ enabled."
+    },
+    {
+      "name": "port",
+      "description": "- The database port."
+    },
+    {
+      "name": "resource_id",
+      "description": "- The RDS Resource ID of this instance."
+    },
+    {
+      "name": "status",
+      "description": "- The RDS instance status."
+    },
+    {
+      "name": "storage_encrypted",
+      "description": "- Whether the DB instance is encrypted."
+    },
+    {
+      "name": "tags_all",
+      "description": "- A map of tags assigned to the resource, including those inherited from the provider default_tags configuration block."
+    },
+    {
+      "name": "username",
+      "description": "- The master username for the database."
+    },
+    {
+      "name": "character_set_name",
+      "description": "- The character set (collation) used on Oracle and Microsoft SQL instances."
+    },
+    {
+      "name": "address",
+      "description": "- Specifies the DNS address of the DB instance."
+    },
+    {
+      "name": "hosted_zone_id",
+      "description": "- Specifies the ID that Amazon Route 53 assigns when you create a hosted zone."
+    },
+    {
+      "name": "port",
+      "description": "- Specifies the port that the database engine is listening on."
+    },
+    {
+      "name": "kms_key_id",
+      "description": "- The Amazon Web Services KMS key identifier that is used to encrypt the secret."
+    },
+    {
+      "name": "secret_arn",
+      "description": "- The Amazon Resource Name (ARN) of the secret."
+    },
+    {
+      "name": "secret_status",
+      "description": "- The status of the secret. Valid Values: creating | active | rotating | impaired."
+    }
+  ]
+}

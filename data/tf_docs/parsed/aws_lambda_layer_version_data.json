@@ -1,0 +1,25 @@
+{
+  "resource_name": "Resource: aws_lambda_layer_version",
+  "description": "Provides a Lambda Layer Version resource. Lambda Layers allow you to reuse shared bits of code across multiple lambda functions.",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_lambda_layer_version\" \"lambda_layer\" {\n  filename   = \"lambda_layer_payload.zip\"\n  layer_name = \"lambda_layer_name\"\n\n  compatible_runtimes = [\"nodejs20.x\"]\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_lambda_layer_version.test_layer\n  id = \"arn:aws:lambda:_REGION_:_ACCOUNT_ID_:layer:_LAYER_NAME_:_LAYER_VERSION_\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import \\\n    aws_lambda_layer_version.test_layer \\\n    arn:aws:lambda:_REGION_:_ACCOUNT_ID_:layer:_LAYER_NAME_:_LAYER_VERSION_"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "layer_name",
+      "required": true,
+      "description": "- (Required) Unique name for your Lambda Layer"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "resource_name": "Resource: aws_sagemaker_space",
+  "description": "Provides a SageMaker AI Space resource.",
+  "examples": [
+    {
+      "title": "Basic usage",
+      "code": "resource \"aws_sagemaker_space\" \"example\" {\n  domain_id  = aws_sagemaker_domain.test.id\n  space_name = \"example\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_sagemaker_space.test_space\n  id = \"arn:aws:sagemaker:us-west-2:123456789012:space/domain-id/space-name\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_sagemaker_space.test_space arn:aws:sagemaker:us-west-2:123456789012:space/domain-id/space-name"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "domain_id",
+      "required": true,
+      "description": "- (Required) The ID of the associated Domain."
+    },
+    {
+      "name": "ownership_settings",
+      "required": false,
+      "description": "- (Optional) A collection of ownership settings. Required if space_sharing_settings is set. See ownership_settings Block below."
+    },
+    {
+      "name": "space_display_name",
+      "required": false,
+      "description": "- (Optional) The name of the space that appears in the SageMaker AI Studio UI."
+    },
+    {
+      "name": "space_name",
+      "required": true,
+      "description": "- (Required) The name of the space."
+    },
+    {
+      "name": "space_settings",
+      "required": true,
+      "description": "- (Required) A collection of space settings. See space_settings Block below."
+    },
+    {
+      "name": "space_sharing_settings",
+      "required": false,
+      "description": "- (Optional) A collection of space sharing settings. Required if ownership_settings is set. See space_sharing_settings Block below."
+    },
+    {
+      "name": "tags",
+      "required": false,
+      "description": "- (Optional) A map of tags to assign to the resource. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level."
+    }
+  ]
+}

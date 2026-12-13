@@ -1,0 +1,152 @@
+{
+  "resource": {
+    "name": "aws_backup_plan",
+    "description": "Provides an AWS Backup plan resource."
+  },
+  "examples": [
+    {
+      "title": "Example",
+      "code": "resource \"aws_backup_plan\" \"example\" {\n  name = \"tf_example_backup_plan\"\n\n  rule {\n    rule_name         = \"tf_example_backup_rule\"\n    target_vault_name = aws_backup_vault.test.name\n    schedule          = \"cron(0 12 * * ? *)\"\n\n    lifecycle {\n      delete_after = 14\n    }\n  }\n\n  advanced_backup_setting {\n    backup_options = {\n      WindowsVSS = \"enabled\"\n    }\n    resource_type = \"EC2\"\n  }\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "name",
+      "description": "- (Required) The display name of a backup plan.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "rule",
+      "description": "- (Required) A rule object that specifies a scheduled task that is used to back up a selection of resources.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "advanced_backup_setting",
+      "description": "- (Optional) An object that specifies backup options for each resource type.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "tags",
+      "description": "- (Optional) Metadata that you can assign to help organize the plans you create. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "rule_name",
+      "description": "- (Required) An display name for a backup rule.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "target_vault_name",
+      "description": "- (Required) The name of a logical container where backups are stored.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "schedule",
+      "description": "- (Optional) A CRON expression specifying when AWS Backup initiates a backup job.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "schedule_expression_timezone",
+      "description": "- (Optional) The timezone in which the schedule expression is set. Default value: \"Etc/UTC\".",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "enable_continuous_backup",
+      "description": "- (Optional) Enable continuous backups for supported resources.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "start_window",
+      "description": "- (Optional) The amount of time in minutes before beginning a backup.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "completion_window",
+      "description": "- (Optional) The amount of time in minutes AWS Backup attempts a backup before canceling the job and returning an error.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "lifecycle",
+      "description": "- (Optional) The lifecycle defines when a protected resource is transitioned to cold storage and when it expires.  Fields documented below.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "recovery_point_tags",
+      "description": "- (Optional) Metadata that you can assign to help organize the resources that you create.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "copy_action",
+      "description": "- (Optional) Configuration block(s) with copy operation settings. Detailed below.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "cold_storage_after",
+      "description": "- (Optional) Specifies the number of days after creation that a recovery point is moved to cold storage.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "delete_after",
+      "description": "- (Optional) Specifies the number of days after creation that a recovery point is deleted. Must be 90 days greater than cold_storage_after.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "opt_in_to_archive_for_supported_resources",
+      "description": "- (Optional) This setting will instruct your backup plan to transition supported resources to archive (cold) storage tier in accordance with your lifecycle settings.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "destination_vault_arn",
+      "description": "- (Required) An Amazon Resource Name (ARN) that uniquely identifies the destination backup vault for the copied backup.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "backup_options",
+      "description": "- (Required) Specifies the backup option for a selected resource. This option is only available for Windows VSS backup jobs. Set to { WindowsVSS = \"enabled\" } to enable Windows VSS backup option and create a VSS Windows backup.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "resource_type",
+      "description": "- (Required) The type of AWS resource to be backed up. For VSS Windows backups, the only supported resource type is Amazon EC2. Valid values: EC2.",
+      "required": true,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "id",
+      "description": "- The id of the backup plan."
+    },
+    {
+      "name": "arn",
+      "description": "- The ARN of the backup plan."
+    },
+    {
+      "name": "tags_all",
+      "description": "- A map of tags assigned to the resource, including those inherited from the provider default_tags configuration block."
+    },
+    {
+      "name": "version",
+      "description": "- Unique, randomly generated, Unicode, UTF-8 encoded string that serves as the version ID of the backup plan."
+    }
+  ]
+}

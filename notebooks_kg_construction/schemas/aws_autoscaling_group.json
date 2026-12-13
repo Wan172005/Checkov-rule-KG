@@ -1,0 +1,1207 @@
+{
+    "attributes": [
+        {
+            "name": "arn",
+            "type": "string",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "availability_zones",
+            "type": "set(string)",
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "capacity_rebalance",
+            "type": "bool",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "context",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "default_cooldown",
+            "type": "number",
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "default_instance_warmup",
+            "type": "number",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "desired_capacity",
+            "type": "number",
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "desired_capacity_type",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "enabled_metrics",
+            "type": "set(string)",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "force_delete",
+            "type": "bool",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "force_delete_warm_pool",
+            "type": "bool",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "health_check_grace_period",
+            "type": "number",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "health_check_type",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "id",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "ignore_failed_scaling_activities",
+            "type": "bool",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "launch_configuration",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "load_balancers",
+            "type": "set(string)",
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "max_instance_lifetime",
+            "type": "number",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "max_size",
+            "type": "number",
+            "required": true,
+            "optional": false,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "metrics_granularity",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "min_elb_capacity",
+            "type": "number",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "min_size",
+            "type": "number",
+            "required": true,
+            "optional": false,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "name",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "name_prefix",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "placement_group",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "predicted_capacity",
+            "type": "number",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "protect_from_scale_in",
+            "type": "bool",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "service_linked_role_arn",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "suspended_processes",
+            "type": "set(string)",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "target_group_arns",
+            "type": "set(string)",
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "termination_policies",
+            "type": "list(string)",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "vpc_zone_identifier",
+            "type": "set(string)",
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "sensitive": false
+        },
+        {
+            "name": "wait_for_capacity_timeout",
+            "type": "string",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "wait_for_elb_capacity",
+            "type": "number",
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "sensitive": false
+        },
+        {
+            "name": "warm_pool_size",
+            "type": "number",
+            "required": false,
+            "optional": false,
+            "computed": true,
+            "sensitive": false
+        }
+    ],
+    "block_types": [
+        {
+            "type_name": "availability_zone_distribution",
+            "attributes": [
+                {
+                    "name": "capacity_distribution_strategy",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "initial_lifecycle_hook",
+            "attributes": [
+                {
+                    "name": "default_result",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": true,
+                    "sensitive": false
+                },
+                {
+                    "name": "heartbeat_timeout",
+                    "type": "number",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "lifecycle_transition",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "name",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "notification_metadata",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "notification_target_arn",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "role_arn",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [],
+            "nesting": 4,
+            "min_items": 0,
+            "max_items": 0
+        },
+        {
+            "type_name": "instance_maintenance_policy",
+            "attributes": [
+                {
+                    "name": "max_healthy_percentage",
+                    "type": "number",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "min_healthy_percentage",
+                    "type": "number",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "instance_refresh",
+            "attributes": [
+                {
+                    "name": "strategy",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "triggers",
+                    "type": "set(string)",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [
+                {
+                    "type_name": "preferences",
+                    "attributes": [
+                        {
+                            "name": "auto_rollback",
+                            "type": "bool",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "checkpoint_delay",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "checkpoint_percentages",
+                            "type": "list(number)",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "instance_warmup",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "max_healthy_percentage",
+                            "type": "number",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "min_healthy_percentage",
+                            "type": "number",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "scale_in_protected_instances",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "skip_matching",
+                            "type": "bool",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "standby_instances",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [
+                        {
+                            "type_name": "alarm_specification",
+                            "attributes": [
+                                {
+                                    "name": "alarms",
+                                    "type": "list(string)",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [],
+                            "nesting": 3,
+                            "min_items": 0,
+                            "max_items": 1
+                        }
+                    ],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                }
+            ],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "launch_template",
+            "attributes": [
+                {
+                    "name": "id",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": true,
+                    "sensitive": false
+                },
+                {
+                    "name": "name",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": true,
+                    "sensitive": false
+                },
+                {
+                    "name": "version",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": true,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "mixed_instances_policy",
+            "attributes": [],
+            "block_types": [
+                {
+                    "type_name": "instances_distribution",
+                    "attributes": [
+                        {
+                            "name": "on_demand_allocation_strategy",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": true,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "on_demand_base_capacity",
+                            "type": "number",
+                            "required": false,
+                            "optional": true,
+                            "computed": true,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "on_demand_percentage_above_base_capacity",
+                            "type": "number",
+                            "required": false,
+                            "optional": true,
+                            "computed": true,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "spot_allocation_strategy",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": true,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "spot_instance_pools",
+                            "type": "number",
+                            "required": false,
+                            "optional": true,
+                            "computed": true,
+                            "sensitive": false
+                        },
+                        {
+                            "name": "spot_max_price",
+                            "type": "string",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                },
+                {
+                    "type_name": "launch_template",
+                    "attributes": [],
+                    "block_types": [
+                        {
+                            "type_name": "launch_template_specification",
+                            "attributes": [
+                                {
+                                    "name": "launch_template_id",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": true,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "launch_template_name",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": true,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "version",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": true,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [],
+                            "nesting": 3,
+                            "min_items": 1,
+                            "max_items": 1
+                        },
+                        {
+                            "type_name": "override",
+                            "attributes": [
+                                {
+                                    "name": "instance_type",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                },
+                                {
+                                    "name": "weighted_capacity",
+                                    "type": "string",
+                                    "required": false,
+                                    "optional": true,
+                                    "computed": false,
+                                    "sensitive": false
+                                }
+                            ],
+                            "block_types": [
+                                {
+                                    "type_name": "instance_requirements",
+                                    "attributes": [
+                                        {
+                                            "name": "accelerator_manufacturers",
+                                            "type": "set(string)",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": false,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "accelerator_names",
+                                            "type": "set(string)",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": false,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "accelerator_types",
+                                            "type": "set(string)",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": false,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "allowed_instance_types",
+                                            "type": "set(string)",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": false,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "bare_metal",
+                                            "type": "string",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": false,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "burstable_performance",
+                                            "type": "string",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": false,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "cpu_manufacturers",
+                                            "type": "set(string)",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": false,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "excluded_instance_types",
+                                            "type": "set(string)",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": false,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "instance_generations",
+                                            "type": "set(string)",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": false,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "local_storage",
+                                            "type": "string",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": false,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "local_storage_types",
+                                            "type": "set(string)",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": false,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "max_spot_price_as_percentage_of_optimal_on_demand_price",
+                                            "type": "number",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": false,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "on_demand_max_price_percentage_over_lowest_price",
+                                            "type": "number",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": false,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "require_hibernate_support",
+                                            "type": "bool",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": false,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "spot_max_price_percentage_over_lowest_price",
+                                            "type": "number",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": false,
+                                            "sensitive": false
+                                        }
+                                    ],
+                                    "block_types": [
+                                        {
+                                            "type_name": "accelerator_count",
+                                            "attributes": [
+                                                {
+                                                    "name": "max",
+                                                    "type": "number",
+                                                    "required": false,
+                                                    "optional": true,
+                                                    "computed": false,
+                                                    "sensitive": false
+                                                },
+                                                {
+                                                    "name": "min",
+                                                    "type": "number",
+                                                    "required": false,
+                                                    "optional": true,
+                                                    "computed": false,
+                                                    "sensitive": false
+                                                }
+                                            ],
+                                            "block_types": [],
+                                            "nesting": 3,
+                                            "min_items": 0,
+                                            "max_items": 1
+                                        },
+                                        {
+                                            "type_name": "accelerator_total_memory_mib",
+                                            "attributes": [
+                                                {
+                                                    "name": "max",
+                                                    "type": "number",
+                                                    "required": false,
+                                                    "optional": true,
+                                                    "computed": false,
+                                                    "sensitive": false
+                                                },
+                                                {
+                                                    "name": "min",
+                                                    "type": "number",
+                                                    "required": false,
+                                                    "optional": true,
+                                                    "computed": false,
+                                                    "sensitive": false
+                                                }
+                                            ],
+                                            "block_types": [],
+                                            "nesting": 3,
+                                            "min_items": 0,
+                                            "max_items": 1
+                                        },
+                                        {
+                                            "type_name": "baseline_ebs_bandwidth_mbps",
+                                            "attributes": [
+                                                {
+                                                    "name": "max",
+                                                    "type": "number",
+                                                    "required": false,
+                                                    "optional": true,
+                                                    "computed": false,
+                                                    "sensitive": false
+                                                },
+                                                {
+                                                    "name": "min",
+                                                    "type": "number",
+                                                    "required": false,
+                                                    "optional": true,
+                                                    "computed": false,
+                                                    "sensitive": false
+                                                }
+                                            ],
+                                            "block_types": [],
+                                            "nesting": 3,
+                                            "min_items": 0,
+                                            "max_items": 1
+                                        },
+                                        {
+                                            "type_name": "memory_gib_per_vcpu",
+                                            "attributes": [
+                                                {
+                                                    "name": "max",
+                                                    "type": "number",
+                                                    "required": false,
+                                                    "optional": true,
+                                                    "computed": false,
+                                                    "sensitive": false
+                                                },
+                                                {
+                                                    "name": "min",
+                                                    "type": "number",
+                                                    "required": false,
+                                                    "optional": true,
+                                                    "computed": false,
+                                                    "sensitive": false
+                                                }
+                                            ],
+                                            "block_types": [],
+                                            "nesting": 3,
+                                            "min_items": 0,
+                                            "max_items": 1
+                                        },
+                                        {
+                                            "type_name": "memory_mib",
+                                            "attributes": [
+                                                {
+                                                    "name": "max",
+                                                    "type": "number",
+                                                    "required": false,
+                                                    "optional": true,
+                                                    "computed": false,
+                                                    "sensitive": false
+                                                },
+                                                {
+                                                    "name": "min",
+                                                    "type": "number",
+                                                    "required": false,
+                                                    "optional": true,
+                                                    "computed": false,
+                                                    "sensitive": false
+                                                }
+                                            ],
+                                            "block_types": [],
+                                            "nesting": 3,
+                                            "min_items": 0,
+                                            "max_items": 1
+                                        },
+                                        {
+                                            "type_name": "network_bandwidth_gbps",
+                                            "attributes": [
+                                                {
+                                                    "name": "max",
+                                                    "type": "number",
+                                                    "required": false,
+                                                    "optional": true,
+                                                    "computed": false,
+                                                    "sensitive": false
+                                                },
+                                                {
+                                                    "name": "min",
+                                                    "type": "number",
+                                                    "required": false,
+                                                    "optional": true,
+                                                    "computed": false,
+                                                    "sensitive": false
+                                                }
+                                            ],
+                                            "block_types": [],
+                                            "nesting": 3,
+                                            "min_items": 0,
+                                            "max_items": 1
+                                        },
+                                        {
+                                            "type_name": "network_interface_count",
+                                            "attributes": [
+                                                {
+                                                    "name": "max",
+                                                    "type": "number",
+                                                    "required": false,
+                                                    "optional": true,
+                                                    "computed": false,
+                                                    "sensitive": false
+                                                },
+                                                {
+                                                    "name": "min",
+                                                    "type": "number",
+                                                    "required": false,
+                                                    "optional": true,
+                                                    "computed": false,
+                                                    "sensitive": false
+                                                }
+                                            ],
+                                            "block_types": [],
+                                            "nesting": 3,
+                                            "min_items": 0,
+                                            "max_items": 1
+                                        },
+                                        {
+                                            "type_name": "total_local_storage_gb",
+                                            "attributes": [
+                                                {
+                                                    "name": "max",
+                                                    "type": "number",
+                                                    "required": false,
+                                                    "optional": true,
+                                                    "computed": false,
+                                                    "sensitive": false
+                                                },
+                                                {
+                                                    "name": "min",
+                                                    "type": "number",
+                                                    "required": false,
+                                                    "optional": true,
+                                                    "computed": false,
+                                                    "sensitive": false
+                                                }
+                                            ],
+                                            "block_types": [],
+                                            "nesting": 3,
+                                            "min_items": 0,
+                                            "max_items": 1
+                                        },
+                                        {
+                                            "type_name": "vcpu_count",
+                                            "attributes": [
+                                                {
+                                                    "name": "max",
+                                                    "type": "number",
+                                                    "required": false,
+                                                    "optional": true,
+                                                    "computed": false,
+                                                    "sensitive": false
+                                                },
+                                                {
+                                                    "name": "min",
+                                                    "type": "number",
+                                                    "required": false,
+                                                    "optional": true,
+                                                    "computed": false,
+                                                    "sensitive": false
+                                                }
+                                            ],
+                                            "block_types": [],
+                                            "nesting": 3,
+                                            "min_items": 0,
+                                            "max_items": 1
+                                        }
+                                    ],
+                                    "nesting": 3,
+                                    "min_items": 0,
+                                    "max_items": 1
+                                },
+                                {
+                                    "type_name": "launch_template_specification",
+                                    "attributes": [
+                                        {
+                                            "name": "launch_template_id",
+                                            "type": "string",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": true,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "launch_template_name",
+                                            "type": "string",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": true,
+                                            "sensitive": false
+                                        },
+                                        {
+                                            "name": "version",
+                                            "type": "string",
+                                            "required": false,
+                                            "optional": true,
+                                            "computed": true,
+                                            "sensitive": false
+                                        }
+                                    ],
+                                    "block_types": [],
+                                    "nesting": 3,
+                                    "min_items": 0,
+                                    "max_items": 1
+                                }
+                            ],
+                            "nesting": 3,
+                            "min_items": 0,
+                            "max_items": 0
+                        }
+                    ],
+                    "nesting": 3,
+                    "min_items": 1,
+                    "max_items": 1
+                }
+            ],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        },
+        {
+            "type_name": "tag",
+            "attributes": [
+                {
+                    "name": "key",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "propagate_at_launch",
+                    "type": "bool",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "value",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [],
+            "nesting": 4,
+            "min_items": 0,
+            "max_items": 0
+        },
+        {
+            "type_name": "timeouts",
+            "attributes": [
+                {
+                    "name": "delete",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "update",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [],
+            "nesting": 1,
+            "min_items": 0,
+            "max_items": 0
+        },
+        {
+            "type_name": "traffic_source",
+            "attributes": [
+                {
+                    "name": "identifier",
+                    "type": "string",
+                    "required": true,
+                    "optional": false,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "type",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [],
+            "nesting": 4,
+            "min_items": 0,
+            "max_items": 0
+        },
+        {
+            "type_name": "warm_pool",
+            "attributes": [
+                {
+                    "name": "max_group_prepared_capacity",
+                    "type": "number",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "min_size",
+                    "type": "number",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                },
+                {
+                    "name": "pool_state",
+                    "type": "string",
+                    "required": false,
+                    "optional": true,
+                    "computed": false,
+                    "sensitive": false
+                }
+            ],
+            "block_types": [
+                {
+                    "type_name": "instance_reuse_policy",
+                    "attributes": [
+                        {
+                            "name": "reuse_on_scale_in",
+                            "type": "bool",
+                            "required": false,
+                            "optional": true,
+                            "computed": false,
+                            "sensitive": false
+                        }
+                    ],
+                    "block_types": [],
+                    "nesting": 3,
+                    "min_items": 0,
+                    "max_items": 1
+                }
+            ],
+            "nesting": 3,
+            "min_items": 0,
+            "max_items": 1
+        }
+    ]
+}

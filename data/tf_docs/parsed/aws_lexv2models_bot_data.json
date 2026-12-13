@@ -1,0 +1,40 @@
+{
+  "resource_name": "Resource: aws_lexv2models_bot",
+  "description": "Terraform resource for managing an AWS Lex V2 Models Bot.",
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_lexv2models_bot\" \"example\" {\n  name        = \"example\"\n  description = \"Example description\"\n  data_privacy {\n    child_directed = false\n  }\n  idle_session_ttl_in_seconds = 60\n  role_arn                    = aws_iam_role.example.arn\n  type                        = \"Bot\"\n\n  tags = {\n    foo = \"bar\"\n  }\n}\n\nresource \"aws_iam_role\" \"example\" {\n  name = \"example\"\n\n  assume_role_policy = jsonencode({\n    Version = \"2012-10-17\"\n    Statement = [\n      {\n        Action = \"sts:AssumeRole\"\n        Effect = \"Allow\"\n        Sid    = \"\"\n        Principal = {\n          Service = \"lexv2.amazonaws.com\"\n        }\n      },\n    ]\n  })\n\n  tags = {\n    created_by = \"aws\"\n  }\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_lexv2models_bot.example\n  id = \"bot-id-12345678\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_lexv2models_bot.example bot-id-12345678"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "required": false,
+      "description": "- Name of the bot. The bot name must be unique in the account that creates the bot. Type String. Length Constraints: Minimum length of 1. Maximum length of 100."
+    },
+    {
+      "name": "data_privacy",
+      "required": false,
+      "description": "- Provides information on additional privacy protections Amazon Lex should use with the bot's data. See data_privacy"
+    },
+    {
+      "name": "idle_session_ttl_in_seconds",
+      "required": false,
+      "description": "- Time, in seconds, that Amazon Lex should keep information about a user's conversation with the bot. You can specify between 60 (1 minute) and 86,400 (24 hours) seconds."
+    },
+    {
+      "name": "role_arn",
+      "required": false,
+      "description": "- ARN of an IAM role that has permission to access the bot."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "resource_name": "Resource: aws_redshift_snapshot_schedule",
+  "description": "This resource supports the following arguments:",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_redshift_snapshot_schedule\" \"default\" {\n  identifier = \"tf-redshift-snapshot-schedule\"\n  definitions = [\n    \"rate(12 hours)\",\n  ]\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_redshift_snapshot_schedule.default\n  id = \"tf-redshift-snapshot-schedule\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_redshift_snapshot_schedule.default tf-redshift-snapshot-schedule"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "identifier",
+      "required": false,
+      "description": "- (Optional, Forces new resource) The snapshot schedule identifier. If omitted, Terraform will assign a random, unique identifier."
+    },
+    {
+      "name": "identifier_prefix",
+      "required": false,
+      "description": "- (Optional, Forces new resource) Creates a unique\nidentifier beginning with the specified prefix. Conflicts with identifier."
+    },
+    {
+      "name": "description",
+      "required": false,
+      "description": "- (Optional) The description of the snapshot schedule."
+    },
+    {
+      "name": "definitions",
+      "required": false,
+      "description": "- (Optional) The definition of the snapshot schedule. The definition is made up of schedule expressions, for example cron(30 12 *) or rate(12 hours)."
+    },
+    {
+      "name": "force_destroy",
+      "required": false,
+      "description": "- (Optional) Whether to destroy all associated clusters with this snapshot schedule on deletion. Must be enabled and applied before attempting deletion."
+    },
+    {
+      "name": "tags",
+      "required": false,
+      "description": "- (Optional) A map of tags to assign to the resource. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "resource": {
+    "name": "aws_lightsail_static_ip",
+    "description": "Allocates a static IP address."
+  },
+  "examples": [
+    {
+      "title": "Example",
+      "code": "resource \"aws_lightsail_static_ip\" \"test\" {\n  name = \"example\"\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "name",
+      "description": "- (Required) The name for the allocated static IP",
+      "required": true,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "arn",
+      "description": "- The ARN of the Lightsail static IP"
+    },
+    {
+      "name": "ip_address",
+      "description": "- The allocated static IP address"
+    },
+    {
+      "name": "support_code",
+      "description": "- The support code."
+    }
+  ]
+}

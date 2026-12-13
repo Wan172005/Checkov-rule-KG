@@ -1,0 +1,118 @@
+{
+  "resource": {
+    "name": "aws_eks_fargate_profile",
+    "description": "Manages an EKS Fargate Profile."
+  },
+  "examples": [
+    {
+      "title": "Example IAM Role for EKS Fargate Profile",
+      "code": "resource \"aws_iam_role\" \"example\" {\n  name = \"eks-fargate-profile-example\"\n\n  assume_role_policy = jsonencode({\n    Statement = [{\n      Action = \"sts:AssumeRole\"\n      Effect = \"Allow\"\n      Principal = {\n        Service = \"eks-fargate-pods.amazonaws.com\"\n      }\n    }]\n    Version = \"2012-10-17\"\n  })\n}\n\nresource \"aws_iam_role_policy_attachment\" \"example-AmazonEKSFargatePodExecutionRolePolicy\" {\n  policy_arn = \"arn:aws:iam::aws:policy/AmazonEKSFargatePodExecutionRolePolicy\"\n  role       = aws_iam_role.example.name\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "cluster_name",
+      "description": "\u2013 (Required) Name of the EKS Cluster.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "fargate_profile_name",
+      "description": "\u2013 (Required) Name of the EKS Fargate Profile.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "pod_execution_role_arn",
+      "description": "\u2013 (Required) Amazon Resource Name (ARN) of the IAM Role that provides permissions for the EKS Fargate Profile.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "subnet_ids",
+      "description": "\u2013 (Required) Identifiers of private EC2 Subnets to associate with the EKS Fargate Profile. These subnets must have the following resource tag: `kubernetes.io/cluster/CLUSTER_NAME` (where `CLUSTER_NAME` is replaced with the name of the EKS Cluster). The following arguments are optional:",
+      "required": false,
+      "type": "set(string)"
+    },
+    {
+      "name": "tags",
+      "description": "(Optional) Key-value map of resource tags. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "map(string)"
+    },
+    {
+      "name": "tags_all",
+      "description": "",
+      "required": false,
+      "type": "map(string)"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "selector",
+      "description": "(Required) Configuration block(s) for selecting Kubernetes Pods to execute with this EKS Fargate Profile. Detailed below.",
+      "cardinality": [
+        1,
+        0
+      ],
+      "arguments": [
+        {
+          "name": "labels",
+          "description": "",
+          "required": false,
+          "type": "map(string)"
+        },
+        {
+          "name": "namespace",
+          "description": "",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "name": "timeouts",
+      "description": "",
+      "cardinality": [
+        0,
+        0
+      ],
+      "arguments": [
+        {
+          "name": "create",
+          "description": "",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "delete",
+          "description": "",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    }
+  ],
+  "attributes": [
+    {
+      "name": "arn",
+      "description": "Amazon Resource Name (ARN) of the EKS Fargate Profile.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "status",
+      "description": "Status of the EKS Fargate Profile.",
+      "optional": false,
+      "type": "string"
+    }
+  ]
+}

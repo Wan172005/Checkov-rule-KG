@@ -1,0 +1,165 @@
+{
+  "resource": {
+    "name": "aws_lexv2models_bot",
+    "description": "Terraform resource for managing an AWS Lex V2 Models Bot."
+  },
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_lexv2models_bot\" \"example\" {\n  name        = \"example\"\n  description = \"Example description\"\n  data_privacy {\n    child_directed = false\n  }\n  idle_session_ttl_in_seconds = 60\n  role_arn                    = aws_iam_role.example.arn\n  type                        = \"Bot\"\n\n  tags = {\n    foo = \"bar\"\n  }\n}\n\nresource \"aws_iam_role\" \"example\" {\n  name = \"example\"\n\n  assume_role_policy = jsonencode({\n    Version = \"2012-10-17\"\n    Statement = [\n      {\n        Action = \"sts:AssumeRole\"\n        Effect = \"Allow\"\n        Sid    = \"\"\n        Principal = {\n          Service = \"lexv2.amazonaws.com\"\n        }\n      },\n    ]\n  })\n\n  tags = {\n    created_by = \"aws\"\n  }\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "description",
+      "description": "Description of the bot. It appears in lists to help you identify a particular bot.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "idle_session_ttl_in_seconds",
+      "description": "Time, in seconds, that Amazon Lex should keep information about a user's conversation with the bot. You can specify between 60 (1 minute) and 86,400 (24 hours) seconds.",
+      "required": true,
+      "type": "number"
+    },
+    {
+      "name": "name",
+      "description": "Name of the bot. The bot name must be unique in the account that creates the bot. Type String. Length Constraints: Minimum length of 1. Maximum length of 100.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "role_arn",
+      "description": "ARN of an IAM role that has permission to access the bot. The following arguments are optional:",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "tags",
+      "description": "List of tags to add to the bot. You can only add tags when you create a bot.",
+      "required": false,
+      "type": "map(string)"
+    },
+    {
+      "name": "test_bot_alias_tags",
+      "description": "List of tags to add to the test alias for a bot. You can only add tags when you create a bot.",
+      "required": false,
+      "type": "map(string)"
+    },
+    {
+      "name": "type",
+      "description": "Type of a bot to create. Possible values are `\"Bot\"` and `\"BotNetwork\"`.",
+      "required": false,
+      "type": "string"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "data_privacy",
+      "description": "Provides information on additional privacy protections Amazon Lex should use with the bot's data. See `data_privacy`",
+      "cardinality": [
+        0,
+        0
+      ],
+      "arguments": [
+        {
+          "name": "child_directed",
+          "description": "",
+          "required": true,
+          "type": "bool"
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "name": "members",
+      "description": "List of bot members in a network to be created. See `bot_members`.",
+      "cardinality": [
+        0,
+        0
+      ],
+      "arguments": [
+        {
+          "name": "alias_id",
+          "description": "",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "alias_name",
+          "description": "",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "id",
+          "description": "",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "description": "Name of the bot. The bot name must be unique in the account that creates the bot. Type String. Length Constraints: Minimum length of 1. Maximum length of 100.",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "version",
+          "description": "",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "name": "timeouts",
+      "description": "",
+      "cardinality": [
+        0,
+        0
+      ],
+      "arguments": [
+        {
+          "name": "create",
+          "description": "",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "delete",
+          "description": "",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "update",
+          "description": "",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    }
+  ],
+  "attributes": [
+    {
+      "name": "arn",
+      "description": "",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "id",
+      "description": "Unique identifier for a particular bot. ### Data Privacy",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "tags_all",
+      "description": "",
+      "optional": false,
+      "type": "map(string)"
+    }
+  ]
+}

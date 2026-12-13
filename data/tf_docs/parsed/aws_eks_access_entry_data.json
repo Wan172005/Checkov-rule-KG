@@ -1,0 +1,30 @@
+{
+  "resource_name": "Resource: aws_eks_access_entry",
+  "description": "Access Entry Configurations for an EKS Cluster.",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_eks_access_entry\" \"example\" {\n  cluster_name      = aws_eks_cluster.example.name\n  principal_arn     = aws_iam_role.example.arn\n  kubernetes_groups = [\"group-1\", \"group-2\"]\n  type              = \"STANDARD\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_eks_access_entry.my_eks_entry\n  id = \"my_cluster_name:my_principal_arn\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_eks_access_entry.my_eks_access_entry my_cluster_name:my_principal_arn"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "cluster_name",
+      "required": true,
+      "description": "\u2013 (Required) Name of the EKS Cluster."
+    },
+    {
+      "name": "principal_arn",
+      "required": true,
+      "description": "\u2013 (Required) The IAM Principal ARN which requires Authentication access to the EKS cluster."
+    }
+  ]
+}

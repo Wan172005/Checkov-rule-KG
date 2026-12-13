@@ -1,0 +1,76 @@
+{
+  "resource": {
+    "name": "aws_neptune_cluster_parameter_group",
+    "description": "Manages a Neptune Cluster Parameter Group"
+  },
+  "examples": [
+    {
+      "title": "Example",
+      "code": "resource \"aws_neptune_cluster_parameter_group\" \"example\" {\n  family      = \"neptune1\"\n  name        = \"example\"\n  description = \"neptune cluster parameter group\"\n\n  parameter {\n    name  = \"neptune_enable_audit_log\"\n    value = 1\n  }\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "name",
+      "description": "- (Optional, Forces new resource) The name of the neptune cluster parameter group. If omitted, Terraform will assign a random, unique name.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "name_prefix",
+      "description": "- (Optional, Forces new resource) Creates a unique name beginning with the specified prefix. Conflicts with name.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "family",
+      "description": "- (Required) The family of the neptune cluster parameter group.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "description",
+      "description": "- (Optional) The description of the neptune cluster parameter group. Defaults to \"Managed by Terraform\".",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "parameter",
+      "description": "- (Optional) A list of neptune parameters to apply.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "tags",
+      "description": "- (Optional) A map of tags to assign to the resource. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "value",
+      "description": "- (Required) The value of the neptune parameter.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "apply_method",
+      "description": "- (Optional) Valid values are immediate and pending-reboot. Defaults to pending-reboot.",
+      "required": false,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "id",
+      "description": "- The neptune cluster parameter group name."
+    },
+    {
+      "name": "arn",
+      "description": "- The ARN of the neptune cluster parameter group."
+    },
+    {
+      "name": "tags_all",
+      "description": "- A map of tags assigned to the resource, including those inherited from the provider default_tags configuration block."
+    }
+  ]
+}

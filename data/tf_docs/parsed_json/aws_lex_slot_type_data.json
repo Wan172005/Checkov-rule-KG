@@ -1,0 +1,76 @@
+{
+  "resource": {
+    "name": "aws_lex_slot_type",
+    "description": "Provides an Amazon Lex Slot Type resource. For more information see\nAmazon Lex: How It Works"
+  },
+  "examples": [
+    {
+      "title": "Example",
+      "code": "resource \"aws_lex_slot_type\" \"flower_types\" {\n  create_version = true\n  description    = \"Types of flowers to order\"\n\n  enumeration_value {\n    synonyms = [\n      \"Lirium\",\n      \"Martagon\",\n    ]\n\n    value = \"lilies\"\n  }\n\n  enumeration_value {\n    synonyms = [\n      \"Eduardoregelia\",\n      \"Podonix\",\n    ]\n\n    value = \"tulips\"\n  }\n\n  name                     = \"FlowerTypes\"\n  value_selection_strategy = \"ORIGINAL_VALUE\"\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "enumeration_value",
+      "description": "- (Required) A list of EnumerationValue objects that defines the values that\nthe slot type can take. Each value can have a list of synonyms, which are additional values that help\ntrain the machine learning model about the values that it resolves for a slot. Attributes are\ndocumented under enumeration_value.",
+      "required": true,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "synonyms",
+          "description": "- (Optional) Additional values related to the slot type value. Each item must be less than or equal to 140 characters in length.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "value",
+          "description": "- (Required) The value of the slot type. Must be less than or equal to 140 characters in length.",
+          "required": true,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "name",
+      "description": "- (Required) The name of the slot type. The name is not case sensitive. Must be less than or equal to 100 characters in length.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "create_version",
+      "description": "- (Optional)\nDetermines if a new slot type version is created when the initial resource is created and on each\nupdate. Defaults to false.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "description",
+      "description": "- (Optional) A description of the slot type. Must be less than or equal to 200 characters in length.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "value_selection_strategy",
+      "description": "- (Optional) Determines the slot resolution strategy that Amazon Lex\nuses to return slot type values. ORIGINAL_VALUE returns the value entered by the user if the user\nvalue is similar to the slot value. TOP_RESOLUTION returns the first value in the resolution list\nif there is a resolution list for the slot, otherwise null is returned. Defaults to ORIGINAL_VALUE.",
+      "required": false,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "checksum",
+      "description": "- Checksum identifying the version of the slot type that was created. The checksum is\nnot included as an argument because the resource will add it automatically when updating the slot type."
+    },
+    {
+      "name": "created_date",
+      "description": "- The date when the slot type version was created."
+    },
+    {
+      "name": "last_updated_date",
+      "description": "- The date when the $LATEST version of this slot type was updated."
+    },
+    {
+      "name": "version",
+      "description": "- The version of the slot type."
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "resource": {
+    "name": "aws_eks_access_policy_association",
+    "description": "Access Entry Policy Association for an EKS Cluster."
+  },
+  "examples": [
+    {
+      "title": "Example",
+      "code": "resource \"aws_eks_access_policy_association\" \"example\" {\n  cluster_name  = aws_eks_cluster.example.name\n  policy_arn    = \"arn:aws:eks::aws:cluster-access-policy/AmazonEKSViewPolicy\"\n  principal_arn = aws_iam_user.example.arn\n\n  access_scope {\n    type       = \"namespace\"\n    namespaces = [\"example-namespace\"]\n  }\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "cluster_name",
+      "description": "\u2013 (Required) Name of the EKS Cluster.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "policy_arn",
+      "description": "\u2013 (Required) The ARN of the access policy that you're associating.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "principal_arn",
+      "description": "\u2013 (Required) The IAM Principal ARN which requires Authentication access to the EKS cluster.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "access_scope",
+      "description": "\u2013 (Required) The configuration block to determine the scope of the access. See access_scope Block below.",
+      "required": true,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "type",
+          "description": "- (Required) Valid values are namespace or cluster.",
+          "required": true,
+          "type": "argument"
+        },
+        {
+          "name": "namespaces",
+          "description": "- (Optional) The namespaces to which the access scope applies when type is namespace.",
+          "required": false,
+          "type": "argument"
+        }
+      ]
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "associated_access_policy",
+      "description": "- Contains information about the access policy associatieon. See associated_access_policy Block below."
+    },
+    {
+      "name": "associated_at",
+      "description": "- Date and time in RFC3339 format that the policy was associated."
+    },
+    {
+      "name": "modified_at",
+      "description": "- Date and time in RFC3339 format that the policy was updated."
+    }
+  ]
+}

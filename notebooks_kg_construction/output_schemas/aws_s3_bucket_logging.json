@@ -1,0 +1,144 @@
+{
+  "resource": {
+    "name": "aws_s3_bucket_logging",
+    "description": "Provides an S3 bucket (server access) logging resource. For more information, see Logging requests using server access logging in the AWS S3 User Guide. Amazon S3 supports server access logging, AWS CloudTrail, or a combination of both. Refer to the Logging options for Amazon S3 to decide which method meets your requirements. This resource cannot be used with S3 directory buckets."
+  },
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_s3_bucket\" \"example\" {\n  bucket = \"my-tf-example-bucket\"\n}\n\nresource \"aws_s3_bucket_acl\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n  acl    = \"private\"\n}\n\nresource \"aws_s3_bucket\" \"log_bucket\" {\n  bucket = \"my-tf-log-bucket\"\n}\n\nresource \"aws_s3_bucket_acl\" \"log_bucket_acl\" {\n  bucket = aws_s3_bucket.log_bucket.id\n  acl    = \"log-delivery-write\"\n}\n\nresource \"aws_s3_bucket_logging\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n\n  target_bucket = aws_s3_bucket.log_bucket.id\n  target_prefix = \"log/\"\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "bucket",
+      "description": "(Required, Forces new resource) Name of the bucket.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "expected_bucket_owner",
+      "description": "(Optional, Forces new resource) Account ID of the expected bucket owner.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "target_bucket",
+      "description": "(Required) Name of the bucket where you want Amazon S3 to store server access logs.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "target_prefix",
+      "description": "(Required) Prefix for all log object keys.",
+      "required": true,
+      "type": "string"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "target_grant",
+      "description": "(Optional) Set of configuration blocks with information for granting permissions. See below.",
+      "cardinality": [
+        0,
+        0
+      ],
+      "arguments": [
+        {
+          "name": "permission",
+          "description": "(Required) Logging permissions assigned to the grantee for the bucket. Valid values: `FULL_CONTROL`, `READ`, `WRITE`.",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "blocks": [
+        {
+          "name": "grantee",
+          "description": "(Required) Configuration block for the person being granted permissions. See below.",
+          "cardinality": [
+            1,
+            1
+          ],
+          "arguments": [
+            {
+              "name": "display_name",
+              "description": "",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "email_address",
+              "description": "(Optional) Email address of the grantee. See Regions and Endpoints for supported AWS regions where this argument can be specified.",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "id",
+              "description": "(Optional) Canonical user ID of the grantee.",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "type",
+              "description": "(Required) Type of grantee. Valid values: `CanonicalUser`, `AmazonCustomerByEmail`, `Group`.",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "uri",
+              "description": "(Optional) URI of the grantee group.",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "name": "target_object_key_format",
+      "description": "(Optional) Amazon S3 key format for log objects. See below.",
+      "cardinality": [
+        0,
+        1
+      ],
+      "arguments": [],
+      "blocks": [
+        {
+          "name": "partitioned_prefix",
+          "description": "(Optional) Partitioned S3 key for log objects. See below.",
+          "cardinality": [
+            0,
+            1
+          ],
+          "arguments": [
+            {
+              "name": "partition_date_source",
+              "description": "(Required) Specifies the partition date source for the partitioned prefix. Valid values: `EventTime`, `DeliveryTime`.",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "name": "simple_prefix",
+          "description": "(Optional) Use the simple format for S3 keys for log objects. To use, set `simple_prefix {}`.",
+          "cardinality": [
+            0,
+            1
+          ],
+          "arguments": [],
+          "blocks": []
+        }
+      ]
+    }
+  ],
+  "attributes": []
+}

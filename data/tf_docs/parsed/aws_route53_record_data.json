@@ -1,0 +1,132 @@
+{
+  "resource_name": "Resource: aws_route53_record",
+  "description": "Provides a Route53 record resource.",
+  "examples": [
+    {
+      "title": "Simple routing policy",
+      "code": "resource \"aws_route53_record\" \"www\" {\n  zone_id = aws_route53_zone.primary.zone_id\n  name    = \"www.example.com\"\n  type    = \"A\"\n  ttl     = 300\n  records = [aws_eip.lb.public_ip]\n}"
+    },
+    {
+      "title": "Weighted routing policy",
+      "code": "resource \"aws_route53_record\" \"www-dev\" {\n  zone_id = aws_route53_zone.primary.zone_id\n  name    = \"www\"\n  type    = \"CNAME\"\n  ttl     = 5\n\n  weighted_routing_policy {\n    weight = 10\n  }\n\n  set_identifier = \"dev\"\n  records        = [\"dev.example.com\"]\n}\n\nresource \"aws_route53_record\" \"www-live\" {\n  zone_id = aws_route53_zone.primary.zone_id\n  name    = \"www\"\n  type    = \"CNAME\"\n  ttl     = 5\n\n  weighted_routing_policy {\n    weight = 90\n  }\n\n  set_identifier = \"live\"\n  records        = [\"live.example.com\"]\n}"
+    },
+    {
+      "title": "Geoproximity routing policy",
+      "code": "resource \"aws_route53_record\" \"www\" {\n  zone_id = aws_route53_zone.primary.zone_id\n  name    = \"www.example.com\"\n  type    = \"CNAME\"\n  ttl     = 300\n  geoproximity_routing_policy {\n    coordinates {\n      latitude  = \"49.22\"\n      longitude = \"-74.01\"\n    }\n  }\n  set_identifier = \"dev\"\n  records        = [\"dev.example.com\"]\n}"
+    },
+    {
+      "title": "Alias record",
+      "code": "resource \"aws_elb\" \"main\" {\n  name               = \"foobar-terraform-elb\"\n  availability_zones = [\"us-east-1c\"]\n\n  listener {\n    instance_port     = 80\n    instance_protocol = \"http\"\n    lb_port           = 80\n    lb_protocol       = \"http\"\n  }\n}\n\nresource \"aws_route53_record\" \"www\" {\n  zone_id = aws_route53_zone.primary.zone_id\n  name    = \"example.com\"\n  type    = \"A\"\n\n  alias {\n    name                   = aws_elb.main.dns_name\n    zone_id                = aws_elb.main.zone_id\n    evaluate_target_health = true\n  }\n}"
+    },
+    {
+      "title": "Alias record for AWS Global Accelerator",
+      "code": "resource \"aws_globalaccelerator_accelerator\" \"main\" {\n  name            = \"foobar-terraform-accelerator\"\n  enabled         = true\n  ip_address_type = \"IPV4\"\n}\n\nresource \"aws_route53_record\" \"www\" {\n  zone_id = aws_route53_zone.primary.zone_id\n  name    = \"example.com\"\n  type    = \"A\"\n\n  alias {\n    name                   = aws_globalaccelerator_accelerator.main.dns_name\n    zone_id                = aws_globalaccelerator_accelerator.main.hosted_zone_id\n    evaluate_target_health = false\n  }\n}"
+    },
+    {
+      "title": "NS and SOA Record Management",
+      "code": "resource \"aws_route53_zone\" \"example\" {\n  name = \"test.example.com\"\n}\n\nresource \"aws_route53_record\" \"example\" {\n  allow_overwrite = true\n  name            = \"test.example.com\"\n  ttl             = 172800\n  type            = \"NS\"\n  zone_id         = aws_route53_zone.example.zone_id\n\n  records = [\n    aws_route53_zone.example.name_servers[0],\n    aws_route53_zone.example.name_servers[1],\n    aws_route53_zone.example.name_servers[2],\n    aws_route53_zone.example.name_servers[3],\n  ]\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_route53_record.myrecord\n  id = \"Z4KAPRWWNC7JR_dev.example.com_NS\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_route53_record.myrecord\n  id = \"Z4KAPRWWNC7JR_dev.example.com_NS_dev\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_route53_record.myrecord\n  id = \"Z4KAPRWWNC7JR__NS\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_route53_record.myrecord Z4KAPRWWNC7JR_dev_NS"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_route53_record.myrecord Z4KAPRWWNC7JR_dev_NS_dev"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "zone_id",
+      "required": true,
+      "description": "- (Required) The ID of the hosted zone to contain this record."
+    },
+    {
+      "name": "name",
+      "required": true,
+      "description": "- (Required) The name of the record."
+    },
+    {
+      "name": "type",
+      "required": true,
+      "description": "- (Required) The record type. Valid values are A, AAAA, CAA, CNAME, DS, MX, NAPTR, NS, PTR, SOA, SPF, SRV and TXT."
+    },
+    {
+      "name": "ttl",
+      "required": false,
+      "description": "- (Required for non-alias records) The TTL of the record."
+    },
+    {
+      "name": "records",
+      "required": false,
+      "description": "- (Required for non-alias records) A string list of records. To specify a single record value longer than 255 characters such as a TXT record for DKIM, add \\\"\\\" inside the Terraform configuration string (e.g., \"first255characters\\\"\\\"morecharacters\")."
+    },
+    {
+      "name": "set_identifier",
+      "required": false,
+      "description": "- (Optional) Unique identifier to differentiate records with routing policies from one another. Required if using cidr_routing_policy, failover_routing_policy, geolocation_routing_policy,geoproximity_routing_policy, latency_routing_policy, multivalue_answer_routing_policy, or weighted_routing_policy."
+    },
+    {
+      "name": "health_check_id",
+      "required": false,
+      "description": "- (Optional) The health check the record should be associated with."
+    },
+    {
+      "name": "alias",
+      "required": false,
+      "description": "- (Optional) An alias block. Conflicts with ttl & records.\nDocumented below."
+    },
+    {
+      "name": "cidr_routing_policy",
+      "required": false,
+      "description": "- (Optional) A block indicating a routing policy based on the IP network ranges of requestors. Conflicts with any other routing policy. Documented below."
+    },
+    {
+      "name": "failover_routing_policy",
+      "required": false,
+      "description": "- (Optional) A block indicating the routing behavior when associated health check fails. Conflicts with any other routing policy. Documented below."
+    },
+    {
+      "name": "geolocation_routing_policy",
+      "required": false,
+      "description": "- (Optional) A block indicating a routing policy based on the geolocation of the requestor. Conflicts with any other routing policy. Documented below."
+    },
+    {
+      "name": "geoproximity_routing_policy",
+      "required": false,
+      "description": "- (Optional) A block indicating a routing policy based on the geoproximity of the requestor. Conflicts with any other routing policy. Documented below."
+    },
+    {
+      "name": "latency_routing_policy",
+      "required": false,
+      "description": "- (Optional) A block indicating a routing policy based on the latency between the requestor and an AWS region. Conflicts with any other routing policy. Documented below."
+    },
+    {
+      "name": "multivalue_answer_routing_policy",
+      "required": false,
+      "description": "- (Optional) Set to true to indicate a multivalue answer routing policy. Conflicts with any other routing policy."
+    },
+    {
+      "name": "weighted_routing_policy",
+      "required": false,
+      "description": "- (Optional) A block indicating a weighted routing policy. Conflicts with any other routing policy. Documented below."
+    },
+    {
+      "name": "allow_overwrite",
+      "required": false,
+      "description": "- (Optional) Allow creation of this record in Terraform to overwrite an existing record, if any. This does not affect the ability to update the record in Terraform and does not prevent other resources within Terraform or manual Route 53 changes outside Terraform from overwriting this record. false by default. This configuration is not recommended for most environments."
+    }
+  ]
+}

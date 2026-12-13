@@ -1,0 +1,71 @@
+{
+  "resource": {
+    "name": "aws_iam_user",
+    "description": "Provides an IAM user. NOTE: If policies are attached to the user via the aws_iam_policy_attachment resource and you are modifying the user name or path, the force_destroy argument must be set to true and applied before attempting the operation otherwise you will encounter a DeleteConflict error. The aws_iam_user_policy_attachment resource (recommended) does not have this requirement."
+  },
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_iam_user\" \"lb\" {\n  name = \"loadbalancer\"\n  path = \"/system/\"\n\n  tags = {\n    tag-key = \"tag-value\"\n  }\n}\n\nresource \"aws_iam_access_key\" \"lb\" {\n  user = aws_iam_user.lb.name\n}\n\ndata \"aws_iam_policy_document\" \"lb_ro\" {\n  statement {\n    effect    = \"Allow\"\n    actions   = [\"ec2:Describe*\"]\n    resources = [\"*\"]\n  }\n}\n\nresource \"aws_iam_user_policy\" \"lb_ro\" {\n  name   = \"test\"\n  user   = aws_iam_user.lb.name\n  policy = data.aws_iam_policy_document.lb_ro.json\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "force_destroy",
+      "description": "(Optional, default false) When destroying this user, destroy even if it has non-Terraform-managed IAM access keys, login profile or MFA devices. Without `force_destroy` a user with non-Terraform-managed access keys and login profile will fail to be destroyed.",
+      "required": false,
+      "type": "bool"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "name",
+      "description": "(Required) The user's name. The name must consist of upper and lowercase alphanumeric characters with no spaces. You can also include any of the following characters: `=,.@-_.`. User names are not distinguished by case. For example, you cannot create users named both \"TESTUSER\" and \"testuser\".",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "path",
+      "description": "(Optional, default \"/\") Path in which to create the user.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "permissions_boundary",
+      "description": "(Optional) The ARN of the policy that is used to set the permissions boundary for the user.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "tags",
+      "description": "Key-value map of tags for the IAM user. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "map(string)"
+    },
+    {
+      "name": "tags_all",
+      "description": "",
+      "required": false,
+      "type": "map(string)"
+    }
+  ],
+  "blocks": [],
+  "attributes": [
+    {
+      "name": "arn",
+      "description": "The ARN assigned by AWS for this user.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "unique_id",
+      "description": "The unique ID assigned by AWS.",
+      "optional": false,
+      "type": "string"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "resource": {
+    "name": "random_id (Resource)",
+    "description": "The resource random_id generates random numbers that are intended to be\nused as unique identifiers for other resources. If the output is considered \nsensitive, and should not be displayed in the CLI, use random_bytes\ninstead."
+  },
+  "examples": [
+    {
+      "title": "Example",
+      "code": "# The following example shows how to generate a unique name for an AWS EC2\n# instance that changes each time a new AMI id is selected.\n\nresource \"random_id\" \"server\" {\n  keepers = {\n    # Generate a new id each time we switch to a new AMI id\n    ami_id = var.ami_id\n  }\n\n  byte_length = 8\n}\n\nresource \"aws_instance\" \"server\" {\n  tags = {\n    Name = \"web-server ${random_id.server.hex}\"\n  }\n\n  # Read the AMI id \"through\" the random_id resource to ensure that\n  # both will change together.\n  ami = random_id.server.keepers.ami_id\n\n  # ... (other aws_instance arguments) ...\n}"
+    }
+  ],
+  "argument_reference": [],
+  "attribute_reference": []
+}

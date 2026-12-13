@@ -1,0 +1,160 @@
+{
+  "resource": {
+    "name": "aws_db_option_group",
+    "description": "Provides an RDS DB option group resource. Documentation of the available options for various RDS engines can be found at: - MariaDB Options - Microsoft SQL Server Options - MySQL Options - Oracle Options"
+  },
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_db_option_group\" \"example\" {\n  name                     = \"option-group-test-terraform\"\n  option_group_description = \"Terraform Option Group\"\n  engine_name              = \"sqlserver-ee\"\n  major_engine_version     = \"11.00\"\n\n  option {\n    option_name = \"Timezone\"\n\n    option_settings {\n      name  = \"TIME_ZONE\"\n      value = \"UTC\"\n    }\n  }\n\n  option {\n    option_name = \"SQLSERVER_BACKUP_RESTORE\"\n\n    option_settings {\n      name  = \"IAM_ROLE_ARN\"\n      value = aws_iam_role.example.arn\n    }\n  }\n\n  option {\n    option_name = \"TDE\"\n  }\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "engine_name",
+      "description": "(Required) Specifies the name of the engine that this option group should be associated with.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "major_engine_version",
+      "description": "(Required) Specifies the major version of the engine that this option group should be associated with.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "name",
+      "description": "(Optional, Forces new resource) Name of the option group. If omitted, Terraform will assign a random, unique name. Must be lowercase, to match as it is stored in AWS.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "name_prefix",
+      "description": "(Optional, Forces new resource) Creates a unique name beginning with the specified prefix. Conflicts with `name`. Must be lowercase, to match as it is stored in AWS.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "option_group_description",
+      "description": "(Optional) Description of the option group. Defaults to \"Managed by Terraform\".",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "skip_destroy",
+      "description": "(Optional) Set to true if you do not wish the option group to be deleted at destroy time, and instead just remove the option group from the Terraform state.",
+      "required": false,
+      "type": "bool"
+    },
+    {
+      "name": "tags",
+      "description": "(Optional) Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "map(string)"
+    },
+    {
+      "name": "tags_all",
+      "description": "",
+      "required": false,
+      "type": "map(string)"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "option",
+      "description": "(Optional) The options to apply. See `option` Block below for more details.",
+      "cardinality": [
+        0,
+        0
+      ],
+      "arguments": [
+        {
+          "name": "db_security_group_memberships",
+          "description": "(Optional) List of DB Security Groups for which the option is enabled.",
+          "required": false,
+          "type": "set(string)"
+        },
+        {
+          "name": "option_name",
+          "description": "(Required) Name of the option (e.g., MEMCACHED).",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "port",
+          "description": "(Optional) Port number when connecting to the option (e.g., 11211). Leaving out or removing `port` from your configuration does not remove or clear a port from the option in AWS. AWS may assign a default port. Not including `port` in your configuration means that the AWS provider will ignore a previously set value, a value set by AWS, and any port changes.",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "version",
+          "description": "(Optional) Version of the option (e.g., 13.1.0.0). Leaving out or removing `version` from your configuration does not remove or clear a version from the option in AWS. AWS may assign a default version. Not including `version` in your configuration means that the AWS provider will ignore a previously set value, a value set by AWS, and any version changes.",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "vpc_security_group_memberships",
+          "description": "(Optional) List of VPC Security Groups for which the option is enabled.",
+          "required": false,
+          "type": "set(string)"
+        }
+      ],
+      "blocks": [
+        {
+          "name": "option_settings",
+          "description": "(Optional) The option settings to apply. See `option_settings` Block below for more details.",
+          "cardinality": [
+            0,
+            0
+          ],
+          "arguments": [
+            {
+              "name": "name",
+              "description": "(Required) Name of the setting.",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "value",
+              "description": "(Required) Value of the setting.",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "name": "timeouts",
+      "description": "",
+      "cardinality": [
+        0,
+        0
+      ],
+      "arguments": [
+        {
+          "name": "delete",
+          "description": "",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    }
+  ],
+  "attributes": [
+    {
+      "name": "arn",
+      "description": "ARN of the DB option group.",
+      "optional": false,
+      "type": "string"
+    }
+  ]
+}

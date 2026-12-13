@@ -1,0 +1,53 @@
+{
+  "resource_name": "Resource: aws_lightsail_distribution",
+  "description": "Terraform resource for managing an AWS Lightsail Distribution.",
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_lightsail_bucket\" \"test\" {\n  name      = \"test-bucket\"\n  bundle_id = \"small_1_0\"\n}\nresource \"aws_lightsail_distribution\" \"test\" {\n  name      = \"test-distribution\"\n  bundle_id = \"small_1_0\"\n  origin {\n    name        = aws_lightsail_bucket.test.name\n    region_name = aws_lightsail_bucket.test.region\n  }\n  default_cache_behavior {\n    behavior = \"cache\"\n  }\n  cache_behavior_settings {\n    allowed_http_methods = \"GET,HEAD,OPTIONS,PUT,PATCH,POST,DELETE\"\n    cached_http_methods  = \"GET,HEAD\"\n    default_ttl          = 86400\n    maximum_ttl          = 31536000\n    minimum_ttl          = 0\n    forwarded_cookies {\n      option = \"none\"\n    }\n    forwarded_headers {\n      option = \"default\"\n    }\n    forwarded_query_strings {\n      option = false\n    }\n  }\n}"
+    },
+    {
+      "title": "instance origin example",
+      "code": "data \"aws_availability_zones\" \"available\" {\n  state = \"available\"\n\n  filter {\n    name   = \"opt-in-status\"\n    values = [\"opt-in-not-required\"]\n  }\n}\n\nresource \"aws_lightsail_static_ip_attachment\" \"test\" {\n  static_ip_name = aws_lightsail_static_ip.test.name\n  instance_name  = aws_lightsail_instance.test.name\n}\n\nresource \"aws_lightsail_static_ip\" \"test\" {\n  name = \"test-static-ip\"\n}\n\nresource \"aws_lightsail_instance\" \"test\" {\n  name              = \"test-instance\"\n  availability_zone = data.aws_availability_zones.available.names[0]\n  blueprint_id      = \"amazon_linux_2\"\n  bundle_id         = \"micro_1_0\"\n}\n\nresource \"aws_lightsail_distribution\" \"test\" {\n  name       = \"test-distribution\"\n  depends_on = [aws_lightsail_static_ip_attachment.test]\n  bundle_id  = \"small_1_0\"\n  origin {\n    name        = aws_lightsail_instance.test.name\n    region_name = data.aws_availability_zones.available.id\n  }\n  default_cache_behavior {\n    behavior = \"cache\"\n  }\n}"
+    },
+    {
+      "title": "lb origin example",
+      "code": "data \"aws_availability_zones\" \"available\" {\n  state = \"available\"\n\n  filter {\n    name   = \"opt-in-status\"\n    values = [\"opt-in-not-required\"]\n  }\n}\n\nresource \"aws_lightsail_lb\" \"test\" {\n  name              = \"test-load-balancer\"\n  health_check_path = \"/\"\n  instance_port     = \"80\"\n  tags = {\n    foo = \"bar\"\n  }\n}\n\nresource \"aws_lightsail_instance\" \"test\" {\n  name              = \"test-instance\"\n  availability_zone = data.aws_availability_zones.available.names[0]\n  blueprint_id      = \"amazon_linux_2\"\n  bundle_id         = \"nano_3_0\"\n}\n\nresource \"aws_lightsail_lb_attachment\" \"test\" {\n  lb_name       = aws_lightsail_lb.test.name\n  instance_name = aws_lightsail_instance.test.name\n}\n\nresource \"aws_lightsail_distribution\" \"test\" {\n  name       = \"test-distribution\"\n  depends_on = [aws_lightsail_lb_attachment.test]\n  bundle_id  = \"small_1_0\"\n  origin {\n    name        = aws_lightsail_lb.test.name\n    region_name = data.aws_availability_zones.available.id\n  }\n  default_cache_behavior {\n    behavior = \"cache\"\n  }\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_lightsail_distribution.example\n  id = \"rft-8012925589\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_lightsail_distribution.example rft-8012925589"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "required": true,
+      "description": "- (Required) Name of the distribution."
+    },
+    {
+      "name": "bundle_id",
+      "required": true,
+      "description": "- (Required) Bundle ID to use for the distribution."
+    },
+    {
+      "name": "default_cache_behavior",
+      "required": true,
+      "description": "- (Required) Object that describes the default cache behavior of the distribution. Detailed below"
+    },
+    {
+      "name": "origin",
+      "required": true,
+      "description": "- (Required) Object that describes the origin resource of the distribution, such as a Lightsail instance, bucket, or load balancer. Detailed below"
+    },
+    {
+      "name": "cache_behavior_settings",
+      "required": true,
+      "description": "- (Required) An object that describes the cache behavior settings of the distribution. Detailed below"
+    }
+  ]
+}

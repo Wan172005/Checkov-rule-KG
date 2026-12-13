@@ -1,0 +1,60 @@
+{
+  "resource": {
+    "name": "aws_redshift_snapshot_schedule",
+    "description": "This resource supports the following arguments:"
+  },
+  "examples": [
+    {
+      "title": "Example",
+      "code": "resource \"aws_redshift_snapshot_schedule\" \"default\" {\n  identifier = \"tf-redshift-snapshot-schedule\"\n  definitions = [\n    \"rate(12 hours)\",\n  ]\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "identifier",
+      "description": "- (Optional, Forces new resource) The snapshot schedule identifier. If omitted, Terraform will assign a random, unique identifier.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "identifier_prefix",
+      "description": "- (Optional, Forces new resource) Creates a unique\nidentifier beginning with the specified prefix. Conflicts with identifier.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "description",
+      "description": "- (Optional) The description of the snapshot schedule.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "definitions",
+      "description": "- (Optional) The definition of the snapshot schedule. The definition is made up of schedule expressions, for example cron(30 12 *) or rate(12 hours).",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "force_destroy",
+      "description": "- (Optional) Whether to destroy all associated clusters with this snapshot schedule on deletion. Must be enabled and applied before attempting deletion.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "tags",
+      "description": "- (Optional) A map of tags to assign to the resource. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "arn",
+      "description": "- Amazon Resource Name (ARN) of the Redshift Snapshot Schedule."
+    },
+    {
+      "name": "tags_all",
+      "description": "- A map of tags assigned to the resource, including those inherited from the provider default_tags configuration block."
+    }
+  ]
+}

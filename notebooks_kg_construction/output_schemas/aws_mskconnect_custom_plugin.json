@@ -1,0 +1,135 @@
+{
+  "resource": {
+    "name": "aws_mskconnect_custom_plugin",
+    "description": "Provides an Amazon MSK Connect Custom Plugin Resource."
+  },
+  "examples": [
+    {
+      "title": "Basic configuration",
+      "code": "resource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example\"\n}\n\nresource \"aws_s3_object\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n  key    = \"debezium.zip\"\n  source = \"debezium.zip\"\n}\n\nresource \"aws_mskconnect_custom_plugin\" \"example\" {\n  name         = \"debezium-example\"\n  content_type = \"ZIP\"\n  location {\n    s3 {\n      bucket_arn = aws_s3_bucket.example.arn\n      file_key   = aws_s3_object.example.key\n    }\n  }\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "content_type",
+      "description": "(Required, Forces new resource) The type of the plugin file. Allowed values are `ZIP` and `JAR`.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "description",
+      "description": "(Optional, Forces new resource) A summary description of the custom plugin.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "name",
+      "description": "(Required, Forces new resource) The name of the custom plugin..",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "tags",
+      "description": "(Optional) A map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level. The following arguments are optional:",
+      "required": false,
+      "type": "map(string)"
+    },
+    {
+      "name": "tags_all",
+      "description": "",
+      "required": false,
+      "type": "map(string)"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "location",
+      "description": "(Required, Forces new resource) Information about the location of a custom plugin. See `location` Block for details.",
+      "cardinality": [
+        1,
+        1
+      ],
+      "arguments": [],
+      "blocks": [
+        {
+          "name": "s3",
+          "description": "(Required, Forces new resource) Information of the plugin file stored in Amazon S3. See `s3` Block for details..",
+          "cardinality": [
+            1,
+            1
+          ],
+          "arguments": [
+            {
+              "name": "bucket_arn",
+              "description": "(Required, Forces new resource) The Amazon Resource Name (ARN) of an S3 bucket.",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "file_key",
+              "description": "(Required, Forces new resource) The file key for an object in an S3 bucket.",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "object_version",
+              "description": "(Optional, Forces new resource) The version of an object in an S3 bucket.",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "name": "timeouts",
+      "description": "",
+      "cardinality": [
+        0,
+        0
+      ],
+      "arguments": [
+        {
+          "name": "create",
+          "description": "",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "delete",
+          "description": "",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    }
+  ],
+  "attributes": [
+    {
+      "name": "arn",
+      "description": "the Amazon Resource Name (ARN) of the custom plugin.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "latest_revision",
+      "description": "an ID of the latest successfully created revision of the custom plugin.",
+      "optional": false,
+      "type": "number"
+    },
+    {
+      "name": "state",
+      "description": "the state of the custom plugin.",
+      "optional": false,
+      "type": "string"
+    }
+  ]
+}

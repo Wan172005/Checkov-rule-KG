@@ -1,0 +1,35 @@
+{
+  "resource_name": "Resource: aws_lightsail_disk_attachment",
+  "description": "Attaches a Lightsail disk to a Lightsail Instance",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "data \"aws_availability_zones\" \"available\" {\n  state = \"available\"\n\n  filter {\n    name   = \"opt-in-status\"\n    values = [\"opt-in-not-required\"]\n  }\n}\n\nresource \"aws_lightsail_disk\" \"test\" {\n  name              = \"test-disk\"\n  size_in_gb        = 8\n  availability_zone = data.aws_availability_zones.available.names[0]\n}\n\nresource \"aws_lightsail_instance\" \"test\" {\n  name              = \"test-instance\"\n  availability_zone = data.aws_availability_zones.available.names[0]\n  blueprint_id      = \"amazon_linux_2\"\n  bundle_id         = \"nano_3_0\"\n}\n\nresource \"aws_lightsail_disk_attachment\" \"test\" {\n  disk_name     = aws_lightsail_disk.test.name\n  instance_name = aws_lightsail_instance.test.name\n  disk_path     = \"/dev/xvdf\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_lightsail_disk_attachment.test\n  id = \"test-disk,test-instance\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_lightsail_disk_attachment.test test-disk,test-instance"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "disk_name",
+      "required": true,
+      "description": "- (Required) The name of the Lightsail Disk."
+    },
+    {
+      "name": "instance_name",
+      "required": true,
+      "description": "- (Required) The name of the Lightsail Instance to attach to."
+    },
+    {
+      "name": "disk_path",
+      "required": true,
+      "description": "- (Required) The disk path to expose to the instance."
+    }
+  ]
+}

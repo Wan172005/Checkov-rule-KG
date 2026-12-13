@@ -1,0 +1,63 @@
+{
+  "resource_name": "Resource: aws_rds_cluster",
+  "description": "Manages a RDS Aurora Cluster or a RDS Multi-AZ DB Cluster. To manage cluster instances that inherit configuration from the cluster (when not running the cluster in serverless engine mode), see the aws_rds_cluster_instance resource. To manage non-Aurora DB instances (e.g., MySQL, PostgreSQL, SQL Server, etc.), see the aws_db_instance resource.",
+  "examples": [
+    {
+      "title": "Aurora MySQL 2.x (MySQL 5.7)",
+      "code": "resource \"aws_rds_cluster\" \"default\" {\n  cluster_identifier      = \"aurora-cluster-demo\"\n  engine                  = \"aurora-mysql\"\n  engine_version          = \"5.7.mysql_aurora.2.03.2\"\n  availability_zones      = [\"us-west-2a\", \"us-west-2b\", \"us-west-2c\"]\n  database_name           = \"mydb\"\n  master_username         = \"foo\"\n  master_password         = \"must_be_eight_characters\"\n  backup_retention_period = 5\n  preferred_backup_window = \"07:00-09:00\"\n}"
+    },
+    {
+      "title": "Aurora MySQL 1.x (MySQL 5.6)",
+      "code": "resource \"aws_rds_cluster\" \"default\" {\n  cluster_identifier      = \"aurora-cluster-demo\"\n  availability_zones      = [\"us-west-2a\", \"us-west-2b\", \"us-west-2c\"]\n  database_name           = \"mydb\"\n  master_username         = \"foo\"\n  master_password         = \"must_be_eight_characters\"\n  backup_retention_period = 5\n  preferred_backup_window = \"07:00-09:00\"\n}"
+    },
+    {
+      "title": "Aurora with PostgreSQL engine",
+      "code": "resource \"aws_rds_cluster\" \"postgresql\" {\n  cluster_identifier      = \"aurora-cluster-demo\"\n  engine                  = \"aurora-postgresql\"\n  availability_zones      = [\"us-west-2a\", \"us-west-2b\", \"us-west-2c\"]\n  database_name           = \"mydb\"\n  master_username         = \"foo\"\n  master_password         = \"must_be_eight_characters\"\n  backup_retention_period = 5\n  preferred_backup_window = \"07:00-09:00\"\n}"
+    },
+    {
+      "title": "RDS Multi-AZ Cluster",
+      "code": "resource \"aws_rds_cluster\" \"example\" {\n  cluster_identifier        = \"example\"\n  availability_zones        = [\"us-west-2a\", \"us-west-2b\", \"us-west-2c\"]\n  engine                    = \"mysql\"\n  db_cluster_instance_class = \"db.r6gd.xlarge\"\n  storage_type              = \"io1\"\n  allocated_storage         = 100\n  iops                      = 1000\n  master_username           = \"test\"\n  master_password           = \"mustbeeightcharaters\"\n}"
+    },
+    {
+      "title": "RDS Serverless v2 Cluster",
+      "code": "resource \"aws_rds_cluster\" \"example\" {\n  cluster_identifier = \"example\"\n  engine             = \"aurora-postgresql\"\n  engine_mode        = \"provisioned\"\n  engine_version     = \"13.6\"\n  database_name      = \"test\"\n  master_username    = \"test\"\n  master_password    = \"must_be_eight_characters\"\n  storage_encrypted  = true\n\n  serverlessv2_scaling_configuration {\n    max_capacity             = 1.0\n    min_capacity             = 0.0\n    seconds_until_auto_pause = 3600\n  }\n}\n\nresource \"aws_rds_cluster_instance\" \"example\" {\n  cluster_identifier = aws_rds_cluster.example.id\n  instance_class     = \"db.serverless\"\n  engine             = aws_rds_cluster.example.engine\n  engine_version     = aws_rds_cluster.example.engine_version\n}"
+    },
+    {
+      "title": "RDS/Aurora Managed Master Passwords via Secrets Manager, default KMS Key",
+      "code": "resource \"aws_rds_cluster\" \"test\" {\n  cluster_identifier          = \"example\"\n  database_name               = \"test\"\n  manage_master_user_password = true\n  master_username             = \"test\"\n}"
+    },
+    {
+      "title": "RDS/Aurora Managed Master Passwords via Secrets Manager, specific KMS Key",
+      "code": "resource \"aws_kms_key\" \"example\" {\n  description = \"Example KMS Key\"\n}\n\nresource \"aws_rds_cluster\" \"test\" {\n  cluster_identifier            = \"example\"\n  database_name                 = \"test\"\n  manage_master_user_password   = true\n  master_username               = \"test\"\n  master_user_secret_kms_key_id = aws_kms_key.example.key_id\n}"
+    },
+    {
+      "title": "Global Cluster Restored From Snapshot",
+      "code": "data \"aws_db_cluster_snapshot\" \"example\" {\n  db_cluster_identifier = \"example-original-cluster\"\n  most_recent           = true\n}\n\nresource \"aws_rds_cluster\" \"example\" {\n  # Because the global cluster is sourced from this cluster, the initial\n  # engine and engine_version values are defined here and automatically\n  # inherited by the global cluster.\n  engine         = \"aurora\"\n  engine_version = \"5.6.mysql_aurora.1.22.4\"\n\n  cluster_identifier  = \"example\"\n  snapshot_identifier = data.aws_db_cluster_snapshot.example.id\n\n  lifecycle {\n    ignore_changes = [snapshot_identifier, global_cluster_identifier]\n  }\n}\n\nresource \"aws_rds_global_cluster\" \"example\" {\n  global_cluster_identifier    = \"example\"\n  source_db_cluster_identifier = aws_rds_cluster.example.arn\n  force_destroy                = true\n}"
+    },
+    {
+      "title": "S3 Import Options",
+      "code": "resource \"aws_rds_cluster\" \"db\" {\n  engine = \"aurora\"\n\n  s3_import {\n    source_engine         = \"mysql\"\n    source_engine_version = \"5.6\"\n    bucket_name           = \"mybucket\"\n    bucket_prefix         = \"backups\"\n    ingestion_role        = \"arn:aws:iam::1234567890:role/role-xtrabackup-rds-restore\"\n  }\n}"
+    },
+    {
+      "title": "restore_to_point_in_time Argument Reference",
+      "code": "resource \"aws_rds_cluster\" \"example-clone\" {\n  # ... other configuration ...\n\n  restore_to_point_in_time {\n    source_cluster_identifier  = \"example\"\n    restore_type               = \"copy-on-write\"\n    use_latest_restorable_time = true\n  }\n}"
+    },
+    {
+      "title": "scaling_configuration Argument Reference",
+      "code": "resource \"aws_rds_cluster\" \"example\" {\n  # ... other configuration ...\n\n  engine_mode = \"serverless\"\n\n  scaling_configuration {\n    auto_pause               = true\n    max_capacity             = 256\n    min_capacity             = 2\n    seconds_before_timeout   = 360\n    seconds_until_auto_pause = 300\n    timeout_action           = \"ForceApplyCapacityChange\"\n  }\n}"
+    },
+    {
+      "title": "serverlessv2_scaling_configuration Argument Reference",
+      "code": "resource \"aws_rds_cluster\" \"example\" {\n  # ... other configuration ...\n\n  serverlessv2_scaling_configuration {\n    max_capacity             = 256\n    min_capacity             = 0\n    seconds_until_auto_pause = 3600\n  }\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_rds_cluster.aurora_cluster\n  id = \"aurora-prod-cluster\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_rds_cluster.aurora_cluster aurora-prod-cluster"
+    }
+  ],
+  "arguments": []
+}

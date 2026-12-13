@@ -1,0 +1,46 @@
+{
+  "resource": {
+    "name": "aws_s3_bucket_ownership_controls",
+    "description": "Provides a resource to manage S3 Bucket Ownership Controls. For more information, see the S3 Developer Guide. This resource cannot be used with S3 directory buckets."
+  },
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example\"\n}\n\nresource \"aws_s3_bucket_ownership_controls\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n\n  rule {\n    object_ownership = \"BucketOwnerPreferred\"\n  }\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "bucket",
+      "description": "(Required) Name of the bucket that you want to associate this access point with.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "rule",
+      "description": "(Required) Configuration block(s) with Ownership Controls rules. Detailed below.",
+      "cardinality": [
+        1,
+        1
+      ],
+      "arguments": [
+        {
+          "name": "object_ownership",
+          "description": "",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    }
+  ],
+  "attributes": []
+}

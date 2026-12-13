@@ -1,0 +1,78 @@
+provider "aws" {
+  region = "us-east-1"
+}
+
+# Create an S3 bucket to store video content
+resource "aws_s3_bucket" "video_bucket" {
+  bucket = "video-streaming-site-content"
+  acl    = "private"
+
+  tags = {
+    Name = "VideoStreamingSiteContent"
+  }
+}
+
+# Create an origin access identity for CloudFront
+resource "aws_cloudfront_origin_access_identity" "oai" {
+  comment = "OAI for video streaming site"
+}
+
+# Attach a bucket policy to restrict access to the S3 bucket
+resource "aws_s3_bucket_policy" "video_bucket_policy" {
+  bucket = aws_s3_bucket.video_bucket.id
+
+  policy = jsonencode({
+    Version = "2012-10-17",
+    Statement = [
+      {
+        Effect    = "Allow",
+        Principal = {
+          AWS = aws_cloudfront_origin_access_identity.oai.iam_arn
+        },
+        Action    = "s3:GetObject",
+        Resource  = "${aws_s3_bucket.video_bucket.arn}/*"
+      }
+    ]
+  })
+}
+
+# Create a CloudFront distribution to serve video content globally
+resource "aws_cloudfront_distribution" "video_distribution" {
+  enabled             = true
+  is_ipv6_enabled     = true
+  comment             = "CloudFront distribution for video streaming site"
+  default_root_object = "index.html"
+
+  origin {
+    domain_name = aws_s3_bucket.video_bucket.bucket_regional_domain_name
+    origin_id   = "videoS3Origin"
+
+    s3_origin_config {
+      origin_access_identity = aws_cloudfront_origin_access_identity.oai.cloudfront_access_identity_path
+    }
+  }
+
+  default_cache_behavior {
+    target_origin_id       = "videoS3Origin"
+    viewer_protocol_policy = "redirect-to-https"
+    allowed_methods        = ["GET", "HEAD"]
+    cached_methods         = ["GET", "HEAD"]
+    compress               = true
+
+    cache_policy_id = "658327ea-f89d-4fab-a63d-7e88639e58f6" # AWS Managed Cache Policy (CachingOptimized)
+  }
+
+  restrictions {
+    geo_restriction {
+      restriction_type = "none" # No geo-restrictions
+    }
+  }
+
+  viewer_certificate {
+    cloudfront_default_certificate = true
+  }
+
+  tags = {
+    Name = "VideoStreamingSiteDistribution"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "resource_name": "Resource: aws_db_option_group",
+  "description": "Provides an RDS DB option group resource. Documentation of the available options for various RDS engines can be found at:",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_db_option_group\" \"example\" {\n  name                     = \"option-group-test-terraform\"\n  option_group_description = \"Terraform Option Group\"\n  engine_name              = \"sqlserver-ee\"\n  major_engine_version     = \"11.00\"\n\n  option {\n    option_name = \"Timezone\"\n\n    option_settings {\n      name  = \"TIME_ZONE\"\n      value = \"UTC\"\n    }\n  }\n\n  option {\n    option_name = \"SQLSERVER_BACKUP_RESTORE\"\n\n    option_settings {\n      name  = \"IAM_ROLE_ARN\"\n      value = aws_iam_role.example.arn\n    }\n  }\n\n  option {\n    option_name = \"TDE\"\n  }\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_db_option_group.example\n  id = \"mysql-option-group\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_db_option_group.example mysql-option-group"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "required": false,
+      "description": "- (Optional, Forces new resource) Name of the option group. If omitted, Terraform will assign a random, unique name. Must be lowercase, to match as it is stored in AWS."
+    },
+    {
+      "name": "name_prefix",
+      "required": false,
+      "description": "- (Optional, Forces new resource) Creates a unique name beginning with the specified prefix. Conflicts with name. Must be lowercase, to match as it is stored in AWS."
+    },
+    {
+      "name": "option_group_description",
+      "required": false,
+      "description": "- (Optional) Description of the option group. Defaults to \"Managed by Terraform\"."
+    },
+    {
+      "name": "engine_name",
+      "required": true,
+      "description": "- (Required) Specifies the name of the engine that this option group should be associated with."
+    },
+    {
+      "name": "major_engine_version",
+      "required": true,
+      "description": "- (Required) Specifies the major version of the engine that this option group should be associated with."
+    },
+    {
+      "name": "option",
+      "required": false,
+      "description": "- (Optional) The options to apply. See option Block below for more details."
+    },
+    {
+      "name": "skip_destroy",
+      "required": false,
+      "description": "- (Optional) Set to true if you do not wish the option group to be deleted at destroy time, and instead just remove the option group from the Terraform state."
+    },
+    {
+      "name": "tags",
+      "required": false,
+      "description": "- (Optional) Map of tags to assign to the resource. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level."
+    }
+  ]
+}

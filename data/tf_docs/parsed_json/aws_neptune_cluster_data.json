@@ -1,0 +1,244 @@
+{
+  "resource": {
+    "name": "aws_neptune_cluster",
+    "description": "Provides an Neptune Cluster Resource. A Cluster Resource defines attributes that are\napplied to the entire cluster of Neptune Cluster Instances."
+  },
+  "examples": [
+    {
+      "title": "Example",
+      "code": "resource \"aws_neptune_cluster\" \"default\" {\n  cluster_identifier                  = \"neptune-cluster-demo\"\n  engine                              = \"neptune\"\n  backup_retention_period             = 5\n  preferred_backup_window             = \"07:00-09:00\"\n  skip_final_snapshot                 = true\n  iam_database_authentication_enabled = true\n  apply_immediately                   = true\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "allow_major_version_upgrade",
+      "description": "- (Optional) Specifies whether upgrades between different major versions are allowed. You must set it to true when providing an engine_version parameter that uses a different major version than the DB cluster's current version. Default is false.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "apply_immediately",
+      "description": "- (Optional) Specifies whether any cluster modifications are applied immediately, or during the next maintenance window. Default is false.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "availability_zones",
+      "description": "- (Optional) A list of EC2 Availability Zones that instances in the Neptune cluster can be created in.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "backup_retention_period",
+      "description": "- (Optional) The days to retain backups for. Default 1",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "cluster_identifier",
+      "description": "- (Optional, Forces new resources) The cluster identifier. If omitted, Terraform will assign a random, unique identifier.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "cluster_identifier_prefix",
+      "description": "- (Optional, Forces new resource) Creates a unique cluster identifier beginning with the specified prefix. Conflicts with cluster_identifier.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "copy_tags_to_snapshot",
+      "description": "- (Optional) If set to true, tags are copied to any snapshot of the DB cluster that is created.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "enable_cloudwatch_logs_exports",
+      "description": "- (Optional) A list of the log types this DB cluster is configured to export to Cloudwatch Logs. Currently only supports audit and slowquery.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "engine",
+      "description": "- (Optional) The name of the database engine to be used for this Neptune cluster. Defaults to neptune.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "engine_version",
+      "description": "- (Optional) The database engine version.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "final_snapshot_identifier",
+      "description": "- (Optional) The name of your final Neptune snapshot when this Neptune cluster is deleted. If omitted, no final snapshot will be made.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "global_cluster_identifier",
+      "description": "- (Optional) The global cluster identifier specified on aws_neptune_global_cluster.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "iam_roles",
+      "description": "- (Optional) A List of ARNs for the IAM roles to associate to the Neptune Cluster.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "iam_database_authentication_enabled",
+      "description": "- (Optional) Specifies whether or not mappings of AWS Identity and Access Management (IAM) accounts to database accounts is enabled.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "kms_key_arn",
+      "description": "- (Optional) The ARN for the KMS encryption key. When specifying kms_key_arn, storage_encrypted needs to be set to true.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "neptune_subnet_group_name",
+      "description": "- (Optional) A Neptune subnet group to associate with this Neptune instance.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "neptune_cluster_parameter_group_name",
+      "description": "- (Optional) A cluster parameter group to associate with the cluster.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "neptune_instance_parameter_group_name",
+      "description": "- (Optional) The name of the DB parameter group to apply to all instances of the DB cluster.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "storage_type",
+      "description": "- (Optional) Storage type associated with the cluster standard/iopt1. Default: standard",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "preferred_backup_window",
+      "description": "- (Optional) The daily time range during which automated backups are created if automated backups are enabled using the BackupRetentionPeriod parameter. Time in UTC. Default: A 30-minute window selected at random from an 8-hour block of time per regionE.g., 04:00-09:00",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "preferred_maintenance_window",
+      "description": "- (Optional) The weekly time range during which system maintenance can occur, in (UTC) e.g., wed:04:00-wed:04:30",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "port",
+      "description": "- (Optional) The port on which the Neptune accepts connections. Default is 8182.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "replication_source_identifier",
+      "description": "- (Optional) ARN of a source Neptune cluster or Neptune instance if this Neptune cluster is to be created as a Read Replica.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "skip_final_snapshot",
+      "description": "- (Optional) Determines whether a final Neptune snapshot is created before the Neptune cluster is deleted. If true is specified, no Neptune snapshot is created. If false is specified, a Neptune snapshot is created before the Neptune cluster is deleted, using the value from final_snapshot_identifier. Default is false.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "snapshot_identifier",
+      "description": "- (Optional) Specifies whether or not to create this cluster from a snapshot. You can use either the name or ARN when specifying a Neptune cluster snapshot, or the ARN when specifying a Neptune snapshot. Automated snapshots should not be used for this attribute, unless from a different cluster. Automated snapshots are deleted as part of cluster destruction when the resource is replaced.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "storage_encrypted",
+      "description": "- (Optional) Specifies whether the Neptune cluster is encrypted. The default is false if not specified.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "tags",
+      "description": "- (Optional) A map of tags to assign to the Neptune cluster. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "vpc_security_group_ids",
+      "description": "- (Optional) List of VPC security groups to associate with the Cluster",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "deletion_protection",
+      "description": "- (Optional) A value that indicates whether the DB cluster has deletion protection enabled.The database can't be deleted when deletion protection is enabled. By default, deletion protection is disabled.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "serverless_v2_scaling_configuration",
+      "description": "- (Optional) If set, create the Neptune cluster as a serverless one. See Serverless for example block attributes.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "min_capacity",
+      "description": ": (default: 2.5) The minimum Neptune Capacity Units (NCUs) for this cluster. Must be greater or equal than 1. See AWS Documentation for more details.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "max_capacity",
+      "description": ": (default: 128) The maximum Neptune Capacity Units (NCUs) for this cluster. Must be lower or equal than 128. See AWS Documentation for more details.",
+      "required": false,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "arn",
+      "description": "- The Neptune Cluster Amazon Resource Name (ARN)"
+    },
+    {
+      "name": "cluster_resource_id",
+      "description": "- The Neptune Cluster Resource ID"
+    },
+    {
+      "name": "cluster_members",
+      "description": "\u2013 List of Neptune Instances that are a part of this cluster"
+    },
+    {
+      "name": "endpoint",
+      "description": "- The DNS address of the Neptune instance"
+    },
+    {
+      "name": "hosted_zone_id",
+      "description": "- The Route53 Hosted Zone ID of the endpoint"
+    },
+    {
+      "name": "id",
+      "description": "- The Neptune Cluster Identifier"
+    },
+    {
+      "name": "reader_endpoint",
+      "description": "- A read-only endpoint for the Neptune cluster, automatically load-balanced across replicas"
+    },
+    {
+      "name": "status",
+      "description": "- The Neptune instance status"
+    },
+    {
+      "name": "tags_all",
+      "description": "- A map of tags assigned to the resource, including those inherited from the provider default_tags configuration block."
+    }
+  ]
+}

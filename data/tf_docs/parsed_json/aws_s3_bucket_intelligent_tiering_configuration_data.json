@@ -1,0 +1,73 @@
+{
+  "resource": {
+    "name": "aws_s3_bucket_intelligent_tiering_configuration",
+    "description": "Provides an S3 Intelligent-Tiering configuration resource."
+  },
+  "examples": [
+    {
+      "title": "Add intelligent tiering configuration for entire S3 bucket",
+      "code": "resource \"aws_s3_bucket_intelligent_tiering_configuration\" \"example-entire-bucket\" {\n  bucket = aws_s3_bucket.example.id\n  name   = \"EntireBucket\"\n\n  tiering {\n    access_tier = \"DEEP_ARCHIVE_ACCESS\"\n    days        = 180\n  }\n  tiering {\n    access_tier = \"ARCHIVE_ACCESS\"\n    days        = 125\n  }\n}\n\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example\"\n}"
+    },
+    {
+      "title": "Add intelligent tiering configuration with S3 object filter",
+      "code": "resource \"aws_s3_bucket_intelligent_tiering_configuration\" \"example-filtered\" {\n  bucket = aws_s3_bucket.example.id\n  name   = \"ImportantBlueDocuments\"\n\n  status = \"Disabled\"\n\n  filter {\n    prefix = \"documents/\"\n\n    tags = {\n      priority = \"high\"\n      class    = \"blue\"\n    }\n  }\n\n  tiering {\n    access_tier = \"ARCHIVE_ACCESS\"\n    days        = 125\n  }\n}\n\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example\"\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "bucket",
+      "description": "- (Required) Name of the bucket this intelligent tiering configuration is associated with.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "name",
+      "description": "- (Required) Unique name used to identify the S3 Intelligent-Tiering configuration for the bucket.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "status",
+      "description": "- (Optional) Specifies the status of the configuration. Valid values: Enabled, Disabled.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "filter",
+      "description": "- (Optional) Bucket filter. The configuration only includes objects that meet the filter's criteria (documented below).",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "tiering",
+      "description": "- (Required) S3 Intelligent-Tiering storage class tiers of the configuration (documented below).",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "prefix",
+      "description": "- (Optional) Object key name prefix that identifies the subset of objects to which the configuration applies.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "tags",
+      "description": "- (Optional) All of these tags must exist in the object's tag set in order for the configuration to apply.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "access_tier",
+      "description": "- (Required) S3 Intelligent-Tiering access tier. Valid values: ARCHIVE_ACCESS, DEEP_ARCHIVE_ACCESS.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "days",
+      "description": "- (Required) Number of consecutive days of no access after which an object will be eligible to be transitioned to the corresponding tier.",
+      "required": true,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": []
+}

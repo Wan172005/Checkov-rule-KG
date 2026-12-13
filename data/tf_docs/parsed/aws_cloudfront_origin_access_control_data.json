@@ -1,0 +1,45 @@
+{
+  "resource_name": "Resource: aws_cloudfront_origin_access_control",
+  "description": "Manages an AWS CloudFront Origin Access Control, which is used by CloudFront Distributions with an Amazon S3 bucket as the origin.",
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_cloudfront_origin_access_control\" \"example\" {\n  name                              = \"example\"\n  description                       = \"Example Policy\"\n  origin_access_control_origin_type = \"s3\"\n  signing_behavior                  = \"always\"\n  signing_protocol                  = \"sigv4\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_cloudfront_origin_access_control.example\n  id = \"E327GJI25M56DG\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_cloudfront_origin_access_control.example E327GJI25M56DG"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "required": true,
+      "description": "- (Required) A name that identifies the Origin Access Control."
+    },
+    {
+      "name": "description",
+      "required": false,
+      "description": "- (Optional) The description of the Origin Access Control. Defaults to \"Managed by Terraform\" if omitted."
+    },
+    {
+      "name": "origin_access_control_origin_type",
+      "required": true,
+      "description": "- (Required) The type of origin that this Origin Access Control is for. Valid values are lambda, mediapackagev2, mediastore, and s3."
+    },
+    {
+      "name": "signing_behavior",
+      "required": true,
+      "description": "- (Required) Specifies which requests CloudFront signs. Specify always for the most common use case. Allowed values: always, never, and no-override."
+    },
+    {
+      "name": "signing_protocol",
+      "required": true,
+      "description": "- (Required) Determines how CloudFront signs (authenticates) requests. The only valid value is sigv4."
+    }
+  ]
+}

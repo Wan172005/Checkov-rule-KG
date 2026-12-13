@@ -1,0 +1,45 @@
+{
+  "resource_name": "Resource: aws_neptune_subnet_group",
+  "description": "Provides an Neptune subnet group resource.",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_neptune_subnet_group\" \"default\" {\n  name       = \"main\"\n  subnet_ids = [aws_subnet.frontend.id, aws_subnet.backend.id]\n\n  tags = {\n    Name = \"My neptune subnet group\"\n  }\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_neptune_subnet_group.default\n  id = \"production-subnet-group\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_neptune_subnet_group.default production-subnet-group"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "required": false,
+      "description": "- (Optional, Forces new resource) The name of the neptune subnet group. If omitted, Terraform will assign a random, unique name."
+    },
+    {
+      "name": "name_prefix",
+      "required": false,
+      "description": "- (Optional, Forces new resource) Creates a unique name beginning with the specified prefix. Conflicts with name."
+    },
+    {
+      "name": "description",
+      "required": false,
+      "description": "- (Optional) The description of the neptune subnet group. Defaults to \"Managed by Terraform\"."
+    },
+    {
+      "name": "subnet_ids",
+      "required": true,
+      "description": "- (Required) A list of VPC subnet IDs."
+    },
+    {
+      "name": "tags",
+      "required": false,
+      "description": "- (Optional) A map of tags to assign to the resource. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level."
+    }
+  ]
+}

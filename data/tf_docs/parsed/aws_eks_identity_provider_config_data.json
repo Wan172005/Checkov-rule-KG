@@ -1,0 +1,35 @@
+{
+  "resource_name": "Resource: aws_eks_identity_provider_config",
+  "description": "Manages an EKS Identity Provider Configuration.",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_eks_identity_provider_config\" \"example\" {\n  cluster_name = aws_eks_cluster.example.name\n\n  oidc {\n    client_id                     = \"your client_id\"\n    identity_provider_config_name = \"example\"\n    issuer_url                    = \"your issuer_url\"\n  }\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_eks_identity_provider_config.my_identity_provider_config\n  id = \"my_cluster:my_identity_provider_config\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_eks_identity_provider_config.my_identity_provider_config my_cluster:my_identity_provider_config"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "cluster_name",
+      "required": true,
+      "description": "\u2013 (Required) Name of the EKS Cluster."
+    },
+    {
+      "name": "oidc",
+      "required": true,
+      "description": "- (Required) Nested attribute containing OpenID Connect identity provider information for the cluster. Detailed below."
+    },
+    {
+      "name": "tags",
+      "required": false,
+      "description": "- (Optional) Key-value map of resource tags. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level."
+    }
+  ]
+}

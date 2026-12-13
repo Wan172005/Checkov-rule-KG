@@ -1,0 +1,35 @@
+{
+  "resource_name": "Resource: aws_sagemaker_human_task_ui",
+  "description": "Provides a SageMaker AI Human Task UI resource.",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_sagemaker_human_task_ui\" \"example\" {\n  human_task_ui_name = \"example\"\n\n  ui_template {\n    content = file(\"sagemaker-human-task-ui-template.html\")\n  }\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_sagemaker_human_task_ui.example\n  id = \"example\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_sagemaker_human_task_ui.example example"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "human_task_ui_name",
+      "required": true,
+      "description": "- (Required) The name of the Human Task UI."
+    },
+    {
+      "name": "tags",
+      "required": false,
+      "description": "- (Optional) A map of tags to assign to the resource. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level."
+    },
+    {
+      "name": "ui_template",
+      "required": true,
+      "description": "- (Required) The Liquid template for the worker user interface. See UI Template below."
+    }
+  ]
+}

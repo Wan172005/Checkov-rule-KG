@@ -1,0 +1,248 @@
+{
+  "resource": {
+    "name": "aws_lightsail_distribution",
+    "description": "Terraform resource for managing an AWS Lightsail Distribution."
+  },
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_lightsail_bucket\" \"test\" {\n  name      = \"test-bucket\"\n  bundle_id = \"small_1_0\"\n}\nresource \"aws_lightsail_distribution\" \"test\" {\n  name      = \"test-distribution\"\n  bundle_id = \"small_1_0\"\n  origin {\n    name        = aws_lightsail_bucket.test.name\n    region_name = aws_lightsail_bucket.test.region\n  }\n  default_cache_behavior {\n    behavior = \"cache\"\n  }\n  cache_behavior_settings {\n    allowed_http_methods = \"GET,HEAD,OPTIONS,PUT,PATCH,POST,DELETE\"\n    cached_http_methods  = \"GET,HEAD\"\n    default_ttl          = 86400\n    maximum_ttl          = 31536000\n    minimum_ttl          = 0\n    forwarded_cookies {\n      option = \"none\"\n    }\n    forwarded_headers {\n      option = \"default\"\n    }\n    forwarded_query_strings {\n      option = false\n    }\n  }\n}"
+    },
+    {
+      "title": "instance origin example",
+      "code": "data \"aws_availability_zones\" \"available\" {\n  state = \"available\"\n\n  filter {\n    name   = \"opt-in-status\"\n    values = [\"opt-in-not-required\"]\n  }\n}\n\nresource \"aws_lightsail_static_ip_attachment\" \"test\" {\n  static_ip_name = aws_lightsail_static_ip.test.name\n  instance_name  = aws_lightsail_instance.test.name\n}\n\nresource \"aws_lightsail_static_ip\" \"test\" {\n  name = \"test-static-ip\"\n}\n\nresource \"aws_lightsail_instance\" \"test\" {\n  name              = \"test-instance\"\n  availability_zone = data.aws_availability_zones.available.names[0]\n  blueprint_id      = \"amazon_linux_2\"\n  bundle_id         = \"micro_1_0\"\n}\n\nresource \"aws_lightsail_distribution\" \"test\" {\n  name       = \"test-distribution\"\n  depends_on = [aws_lightsail_static_ip_attachment.test]\n  bundle_id  = \"small_1_0\"\n  origin {\n    name        = aws_lightsail_instance.test.name\n    region_name = data.aws_availability_zones.available.id\n  }\n  default_cache_behavior {\n    behavior = \"cache\"\n  }\n}"
+    },
+    {
+      "title": "lb origin example",
+      "code": "data \"aws_availability_zones\" \"available\" {\n  state = \"available\"\n\n  filter {\n    name   = \"opt-in-status\"\n    values = [\"opt-in-not-required\"]\n  }\n}\n\nresource \"aws_lightsail_lb\" \"test\" {\n  name              = \"test-load-balancer\"\n  health_check_path = \"/\"\n  instance_port     = \"80\"\n  tags = {\n    foo = \"bar\"\n  }\n}\n\nresource \"aws_lightsail_instance\" \"test\" {\n  name              = \"test-instance\"\n  availability_zone = data.aws_availability_zones.available.names[0]\n  blueprint_id      = \"amazon_linux_2\"\n  bundle_id         = \"nano_3_0\"\n}\n\nresource \"aws_lightsail_lb_attachment\" \"test\" {\n  lb_name       = aws_lightsail_lb.test.name\n  instance_name = aws_lightsail_instance.test.name\n}\n\nresource \"aws_lightsail_distribution\" \"test\" {\n  name       = \"test-distribution\"\n  depends_on = [aws_lightsail_lb_attachment.test]\n  bundle_id  = \"small_1_0\"\n  origin {\n    name        = aws_lightsail_lb.test.name\n    region_name = data.aws_availability_zones.available.id\n  }\n  default_cache_behavior {\n    behavior = \"cache\"\n  }\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "name",
+      "description": "- (Required) Name of the distribution.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "bundle_id",
+      "description": "- (Required) Bundle ID to use for the distribution.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "default_cache_behavior",
+      "description": "- (Required) Object that describes the default cache behavior of the distribution. Detailed below",
+      "required": true,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "behavior",
+          "description": "- (Required) The cache behavior of the distribution. Valid values: cache and dont-cache.",
+          "required": true,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "origin",
+      "description": "- (Required) Object that describes the origin resource of the distribution, such as a Lightsail instance, bucket, or load balancer. Detailed below",
+      "required": true,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "protocol_policy",
+          "description": "- (Optional) The protocol that your Amazon Lightsail distribution uses when establishing a connection with your origin to pull content.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "region_name",
+          "description": "- (Required) The AWS Region name of the origin resource.",
+          "required": true,
+          "type": "argument"
+        },
+        {
+          "name": "resource_type",
+          "description": "- (Computed) The resource type of the origin resource (e.g., Instance).",
+          "required": false,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "cache_behavior_settings",
+      "description": "- (Required) An object that describes the cache behavior settings of the distribution. Detailed below",
+      "required": true,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "allowed_http_methods",
+          "description": "- (Optional) The HTTP methods that are processed and forwarded to the distribution's origin.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "cached_http_methods",
+          "description": "- (Optional) The HTTP method responses that are cached by your distribution.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "default_ttl",
+          "description": "- (Optional) The default amount of time that objects stay in the distribution's cache before the distribution forwards another request to the origin to determine whether the content has been updated.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "forwarded_cookies",
+          "description": "- (Required) An object that describes the cookies that are forwarded to the origin. Your content is cached based on the cookies that are forwarded. Detailed below",
+          "required": true,
+          "type": "block",
+          "arguments": [
+            {
+              "name": "cookies_allow_list",
+              "description": "- (Required) The specific cookies to forward to your distribution's origin.",
+              "required": true,
+              "type": "argument"
+            },
+            {
+              "name": "option",
+              "description": "- (Optional) Specifies which cookies to forward to the distribution's origin for a cache behavior: all, none, or allow-list to forward only the cookies specified in the cookiesAllowList parameter.",
+              "required": false,
+              "type": "argument"
+            }
+          ]
+        },
+        {
+          "name": "forwarded_headers",
+          "description": "- (Required) An object that describes the headers that are forwarded to the origin. Your content is cached based on the headers that are forwarded. Detailed below",
+          "required": true,
+          "type": "block",
+          "arguments": [
+            {
+              "name": "headers_allow_list",
+              "description": "- (Required) The specific headers to forward to your distribution's origin.",
+              "required": true,
+              "type": "argument"
+            }
+          ]
+        },
+        {
+          "name": "forwarded_query_strings",
+          "description": "- (Required) An object that describes the query strings that are forwarded to the origin. Your content is cached based on the query strings that are forwarded. Detailed below",
+          "required": true,
+          "type": "block",
+          "arguments": [
+            {
+              "name": "query_strings_allowed_list",
+              "description": "- (Required) The specific query strings that the distribution forwards to the origin.",
+              "required": true,
+              "type": "argument"
+            }
+          ]
+        },
+        {
+          "name": "maximum_ttl",
+          "description": "- (Optional) The maximum amount of time that objects stay in the distribution's cache before the distribution forwards another request to the origin to determine whether the object has been updated.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "minimum_ttl",
+          "description": "- (Optional) The minimum amount of time that objects stay in the distribution's cache before the distribution forwards another request to the origin to determine whether the object has been updated.",
+          "required": false,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "cache_behavior",
+      "description": "- (Optional) A set of configuration blocks that describe the per-path cache behavior of the distribution. Detailed below",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "path",
+          "description": "- (Required) The path to a directory or file to cached, or not cache. Use an asterisk symbol to specify wildcard directories (path/to/assets/*), and file types (*.html, *jpg, *js). Directories and file paths are case-sensitive.",
+          "required": true,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "certificate_name",
+      "description": "- (Optional) The name of the SSL/TLS certificate attached to the distribution, if any.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "ip_address_type",
+      "description": "- (Optional) The IP address type of the distribution. Default: dualstack.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "is_enabled",
+      "description": "- (Optional) Indicates whether the distribution is enabled. Default: true.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "tags",
+      "description": "- (Optional) Map of tags for the Lightsail Distribution. To create a key-only tag, use an empty string as the value. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "alternative_domain_names",
+      "description": "- The alternate domain names of the distribution."
+    },
+    {
+      "name": "arn",
+      "description": "- The Amazon Resource Name (ARN) of the distribution."
+    },
+    {
+      "name": "created_at",
+      "description": "- The timestamp when the distribution was created."
+    },
+    {
+      "name": "domain_name",
+      "description": "- The domain name of the distribution."
+    },
+    {
+      "name": "location",
+      "description": "- An object that describes the location of the distribution, such as the AWS Region and Availability Zone. Detailed below"
+    },
+    {
+      "name": "origin_public_dns",
+      "description": "- The public DNS of the origin."
+    },
+    {
+      "name": "resource_type",
+      "description": "- The Lightsail resource type (e.g., Distribution)."
+    },
+    {
+      "name": "status",
+      "description": "- The status of the distribution."
+    },
+    {
+      "name": "support_code",
+      "description": "- The support code. Include this code in your email to support when you have questions about your Lightsail distribution. This code enables our support team to look up your Lightsail information more easily."
+    },
+    {
+      "name": "tags_all",
+      "description": "- A map of tags assigned to the resource, including those inherited from the provider default_tags configuration block."
+    },
+    {
+      "name": "availability_zone",
+      "description": "- The Availability Zone. Follows the format us-east-2a (case-sensitive)."
+    },
+    {
+      "name": "region_name",
+      "description": "- The AWS Region name."
+    }
+  ]
+}

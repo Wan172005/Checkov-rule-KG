@@ -1,0 +1,43 @@
+{
+  "resource_name": "Resource: aws_s3_bucket_request_payment_configuration",
+  "description": "Provides an S3 bucket request payment configuration resource. For more information, see Requester Pays Buckets.",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_s3_bucket_request_payment_configuration\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n  payer  = \"Requester\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_s3_bucket_request_payment_configuration.example\n  id = \"bucket-name\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_s3_bucket_request_payment_configuration.example\n  id = \"bucket-name,123456789012\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_s3_bucket_request_payment_configuration.example bucket-name"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_s3_bucket_request_payment_configuration.example bucket-name,123456789012"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "bucket",
+      "required": false,
+      "description": "- (Required, Forces new resource) Name of the bucket."
+    },
+    {
+      "name": "expected_bucket_owner",
+      "required": false,
+      "description": "- (Optional, Forces new resource) Account ID of the expected bucket owner."
+    },
+    {
+      "name": "payer",
+      "required": true,
+      "description": "- (Required) Specifies who pays for the download and request fees. Valid values: BucketOwner, Requester."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "resource_name": "Resource: aws_iam_user",
+  "description": "Provides an IAM user.",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_iam_user\" \"lb\" {\n  name = \"loadbalancer\"\n  path = \"/system/\"\n\n  tags = {\n    tag-key = \"tag-value\"\n  }\n}\n\nresource \"aws_iam_access_key\" \"lb\" {\n  user = aws_iam_user.lb.name\n}\n\ndata \"aws_iam_policy_document\" \"lb_ro\" {\n  statement {\n    effect    = \"Allow\"\n    actions   = [\"ec2:Describe*\"]\n    resources = [\"*\"]\n  }\n}\n\nresource \"aws_iam_user_policy\" \"lb_ro\" {\n  name   = \"test\"\n  user   = aws_iam_user.lb.name\n  policy = data.aws_iam_policy_document.lb_ro.json\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_iam_user.lb\n  id = \"loadbalancer\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_iam_user.lb loadbalancer"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "required": true,
+      "description": "- (Required) The user's name. The name must consist of upper and lowercase alphanumeric characters with no spaces. You can also include any of the following characters: =,.@-_.. User names are not distinguished by case. For example, you cannot create users named both \"TESTUSER\" and \"testuser\"."
+    },
+    {
+      "name": "path",
+      "required": false,
+      "description": "- (Optional, default \"/\") Path in which to create the user."
+    },
+    {
+      "name": "permissions_boundary",
+      "required": false,
+      "description": "- (Optional) The ARN of the policy that is used to set the permissions boundary for the user."
+    },
+    {
+      "name": "force_destroy",
+      "required": false,
+      "description": "- (Optional, default false) When destroying this user, destroy even if it\nhas non-Terraform-managed IAM access keys, login profile or MFA devices. Without force_destroy\na user with non-Terraform-managed access keys and login profile will fail to be destroyed."
+    },
+    {
+      "name": "tags",
+      "required": false,
+      "description": "- Key-value map of tags for the IAM user. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level."
+    }
+  ]
+}

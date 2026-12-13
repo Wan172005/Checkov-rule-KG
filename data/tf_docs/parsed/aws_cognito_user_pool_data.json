@@ -1,0 +1,37 @@
+{
+  "resource_name": "Resource: aws_cognito_user_pool",
+  "description": "Provides a Cognito User Pool resource.",
+  "examples": [
+    {
+      "title": "Basic configuration",
+      "code": "resource \"aws_cognito_user_pool\" \"pool\" {\n  name = \"mypool\"\n}"
+    },
+    {
+      "title": "Enabling SMS and Software Token Multi-Factor Authentication",
+      "code": "resource \"aws_cognito_user_pool\" \"example\" {\n  # ... other configuration ...\n\n  mfa_configuration          = \"ON\"\n  sms_authentication_message = \"Your code is {####}\"\n\n  sms_configuration {\n    external_id    = \"example\"\n    sns_caller_arn = aws_iam_role.example.arn\n    sns_region     = \"us-east-1\"\n  }\n\n  software_token_mfa_configuration {\n    enabled = true\n  }\n}"
+    },
+    {
+      "title": "Using Account Recovery Setting",
+      "code": "resource \"aws_cognito_user_pool\" \"test\" {\n  name = \"mypool\"\n\n  account_recovery_setting {\n    recovery_mechanism {\n      name     = \"verified_email\"\n      priority = 1\n    }\n\n    recovery_mechanism {\n      name     = \"verified_phone_number\"\n      priority = 2\n    }\n  }\n}"
+    },
+    {
+      "title": "schema",
+      "code": "resource \"aws_cognito_user_pool\" \"example\" {\n  # ... other configuration ...\n\n  schema {\n    name                     = \"<name>\"\n    attribute_data_type      = \"<appropriate type>\"\n    developer_only_attribute = false\n    mutable                  = true  # false for \"sub\"\n    required                 = false # true for \"sub\"\n    string_attribute_constraints {   # if it is a string\n      min_length = 0                 # 10 for \"birthdate\"\n      max_length = 2048              # 10 for \"birthdate\"\n    }\n  }\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_cognito_user_pool.pool\n  id = \"us-west-2_abc123\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_cognito_user_pool.pool us-west-2_abc123"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "required": true,
+      "description": "- (Required) Name of the user pool."
+    }
+  ]
+}

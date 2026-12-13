@@ -1,0 +1,152 @@
+{
+  "resource": {
+    "name": "aws_s3_bucket_website_configuration",
+    "description": "Provides an S3 bucket website configuration resource. For more information, see Hosting Websites on S3."
+  },
+  "examples": [
+    {
+      "title": "With routing_rule configured",
+      "code": "resource \"aws_s3_bucket_website_configuration\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n\n  index_document {\n    suffix = \"index.html\"\n  }\n\n  error_document {\n    key = \"error.html\"\n  }\n\n  routing_rule {\n    condition {\n      key_prefix_equals = \"docs/\"\n    }\n    redirect {\n      replace_key_prefix_with = \"documents/\"\n    }\n  }\n}"
+    },
+    {
+      "title": "With routing_rules configured",
+      "code": "resource \"aws_s3_bucket_website_configuration\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n\n  index_document {\n    suffix = \"index.html\"\n  }\n\n  error_document {\n    key = \"error.html\"\n  }\n\n  routing_rules = <<EOF\n[{\n    \"Condition\": {\n        \"KeyPrefixEquals\": \"docs/\"\n    },\n    \"Redirect\": {\n        \"ReplaceKeyPrefixWith\": \"\"\n    }\n}]\nEOF\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "bucket",
+      "description": "- (Required, Forces new resource) Name of the bucket.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "error_document",
+      "description": "- (Optional, Conflicts with redirect_all_requests_to) Name of the error document for the website. See below.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "key",
+          "description": "- (Required) Object key name to use when a 4XX class error occurs.",
+          "required": true,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "expected_bucket_owner",
+      "description": "- (Optional, Forces new resource) Account ID of the expected bucket owner.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "index_document",
+      "description": "- (Optional, Required if redirect_all_requests_to is not specified) Name of the index document for the website. See below.",
+      "required": true,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "suffix",
+          "description": "- (Required) Suffix that is appended to a request that is for a directory on the website endpoint.\nFor example, if the suffix is index.html and you make a request to samplebucket/images/, the data that is returned will be for the object with the key name images/index.html.\nThe suffix must not be empty and must not include a slash character.",
+          "required": true,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "redirect_all_requests_to",
+      "description": "- (Optional, Required if index_document is not specified) Redirect behavior for every request to this bucket's website endpoint. See below. Conflicts with error_document, index_document, and routing_rule.",
+      "required": true,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "host_name",
+          "description": "- (Required) Name of the host where requests are redirected.",
+          "required": true,
+          "type": "argument"
+        },
+        {
+          "name": "protocol",
+          "description": "- (Optional) Protocol to use when redirecting requests. The default is the protocol that is used in the original request. Valid values: http, https.",
+          "required": false,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "routing_rule",
+      "description": "- (Optional, Conflicts with redirect_all_requests_to and routing_rules) List of rules that define when a redirect is applied and the redirect behavior. See below.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "condition",
+          "description": "- (Optional) Configuration block for describing a condition that must be met for the specified redirect to apply. See below.",
+          "required": false,
+          "type": "block",
+          "arguments": [
+            {
+              "name": "http_error_code_returned_equals",
+              "description": "- (Optional, Required if key_prefix_equals is not specified) HTTP error code when the redirect is applied. If specified with key_prefix_equals, then both must be true for the redirect to be applied.",
+              "required": true,
+              "type": "argument"
+            },
+            {
+              "name": "key_prefix_equals",
+              "description": "- (Optional, Required if http_error_code_returned_equals is not specified) Object key name prefix when the redirect is applied. If specified with http_error_code_returned_equals, then both must be true for the redirect to be applied.",
+              "required": true,
+              "type": "argument"
+            }
+          ]
+        },
+        {
+          "name": "redirect",
+          "description": "- (Required) Configuration block for redirect information. See below.",
+          "required": true,
+          "type": "block",
+          "arguments": [
+            {
+              "name": "http_redirect_code",
+              "description": "- (Optional) HTTP redirect code to use on the response.",
+              "required": false,
+              "type": "argument"
+            },
+            {
+              "name": "replace_key_prefix_with",
+              "description": "- (Optional, Conflicts with replace_key_with) Object key prefix to use in the redirect request. For example, to redirect requests for all pages with prefix docs/ (objects in the docs/ folder) to documents/, you can set a condition block with key_prefix_equals set to docs/ and in the redirect set replace_key_prefix_with to /documents.",
+              "required": false,
+              "type": "argument"
+            },
+            {
+              "name": "replace_key_with",
+              "description": "- (Optional, Conflicts with replace_key_prefix_with) Specific object key to use in the redirect request. For example, redirect request to error.html.",
+              "required": false,
+              "type": "argument"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "routing_rules",
+      "description": "- (Optional, Conflicts with routing_rule and redirect_all_requests_to) JSON array containing routing rules\ndescribing redirect behavior and when redirects are applied. Use this parameter when your routing rules contain empty String values (\"\") as seen in the example above.",
+      "required": false,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "id",
+      "description": "- The bucket or bucket and expected_bucket_owner separated by a comma (,) if the latter is provided."
+    },
+    {
+      "name": "website_domain",
+      "description": "- Domain of the website endpoint. This is used to create Route 53 alias records."
+    },
+    {
+      "name": "website_endpoint",
+      "description": "- Website endpoint."
+    }
+  ]
+}

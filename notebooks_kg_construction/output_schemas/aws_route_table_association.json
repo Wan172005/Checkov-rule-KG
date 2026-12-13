@@ -1,0 +1,74 @@
+{
+  "resource": {
+    "name": "aws_route_table_association",
+    "description": "Provides a resource to create an association between a route table and a subnet or a route table and an internet gateway or virtual private gateway."
+  },
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_route_table_association\" \"a\" {\n  subnet_id      = aws_subnet.foo.id\n  route_table_id = aws_route_table.bar.id\n}"
+    },
+    {
+      "title": "Example 2",
+      "code": "resource \"aws_route_table_association\" \"b\" {\n  gateway_id     = aws_internet_gateway.foo.id\n  route_table_id = aws_route_table.bar.id\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "gateway_id",
+      "description": "(Optional) The gateway ID to create an association. Conflicts with `subnet_id`.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "route_table_id",
+      "description": "(Required) The ID of the routing table to associate with.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "subnet_id",
+      "description": "(Optional) The subnet ID to create an association. Conflicts with `gateway_id`.",
+      "required": false,
+      "type": "string"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "timeouts",
+      "description": "",
+      "cardinality": [
+        0,
+        0
+      ],
+      "arguments": [
+        {
+          "name": "create",
+          "description": "",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "delete",
+          "description": "",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "update",
+          "description": "",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    }
+  ],
+  "attributes": []
+}

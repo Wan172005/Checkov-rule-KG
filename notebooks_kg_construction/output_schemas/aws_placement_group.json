@@ -1,0 +1,71 @@
+{
+  "resource": {
+    "name": "aws_placement_group",
+    "description": "Provides an EC2 placement group. Read more about placement groups in AWS Docs."
+  },
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_placement_group\" \"web\" {\n  name     = \"hunky-dory-pg\"\n  strategy = \"cluster\"\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "name",
+      "description": "(Required) The name of the placement group.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "partition_count",
+      "description": "(Optional) The number of partitions to create in the placement group. Can only be specified when the `strategy` is set to `partition`. Valid values are 1 - 7 (default is `2`).",
+      "required": false,
+      "type": "number"
+    },
+    {
+      "name": "spread_level",
+      "description": "(Optional) Determines how placement groups spread instances. Can only be used when the `strategy` is set to `spread`. Can be `host` or `rack`. `host` can only be used for Outpost placement groups. Defaults to `rack`.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "strategy",
+      "description": "(Required) The placement strategy. Can be `cluster`, `partition` or `spread`.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "tags",
+      "description": "(Optional) Key-value map of resource tags. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "map(string)"
+    },
+    {
+      "name": "tags_all",
+      "description": "",
+      "required": false,
+      "type": "map(string)"
+    }
+  ],
+  "blocks": [],
+  "attributes": [
+    {
+      "name": "arn",
+      "description": "Amazon Resource Name (ARN) of the placement group.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "placement_group_id",
+      "description": "The ID of the placement group.",
+      "optional": false,
+      "type": "string"
+    }
+  ]
+}

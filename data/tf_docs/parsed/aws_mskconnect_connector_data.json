@@ -1,0 +1,65 @@
+{
+  "resource_name": "Resource: aws_mskconnect_connector",
+  "description": "Provides an Amazon MSK Connect Connector resource.",
+  "examples": [
+    {
+      "title": "Basic configuration",
+      "code": "resource \"aws_mskconnect_connector\" \"example\" {\n  name = \"example\"\n\n  kafkaconnect_version = \"2.7.1\"\n\n  capacity {\n    autoscaling {\n      mcu_count        = 1\n      min_worker_count = 1\n      max_worker_count = 2\n\n      scale_in_policy {\n        cpu_utilization_percentage = 20\n      }\n\n      scale_out_policy {\n        cpu_utilization_percentage = 80\n      }\n    }\n  }\n\n  connector_configuration = {\n    \"connector.class\" = \"com.github.jcustenborder.kafka.connect.simulator.SimulatorSinkConnector\"\n    \"tasks.max\"       = \"1\"\n    \"topics\"          = \"example\"\n  }\n\n  kafka_cluster {\n    apache_kafka_cluster {\n      bootstrap_servers = aws_msk_cluster.example.bootstrap_brokers_tls\n\n      vpc {\n        security_groups = [aws_security_group.example.id]\n        subnets         = [aws_subnet.example1.id, aws_subnet.example2.id, aws_subnet.example3.id]\n      }\n    }\n  }\n\n  kafka_cluster_client_authentication {\n    authentication_type = \"NONE\"\n  }\n\n  kafka_cluster_encryption_in_transit {\n    encryption_type = \"TLS\"\n  }\n\n  plugin {\n    custom_plugin {\n      arn      = aws_mskconnect_custom_plugin.example.arn\n      revision = aws_mskconnect_custom_plugin.example.latest_revision\n    }\n  }\n\n  service_execution_role_arn = aws_iam_role.example.arn\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_mskconnect_connector.example\n  id = \"arn:aws:kafkaconnect:eu-central-1:123456789012:connector/example/264edee4-17a3-412e-bd76-6681cfc93805-3\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_mskconnect_connector.example 'arn:aws:kafkaconnect:eu-central-1:123456789012:connector/example/264edee4-17a3-412e-bd76-6681cfc93805-3'"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "capacity",
+      "required": true,
+      "description": "- (Required) Information about the capacity allocated to the connector. See capacity Block for details."
+    },
+    {
+      "name": "connector_configuration",
+      "required": true,
+      "description": "- (Required) A map of keys to values that represent the configuration for the connector."
+    },
+    {
+      "name": "kafka_cluster",
+      "required": true,
+      "description": "- (Required) Specifies which Apache Kafka cluster to connect to. See kafka_cluster Block for details."
+    },
+    {
+      "name": "kafka_cluster_client_authentication",
+      "required": true,
+      "description": "- (Required) Details of the client authentication used by the Apache Kafka cluster. See kafka_cluster_client_authentication Block for details."
+    },
+    {
+      "name": "kafka_cluster_encryption_in_transit",
+      "required": true,
+      "description": "- (Required) Details of encryption in transit to the Apache Kafka cluster. See kafka_cluster_encryption_in_transit Block for details."
+    },
+    {
+      "name": "kafkaconnect_version",
+      "required": true,
+      "description": "- (Required) The version of Kafka Connect. It has to be compatible with both the Apache Kafka cluster's version and the plugins."
+    },
+    {
+      "name": "name",
+      "required": true,
+      "description": "- (Required) The name of the connector."
+    },
+    {
+      "name": "plugin",
+      "required": true,
+      "description": "- (Required) Specifies which plugins to use for the connector. See plugin Block for details."
+    },
+    {
+      "name": "service_execution_role_arn",
+      "required": true,
+      "description": "- (Required) The Amazon Resource Name (ARN) of the IAM role used by the connector to access the Amazon Web Services resources that it needs. The types of resources depends on the logic of the connector. For example, a connector that has Amazon S3 as a destination must have permissions that allow it to write to the S3 destination bucket."
+    }
+  ]
+}

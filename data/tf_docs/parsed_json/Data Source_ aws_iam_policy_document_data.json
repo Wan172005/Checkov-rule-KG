@@ -1,0 +1,194 @@
+{
+  "resource": {
+    "name": "Data Source: aws_iam_policy_document",
+    "description": "Generates an IAM policy document in JSON format for use with resources that expect policy documents such as aws_iam_policy."
+  },
+  "examples": [
+    {
+      "title": "Basic Example",
+      "code": "data \"aws_iam_policy_document\" \"example\" {\n  statement {\n    sid = \"1\"\n\n    actions = [\n      \"s3:ListAllMyBuckets\",\n      \"s3:GetBucketLocation\",\n    ]\n\n    resources = [\n      \"arn:aws:s3:::*\",\n    ]\n  }\n\n  statement {\n    actions = [\n      \"s3:ListBucket\",\n    ]\n\n    resources = [\n      \"arn:aws:s3:::${var.s3_bucket_name}\",\n    ]\n\n    condition {\n      test     = \"StringLike\"\n      variable = \"s3:prefix\"\n\n      values = [\n        \"\",\n        \"home/\",\n        \"home/&{aws:username}/\",\n      ]\n    }\n  }\n\n  statement {\n    actions = [\n      \"s3:*\",\n    ]\n\n    resources = [\n      \"arn:aws:s3:::${var.s3_bucket_name}/home/&{aws:username}\",\n      \"arn:aws:s3:::${var.s3_bucket_name}/home/&{aws:username}/*\",\n    ]\n  }\n}\n\nresource \"aws_iam_policy\" \"example\" {\n  name   = \"example_policy\"\n  path   = \"/\"\n  policy = data.aws_iam_policy_document.example.json\n}"
+    },
+    {
+      "title": "Example Multiple Condition Keys and Values",
+      "code": "data \"aws_iam_policy_document\" \"example_multiple_condition_keys_and_values\" {\n  statement {\n    actions = [\n      \"kms:Decrypt\",\n      \"kms:GenerateDataKey\"\n    ]\n\n    resources = [\"*\"]\n\n    condition {\n      test     = \"ForAnyValue:StringEquals\"\n      variable = \"kms:EncryptionContext:service\"\n      values   = [\"pi\"]\n    }\n\n    condition {\n      test     = \"ForAnyValue:StringEquals\"\n      variable = \"kms:EncryptionContext:aws:pi:service\"\n      values   = [\"rds\"]\n    }\n\n    condition {\n      test     = \"ForAnyValue:StringEquals\"\n      variable = \"kms:EncryptionContext:aws:rds:db-id\"\n      values   = [\"db-AAAAABBBBBCCCCCDDDDDEEEEE\", \"db-EEEEEDDDDDCCCCCBBBBBAAAAA\"]\n    }\n\n  }\n}"
+    },
+    {
+      "title": "Example Multiple Condition Keys and Values",
+      "code": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Sid\": \"\",\n      \"Effect\": \"Allow\",\n      \"Action\": [\n        \"kms:GenerateDataKey\",\n        \"kms:Decrypt\"\n      ],\n      \"Resource\": \"*\",\n      \"Condition\": {\n        \"ForAnyValue:StringEquals\": {\n          \"kms:EncryptionContext:aws:pi:service\": \"rds\",\n          \"kms:EncryptionContext:aws:rds:db-id\": [\n            \"db-AAAAABBBBBCCCCCDDDDDEEEEE\",\n            \"db-EEEEEDDDDDCCCCCBBBBBAAAAA\"\n          ],\n          \"kms:EncryptionContext:service\": \"pi\"\n        }\n      }\n    }\n  ]\n}"
+    },
+    {
+      "title": "Example Assume-Role Policy with Multiple Principals",
+      "code": "data \"aws_iam_policy_document\" \"event_stream_bucket_role_assume_role_policy\" {\n  statement {\n    actions = [\"sts:AssumeRole\"]\n\n    principals {\n      type        = \"Service\"\n      identifiers = [\"firehose.amazonaws.com\"]\n    }\n\n    principals {\n      type        = \"AWS\"\n      identifiers = [var.trusted_role_arn]\n    }\n\n    principals {\n      type        = \"Federated\"\n      identifiers = [\"arn:aws:iam::${var.account_id}:saml-provider/${var.provider_name}\", \"cognito-identity.amazonaws.com\"]\n    }\n  }\n}"
+    },
+    {
+      "title": "Example Using A Source Document",
+      "code": "data \"aws_iam_policy_document\" \"source\" {\n  statement {\n    actions   = [\"ec2:*\"]\n    resources = [\"*\"]\n  }\n\n  statement {\n    sid = \"SidToOverride\"\n\n    actions   = [\"s3:*\"]\n    resources = [\"*\"]\n  }\n}\n\ndata \"aws_iam_policy_document\" \"source_document_example\" {\n  source_policy_documents = [data.aws_iam_policy_document.source.json]\n\n  statement {\n    sid = \"SidToOverride\"\n\n    actions = [\"s3:*\"]\n\n    resources = [\n      \"arn:aws:s3:::somebucket\",\n      \"arn:aws:s3:::somebucket/*\",\n    ]\n  }\n}"
+    },
+    {
+      "title": "Example Using A Source Document",
+      "code": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Sid\": \"\",\n      \"Effect\": \"Allow\",\n      \"Action\": \"ec2:*\",\n      \"Resource\": \"*\"\n    },\n    {\n      \"Sid\": \"SidToOverride\",\n      \"Effect\": \"Allow\",\n      \"Action\": \"s3:*\",\n      \"Resource\": [\n        \"arn:aws:s3:::somebucket/*\",\n        \"arn:aws:s3:::somebucket\"\n      ]\n    }\n  ]\n}"
+    },
+    {
+      "title": "Example Using An Override Document",
+      "code": "data \"aws_iam_policy_document\" \"override\" {\n  statement {\n    sid = \"SidToOverride\"\n\n    actions   = [\"s3:*\"]\n    resources = [\"*\"]\n  }\n}\n\ndata \"aws_iam_policy_document\" \"override_policy_document_example\" {\n  override_policy_documents = [data.aws_iam_policy_document.override.json]\n\n  statement {\n    actions   = [\"ec2:*\"]\n    resources = [\"*\"]\n  }\n\n  statement {\n    sid = \"SidToOverride\"\n\n    actions = [\"s3:*\"]\n\n    resources = [\n      \"arn:aws:s3:::somebucket\",\n      \"arn:aws:s3:::somebucket/*\",\n    ]\n  }\n}"
+    },
+    {
+      "title": "Example Using An Override Document",
+      "code": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Sid\": \"\",\n      \"Effect\": \"Allow\",\n      \"Action\": \"ec2:*\",\n      \"Resource\": \"*\"\n    },\n    {\n      \"Sid\": \"SidToOverride\",\n      \"Effect\": \"Allow\",\n      \"Action\": \"s3:*\",\n      \"Resource\": \"*\"\n    }\n  ]\n}"
+    },
+    {
+      "title": "Example with Both Source and Override Documents",
+      "code": "data \"aws_iam_policy_document\" \"source\" {\n  statement {\n    sid       = \"OverridePlaceholder\"\n    actions   = [\"ec2:DescribeAccountAttributes\"]\n    resources = [\"*\"]\n  }\n}\n\ndata \"aws_iam_policy_document\" \"override\" {\n  statement {\n    sid       = \"OverridePlaceholder\"\n    actions   = [\"s3:GetObject\"]\n    resources = [\"*\"]\n  }\n}\n\ndata \"aws_iam_policy_document\" \"politik\" {\n  source_policy_documents   = [data.aws_iam_policy_document.source.json]\n  override_policy_documents = [data.aws_iam_policy_document.override.json]\n}"
+    },
+    {
+      "title": "Example with Both Source and Override Documents",
+      "code": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Sid\": \"OverridePlaceholder\",\n      \"Effect\": \"Allow\",\n      \"Action\": \"s3:GetObject\",\n      \"Resource\": \"*\"\n    }\n  ]\n}"
+    },
+    {
+      "title": "Example of Merging Source Documents",
+      "code": "data \"aws_iam_policy_document\" \"source_one\" {\n  statement {\n    actions   = [\"ec2:*\"]\n    resources = [\"*\"]\n  }\n\n  statement {\n    sid = \"UniqueSidOne\"\n\n    actions   = [\"s3:*\"]\n    resources = [\"*\"]\n  }\n}\n\ndata \"aws_iam_policy_document\" \"source_two\" {\n  statement {\n    sid = \"UniqueSidTwo\"\n\n    actions   = [\"iam:*\"]\n    resources = [\"*\"]\n  }\n\n  statement {\n    actions   = [\"lambda:*\"]\n    resources = [\"*\"]\n  }\n}\n\ndata \"aws_iam_policy_document\" \"combined\" {\n  source_policy_documents = [\n    data.aws_iam_policy_document.source_one.json,\n    data.aws_iam_policy_document.source_two.json\n  ]\n}"
+    },
+    {
+      "title": "Example of Merging Source Documents",
+      "code": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Sid\": \"\",\n      \"Effect\": \"Allow\",\n      \"Action\": \"ec2:*\",\n      \"Resource\": \"*\"\n    },\n    {\n      \"Sid\": \"UniqueSidOne\",\n      \"Effect\": \"Allow\",\n      \"Action\": \"s3:*\",\n      \"Resource\": \"*\"\n    },\n    {\n      \"Sid\": \"UniqueSidTwo\",\n      \"Effect\": \"Allow\",\n      \"Action\": \"iam:*\",\n      \"Resource\": \"*\"\n    },\n    {\n      \"Sid\": \"\",\n      \"Effect\": \"Allow\",\n      \"Action\": \"lambda:*\",\n      \"Resource\": \"*\"\n    }\n  ]\n}"
+    },
+    {
+      "title": "Example of Merging Override Documents",
+      "code": "data \"aws_iam_policy_document\" \"policy_one\" {\n  statement {\n    sid    = \"OverridePlaceHolderOne\"\n    effect = \"Allow\"\n\n    actions   = [\"s3:*\"]\n    resources = [\"*\"]\n  }\n}\n\ndata \"aws_iam_policy_document\" \"policy_two\" {\n  statement {\n    effect    = \"Allow\"\n    actions   = [\"ec2:*\"]\n    resources = [\"*\"]\n  }\n\n  statement {\n    sid    = \"OverridePlaceHolderTwo\"\n    effect = \"Allow\"\n\n    actions   = [\"iam:*\"]\n    resources = [\"*\"]\n  }\n}\n\ndata \"aws_iam_policy_document\" \"policy_three\" {\n  statement {\n    sid    = \"OverridePlaceHolderOne\"\n    effect = \"Deny\"\n\n    actions   = [\"logs:*\"]\n    resources = [\"*\"]\n  }\n}\n\ndata \"aws_iam_policy_document\" \"combined\" {\n  override_policy_documents = [\n    data.aws_iam_policy_document.policy_one.json,\n    data.aws_iam_policy_document.policy_two.json,\n    data.aws_iam_policy_document.policy_three.json\n  ]\n\n  statement {\n    sid    = \"OverridePlaceHolderTwo\"\n    effect = \"Deny\"\n\n    actions   = [\"*\"]\n    resources = [\"*\"]\n  }\n}"
+    },
+    {
+      "title": "Example of Merging Override Documents",
+      "code": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Sid\": \"OverridePlaceholderTwo\",\n      \"Effect\": \"Allow\",\n      \"Action\": \"iam:*\",\n      \"Resource\": \"*\"\n    },\n    {\n      \"Sid\": \"OverridePlaceholderOne\",\n      \"Effect\": \"Deny\",\n      \"Action\": \"logs:*\",\n      \"Resource\": \"*\"\n    },\n    {\n      \"Sid\": \"\",\n      \"Effect\": \"Allow\",\n      \"Action\": \"ec2:*\",\n      \"Resource\": \"*\"\n    },\n  ]\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "override_policy_documents",
+      "description": "- List of IAM policy documents that are merged together into the exported document. In merging, statements with non-blank sids will override statements with the same sid from earlier documents in the list. Statements with non-blank sids will also override statements with the same sid from source_policy_documents.  Non-overriding statements will be added to the exported document.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "policy_id",
+      "description": "- ID for the policy document.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "source_policy_documents",
+      "description": "- List of IAM policy documents that are merged together into the exported document. Statements defined in source_policy_documents must have unique sids. Statements with the same sid from override_policy_documents will override source statements.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "statement",
+      "description": "- Configuration block for a policy statement. Detailed below.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "actions",
+          "description": "- List of actions that this statement either allows or denies. For example, [\"ec2:RunInstances\", \"s3:*\"].",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "condition",
+          "description": "- Configuration block for a condition. Detailed below.",
+          "required": false,
+          "type": "block",
+          "arguments": [
+            {
+              "name": "test",
+              "description": "Name of the IAM condition operator to evaluate.",
+              "required": true,
+              "type": "argument"
+            },
+            {
+              "name": "values",
+              "description": "Values to evaluate the condition against. If multiple values are provided, the condition matches if at least one of them applies. That is, AWS evaluates multiple values as though using an \"OR\" boolean operation.",
+              "required": true,
+              "type": "argument"
+            },
+            {
+              "name": "variable",
+              "description": "Name of a Context Variable to apply the condition to. Context variables may either be standard AWS variables starting with aws: or service-specific variables prefixed with the service name.",
+              "required": true,
+              "type": "argument"
+            }
+          ]
+        },
+        {
+          "name": "effect",
+          "description": "- Whether this statement allows or denies the given actions. Valid values are Allow and Deny. Defaults to Allow.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "not_actions",
+          "description": "- List of actions that this statement does not apply to. Use to apply a policy statement to all actions except those listed.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "not_principals",
+          "description": "- Like principals except these are principals that the statement does not apply to.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "not_resources",
+          "description": "- List of resource ARNs that this statement does not apply to. Use to apply a policy statement to all resources except those listed. Conflicts with resources.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "principals",
+          "description": "- Configuration block for principals. Detailed below.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "resources",
+          "description": "- List of resource ARNs that this statement applies to. This is required by AWS if used for an IAM policy. Conflicts with not_resources.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "sid",
+          "description": "- Sid (statement ID) is an identifier for a policy statement.",
+          "required": false,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "version",
+      "description": "- IAM policy document version. Valid values are 2008-10-17 and 2012-10-17. Defaults to 2012-10-17. For more information, see the AWS IAM User Guide.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "identifiers",
+      "description": "List of identifiers for principals. When type is AWS, these are IAM principal ARNs, e.g., arn:aws:iam::12345678901:role/yak-role.  When type is Service, these are AWS Service roles, e.g., lambda.amazonaws.com. When type is Federated, these are web identity users or SAML provider ARNs, e.g., accounts.google.com or arn:aws:iam::12345678901:saml-provider/yak-saml-provider. When type is CanonicalUser, these are canonical user IDs, e.g., 79a59df900b949e55d96a1e698fbacedfd6e09d98eacf8f8d5218e7cd47ef2be.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "type",
+      "description": "Type of principal. Valid values include AWS, Service, Federated, CanonicalUser and *.",
+      "required": true,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "json",
+      "description": "- Standard JSON policy document rendered based on the arguments above."
+    },
+    {
+      "name": "minified_json",
+      "description": "- Minified JSON policy document rendered based on the arguments above."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "resource_name": "Resource: aws_route_table",
+  "description": "Provides a resource to create a VPC routing table.",
+  "examples": [
+    {
+      "title": "Basic example",
+      "code": "resource \"aws_route_table\" \"example\" {\n  vpc_id = aws_vpc.example.id\n\n  route {\n    cidr_block = \"10.0.1.0/24\"\n    gateway_id = aws_internet_gateway.example.id\n  }\n\n  route {\n    ipv6_cidr_block        = \"::/0\"\n    egress_only_gateway_id = aws_egress_only_internet_gateway.example.id\n  }\n\n  tags = {\n    Name = \"example\"\n  }\n}"
+    },
+    {
+      "title": "Basic example",
+      "code": "resource \"aws_route_table\" \"example\" {\n  vpc_id = aws_vpc.example.id\n\n  route = []\n\n  tags = {\n    Name = \"example\"\n  }\n}"
+    },
+    {
+      "title": "Adopting an existing local route",
+      "code": "resource \"aws_vpc\" \"test\" {\n  cidr_block = \"10.1.0.0/16\"\n}\n\nresource \"aws_route_table\" \"test\" {\n  vpc_id = aws_vpc.test.id\n\n  # since this is exactly the route AWS will create, the route will be adopted\n  route {\n    cidr_block = \"10.1.0.0/16\"\n    gateway_id = \"local\"\n  }\n}"
+    },
+    {
+      "title": "Adopting an existing local route",
+      "code": "resource \"aws_vpc\" \"test\" {\n  cidr_block = \"10.1.0.0/16\"\n}\n\nresource \"aws_route_table\" \"test\" {\n  vpc_id = aws_vpc.test.id\n\n  route {\n    cidr_block           = aws_vpc.test.cidr_block\n    network_interface_id = aws_network_interface.test.id\n  }\n}\n\nresource \"aws_subnet\" \"test\" {\n  cidr_block = \"10.1.1.0/24\"\n  vpc_id     = aws_vpc.test.id\n}\n\nresource \"aws_network_interface\" \"test\" {\n  subnet_id = aws_subnet.test.id\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_route_table.public_rt\n  id = \"rtb-4e616f6d69\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_route_table.public_rt rtb-4e616f6d69"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "vpc_id",
+      "required": true,
+      "description": "- (Required) The VPC ID."
+    },
+    {
+      "name": "route",
+      "required": false,
+      "description": "- (Optional) A list of route objects. Their keys are documented below. This argument is processed in attribute-as-blocks mode.\nThis means that omitting this argument is interpreted as ignoring any existing routes. To remove all managed routes an empty list should be specified. See the example above."
+    },
+    {
+      "name": "tags",
+      "required": false,
+      "description": "- (Optional) A map of tags to assign to the resource. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level."
+    },
+    {
+      "name": "propagating_vgws",
+      "required": false,
+      "description": "- (Optional) A list of virtual gateways for propagation."
+    }
+  ]
+}

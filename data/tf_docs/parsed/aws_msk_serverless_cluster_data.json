@@ -1,0 +1,40 @@
+{
+  "resource_name": "Resource: aws_msk_serverless_cluster",
+  "description": "Manages an Amazon MSK Serverless cluster.",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_msk_serverless_cluster\" \"example\" {\n  cluster_name = \"Example\"\n\n  vpc_config {\n    subnet_ids         = aws_subnet.example[*].id\n    security_group_ids = [aws_security_group.example.id]\n  }\n\n  client_authentication {\n    sasl {\n      iam {\n        enabled = true\n      }\n    }\n  }\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_msk_serverless_cluster.example\n  id = \"arn:aws:kafka:us-west-2:123456789012:cluster/example/279c0212-d057-4dba-9aa9-1c4e5a25bfc7-3\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_msk_serverless_cluster.example arn:aws:kafka:us-west-2:123456789012:cluster/example/279c0212-d057-4dba-9aa9-1c4e5a25bfc7-3"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "client_authentication",
+      "required": true,
+      "description": "- (Required) Specifies client authentication information for the serverless cluster. See below."
+    },
+    {
+      "name": "cluster_name",
+      "required": true,
+      "description": "- (Required) The name of the serverless cluster."
+    },
+    {
+      "name": "tags",
+      "required": false,
+      "description": "- (Optional) A map of tags to assign to the resource. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level."
+    },
+    {
+      "name": "vpc_config",
+      "required": true,
+      "description": "- (Required) VPC configuration information. See below."
+    }
+  ]
+}

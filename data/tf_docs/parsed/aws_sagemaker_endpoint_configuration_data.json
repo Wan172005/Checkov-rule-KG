@@ -1,0 +1,60 @@
+{
+  "resource_name": "Resource: aws_sagemaker_endpoint_configuration",
+  "description": "Provides a SageMaker AI endpoint configuration resource.",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_sagemaker_endpoint_configuration\" \"ec\" {\n  name = \"my-endpoint-config\"\n\n  production_variants {\n    variant_name           = \"variant-1\"\n    model_name             = aws_sagemaker_model.m.name\n    initial_instance_count = 1\n    instance_type          = \"ml.t2.medium\"\n  }\n\n  tags = {\n    Name = \"foo\"\n  }\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_sagemaker_endpoint_configuration.test_endpoint_config\n  id = \"endpoint-config-foo\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_sagemaker_endpoint_configuration.test_endpoint_config endpoint-config-foo"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "production_variants",
+      "required": true,
+      "description": "- (Required) An list of ProductionVariant objects, one for each model that you want to host at this endpoint. Fields are documented below."
+    },
+    {
+      "name": "kms_key_arn",
+      "required": false,
+      "description": "- (Optional) Amazon Resource Name (ARN) of a AWS Key Management Service key that Amazon SageMaker AI uses to encrypt data on the storage volume attached to the ML compute instance that hosts the endpoint."
+    },
+    {
+      "name": "name",
+      "required": false,
+      "description": "- (Optional) The name of the endpoint configuration. If omitted, Terraform will assign a random, unique name. Conflicts with name_prefix."
+    },
+    {
+      "name": "name_prefix",
+      "required": false,
+      "description": "- (Optional) Creates a unique endpoint configuration name beginning with the specified prefix. Conflicts with name."
+    },
+    {
+      "name": "tags",
+      "required": false,
+      "description": "- (Optional) A mapping of tags to assign to the resource. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level."
+    },
+    {
+      "name": "data_capture_config",
+      "required": false,
+      "description": "- (Optional) Specifies the parameters to capture input/output of SageMaker AI models endpoints. Fields are documented below."
+    },
+    {
+      "name": "async_inference_config",
+      "required": false,
+      "description": "- (Optional) Specifies configuration for how an endpoint performs asynchronous inference."
+    },
+    {
+      "name": "shadow_production_variants",
+      "required": false,
+      "description": "- (Optional) Array of ProductionVariant objects. There is one for each model that you want to host at this endpoint in shadow mode with production traffic replicated from the model specified on ProductionVariants. If you use this field, you can only specify one variant for ProductionVariants and one variant for ShadowProductionVariants. Fields are documented below."
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "resource": {
+    "name": "aws_efs_mount_target",
+    "description": "Provides an Elastic File System (EFS) mount target."
+  },
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_efs_mount_target\" \"alpha\" {\n  file_system_id = aws_efs_file_system.foo.id\n  subnet_id      = aws_subnet.alpha.id\n}\n\nresource \"aws_vpc\" \"foo\" {\n  cidr_block = \"10.0.0.0/16\"\n}\n\nresource \"aws_subnet\" \"alpha\" {\n  vpc_id            = aws_vpc.foo.id\n  availability_zone = \"us-west-2a\"\n  cidr_block        = \"10.0.1.0/24\"\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "file_system_id",
+      "description": "(Required) The ID of the file system for which the mount target is intended.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "ip_address",
+      "description": "(Optional) The address (within the address range of the specified subnet) at which the file system may be mounted via the mount target.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "security_groups",
+      "description": "(Optional) A list of up to 5 VPC security group IDs (that must be for the same VPC as subnet specified) in effect for the mount target.",
+      "required": false,
+      "type": "set(string)"
+    },
+    {
+      "name": "subnet_id",
+      "description": "(Required) The ID of the subnet to add the mount target in.",
+      "required": true,
+      "type": "string"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "timeouts",
+      "description": "",
+      "cardinality": [
+        0,
+        0
+      ],
+      "arguments": [
+        {
+          "name": "create",
+          "description": "",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "delete",
+          "description": "",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    }
+  ],
+  "attributes": [
+    {
+      "name": "availability_zone_id",
+      "description": "The unique and consistent identifier of the Availability Zone (AZ) that the mount target resides in.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "availability_zone_name",
+      "description": "The name of the Availability Zone (AZ) that the mount target resides in.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "dns_name",
+      "description": "The DNS name for the EFS file system.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "file_system_arn",
+      "description": "Amazon Resource Name of the file system.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "mount_target_dns_name",
+      "description": "The DNS name for the given subnet/AZ per documented convention.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "network_interface_id",
+      "description": "The ID of the network interface that Amazon EFS created when it created the mount target.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "owner_id",
+      "description": "AWS account ID that owns the resource.",
+      "optional": false,
+      "type": "string"
+    }
+  ]
+}

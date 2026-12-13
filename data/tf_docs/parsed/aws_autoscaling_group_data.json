@@ -1,0 +1,280 @@
+{
+  "resource_name": "Resource: aws_autoscaling_group",
+  "description": "Provides an Auto Scaling Group resource.",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_placement_group\" \"test\" {\n  name     = \"test\"\n  strategy = \"cluster\"\n}\n\nresource \"aws_autoscaling_group\" \"bar\" {\n  name                      = \"foobar3-terraform-test\"\n  max_size                  = 5\n  min_size                  = 2\n  health_check_grace_period = 300\n  health_check_type         = \"ELB\"\n  desired_capacity          = 4\n  force_delete              = true\n  placement_group           = aws_placement_group.test.id\n  launch_configuration      = aws_launch_configuration.foobar.name\n  vpc_zone_identifier       = [aws_subnet.example1.id, aws_subnet.example2.id]\n\n  instance_maintenance_policy {\n    min_healthy_percentage = 90\n    max_healthy_percentage = 120\n  }\n\n  initial_lifecycle_hook {\n    name                 = \"foobar\"\n    default_result       = \"CONTINUE\"\n    heartbeat_timeout    = 2000\n    lifecycle_transition = \"autoscaling:EC2_INSTANCE_LAUNCHING\"\n\n    notification_metadata = jsonencode({\n      foo = \"bar\"\n    })\n\n    notification_target_arn = \"arn:aws:sqs:us-east-1:444455556666:queue1*\"\n    role_arn                = \"arn:aws:iam::123456789012:role/S3Access\"\n  }\n\n  tag {\n    key                 = \"foo\"\n    value               = \"bar\"\n    propagate_at_launch = true\n  }\n\n  timeouts {\n    delete = \"15m\"\n  }\n\n  tag {\n    key                 = \"lorem\"\n    value               = \"ipsum\"\n    propagate_at_launch = false\n  }\n}"
+    },
+    {
+      "title": "With Latest Version Of Launch Template",
+      "code": "resource \"aws_launch_template\" \"foobar\" {\n  name_prefix   = \"foobar\"\n  image_id      = \"ami-1a2b3c\"\n  instance_type = \"t2.micro\"\n}\n\nresource \"aws_autoscaling_group\" \"bar\" {\n  availability_zones = [\"us-east-1a\"]\n  desired_capacity   = 1\n  max_size           = 1\n  min_size           = 1\n\n  launch_template {\n    id      = aws_launch_template.foobar.id\n    version = \"$Latest\"\n  }\n}"
+    },
+    {
+      "title": "Mixed Instances Policy",
+      "code": "resource \"aws_launch_template\" \"example\" {\n  name_prefix   = \"example\"\n  image_id      = data.aws_ami.example.id\n  instance_type = \"c5.large\"\n}\n\nresource \"aws_autoscaling_group\" \"example\" {\n  availability_zones = [\"us-east-1a\"]\n  desired_capacity   = 1\n  max_size           = 1\n  min_size           = 1\n\n  mixed_instances_policy {\n    launch_template {\n      launch_template_specification {\n        launch_template_id = aws_launch_template.example.id\n      }\n\n      override {\n        instance_type     = \"c4.large\"\n        weighted_capacity = \"3\"\n      }\n\n      override {\n        instance_type     = \"c3.large\"\n        weighted_capacity = \"2\"\n      }\n    }\n  }\n}"
+    },
+    {
+      "title": "Mixed Instances Policy with Spot Instances and Capacity Rebalance",
+      "code": "resource \"aws_launch_template\" \"example\" {\n  name_prefix   = \"example\"\n  image_id      = data.aws_ami.example.id\n  instance_type = \"c5.large\"\n}\n\nresource \"aws_autoscaling_group\" \"example\" {\n  capacity_rebalance  = true\n  desired_capacity    = 12\n  max_size            = 15\n  min_size            = 12\n  vpc_zone_identifier = [aws_subnet.example1.id, aws_subnet.example2.id]\n\n  mixed_instances_policy {\n    instances_distribution {\n      on_demand_base_capacity                  = 0\n      on_demand_percentage_above_base_capacity = 25\n      spot_allocation_strategy                 = \"capacity-optimized\"\n    }\n\n    launch_template {\n      launch_template_specification {\n        launch_template_id = aws_launch_template.example.id\n      }\n\n      override {\n        instance_type     = \"c4.large\"\n        weighted_capacity = \"3\"\n      }\n\n      override {\n        instance_type     = \"c3.large\"\n        weighted_capacity = \"2\"\n      }\n    }\n  }\n}"
+    },
+    {
+      "title": "Mixed Instances Policy with Instance level LaunchTemplateSpecification Overrides",
+      "code": "resource \"aws_launch_template\" \"example\" {\n  name_prefix   = \"example\"\n  image_id      = data.aws_ami.example.id\n  instance_type = \"c5.large\"\n}\n\nresource \"aws_launch_template\" \"example2\" {\n  name_prefix = \"example2\"\n  image_id    = data.aws_ami.example2.id\n}\n\nresource \"aws_autoscaling_group\" \"example\" {\n  availability_zones = [\"us-east-1a\"]\n  desired_capacity   = 1\n  max_size           = 1\n  min_size           = 1\n\n  mixed_instances_policy {\n    launch_template {\n      launch_template_specification {\n        launch_template_id = aws_launch_template.example.id\n      }\n\n      override {\n        instance_type     = \"c4.large\"\n        weighted_capacity = \"3\"\n      }\n\n      override {\n        instance_type = \"c6g.large\"\n        launch_template_specification {\n          launch_template_id = aws_launch_template.example2.id\n        }\n        weighted_capacity = \"2\"\n      }\n    }\n  }\n}"
+    },
+    {
+      "title": "Mixed Instances Policy with Attribute-based Instance Type Selection",
+      "code": "resource \"aws_launch_template\" \"example\" {\n  name_prefix   = \"example\"\n  image_id      = data.aws_ami.example.id\n  instance_type = \"c5.large\"\n}\n\nresource \"aws_autoscaling_group\" \"example\" {\n  availability_zones = [\"us-east-1a\"]\n  desired_capacity   = 1\n  max_size           = 1\n  min_size           = 1\n\n  mixed_instances_policy {\n    launch_template {\n      launch_template_specification {\n        launch_template_id = aws_launch_template.example.id\n      }\n\n      override {\n        instance_requirements {\n          memory_mib {\n            min = 1000\n          }\n\n          vcpu_count {\n            min = 4\n          }\n        }\n      }\n    }\n  }\n}"
+    },
+    {
+      "title": "Dynamic tagging",
+      "code": "variable \"extra_tags\" {\n  default = [\n    {\n      key                 = \"Foo\"\n      value               = \"Bar\"\n      propagate_at_launch = true\n    },\n    {\n      key                 = \"Baz\"\n      value               = \"Bam\"\n      propagate_at_launch = true\n    },\n  ]\n}\n\nresource \"aws_autoscaling_group\" \"test\" {\n  name                 = \"foobar3-terraform-test\"\n  max_size             = 5\n  min_size             = 2\n  launch_configuration = aws_launch_configuration.foobar.name\n  vpc_zone_identifier  = [aws_subnet.example1.id, aws_subnet.example2.id]\n\n  tag {\n    key                 = \"explicit1\"\n    value               = \"value1\"\n    propagate_at_launch = true\n  }\n  tag {\n    key                 = \"explicit2\"\n    value               = \"value2\"\n    propagate_at_launch = true\n  }\n\n  dynamic \"tag\" {\n    for_each = var.extra_tags\n    content {\n      key                 = tag.value.key\n      propagate_at_launch = tag.value.propagate_at_launch\n      value               = tag.value.value\n    }\n  }\n}"
+    },
+    {
+      "title": "Automatically refresh all instances after the group is updated",
+      "code": "resource \"aws_autoscaling_group\" \"example\" {\n  availability_zones = [\"us-east-1a\"]\n  desired_capacity   = 1\n  max_size           = 2\n  min_size           = 1\n\n  launch_template {\n    id      = aws_launch_template.example.id\n    version = aws_launch_template.example.latest_version\n  }\n\n  tag {\n    key                 = \"Key\"\n    value               = \"Value\"\n    propagate_at_launch = true\n  }\n\n  instance_refresh {\n    strategy = \"Rolling\"\n    preferences {\n      min_healthy_percentage = 50\n    }\n    triggers = [\"tag\"]\n  }\n}\n\ndata \"aws_ami\" \"example\" {\n  most_recent = true\n  owners      = [\"amazon\"]\n\n  filter {\n    name   = \"name\"\n    values = [\"amzn-ami-hvm-*-x86_64-gp2\"]\n  }\n}\n\nresource \"aws_launch_template\" \"example\" {\n  image_id      = data.aws_ami.example.id\n  instance_type = \"t3.nano\"\n}"
+    },
+    {
+      "title": "Auto Scaling group with Warm Pool",
+      "code": "resource \"aws_launch_template\" \"example\" {\n  name_prefix   = \"example\"\n  image_id      = data.aws_ami.example.id\n  instance_type = \"c5.large\"\n}\n\nresource \"aws_autoscaling_group\" \"example\" {\n  availability_zones = [\"us-east-1a\"]\n  desired_capacity   = 1\n  max_size           = 5\n  min_size           = 1\n\n  warm_pool {\n    pool_state                  = \"Hibernated\"\n    min_size                    = 1\n    max_group_prepared_capacity = 10\n\n    instance_reuse_policy {\n      reuse_on_scale_in = true\n    }\n  }\n}"
+    },
+    {
+      "title": "Auto Scaling group with Traffic Sources",
+      "code": "resource \"aws_autoscaling_group\" \"test\" {\n  vpc_zone_identifier = aws_subnet.test.id\n  max_size            = 1\n  min_size            = 1\n\n  force_delete = true\n  dynamic \"traffic_source\" {\n    for_each = aws_vpclattice_target_group.test[*]\n    content {\n      identifier = traffic_source.value.arn\n      type       = \"vpc-lattice\"\n    }\n  }\n\n}"
+    },
+    {
+      "title": "mixed_instances_policy",
+      "code": "Valid names:\n    * amazon-web-services\n    * amd\n    * nvidia\n    * xilinx"
+    },
+    {
+      "title": "mixed_instances_policy",
+      "code": "Valid names:\n    * a100            - NVIDIA A100 GPUs\n    * v100            - NVIDIA V100 GPUs\n    * k80             - NVIDIA K80 GPUs\n    * t4              - NVIDIA T4 GPUs\n    * m60             - NVIDIA M60 GPUs\n    * radeon-pro-v520 - AMD Radeon Pro V520 GPUs\n    * vu9p            - Xilinx VU9P FPGAs"
+    },
+    {
+      "title": "mixed_instances_policy",
+      "code": "Valid types:\n    * fpga\n    * gpu\n    * inference"
+    },
+    {
+      "title": "mixed_instances_policy",
+      "code": "Valid names:\n    * amazon-web-services\n    * amd\n    * intel"
+    },
+    {
+      "title": "mixed_instances_policy",
+      "code": "Valid names:\n    * current  - Recommended for best performance.\n    * previous - For existing applications optimized for older instance types."
+    },
+    {
+      "title": "mixed_instances_policy",
+      "code": "Value names:\n    * hdd - hard disk drive\n    * ssd - solid state drive"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_autoscaling_group.web\n  id = \"web-asg\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_autoscaling_group.web web-asg"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "required": false,
+      "description": "- (Optional) Name of the Auto Scaling Group. By default generated by Terraform. Conflicts with name_prefix."
+    },
+    {
+      "name": "name_prefix",
+      "required": false,
+      "description": "- (Optional) Creates a unique name beginning with the specified\nprefix. Conflicts with name."
+    },
+    {
+      "name": "max_size",
+      "required": true,
+      "description": "- (Required) Maximum size of the Auto Scaling Group."
+    },
+    {
+      "name": "min_size",
+      "required": true,
+      "description": "- (Required) Minimum size of the Auto Scaling Group.\n(See also Waiting for Capacity below.)"
+    },
+    {
+      "name": "availability_zones",
+      "required": false,
+      "description": "- (Optional) A list of Availability Zones where instances in the Auto Scaling group can be created. Used for launching into the default VPC subnet in each Availability Zone when not using the vpc_zone_identifier attribute, or for attaching a network interface when an existing network interface ID is specified in a launch template. Conflicts with vpc_zone_identifier."
+    },
+    {
+      "name": "availability_zone_distribution",
+      "required": false,
+      "description": "(Optional) The instance capacity distribution across Availability Zones. See Availability Zone Distribution below for more details."
+    },
+    {
+      "name": "capacity_rebalance",
+      "required": false,
+      "description": "- (Optional) Whether capacity rebalance is enabled. Otherwise, capacity rebalance is disabled."
+    },
+    {
+      "name": "context",
+      "required": false,
+      "description": "- (Optional) Reserved."
+    },
+    {
+      "name": "default_cooldown",
+      "required": false,
+      "description": "- (Optional) Amount of time, in seconds, after a scaling activity completes before another scaling activity can start."
+    },
+    {
+      "name": "default_instance_warmup",
+      "required": false,
+      "description": "- (Optional) Amount of time, in seconds, until a newly launched instance can contribute to the Amazon CloudWatch metrics. This delay lets an instance finish initializing before Amazon EC2 Auto Scaling aggregates instance metrics, resulting in more reliable usage data. Set this value equal to the amount of time that it takes for resource consumption to become stable after an instance reaches the InService state. (See Set the default instance warmup for an Auto Scaling group)"
+    },
+    {
+      "name": "launch_configuration",
+      "required": false,
+      "description": "- (Optional) Name of the launch configuration to use."
+    },
+    {
+      "name": "launch_template",
+      "required": false,
+      "description": "- (Optional) Nested argument with Launch template specification to use to launch instances. See Launch Template below for more details."
+    },
+    {
+      "name": "mixed_instances_policy",
+      "required": false,
+      "description": "- (Optional) Configuration block containing settings to define launch targets for Auto Scaling groups. See Mixed Instances Policy below for more details."
+    },
+    {
+      "name": "ignore_failed_scaling_activities",
+      "required": false,
+      "description": "- (Optional) Whether to ignore failed Auto Scaling scaling activities while waiting for capacity. The default is false -- failed scaling activities cause errors to be returned."
+    },
+    {
+      "name": "initial_lifecycle_hook",
+      "required": false,
+      "description": "- (Optional) One or more\nLifecycle Hooks\nto attach to the Auto Scaling Group before instances are launched. The\nsyntax is exactly the same as the separate\naws_autoscaling_lifecycle_hook\nresource, without the autoscaling_group_name attribute. Please note that this will only work when creating\na new Auto Scaling Group. For all other use-cases, please use aws_autoscaling_lifecycle_hook resource."
+    },
+    {
+      "name": "health_check_grace_period",
+      "required": false,
+      "description": "- (Optional, Default: 300) Time (in seconds) after instance comes into service before checking health."
+    },
+    {
+      "name": "health_check_type",
+      "required": false,
+      "description": "- (Optional) \"EC2\" or \"ELB\". Controls how health checking is done."
+    },
+    {
+      "name": "instance_maintenance_policy",
+      "required": false,
+      "description": "- (Optional) If this block is configured, add a instance maintenance policy to the specified Auto Scaling group. Defined below."
+    },
+    {
+      "name": "desired_capacity",
+      "required": false,
+      "description": "- (Optional) Number of Amazon EC2 instances that\nshould be running in the group. (See also Waiting for\nCapacity below.)"
+    },
+    {
+      "name": "desired_capacity_type",
+      "required": false,
+      "description": "- (Optional) The unit of measurement for the value specified for desired_capacity. Supported for attribute-based instance type selection only. Valid values: \"units\", \"vcpu\", \"memory-mib\"."
+    },
+    {
+      "name": "force_delete",
+      "required": false,
+      "description": "- (Optional) Allows deleting the Auto Scaling Group without waiting\nfor all instances in the pool to terminate. You can force an Auto Scaling Group to delete\neven if it's in the process of scaling a resource. Normally, Terraform\ndrains all the instances before deleting the group. This bypasses that\nbehavior and potentially leaves resources dangling."
+    },
+    {
+      "name": "load_balancers",
+      "required": false,
+      "description": "- (Optional) List of elastic load balancer names to add to the autoscaling\ngroup names. Only valid for classic load balancers. For ALBs, use target_group_arns instead. To remove all load balancer attachments an empty list should be specified."
+    },
+    {
+      "name": "traffic_source",
+      "required": false,
+      "description": "- (Optional) Attaches one or more traffic sources to the specified Auto Scaling group."
+    },
+    {
+      "name": "vpc_zone_identifier",
+      "required": false,
+      "description": "- (Optional) List of subnet IDs to launch resources in. Subnets automatically determine which availability zones the group will reside. Conflicts with availability_zones."
+    },
+    {
+      "name": "target_group_arns",
+      "required": false,
+      "description": "- (Optional) Set of aws_alb_target_group ARNs, for use with Application or Network Load Balancing. To remove all target group attachments an empty list should be specified."
+    },
+    {
+      "name": "termination_policies",
+      "required": false,
+      "description": "- (Optional) List of policies to decide how the instances in the Auto Scaling Group should be terminated. The allowed values are OldestInstance, NewestInstance, OldestLaunchConfiguration, ClosestToNextInstanceHour, OldestLaunchTemplate, AllocationStrategy, Default. Additionally, the ARN of a Lambda function can be specified for custom termination policies."
+    },
+    {
+      "name": "suspended_processes",
+      "required": false,
+      "description": "- (Optional) List of processes to suspend for the Auto Scaling Group. The allowed values are Launch, Terminate, HealthCheck, ReplaceUnhealthy, AZRebalance, AlarmNotification, ScheduledActions, AddToLoadBalancer, InstanceRefresh.\nNote that if you suspend either the Launch or Terminate process types, it can prevent your Auto Scaling Group from functioning properly."
+    },
+    {
+      "name": "tag",
+      "required": false,
+      "description": "- (Optional) Configuration block(s) containing resource tags. See Tag below for more details."
+    },
+    {
+      "name": "placement_group",
+      "required": false,
+      "description": "- (Optional) Name of the placement group into which you'll launch your instances, if any."
+    },
+    {
+      "name": "metrics_granularity",
+      "required": false,
+      "description": "- (Optional) Granularity to associate with the metrics to collect. The only valid value is 1Minute. Default is 1Minute."
+    },
+    {
+      "name": "enabled_metrics",
+      "required": false,
+      "description": "- (Optional) List of metrics to collect. The allowed values are defined by the underlying AWS API."
+    },
+    {
+      "name": "wait_for_capacity_timeout",
+      "required": false,
+      "description": "- (Optional, Default: \"10m\") Maximum\nduration that Terraform should\nwait for ASG instances to be healthy before timing out. (See also Waiting\nfor Capacity below.) Setting this to \"0\" causes\nTerraform to skip all Capacity Waiting behavior."
+    },
+    {
+      "name": "min_elb_capacity",
+      "required": false,
+      "description": "- (Optional) Setting this causes Terraform to wait for\nthis number of instances from this Auto Scaling Group to show up healthy in the\nELB only on creation. Updates will not wait on ELB instance number changes.\n(See also Waiting for Capacity below.)"
+    },
+    {
+      "name": "wait_for_elb_capacity",
+      "required": false,
+      "description": "- (Optional) Setting this will cause Terraform to wait\nfor exactly this number of healthy instances from this Auto Scaling Group in\nall attached load balancers on both create and update operations. (Takes\nprecedence over min_elb_capacity behavior.)\n(See also Waiting for Capacity below.)"
+    },
+    {
+      "name": "protect_from_scale_in",
+      "required": false,
+      "description": "- (Optional) Whether newly launched instances\nare automatically protected from termination by Amazon EC2 Auto Scaling when\nscaling in. For more information about preventing instances from terminating\non scale in, see Using instance scale-in protection\nin the Amazon EC2 Auto Scaling User Guide."
+    },
+    {
+      "name": "service_linked_role_arn",
+      "required": false,
+      "description": "- (Optional) ARN of the service-linked role that the ASG will use to call other AWS services"
+    },
+    {
+      "name": "max_instance_lifetime",
+      "required": false,
+      "description": "- (Optional) Maximum amount of time, in seconds, that an instance can be in service, values must be either equal to 0 or between 86400 and 31536000 seconds."
+    },
+    {
+      "name": "instance_refresh",
+      "required": false,
+      "description": "- (Optional) If this block is configured, start an\nInstance Refresh\nwhen this Auto Scaling Group is updated. Defined below."
+    },
+    {
+      "name": "warm_pool",
+      "required": false,
+      "description": "- (Optional) If this block is configured, add a Warm Pool\nto the specified Auto Scaling group. Defined below"
+    },
+    {
+      "name": "force_delete_warm_pool",
+      "required": false,
+      "description": "- (Optional) Allows deleting the Auto Scaling Group without waiting for all instances in the warm pool to terminate."
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "resource_name": "Resource: aws_lambda_permission",
+  "description": "Gives an external source (like an EventBridge Rule, SNS, or S3) permission to access the Lambda function.",
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_lambda_permission\" \"allow_cloudwatch\" {\n  statement_id  = \"AllowExecutionFromCloudWatch\"\n  action        = \"lambda:InvokeFunction\"\n  function_name = aws_lambda_function.test_lambda.function_name\n  principal     = \"events.amazonaws.com\"\n  source_arn    = \"arn:aws:events:eu-west-1:111122223333:rule/RunDaily\"\n  qualifier     = aws_lambda_alias.test_alias.name\n}\n\nresource \"aws_lambda_alias\" \"test_alias\" {\n  name             = \"testalias\"\n  description      = \"a sample description\"\n  function_name    = aws_lambda_function.test_lambda.function_name\n  function_version = \"$LATEST\"\n}\n\nresource \"aws_lambda_function\" \"test_lambda\" {\n  filename      = \"lambdatest.zip\"\n  function_name = \"lambda_function_name\"\n  role          = aws_iam_role.iam_for_lambda.arn\n  handler       = \"exports.handler\"\n  runtime       = \"nodejs20.x\"\n}\n\nresource \"aws_iam_role\" \"iam_for_lambda\" {\n  name = \"iam_for_lambda\"\n\n  # Terraform's \"jsonencode\" function converts a\n  # Terraform expression result to valid JSON syntax.\n  assume_role_policy = jsonencode({\n    Version = \"2012-10-17\"\n    Statement = [\n      {\n        Action = \"sts:AssumeRole\"\n        Effect = \"Allow\"\n        Sid    = \"\"\n        Principal = {\n          Service = \"lambda.amazonaws.com\"\n        }\n      },\n    ]\n  })\n}"
+    },
+    {
+      "title": "With SNS",
+      "code": "resource \"aws_lambda_permission\" \"with_sns\" {\n  statement_id  = \"AllowExecutionFromSNS\"\n  action        = \"lambda:InvokeFunction\"\n  function_name = aws_lambda_function.func.function_name\n  principal     = \"sns.amazonaws.com\"\n  source_arn    = aws_sns_topic.default.arn\n}\n\nresource \"aws_sns_topic\" \"default\" {\n  name = \"call-lambda-maybe\"\n}\n\nresource \"aws_sns_topic_subscription\" \"lambda\" {\n  topic_arn = aws_sns_topic.default.arn\n  protocol  = \"lambda\"\n  endpoint  = aws_lambda_function.func.arn\n}\n\nresource \"aws_lambda_function\" \"func\" {\n  filename      = \"lambdatest.zip\"\n  function_name = \"lambda_called_from_sns\"\n  role          = aws_iam_role.default.arn\n  handler       = \"exports.handler\"\n  runtime       = \"python3.12\"\n}\n\nresource \"aws_iam_role\" \"default\" {\n  name = \"iam_for_lambda_with_sns\"\n\n  # Terraform's \"jsonencode\" function converts a\n  # Terraform expression result to valid JSON syntax.\n  assume_role_policy = jsonencode({\n    Version = \"2012-10-17\"\n    Statement = [\n      {\n        Action = \"sts:AssumeRole\"\n        Effect = \"Allow\"\n        Sid    = \"\"\n        Principal = {\n          Service = \"lambda.amazonaws.com\"\n        }\n      },\n    ]\n  })\n}"
+    },
+    {
+      "title": "With API Gateway REST API",
+      "code": "resource \"aws_api_gateway_rest_api\" \"MyDemoAPI\" {\n  name        = \"MyDemoAPI\"\n  description = \"This is my API for demonstration purposes\"\n}\n\nresource \"aws_lambda_permission\" \"lambda_permission\" {\n  statement_id  = \"AllowMyDemoAPIInvoke\"\n  action        = \"lambda:InvokeFunction\"\n  function_name = \"MyDemoFunction\"\n  principal     = \"apigateway.amazonaws.com\"\n\n  # The /* part allows invocation from any stage, method and resource path\n  # within API Gateway.\n  source_arn = \"${aws_api_gateway_rest_api.MyDemoAPI.execution_arn}/*\"\n}"
+    },
+    {
+      "title": "With CloudWatch Log Group",
+      "code": "resource \"aws_lambda_permission\" \"logging\" {\n  action        = \"lambda:InvokeFunction\"\n  function_name = aws_lambda_function.logging.function_name\n  principal     = \"logs.eu-west-1.amazonaws.com\"\n  source_arn    = \"${aws_cloudwatch_log_group.default.arn}:*\"\n}\n\nresource \"aws_cloudwatch_log_group\" \"default\" {\n  name = \"/default\"\n}\n\nresource \"aws_cloudwatch_log_subscription_filter\" \"logging\" {\n  depends_on      = [aws_lambda_permission.logging]\n  destination_arn = aws_lambda_function.logging.arn\n  filter_pattern  = \"\"\n  log_group_name  = aws_cloudwatch_log_group.default.name\n  name            = \"logging_default\"\n}\n\nresource \"aws_lambda_function\" \"logging\" {\n  filename      = \"lamba_logging.zip\"\n  function_name = \"lambda_called_from_cloudwatch_logs\"\n  handler       = \"exports.handler\"\n  role          = aws_iam_role.default.arn\n  runtime       = \"python3.12\"\n}\n\ndata \"aws_iam_policy_document\" \"assume_role\" {\n  statement {\n    effect = \"Allow\"\n\n    principals {\n      type        = \"Service\"\n      identifiers = [\"lambda.amazonaws.com\"]\n    }\n\n    actions = [\"sts:AssumeRole\"]\n  }\n}\n\nresource \"aws_iam_role\" \"default\" {\n  name               = \"iam_for_lambda_called_from_cloudwatch_logs\"\n  assume_role_policy = data.aws_iam_policy_document.assume_role.json\n}"
+    },
+    {
+      "title": "With Cross-Account Invocation Policy",
+      "code": "resource \"aws_lambda_function_url\" \"url\" {\n  function_name      = aws_lambda_function.example.function_name\n  authorization_type = \"AWS_IAM\"\n}\n\nresource \"aws_lambda_permission\" \"url\" {\n  action        = \"lambda:InvokeFunctionUrl\"\n  function_name = aws_lambda_function.example.function_name\n  principal     = \"arn:aws:iam::444455556666:role/example\"\n\n  source_account         = \"444455556666\"\n  function_url_auth_type = \"AWS_IAM\"\n\n  # Adds the following condition keys\n  # \"Condition\": {\n  #      \"StringEquals\": {\n  #        \"AWS:SourceAccount\": \"444455556666\",\n  #        \"lambda:FunctionUrlAuthType\": \"AWS_IAM\"\n  #      }\n  #    }\n\n}"
+    },
+    {
+      "title": "With replace_triggered_by Lifecycle Configuration",
+      "code": "resource \"aws_lambda_permission\" \"logging\" {\n  action        = \"lambda:InvokeFunction\"\n  function_name = aws_lambda_function.example.function_name\n  principal     = \"events.amazonaws.com\"\n  source_arn    = \"arn:aws:events:eu-west-1:111122223333:rule/RunDaily\"\n\n  lifecycle {\n    replace_triggered_by = [\n      aws_lambda_function.example\n    ]\n  }\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_lambda_permission.test_lambda_permission\n  id = \"my_test_lambda_function/AllowExecutionFromCloudWatch\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_lambda_permission.test_lambda_permission\n  id = \"my_test_lambda_function:qualifier_name/AllowExecutionFromCloudWatch\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_lambda_permission.test_lambda_permission my_test_lambda_function/AllowExecutionFromCloudWatch"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_lambda_permission.test_lambda_permission my_test_lambda_function:qualifier_name/AllowExecutionFromCloudWatch"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "action",
+      "required": true,
+      "description": "- (Required) The AWS Lambda action you want to allow in this statement. (e.g., lambda:InvokeFunction)"
+    },
+    {
+      "name": "event_source_token",
+      "required": false,
+      "description": "- (Optional) The Event Source Token to validate.  Used with Alexa Skills."
+    },
+    {
+      "name": "function_name",
+      "required": true,
+      "description": "- (Required) Name of the Lambda function whose resource policy you are updating"
+    },
+    {
+      "name": "function_url_auth_type",
+      "required": false,
+      "description": "- (Optional) Lambda Function URLs authentication type. Valid values are: AWS_IAM or NONE. Only supported for lambda:InvokeFunctionUrl action."
+    },
+    {
+      "name": "principal",
+      "required": true,
+      "description": "- (Required) The principal who is getting this permission e.g., s3.amazonaws.com, an AWS account ID, or AWS IAM principal, or AWS service principal such as events.amazonaws.com or sns.amazonaws.com."
+    },
+    {
+      "name": "qualifier",
+      "required": false,
+      "description": "- (Optional) Query parameter to specify function version or alias name. The permission will then apply to the specific qualified ARN e.g., arn:aws:lambda:aws-region:acct-id:function:function-name:2"
+    },
+    {
+      "name": "source_account",
+      "required": false,
+      "description": "- (Optional) This parameter is used when allowing cross-account access, or for S3 and SES. The AWS account ID (without a hyphen) of the source owner."
+    },
+    {
+      "name": "source_arn",
+      "required": false,
+      "description": "- (Optional) When the principal is an AWS service, the ARN of the specific resource within that service to grant permission to.\nWithout this, any resource from principal will be granted permission \u2013 even if that resource is from another account.\nFor S3, this should be the ARN of the S3 Bucket.\nFor EventBridge events, this should be the ARN of the EventBridge Rule.\nFor API Gateway, this should be the ARN of the API, as described here."
+    },
+    {
+      "name": "statement_id",
+      "required": false,
+      "description": "- (Optional) A unique statement identifier. By default generated by Terraform."
+    },
+    {
+      "name": "statement_id_prefix",
+      "required": false,
+      "description": "- (Optional) A statement identifier prefix. Terraform will generate a unique suffix. Conflicts with statement_id."
+    },
+    {
+      "name": "principal_org_id",
+      "required": false,
+      "description": "- (Optional) The identifier for your organization in AWS Organizations. Use this to grant permissions to all the AWS accounts under this organization."
+    }
+  ]
+}

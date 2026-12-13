@@ -1,0 +1,323 @@
+{
+  "resource": {
+    "name": "aws_eks_node_group",
+    "description": "Manages an EKS Node Group, which can provision and optionally update an Auto Scaling Group of Kubernetes worker nodes compatible with EKS. Additional documentation about this functionality can be found in the EKS User Guide."
+  },
+  "examples": [
+    {
+      "title": "Ignoring Changes to Desired Size",
+      "code": "resource \"aws_eks_node_group\" \"example\" {\n  # ... other configurations ...\n\n  scaling_config {\n    # Example: Create EKS Node Group with 2 instances to start\n    desired_size = 2\n\n    # ... other configurations ...\n  }\n\n  # Optional: Allow external changes without Terraform plan difference\n  lifecycle {\n    ignore_changes = [scaling_config[0].desired_size]\n  }\n}"
+    },
+    {
+      "title": "Tracking the latest EKS Node Group AMI releases",
+      "code": "data \"aws_ssm_parameter\" \"eks_ami_release_version\" {\n  name = \"/aws/service/eks/optimized-ami/${aws_eks_cluster.example.version}/amazon-linux-2023/x86_64/standard/recommended/release_version\"\n}\n\nresource \"aws_eks_node_group\" \"example\" {\n  cluster_name    = aws_eks_cluster.example.name\n  node_group_name = \"example\"\n  version         = aws_eks_cluster.example.version\n  release_version = nonsensitive(data.aws_ssm_parameter.eks_ami_release_version.value)\n  node_role_arn   = aws_iam_role.example.arn\n  subnet_ids      = aws_subnet.example[*].id\n}"
+    },
+    {
+      "title": "Example IAM Role for EKS Node Group",
+      "code": "resource \"aws_iam_role\" \"example\" {\n  name = \"eks-node-group-example\"\n\n  assume_role_policy = jsonencode({\n    Statement = [{\n      Action = \"sts:AssumeRole\"\n      Effect = \"Allow\"\n      Principal = {\n        Service = \"ec2.amazonaws.com\"\n      }\n    }]\n    Version = \"2012-10-17\"\n  })\n}\n\nresource \"aws_iam_role_policy_attachment\" \"example-AmazonEKSWorkerNodePolicy\" {\n  policy_arn = \"arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy\"\n  role       = aws_iam_role.example.name\n}\n\nresource \"aws_iam_role_policy_attachment\" \"example-AmazonEKS_CNI_Policy\" {\n  policy_arn = \"arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy\"\n  role       = aws_iam_role.example.name\n}\n\nresource \"aws_iam_role_policy_attachment\" \"example-AmazonEC2ContainerRegistryReadOnly\" {\n  policy_arn = \"arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly\"\n  role       = aws_iam_role.example.name\n}"
+    },
+    {
+      "title": "Example Subnets for EKS Node Group",
+      "code": "data \"aws_availability_zones\" \"available\" {\n  state = \"available\"\n}\n\nresource \"aws_subnet\" \"example\" {\n  count = 2\n\n  availability_zone = data.aws_availability_zones.available.names[count.index]\n  cidr_block        = cidrsubnet(aws_vpc.example.cidr_block, 8, count.index)\n  vpc_id            = aws_vpc.example.id\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "ami_type",
+      "description": "(Optional) Type of Amazon Machine Image (AMI) associated with the EKS Node Group. See the AWS documentation for valid values. Terraform will only perform drift detection if a configuration value is provided.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "capacity_type",
+      "description": "(Optional) Type of capacity associated with the EKS Node Group. Valid values: `ON_DEMAND`, `SPOT`. Terraform will only perform drift detection if a configuration value is provided.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "cluster_name",
+      "description": "\u2013 (Required) Name of the EKS Cluster.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "disk_size",
+      "description": "(Optional) Disk size in GiB for worker nodes. Defaults to `50` for Windows, `20` all other node groups. Terraform will only perform drift detection if a configuration value is provided.",
+      "required": false,
+      "type": "number"
+    },
+    {
+      "name": "force_update_version",
+      "description": "(Optional) Force version update if existing pods are unable to be drained due to a pod disruption budget issue.",
+      "required": false,
+      "type": "bool"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "instance_types",
+      "description": "(Optional) List of instance types associated with the EKS Node Group. Defaults to `[\"t3.medium\"]`. Terraform will only perform drift detection if a configuration value is provided.",
+      "required": false,
+      "type": "list(string)"
+    },
+    {
+      "name": "labels",
+      "description": "(Optional) Key-value map of Kubernetes labels. Only labels that are applied with the EKS API are managed by this argument. Other Kubernetes labels applied to the EKS Node Group will not be managed.",
+      "required": false,
+      "type": "map(string)"
+    },
+    {
+      "name": "node_group_name",
+      "description": "\u2013 (Optional) Name of the EKS Node Group. If omitted, Terraform will assign a random, unique name. Conflicts with `node_group_name_prefix`. The node group name can't be longer than 63 characters. It must start with a letter or digit, but can also include hyphens and underscores for the remaining characters.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "node_group_name_prefix",
+      "description": "\u2013 (Optional) Creates a unique name beginning with the specified prefix. Conflicts with `node_group_name`.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "node_role_arn",
+      "description": "\u2013 (Required) Amazon Resource Name (ARN) of the IAM Role that provides permissions for the EKS Node Group.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "release_version",
+      "description": "\u2013 (Optional) AMI version of the EKS Node Group. Defaults to latest version for Kubernetes version.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "subnet_ids",
+      "description": "\u2013 (Required) Identifiers of EC2 Subnets to associate with the EKS Node Group. The following arguments are optional:",
+      "required": true,
+      "type": "set(string)"
+    },
+    {
+      "name": "tags",
+      "description": "(Optional) Key-value map of resource tags. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "map(string)"
+    },
+    {
+      "name": "tags_all",
+      "description": "",
+      "required": false,
+      "type": "map(string)"
+    },
+    {
+      "name": "version",
+      "description": "\u2013 (Optional) Kubernetes version. Defaults to EKS Cluster Kubernetes version. Terraform will only perform drift detection if a configuration value is provided.",
+      "required": false,
+      "type": "string"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "launch_template",
+      "description": "(Optional) Configuration block with Launch Template settings. See `launch_template` below for details. Conflicts with `remote_access`.",
+      "cardinality": [
+        0,
+        1
+      ],
+      "arguments": [
+        {
+          "name": "id",
+          "description": "",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "description": "",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "version",
+          "description": "\u2013 (Optional) Kubernetes version. Defaults to EKS Cluster Kubernetes version. Terraform will only perform drift detection if a configuration value is provided.",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "name": "node_repair_config",
+      "description": "(Optional) The node auto repair configuration for the node group. See `node_repair_config` below for details.",
+      "cardinality": [
+        0,
+        1
+      ],
+      "arguments": [
+        {
+          "name": "enabled",
+          "description": "",
+          "required": false,
+          "type": "bool"
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "name": "remote_access",
+      "description": "(Optional) Configuration block with remote access settings. See `remote_access` below for details. Conflicts with `launch_template`.",
+      "cardinality": [
+        0,
+        1
+      ],
+      "arguments": [
+        {
+          "name": "ec2_ssh_key",
+          "description": "",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "source_security_group_ids",
+          "description": "",
+          "required": false,
+          "type": "set(string)"
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "name": "scaling_config",
+      "description": "(Required) Configuration block with scaling settings. See `scaling_config` below for details.",
+      "cardinality": [
+        1,
+        1
+      ],
+      "arguments": [
+        {
+          "name": "desired_size",
+          "description": "",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "name": "max_size",
+          "description": "",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "name": "min_size",
+          "description": "",
+          "required": true,
+          "type": "number"
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "name": "taint",
+      "description": "(Optional) The Kubernetes taints to be applied to the nodes in the node group. Maximum of 50 taints per node group. See taint below for details.",
+      "cardinality": [
+        0,
+        50
+      ],
+      "arguments": [
+        {
+          "name": "effect",
+          "description": "",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "key",
+          "description": "",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "description": "",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "name": "timeouts",
+      "description": "",
+      "cardinality": [
+        0,
+        0
+      ],
+      "arguments": [
+        {
+          "name": "create",
+          "description": "",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "delete",
+          "description": "",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "update",
+          "description": "",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "name": "update_config",
+      "description": "(Optional) Configuration block with update settings. See `update_config` below for details.",
+      "cardinality": [
+        0,
+        1
+      ],
+      "arguments": [
+        {
+          "name": "max_unavailable",
+          "description": "",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "max_unavailable_percentage",
+          "description": "",
+          "required": false,
+          "type": "number"
+        }
+      ],
+      "blocks": []
+    }
+  ],
+  "attributes": [
+    {
+      "name": "arn",
+      "description": "Amazon Resource Name (ARN) of the EKS Node Group.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "resources",
+      "description": "List of objects containing information about underlying resources.`autoscaling_groups` - List of objects containing information about AutoScaling Groups.`name` - Name of the AutoScaling Group. `remote_access_security_group_id` - Identifier of the remote access EC2 Security Group.",
+      "optional": false,
+      "type": "list(object({autoscaling_groups=list(object({name=string})),remote_access_security_group_id=string}))"
+    },
+    {
+      "name": "status",
+      "description": "Status of the EKS Node Group.",
+      "optional": false,
+      "type": "string"
+    }
+  ]
+}

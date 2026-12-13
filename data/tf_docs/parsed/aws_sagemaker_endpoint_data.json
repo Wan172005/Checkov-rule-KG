@@ -1,0 +1,40 @@
+{
+  "resource_name": "Resource: aws_sagemaker_endpoint",
+  "description": "Provides a SageMaker AI Endpoint resource.",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_sagemaker_endpoint\" \"e\" {\n  name                 = \"my-endpoint\"\n  endpoint_config_name = aws_sagemaker_endpoint_configuration.ec.name\n\n  tags = {\n    Name = \"foo\"\n  }\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_sagemaker_endpoint.test_endpoint\n  id = \"my-endpoint\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_sagemaker_endpoint.test_endpoint my-endpoint"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "endpoint_config_name",
+      "required": true,
+      "description": "- (Required) The name of the endpoint configuration to use."
+    },
+    {
+      "name": "deployment_config",
+      "required": false,
+      "description": "- (Optional) The deployment configuration for an endpoint, which contains the desired deployment strategy and rollback configurations. See Deployment Config."
+    },
+    {
+      "name": "name",
+      "required": false,
+      "description": "- (Optional) The name of the endpoint. If omitted, Terraform will assign a random, unique name."
+    },
+    {
+      "name": "tags",
+      "required": false,
+      "description": "- (Optional) A map of tags to assign to the resource. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level."
+    }
+  ]
+}

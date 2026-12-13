@@ -1,0 +1,58 @@
+{
+  "resource": {
+    "name": "aws_dynamodb_contributor_insights",
+    "description": "Provides a DynamoDB contributor insights resource"
+  },
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_dynamodb_contributor_insights\" \"test\" {\n  table_name = \"ExampleTableName\"\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "index_name",
+      "description": "(Optional) The global secondary index name",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "table_name",
+      "description": "(Required) The name of the table to enable contributor insights",
+      "required": true,
+      "type": "string"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "timeouts",
+      "description": "",
+      "cardinality": [
+        0,
+        0
+      ],
+      "arguments": [
+        {
+          "name": "create",
+          "description": "",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "delete",
+          "description": "",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    }
+  ],
+  "attributes": []
+}

@@ -1,0 +1,159 @@
+{
+  "resource": {
+    "name": "aws_sagemaker_notebook_instance",
+    "description": "Provides a SageMaker AI Notebook Instance resource."
+  },
+  "examples": [
+    {
+      "title": "Basic usage",
+      "code": "resource \"aws_sagemaker_notebook_instance\" \"ni\" {\n  name          = \"my-notebook-instance\"\n  role_arn      = aws_iam_role.role.arn\n  instance_type = \"ml.t2.medium\"\n\n  tags = {\n    Name = \"foo\"\n  }\n}"
+    },
+    {
+      "title": "Code repository usage",
+      "code": "resource \"aws_sagemaker_code_repository\" \"example\" {\n  code_repository_name = \"my-notebook-instance-code-repo\"\n\n  git_config {\n    repository_url = \"https://github.com/hashicorp/terraform-provider-aws.git\"\n  }\n}\n\nresource \"aws_sagemaker_notebook_instance\" \"ni\" {\n  name                    = \"my-notebook-instance\"\n  role_arn                = aws_iam_role.role.arn\n  instance_type           = \"ml.t2.medium\"\n  default_code_repository = aws_sagemaker_code_repository.example.code_repository_name\n\n  tags = {\n    Name = \"foo\"\n  }\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "accelerator_types",
+      "description": "(Optional, Deprecated) A list of Elastic Inference (EI) instance types to associate with this notebook instance. See Elastic Inference Accelerator for more details. Valid values: `ml.eia1.medium`, `ml.eia1.large`, `ml.eia1.xlarge`, `ml.eia2.medium`, `ml.eia2.large`, `ml.eia2.xlarge`.",
+      "required": false,
+      "type": "set(string)"
+    },
+    {
+      "name": "additional_code_repositories",
+      "description": "(Optional) An array of up to three Git repositories to associate with the notebook instance. These can be either the names of Git repositories stored as resources in your account, or the URL of Git repositories in AWS CodeCommit or in any other Git repository. These repositories are cloned at the same level as the default repository of your notebook instance.",
+      "required": false,
+      "type": "set(string)"
+    },
+    {
+      "name": "default_code_repository",
+      "description": "(Optional) The Git repository associated with the notebook instance as its default code repository. This can be either the name of a Git repository stored as a resource in your account, or the URL of a Git repository in AWS CodeCommit or in any other Git repository.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "direct_internet_access",
+      "description": "(Optional) Set to `Disabled` to disable internet access to notebook. Requires `security_groups` and `subnet_id` to be set. Supported values: `Enabled` (Default) or `Disabled`. If set to `Disabled`, the notebook instance will be able to access resources only in your VPC, and will not be able to connect to Amazon SageMaker AI training and endpoint services unless your configure a NAT Gateway in your VPC.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "instance_type",
+      "description": "(Required) The name of ML compute instance type.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "kms_key_id",
+      "description": "(Optional) The AWS Key Management Service (AWS KMS) key that Amazon SageMaker AI uses to encrypt the model artifacts at rest using Amazon S3 server-side encryption.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "lifecycle_config_name",
+      "description": "(Optional) The name of a lifecycle configuration to associate with the notebook instance.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "name",
+      "description": "(Required) The name of the notebook instance (must be unique).",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "platform_identifier",
+      "description": "(Optional) The platform identifier of the notebook instance runtime environment. This value can be either `notebook-al1-v1`, `notebook-al2-v1`, `notebook-al2-v2`, or `notebook-al2-v3`, depending on which version of Amazon Linux you require.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "role_arn",
+      "description": "(Required) The ARN of the IAM role to be used by the notebook instance which allows SageMaker AI to call other services on your behalf.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "root_access",
+      "description": "(Optional) Whether root access is `Enabled` or `Disabled` for users of the notebook instance. The default value is `Enabled`.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "security_groups",
+      "description": "(Optional) The associated security groups.",
+      "required": false,
+      "type": "set(string)"
+    },
+    {
+      "name": "subnet_id",
+      "description": "(Optional) The VPC subnet ID.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "tags",
+      "description": "(Optional) A map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "map(string)"
+    },
+    {
+      "name": "tags_all",
+      "description": "",
+      "required": false,
+      "type": "map(string)"
+    },
+    {
+      "name": "volume_size",
+      "description": "(Optional) The size, in GB, of the ML storage volume to attach to the notebook instance. The default value is 5 GB.",
+      "required": false,
+      "type": "number"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "instance_metadata_service_configuration",
+      "description": "(Optional) Information on the IMDS configuration of the notebook instance. Conflicts with `instance_metadata_service_configuration`. see details below.",
+      "cardinality": [
+        0,
+        1
+      ],
+      "arguments": [
+        {
+          "name": "minimum_instance_metadata_service_version",
+          "description": "(Optional) Indicates the minimum IMDS version that the notebook instance supports. When passed \"1\" is passed. This means that both IMDSv1 and IMDSv2 are supported. Valid values are `1` and `2`.",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    }
+  ],
+  "attributes": [
+    {
+      "name": "arn",
+      "description": "The Amazon Resource Name (ARN) assigned by AWS to this notebook instance.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "network_interface_id",
+      "description": "The network interface ID that Amazon SageMaker AI created at the time of creating the instance. Only available when setting `subnet_id`.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "url",
+      "description": "The URL that you use to connect to the Jupyter notebook that is running in your notebook instance.",
+      "optional": false,
+      "type": "string"
+    }
+  ]
+}

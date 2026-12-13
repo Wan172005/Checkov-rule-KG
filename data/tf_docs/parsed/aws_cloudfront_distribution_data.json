@@ -1,0 +1,141 @@
+{
+  "resource_name": "Resource: aws_cloudfront_distribution",
+  "description": "Creates an Amazon CloudFront web distribution.",
+  "examples": [
+    {
+      "title": "S3 Origin",
+      "code": "resource \"aws_s3_bucket\" \"b\" {\n  bucket = \"mybucket\"\n\n  tags = {\n    Name = \"My bucket\"\n  }\n}\n\nresource \"aws_s3_bucket_acl\" \"b_acl\" {\n  bucket = aws_s3_bucket.b.id\n  acl    = \"private\"\n}\n\nlocals {\n  s3_origin_id = \"myS3Origin\"\n}\n\nresource \"aws_cloudfront_distribution\" \"s3_distribution\" {\n  origin {\n    domain_name              = aws_s3_bucket.b.bucket_regional_domain_name\n    origin_access_control_id = aws_cloudfront_origin_access_control.default.id\n    origin_id                = local.s3_origin_id\n  }\n\n  enabled             = true\n  is_ipv6_enabled     = true\n  comment             = \"Some comment\"\n  default_root_object = \"index.html\"\n\n  logging_config {\n    include_cookies = false\n    bucket          = \"mylogs.s3.amazonaws.com\"\n    prefix          = \"myprefix\"\n  }\n\n  aliases = [\"mysite.example.com\", \"yoursite.example.com\"]\n\n  default_cache_behavior {\n    allowed_methods  = [\"DELETE\", \"GET\", \"HEAD\", \"OPTIONS\", \"PATCH\", \"POST\", \"PUT\"]\n    cached_methods   = [\"GET\", \"HEAD\"]\n    target_origin_id = local.s3_origin_id\n\n    forwarded_values {\n      query_string = false\n\n      cookies {\n        forward = \"none\"\n      }\n    }\n\n    viewer_protocol_policy = \"allow-all\"\n    min_ttl                = 0\n    default_ttl            = 3600\n    max_ttl                = 86400\n  }\n\n  # Cache behavior with precedence 0\n  ordered_cache_behavior {\n    path_pattern     = \"/content/immutable/*\"\n    allowed_methods  = [\"GET\", \"HEAD\", \"OPTIONS\"]\n    cached_methods   = [\"GET\", \"HEAD\", \"OPTIONS\"]\n    target_origin_id = local.s3_origin_id\n\n    forwarded_values {\n      query_string = false\n      headers      = [\"Origin\"]\n\n      cookies {\n        forward = \"none\"\n      }\n    }\n\n    min_ttl                = 0\n    default_ttl            = 86400\n    max_ttl                = 31536000\n    compress               = true\n    viewer_protocol_policy = \"redirect-to-https\"\n  }\n\n  # Cache behavior with precedence 1\n  ordered_cache_behavior {\n    path_pattern     = \"/content/*\"\n    allowed_methods  = [\"GET\", \"HEAD\", \"OPTIONS\"]\n    cached_methods   = [\"GET\", \"HEAD\"]\n    target_origin_id = local.s3_origin_id\n\n    forwarded_values {\n      query_string = false\n\n      cookies {\n        forward = \"none\"\n      }\n    }\n\n    min_ttl                = 0\n    default_ttl            = 3600\n    max_ttl                = 86400\n    compress               = true\n    viewer_protocol_policy = \"redirect-to-https\"\n  }\n\n  price_class = \"PriceClass_200\"\n\n  restrictions {\n    geo_restriction {\n      restriction_type = \"whitelist\"\n      locations        = [\"US\", \"CA\", \"GB\", \"DE\"]\n    }\n  }\n\n  tags = {\n    Environment = \"production\"\n  }\n\n  viewer_certificate {\n    cloudfront_default_certificate = true\n  }\n}"
+    },
+    {
+      "title": "With Failover Routing",
+      "code": "resource \"aws_cloudfront_distribution\" \"s3_distribution\" {\n  origin_group {\n    origin_id = \"groupS3\"\n\n    failover_criteria {\n      status_codes = [403, 404, 500, 502]\n    }\n\n    member {\n      origin_id = \"primaryS3\"\n    }\n\n    member {\n      origin_id = \"failoverS3\"\n    }\n  }\n\n  origin {\n    domain_name = aws_s3_bucket.primary.bucket_regional_domain_name\n    origin_id   = \"primaryS3\"\n\n    s3_origin_config {\n      origin_access_identity = aws_cloudfront_origin_access_identity.default.cloudfront_access_identity_path\n    }\n  }\n\n  origin {\n    domain_name = aws_s3_bucket.failover.bucket_regional_domain_name\n    origin_id   = \"failoverS3\"\n\n    s3_origin_config {\n      origin_access_identity = aws_cloudfront_origin_access_identity.default.cloudfront_access_identity_path\n    }\n  }\n\n  default_cache_behavior {\n    # ... other configuration ...\n    target_origin_id = \"groupS3\"\n  }\n\n  # ... other configuration ...\n}"
+    },
+    {
+      "title": "With Managed Caching Policy",
+      "code": "locals {\n  s3_origin_id = \"myS3Origin\"\n}\n\nresource \"aws_cloudfront_distribution\" \"s3_distribution\" {\n  origin {\n    domain_name = aws_s3_bucket.primary.bucket_regional_domain_name\n    origin_id   = \"myS3Origin\"\n\n    s3_origin_config {\n      origin_access_identity = aws_cloudfront_origin_access_identity.default.cloudfront_access_identity_path\n    }\n  }\n  enabled             = true\n  is_ipv6_enabled     = true\n  comment             = \"Some comment\"\n  default_root_object = \"index.html\"\n\n  # AWS Managed Caching Policy (CachingDisabled)\n  default_cache_behavior {\n    # Using the CachingDisabled managed policy ID:\n    cache_policy_id  = \"4135ea2d-6df8-44a3-9df3-4b5a84be39ad\"\n    allowed_methods  = [\"GET\", \"HEAD\", \"OPTIONS\"]\n    target_origin_id = local.s3_origin_id\n  }\n\n  restrictions {\n    geo_restriction {\n      restriction_type = \"whitelist\"\n      locations        = [\"US\", \"CA\", \"GB\", \"DE\"]\n    }\n  }\n\n  viewer_certificate {\n    cloudfront_default_certificate = true\n  }\n\n  # ... other configuration ...\n}"
+    },
+    {
+      "title": "Top-Level Arguments",
+      "code": "resource \"aws_cloudfront_distribution\" \"example\" {\n  # ... other configuration ...\n\n  # lambda_function_association is also supported by default_cache_behavior\n  ordered_cache_behavior {\n    # ... other configuration ...\n\n    lambda_function_association {\n      event_type   = \"viewer-request\"\n      lambda_arn   = aws_lambda_function.example.qualified_arn\n      include_body = false\n    }\n  }\n}"
+    },
+    {
+      "title": "Top-Level Arguments",
+      "code": "resource \"aws_cloudfront_distribution\" \"example\" {\n  # ... other configuration ...\n\n  # function_association is also supported by default_cache_behavior\n  ordered_cache_behavior {\n    # ... other configuration ...\n\n    function_association {\n      event_type   = \"viewer-request\"\n      function_arn = aws_cloudfront_function.example.arn\n    }\n  }\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_cloudfront_distribution.distribution\n  id = \"E74FTE3EXAMPLE\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_cloudfront_distribution.distribution E74FTE3EXAMPLE"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "aliases",
+      "required": false,
+      "description": "(Optional) - Extra CNAMEs (alternate domain names), if any, for this distribution."
+    },
+    {
+      "name": "comment",
+      "required": false,
+      "description": "(Optional) - Any comments you want to include about the distribution."
+    },
+    {
+      "name": "continuous_deployment_policy_id",
+      "required": false,
+      "description": "(Optional) - Identifier of a continuous deployment policy. This argument should only be set on a production distribution. See the aws_cloudfront_continuous_deployment_policy resource for additional details."
+    },
+    {
+      "name": "custom_error_response",
+      "required": false,
+      "description": "(Optional) - One or more custom error response elements (multiples allowed)."
+    },
+    {
+      "name": "default_cache_behavior",
+      "required": true,
+      "description": "(Required) - Default cache behavior for this distribution (maximum one). Requires either cache_policy_id (preferred) or forwarded_values (deprecated) be set."
+    },
+    {
+      "name": "default_root_object",
+      "required": false,
+      "description": "(Optional) - Object that you want CloudFront to return (for example, index.html) when an end user requests the root URL."
+    },
+    {
+      "name": "enabled",
+      "required": true,
+      "description": "(Required) - Whether the distribution is enabled to accept end user requests for content."
+    },
+    {
+      "name": "is_ipv6_enabled",
+      "required": false,
+      "description": "(Optional) - Whether the IPv6 is enabled for the distribution."
+    },
+    {
+      "name": "http_version",
+      "required": false,
+      "description": "(Optional) - Maximum HTTP version to support on the distribution. Allowed values are http1.1, http2, http2and3 and http3. The default is http2."
+    },
+    {
+      "name": "logging_config",
+      "required": false,
+      "description": "(Optional) - The logging configuration that controls how logs are written to your distribution (maximum one). AWS provides two versions of access logs for CloudFront: Legacy and v2. This argument configures legacy version standard logs."
+    },
+    {
+      "name": "ordered_cache_behavior",
+      "required": false,
+      "description": "(Optional) - Ordered list of cache behaviors resource for this distribution. List from top to bottom in order of precedence. The topmost cache behavior will have precedence 0."
+    },
+    {
+      "name": "origin",
+      "required": true,
+      "description": "(Required) - One or more origins for this distribution (multiples allowed)."
+    },
+    {
+      "name": "origin_group",
+      "required": false,
+      "description": "(Optional) - One or more origin_group for this distribution (multiples allowed)."
+    },
+    {
+      "name": "price_class",
+      "required": false,
+      "description": "(Optional) - Price class for this distribution. One of PriceClass_All, PriceClass_200, PriceClass_100."
+    },
+    {
+      "name": "restrictions",
+      "required": true,
+      "description": "(Required) - The restriction configuration for this distribution (maximum one)."
+    },
+    {
+      "name": "staging",
+      "required": false,
+      "description": "(Optional) - A Boolean that indicates whether this is a staging distribution. Defaults to false."
+    },
+    {
+      "name": "tags",
+      "required": false,
+      "description": "- (Optional) A map of tags to assign to the resource. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level."
+    },
+    {
+      "name": "viewer_certificate",
+      "required": true,
+      "description": "(Required) - The SSL configuration for this distribution (maximum one)."
+    },
+    {
+      "name": "web_acl_id",
+      "required": false,
+      "description": "(Optional) - Unique identifier that specifies the AWS WAF web ACL, if any, to associate with this distribution. To specify a web ACL created using the latest version of AWS WAF (WAFv2), use the ACL ARN, for example aws_wafv2_web_acl.example.arn. To specify a web ACL created using AWS WAF Classic, use the ACL ID, for example aws_waf_web_acl.example.id. The WAF Web ACL must exist in the WAF Global (CloudFront) region and the credentials configuring this argument must have waf:GetWebACL permissions assigned."
+    },
+    {
+      "name": "retain_on_delete",
+      "required": false,
+      "description": "(Optional) - Disables the distribution instead of deleting it when destroying the resource through Terraform. If this is set, the distribution needs to be deleted manually afterwards. Default: false."
+    },
+    {
+      "name": "wait_for_deployment",
+      "required": false,
+      "description": "(Optional) - If enabled, the resource will wait for the distribution status to change from InProgress to Deployed. Setting this tofalse will skip the process. Default: true."
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "resource": {
+    "name": "aws_neptune_subnet_group",
+    "description": "Provides an Neptune subnet group resource."
+  },
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_neptune_subnet_group\" \"default\" {\n  name       = \"main\"\n  subnet_ids = [aws_subnet.frontend.id, aws_subnet.backend.id]\n\n  tags = {\n    Name = \"My neptune subnet group\"\n  }\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "description",
+      "description": "(Optional) The description of the neptune subnet group. Defaults to \"Managed by Terraform\".",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "name",
+      "description": "(Optional, Forces new resource) The name of the neptune subnet group. If omitted, Terraform will assign a random, unique name.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "name_prefix",
+      "description": "(Optional, Forces new resource) Creates a unique name beginning with the specified prefix. Conflicts with `name`.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "subnet_ids",
+      "description": "(Required) A list of VPC subnet IDs.",
+      "required": true,
+      "type": "set(string)"
+    },
+    {
+      "name": "tags",
+      "description": "(Optional) A map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "map(string)"
+    },
+    {
+      "name": "tags_all",
+      "description": "",
+      "required": false,
+      "type": "map(string)"
+    }
+  ],
+  "blocks": [],
+  "attributes": [
+    {
+      "name": "arn",
+      "description": "The ARN of the neptune subnet group.",
+      "optional": false,
+      "type": "string"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "resource": {
+    "name": "aws_chime_voice_connector_streaming",
+    "description": "Adds a streaming configuration for the specified Amazon Chime Voice Connector. The streaming configuration specifies whether media streaming is enabled for sending to Amazon Kinesis.\nIt also sets the retention period, in hours, for the Amazon Kinesis data."
+  },
+  "examples": [
+    {
+      "title": "Example",
+      "code": "resource \"aws_chime_voice_connector\" \"default\" {\n  name               = \"vc-name-test\"\n  require_encryption = true\n}\n\nresource \"aws_chime_voice_connector_streaming\" \"default\" {\n  disabled                       = false\n  voice_connector_id             = aws_chime_voice_connector.default.id\n  data_retention                 = 7\n  streaming_notification_targets = [\"SQS\"]\n}"
+    },
+    {
+      "title": "Example Usage With Media Insights",
+      "code": "resource \"aws_chime_voice_connector\" \"default\" {\n  name               = \"vc-name-test\"\n  require_encryption = true\n}\n\nresource \"aws_chime_voice_connector_streaming\" \"default\" {\n  disabled                       = false\n  voice_connector_id             = aws_chime_voice_connector.default.id\n  data_retention                 = 7\n  streaming_notification_targets = [\"SQS\"]\n  media_insights_configuration {\n    disabled          = false\n    configuration_arn = aws_chimesdkmediapipelines_media_insights_pipeline_configuration.example.arn\n  }\n}\n\nresource \"aws_chimesdkmediapipelines_media_insights_pipeline_configuration\" \"example\" {\n  name                     = \"ExampleConfig\"\n  resource_access_role_arn = aws_iam_role.example.arn\n  elements {\n    type = \"AmazonTranscribeCallAnalyticsProcessor\"\n    amazon_transcribe_call_analytics_processor_configuration {\n      language_code = \"en-US\"\n    }\n  }\n\n  elements {\n    type = \"KinesisDataStreamSink\"\n    kinesis_data_stream_sink_configuration {\n      insights_target = aws_kinesis_stream.example.arn\n    }\n  }\n}\n\ndata \"aws_iam_policy_document\" \"assume_role\" {\n  statement {\n    effect = \"Allow\"\n\n    principals {\n      type        = \"Service\"\n      identifiers = [\"mediapipelines.chime.amazonaws.com\"]\n    }\n\n    actions = [\"sts:AssumeRole\"]\n  }\n}\n\nresource \"aws_iam_role\" \"example\" {\n  name               = \"ExampleResourceAccessRole\"\n  assume_role_policy = data.aws_iam_policy_document.assume_role.json\n}\n\nresource \"aws_kinesis_stream\" \"example\" {\n  name        = \"ExampleStream\"\n  shard_count = 2\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "voice_connector_id",
+      "description": "- (Required) The Amazon Chime Voice Connector ID.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "data_retention",
+      "description": "- (Required) The retention period, in hours, for the Amazon Kinesis data.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "disabled",
+      "description": "- (Optional) When true, media streaming to Amazon Kinesis is turned off. Default: false",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "streaming_notification_targets",
+      "description": "- (Optional) The streaming notification targets. Valid Values: EventBridge | SNS | SQS",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "media_insights_configuration",
+      "description": "- (Optional) The media insights configuration. See media_insights_configuration.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "configuration_arn",
+          "description": "- (Optional) The media insights configuration that will be invoked by the Voice Connector.",
+          "required": false,
+          "type": "argument"
+        }
+      ]
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "id",
+      "description": "- The Amazon Chime Voice Connector ID."
+    }
+  ]
+}

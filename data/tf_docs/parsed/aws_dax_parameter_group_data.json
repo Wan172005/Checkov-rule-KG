@@ -1,0 +1,35 @@
+{
+  "resource_name": "Resource: aws_dax_parameter_group",
+  "description": "Provides a DAX Parameter Group resource.",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_dax_parameter_group\" \"example\" {\n  name = \"example\"\n\n  parameters {\n    name  = \"query-ttl-millis\"\n    value = \"100000\"\n  }\n\n  parameters {\n    name  = \"record-ttl-millis\"\n    value = \"100000\"\n  }\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_dax_parameter_group.example\n  id = \"my_dax_pg\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_dax_parameter_group.example my_dax_pg"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "required": true,
+      "description": "\u2013 (Required) The name of the parameter group."
+    },
+    {
+      "name": "description",
+      "required": false,
+      "description": "- (Optional, ForceNew) A description of the parameter group."
+    },
+    {
+      "name": "parameters",
+      "required": false,
+      "description": "\u2013 (Optional) The parameters of the parameter group."
+    }
+  ]
+}

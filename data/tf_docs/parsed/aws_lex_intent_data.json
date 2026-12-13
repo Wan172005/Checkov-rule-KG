@@ -1,0 +1,80 @@
+{
+  "resource_name": "Resource: aws_lex_intent",
+  "description": "Provides an Amazon Lex Intent resource. For more information see\nAmazon Lex: How It Works",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_lex_intent\" \"order_flowers_intent\" {\n  confirmation_prompt {\n    max_attempts = 2\n\n    message {\n      content      = \"Okay, your {FlowerType} will be ready for pickup by {PickupTime} on {PickupDate}.  Does this sound okay?\"\n      content_type = \"PlainText\"\n    }\n  }\n\n  create_version = false\n  name           = \"OrderFlowers\"\n  description    = \"Intent to order a bouquet of flowers for pick up\"\n\n  fulfillment_activity {\n    type = \"ReturnIntent\"\n  }\n\n  rejection_statement {\n    message {\n      content      = \"Okay, I will not place your order.\"\n      content_type = \"PlainText\"\n    }\n  }\n\n  sample_utterances = [\n    \"I would like to order some flowers\",\n    \"I would like to pick up flowers\",\n  ]\n\n  slot {\n    description = \"The type of flowers to pick up\"\n    name        = \"FlowerType\"\n    priority    = 1\n\n    sample_utterances = [\n      \"I would like to order {FlowerType}\",\n    ]\n\n    slot_constraint   = \"Required\"\n    slot_type         = \"FlowerTypes\"\n    slot_type_version = \"$$LATEST\"\n\n    value_elicitation_prompt {\n      max_attempts = 2\n\n      message {\n        content      = \"What type of flowers would you like to order?\"\n        content_type = \"PlainText\"\n      }\n    }\n  }\n\n  slot {\n    description = \"The date to pick up the flowers\"\n    name        = \"PickupDate\"\n    priority    = 2\n\n    sample_utterances = [\n      \"I would like to order {FlowerType}\",\n    ]\n\n    slot_constraint   = \"Required\"\n    slot_type         = \"AMAZON.DATE\"\n    slot_type_version = \"$$LATEST\"\n\n    value_elicitation_prompt {\n      max_attempts = 2\n\n      message {\n        content      = \"What day do you want the {FlowerType} to be picked up?\"\n        content_type = \"PlainText\"\n      }\n    }\n  }\n\n  slot {\n    description = \"The time to pick up the flowers\"\n    name        = \"PickupTime\"\n    priority    = 3\n\n    sample_utterances = [\n      \"I would like to order {FlowerType}\",\n    ]\n\n    slot_constraint   = \"Required\"\n    slot_type         = \"AMAZON.TIME\"\n    slot_type_version = \"$$LATEST\"\n\n    value_elicitation_prompt {\n      max_attempts = 2\n\n      message {\n        content      = \"Pick up the {FlowerType} at what time on {PickupDate}?\"\n        content_type = \"PlainText\"\n      }\n    }\n  }\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_lex_intent.order_flowers_intent\n  id = \"OrderFlowers\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_lex_intent.order_flowers_intent OrderFlowers"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "conclusion_statement",
+      "required": false,
+      "description": "- (Optional) The statement that you want Amazon Lex to convey to the user\nafter the intent is successfully fulfilled by the Lambda function. This element is relevant only if\nyou provide a Lambda function in the fulfillment_activity. If you return the intent to the client\napplication, you can't specify this element. The follow_up_prompt and conclusion_statement are\nmutually exclusive. You can specify only one. Attributes are documented under statement."
+    },
+    {
+      "name": "confirmation_prompt",
+      "required": false,
+      "description": "- (Optional) Prompts the user to confirm the intent. This question should\nhave a yes or no answer. You you must provide both the rejection_statement and confirmation_prompt,\nor neither. Attributes are documented under prompt."
+    },
+    {
+      "name": "create_version",
+      "required": false,
+      "description": "- (Optional) Determines if a new slot type version is created when the initial\nresource is created and on each update. Defaults to false."
+    },
+    {
+      "name": "description",
+      "required": false,
+      "description": "- (Optional) A description of the intent. Must be less than or equal to 200 characters in length."
+    },
+    {
+      "name": "dialog_code_hook",
+      "required": false,
+      "description": "- (Optional) Specifies a Lambda function to invoke for each user input. You can\ninvoke this Lambda function to personalize user interaction. Attributes are documented under code_hook."
+    },
+    {
+      "name": "follow_up_prompt",
+      "required": false,
+      "description": "- (Optional) Amazon Lex uses this prompt to solicit additional activity after\nfulfilling an intent. For example, after the OrderPizza intent is fulfilled, you might prompt the\nuser to order a drink. The follow_up_prompt field and the conclusion_statement field are mutually\nexclusive. You can specify only one. Attributes are documented under follow_up_prompt."
+    },
+    {
+      "name": "fulfillment_activity",
+      "required": true,
+      "description": "- (Required) Describes how the intent is fulfilled. For example, after a\nuser provides all of the information for a pizza order, fulfillment_activity defines how the bot\nplaces an order with a local pizza store. Attributes are documented under fulfillment_activity."
+    },
+    {
+      "name": "name",
+      "required": true,
+      "description": "- (Required) The name of the intent, not case sensitive. Must be less than or equal to 100 characters in length."
+    },
+    {
+      "name": "parent_intent_signature",
+      "required": false,
+      "description": "- (Optional) A unique identifier for the built-in intent to base this\nintent on. To find the signature for an intent, see\nStandard Built-in Intents\nin the Alexa Skills Kit."
+    },
+    {
+      "name": "rejection_statement",
+      "required": false,
+      "description": "- (Optional) When the user answers \"no\" to the question defined in\nconfirmation_prompt, Amazon Lex responds with this statement to acknowledge that the intent was\ncanceled. You must provide both the rejection_statement and the confirmation_prompt, or neither.\nAttributes are documented under statement."
+    },
+    {
+      "name": "sample_utterances",
+      "required": false,
+      "description": "- (Optional) An array of utterances (strings) that a user might say to signal\nthe intent. For example, \"I want {PizzaSize} pizza\", \"Order {Quantity} {PizzaSize} pizzas\".\nIn each utterance, a slot name is enclosed in curly braces. Must have between 1 and 10 items in the list, and each item must be less than or equal to 200 characters in length."
+    },
+    {
+      "name": "slot",
+      "required": false,
+      "description": "- (Optional) An list of intent slots. At runtime, Amazon Lex elicits required slot values\nfrom the user using prompts defined in the slots. Attributes are documented under slot."
+    }
+  ]
+}

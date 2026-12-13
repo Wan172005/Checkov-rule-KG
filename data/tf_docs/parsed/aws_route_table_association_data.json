@@ -1,0 +1,47 @@
+{
+  "resource_name": "Resource: aws_route_table_association",
+  "description": "Provides a resource to create an association between a route table and a subnet or a route table and an\ninternet gateway or virtual private gateway.",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_route_table_association\" \"a\" {\n  subnet_id      = aws_subnet.foo.id\n  route_table_id = aws_route_table.bar.id\n}"
+    },
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_route_table_association\" \"b\" {\n  gateway_id     = aws_internet_gateway.foo.id\n  route_table_id = aws_route_table.bar.id\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_route_table_association.assoc\n  id = \"subnet-6777656e646f6c796e/rtb-656c65616e6f72\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_route_table_association.assoc\n  id = \"igw-01b3a60780f8d034a/rtb-656c65616e6f72\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_route_table_association.assoc subnet-6777656e646f6c796e/rtb-656c65616e6f72"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_route_table_association.assoc igw-01b3a60780f8d034a/rtb-656c65616e6f72"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "subnet_id",
+      "required": false,
+      "description": "- (Optional) The subnet ID to create an association. Conflicts with gateway_id."
+    },
+    {
+      "name": "gateway_id",
+      "required": false,
+      "description": "- (Optional) The gateway ID to create an association. Conflicts with subnet_id."
+    },
+    {
+      "name": "route_table_id",
+      "required": true,
+      "description": "- (Required) The ID of the routing table to associate with."
+    }
+  ]
+}

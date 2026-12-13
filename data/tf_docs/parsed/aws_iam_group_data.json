@@ -1,0 +1,30 @@
+{
+  "resource_name": "Resource: aws_iam_group",
+  "description": "Provides an IAM group.",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_iam_group\" \"developers\" {\n  name = \"developers\"\n  path = \"/users/\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_iam_group.developers\n  id = \"developers\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_iam_group.developers developers"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "required": true,
+      "description": "- (Required) The group's name. The name must consist of upper and lowercase alphanumeric characters with no spaces. You can also include any of the following characters: =,.@-_.. Group names are not distinguished by case. For example, you cannot create groups named both \"ADMINS\" and \"admins\"."
+    },
+    {
+      "name": "path",
+      "required": false,
+      "description": "- (Optional, default \"/\") Path in which to create the group."
+    }
+  ]
+}

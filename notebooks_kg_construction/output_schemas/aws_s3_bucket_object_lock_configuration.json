@@ -1,0 +1,87 @@
+{
+  "resource": {
+    "name": "aws_s3_bucket_object_lock_configuration",
+    "description": "Provides an S3 bucket Object Lock configuration resource. For more information about Object Locking, go to Using S3 Object Lock in the Amazon S3 User Guide. This resource can be used enable Object Lock for new and existing buckets. This resource cannot be used with S3 directory buckets."
+  },
+  "examples": [
+    {
+      "title": "Object Lock configuration for new or existing buckets",
+      "code": "resource \"aws_s3_bucket\" \"example\" {\n  bucket = \"mybucket\"\n}\n\nresource \"aws_s3_bucket_versioning\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n\n  versioning_configuration {\n    status = \"Enabled\"\n  }\n}\n\nresource \"aws_s3_bucket_object_lock_configuration\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n\n  rule {\n    default_retention {\n      mode = \"COMPLIANCE\"\n      days = 5\n    }\n  }\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "bucket",
+      "description": "(Required, Forces new resource) Name of the bucket.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "expected_bucket_owner",
+      "description": "(Optional, Forces new resource) Account ID of the expected bucket owner.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "object_lock_enabled",
+      "description": "(Optional, Forces new resource) Indicates whether this bucket has an Object Lock configuration enabled. Defaults to `Enabled`. Valid values: `Enabled`.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "token",
+      "description": "(Optional,Deprecated) This argument is deprecated and no longer needed to enable Object Lock. To enable Object Lock for an existing bucket, you must first enable versioning on the bucket and then enable Object Lock. For more details on versioning, see the `aws_s3_bucket_versioning` resource.",
+      "required": false,
+      "type": "string"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "rule",
+      "description": "(Optional) Configuration block for specifying the Object Lock rule for the specified object. See below.",
+      "cardinality": [
+        0,
+        1
+      ],
+      "arguments": [],
+      "blocks": [
+        {
+          "name": "default_retention",
+          "description": "(Required) Configuration block for specifying the default Object Lock retention settings for new objects placed in the specified bucket. See below.",
+          "cardinality": [
+            1,
+            1
+          ],
+          "arguments": [
+            {
+              "name": "days",
+              "description": "(Optional, Required if `years` is not specified) Number of days that you want to specify for the default retention period.",
+              "required": false,
+              "type": "number"
+            },
+            {
+              "name": "mode",
+              "description": "(Required) Default Object Lock retention mode you want to apply to new objects placed in the specified bucket. Valid values: `COMPLIANCE`, `GOVERNANCE`.",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "years",
+              "description": "(Optional, Required if `days` is not specified) Number of years that you want to specify for the default retention period.",
+              "required": false,
+              "type": "number"
+            }
+          ],
+          "blocks": []
+        }
+      ]
+    }
+  ],
+  "attributes": []
+}

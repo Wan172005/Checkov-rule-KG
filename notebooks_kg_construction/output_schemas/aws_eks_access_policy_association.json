@@ -1,0 +1,100 @@
+{
+  "resource": {
+    "name": "aws_eks_access_policy_association",
+    "description": "Access Entry Policy Association for an EKS Cluster."
+  },
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_eks_access_policy_association\" \"example\" {\n  cluster_name  = aws_eks_cluster.example.name\n  policy_arn    = \"arn:aws:eks::aws:cluster-access-policy/AmazonEKSViewPolicy\"\n  principal_arn = aws_iam_user.example.arn\n\n  access_scope {\n    type       = \"namespace\"\n    namespaces = [\"example-namespace\"]\n  }\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "cluster_name",
+      "description": "\u2013 (Required) Name of the EKS Cluster.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "policy_arn",
+      "description": "\u2013 (Required) The ARN of the access policy that you're associating.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "principal_arn",
+      "description": "\u2013 (Required) The IAM Principal ARN which requires Authentication access to the EKS cluster.",
+      "required": true,
+      "type": "string"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "access_scope",
+      "description": "\u2013 (Required) The configuration block to determine the scope of the access. See `access_scope` Block below.",
+      "cardinality": [
+        1,
+        1
+      ],
+      "arguments": [
+        {
+          "name": "namespaces",
+          "description": "(Optional) The namespaces to which the access scope applies when type is namespace.",
+          "required": false,
+          "type": "set(string)"
+        },
+        {
+          "name": "type",
+          "description": "(Required) Valid values are `namespace` or `cluster`.",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "name": "timeouts",
+      "description": "",
+      "cardinality": [
+        0,
+        0
+      ],
+      "arguments": [
+        {
+          "name": "create",
+          "description": "",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "delete",
+          "description": "",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    }
+  ],
+  "attributes": [
+    {
+      "name": "associated_at",
+      "description": "Date and time in RFC3339 format that the policy was associated.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "modified_at",
+      "description": "Date and time in RFC3339 format that the policy was updated.",
+      "optional": false,
+      "type": "string"
+    }
+  ]
+}

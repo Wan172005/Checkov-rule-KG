@@ -1,0 +1,130 @@
+{
+  "resource": {
+    "name": "aws_lambda_function_url",
+    "description": ""
+  },
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "variable \"function_name\" {\n  type = string\n}\n\ndata \"aws_lambda_function_url\" \"existing\" {\n  function_name = var.function_name\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "authorization_type",
+      "description": "",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "function_name",
+      "description": "(Required) The name (or ARN) of the Lambda function.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "invoke_mode",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "qualifier",
+      "description": "(Optional) Alias name or `\"$LATEST\"`.",
+      "required": false,
+      "type": "string"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "cors",
+      "description": "",
+      "cardinality": [
+        0,
+        1
+      ],
+      "arguments": [
+        {
+          "name": "allow_credentials",
+          "description": "",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "name": "allow_headers",
+          "description": "",
+          "required": false,
+          "type": "set(string)"
+        },
+        {
+          "name": "allow_methods",
+          "description": "",
+          "required": false,
+          "type": "set(string)"
+        },
+        {
+          "name": "allow_origins",
+          "description": "",
+          "required": false,
+          "type": "set(string)"
+        },
+        {
+          "name": "expose_headers",
+          "description": "",
+          "required": false,
+          "type": "set(string)"
+        },
+        {
+          "name": "max_age",
+          "description": "",
+          "required": false,
+          "type": "number"
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "name": "timeouts",
+      "description": "",
+      "cardinality": [
+        0,
+        0
+      ],
+      "arguments": [
+        {
+          "name": "create",
+          "description": "",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    }
+  ],
+  "attributes": [
+    {
+      "name": "function_arn",
+      "description": "ARN of the function.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "function_url",
+      "description": "HTTP URL endpoint for the function in the format `https://<url_id>.lambda-url.<region>.on.aws/`.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "url_id",
+      "description": "Generated ID for the endpoint.",
+      "optional": false,
+      "type": "string"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "resource": {
+    "name": "random_string (Resource)",
+    "description": "The resource random_string generates a random permutation of alphanumeric characters and optionally special characters."
+  },
+  "examples": [
+    {
+      "title": "Example",
+      "code": "resource \"random_string\" \"random\" {\n  length           = 16\n  special          = true\n  override_special = \"/@\u00a3$\"\n}"
+    }
+  ],
+  "argument_reference": [],
+  "attribute_reference": []
+}

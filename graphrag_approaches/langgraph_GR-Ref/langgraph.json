@@ -1,0 +1,7 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "terraform_agent": "app.graph:get_graph"
+  },
+  "env": "./.env"
+}

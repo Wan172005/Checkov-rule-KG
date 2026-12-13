@@ -1,0 +1,632 @@
+{
+  "resource": {
+    "name": "aws_msk_cluster",
+    "description": "Manages an Amazon MSK cluster. This resource manages provisioned clusters. To manage a serverless Amazon MSK cluster, use the aws_msk_serverless_cluster resource."
+  },
+  "examples": [
+    {
+      "title": "Basic",
+      "code": "resource \"aws_vpc\" \"vpc\" {\n  cidr_block = \"192.168.0.0/22\"\n}\n\ndata \"aws_availability_zones\" \"azs\" {\n  state = \"available\"\n}\n\nresource \"aws_subnet\" \"subnet_az1\" {\n  availability_zone = data.aws_availability_zones.azs.names[0]\n  cidr_block        = \"192.168.0.0/24\"\n  vpc_id            = aws_vpc.vpc.id\n}\n\nresource \"aws_subnet\" \"subnet_az2\" {\n  availability_zone = data.aws_availability_zones.azs.names[1]\n  cidr_block        = \"192.168.1.0/24\"\n  vpc_id            = aws_vpc.vpc.id\n}\n\nresource \"aws_subnet\" \"subnet_az3\" {\n  availability_zone = data.aws_availability_zones.azs.names[2]\n  cidr_block        = \"192.168.2.0/24\"\n  vpc_id            = aws_vpc.vpc.id\n}\n\nresource \"aws_security_group\" \"sg\" {\n  vpc_id = aws_vpc.vpc.id\n}\n\nresource \"aws_kms_key\" \"kms\" {\n  description = \"example\"\n}\n\nresource \"aws_cloudwatch_log_group\" \"test\" {\n  name = \"msk_broker_logs\"\n}\n\nresource \"aws_s3_bucket\" \"bucket\" {\n  bucket = \"msk-broker-logs-bucket\"\n}\n\nresource \"aws_s3_bucket_acl\" \"bucket_acl\" {\n  bucket = aws_s3_bucket.bucket.id\n  acl    = \"private\"\n}\n\ndata \"aws_iam_policy_document\" \"assume_role\" {\n  statement {\n    effect = \"Allow\"\n\n    principals {\n      type        = \"Service\"\n      identifiers = [\"firehose.amazonaws.com\"]\n    }\n\n    actions = [\"sts:AssumeRole\"]\n  }\n}\n\nresource \"aws_iam_role\" \"firehose_role\" {\n  name               = \"firehose_test_role\"\n  assume_role_policy = data.aws_iam_policy_document.assume_role.json\n}\n\nresource \"aws_kinesis_firehose_delivery_stream\" \"test_stream\" {\n  name        = \"terraform-kinesis-firehose-msk-broker-logs-stream\"\n  destination = \"extended_s3\"\n\n  extended_s3_configuration {\n    role_arn   = aws_iam_role.firehose_role.arn\n    bucket_arn = aws_s3_bucket.bucket.arn\n  }\n\n  tags = {\n    LogDeliveryEnabled = \"placeholder\"\n  }\n\n  lifecycle {\n    ignore_changes = [\n      tags[\"LogDeliveryEnabled\"],\n    ]\n  }\n}\n\nresource \"aws_msk_cluster\" \"example\" {\n  cluster_name           = \"example\"\n  kafka_version          = \"3.2.0\"\n  number_of_broker_nodes = 3\n\n  broker_node_group_info {\n    instance_type = \"kafka.m5.large\"\n    client_subnets = [\n      aws_subnet.subnet_az1.id,\n      aws_subnet.subnet_az2.id,\n      aws_subnet.subnet_az3.id,\n    ]\n    storage_info {\n      ebs_storage_info {\n        volume_size = 1000\n      }\n    }\n    security_groups = [aws_security_group.sg.id]\n  }\n\n  encryption_info {\n    encryption_at_rest_kms_key_arn = aws_kms_key.kms.arn\n  }\n\n  open_monitoring {\n    prometheus {\n      jmx_exporter {\n        enabled_in_broker = true\n      }\n      node_exporter {\n        enabled_in_broker = true\n      }\n    }\n  }\n\n  logging_info {\n    broker_logs {\n      cloudwatch_logs {\n        enabled   = true\n        log_group = aws_cloudwatch_log_group.test.name\n      }\n      firehose {\n        enabled         = true\n        delivery_stream = aws_kinesis_firehose_delivery_stream.test_stream.name\n      }\n      s3 {\n        enabled = true\n        bucket  = aws_s3_bucket.bucket.id\n        prefix  = \"logs/msk-\"\n      }\n    }\n  }\n\n  tags = {\n    foo = \"bar\"\n  }\n}\n\noutput \"zookeeper_connect_string\" {\n  value = aws_msk_cluster.example.zookeeper_connect_string\n}\n\noutput \"bootstrap_brokers_tls\" {\n  description = \"TLS connection host:port pairs\"\n  value       = aws_msk_cluster.example.bootstrap_brokers_tls\n}"
+    },
+    {
+      "title": "With volume_throughput argument",
+      "code": "resource \"aws_msk_cluster\" \"example\" {\n  cluster_name           = \"example\"\n  kafka_version          = \"2.7.1\"\n  number_of_broker_nodes = 3\n\n  broker_node_group_info {\n    instance_type = \"kafka.m5.4xlarge\"\n    client_subnets = [\n      aws_subnet.subnet_az1.id,\n      aws_subnet.subnet_az2.id,\n      aws_subnet.subnet_az3.id,\n    ]\n    storage_info {\n      ebs_storage_info {\n        provisioned_throughput {\n          enabled           = true\n          volume_throughput = 250\n        }\n        volume_size = 1000\n      }\n    }\n    security_groups = [aws_security_group.sg.id]\n  }\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "cluster_name",
+      "description": "(Required) Name of the MSK cluster.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "enhanced_monitoring",
+      "description": "(Optional) Specify the desired enhanced MSK CloudWatch monitoring level. See Monitoring Amazon MSK with Amazon CloudWatch",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "kafka_version",
+      "description": "(Required) Specify the desired Kafka software version.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "number_of_broker_nodes",
+      "description": "(Required) The desired total number of broker nodes in the kafka cluster. It must be a multiple of the number of specified client subnets.",
+      "required": true,
+      "type": "number"
+    },
+    {
+      "name": "storage_mode",
+      "description": "(Optional) Controls storage mode for supported storage tiers. Valid values are: `LOCAL` or `TIERED`.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "tags",
+      "description": "(Optional) A map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "map(string)"
+    },
+    {
+      "name": "tags_all",
+      "description": "",
+      "required": false,
+      "type": "map(string)"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "broker_node_group_info",
+      "description": "(Required) Configuration block for the broker nodes of the Kafka cluster.",
+      "cardinality": [
+        1,
+        1
+      ],
+      "arguments": [
+        {
+          "name": "az_distribution",
+          "description": "",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "client_subnets",
+          "description": "",
+          "required": true,
+          "type": "set(string)"
+        },
+        {
+          "name": "instance_type",
+          "description": "",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "security_groups",
+          "description": "",
+          "required": true,
+          "type": "set(string)"
+        }
+      ],
+      "blocks": [
+        {
+          "name": "connectivity_info",
+          "description": "",
+          "cardinality": [
+            0,
+            1
+          ],
+          "arguments": [],
+          "blocks": [
+            {
+              "name": "public_access",
+              "description": "",
+              "cardinality": [
+                0,
+                1
+              ],
+              "arguments": [
+                {
+                  "name": "type",
+                  "description": "",
+                  "required": false,
+                  "type": "string"
+                }
+              ],
+              "blocks": []
+            },
+            {
+              "name": "vpc_connectivity",
+              "description": "",
+              "cardinality": [
+                0,
+                1
+              ],
+              "arguments": [],
+              "blocks": [
+                {
+                  "name": "client_authentication",
+                  "description": "(Optional) Configuration block for specifying a client authentication. See below.",
+                  "cardinality": [
+                    0,
+                    1
+                  ],
+                  "arguments": [
+                    {
+                      "name": "tls",
+                      "description": "",
+                      "required": false,
+                      "type": "bool"
+                    }
+                  ],
+                  "blocks": [
+                    {
+                      "name": "sasl",
+                      "description": "",
+                      "cardinality": [
+                        0,
+                        1
+                      ],
+                      "arguments": [
+                        {
+                          "name": "iam",
+                          "description": "",
+                          "required": false,
+                          "type": "bool"
+                        },
+                        {
+                          "name": "scram",
+                          "description": "",
+                          "required": false,
+                          "type": "bool"
+                        }
+                      ],
+                      "blocks": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "storage_info",
+          "description": "",
+          "cardinality": [
+            0,
+            1
+          ],
+          "arguments": [],
+          "blocks": [
+            {
+              "name": "ebs_storage_info",
+              "description": "",
+              "cardinality": [
+                0,
+                1
+              ],
+              "arguments": [
+                {
+                  "name": "volume_size",
+                  "description": "",
+                  "required": false,
+                  "type": "number"
+                }
+              ],
+              "blocks": [
+                {
+                  "name": "provisioned_throughput",
+                  "description": "",
+                  "cardinality": [
+                    0,
+                    1
+                  ],
+                  "arguments": [
+                    {
+                      "name": "enabled",
+                      "description": "",
+                      "required": false,
+                      "type": "bool"
+                    },
+                    {
+                      "name": "volume_throughput",
+                      "description": "",
+                      "required": false,
+                      "type": "number"
+                    }
+                  ],
+                  "blocks": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "client_authentication",
+      "description": "(Optional) Configuration block for specifying a client authentication. See below.",
+      "cardinality": [
+        0,
+        1
+      ],
+      "arguments": [
+        {
+          "name": "unauthenticated",
+          "description": "",
+          "required": false,
+          "type": "bool"
+        }
+      ],
+      "blocks": [
+        {
+          "name": "sasl",
+          "description": "",
+          "cardinality": [
+            0,
+            1
+          ],
+          "arguments": [
+            {
+              "name": "iam",
+              "description": "",
+              "required": false,
+              "type": "bool"
+            },
+            {
+              "name": "scram",
+              "description": "",
+              "required": false,
+              "type": "bool"
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "name": "tls",
+          "description": "",
+          "cardinality": [
+            0,
+            1
+          ],
+          "arguments": [
+            {
+              "name": "certificate_authority_arns",
+              "description": "",
+              "required": false,
+              "type": "set(string)"
+            }
+          ],
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "name": "configuration_info",
+      "description": "(Optional) Configuration block for specifying a MSK Configuration to attach to Kafka brokers. See below.",
+      "cardinality": [
+        0,
+        1
+      ],
+      "arguments": [
+        {
+          "name": "arn",
+          "description": "",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "revision",
+          "description": "",
+          "required": true,
+          "type": "number"
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "name": "encryption_info",
+      "description": "(Optional) Configuration block for specifying encryption. See below.",
+      "cardinality": [
+        0,
+        1
+      ],
+      "arguments": [
+        {
+          "name": "encryption_at_rest_kms_key_arn",
+          "description": "",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "blocks": [
+        {
+          "name": "encryption_in_transit",
+          "description": "",
+          "cardinality": [
+            0,
+            1
+          ],
+          "arguments": [
+            {
+              "name": "client_broker",
+              "description": "",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "in_cluster",
+              "description": "",
+              "required": false,
+              "type": "bool"
+            }
+          ],
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "name": "logging_info",
+      "description": "(Optional) Configuration block for streaming broker logs to Cloudwatch/S3/Kinesis Firehose. See below.",
+      "cardinality": [
+        0,
+        1
+      ],
+      "arguments": [],
+      "blocks": [
+        {
+          "name": "broker_logs",
+          "description": "",
+          "cardinality": [
+            1,
+            1
+          ],
+          "arguments": [],
+          "blocks": [
+            {
+              "name": "cloudwatch_logs",
+              "description": "",
+              "cardinality": [
+                0,
+                1
+              ],
+              "arguments": [
+                {
+                  "name": "enabled",
+                  "description": "",
+                  "required": true,
+                  "type": "bool"
+                },
+                {
+                  "name": "log_group",
+                  "description": "",
+                  "required": false,
+                  "type": "string"
+                }
+              ],
+              "blocks": []
+            },
+            {
+              "name": "firehose",
+              "description": "",
+              "cardinality": [
+                0,
+                1
+              ],
+              "arguments": [
+                {
+                  "name": "delivery_stream",
+                  "description": "",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "name": "enabled",
+                  "description": "",
+                  "required": true,
+                  "type": "bool"
+                }
+              ],
+              "blocks": []
+            },
+            {
+              "name": "s3",
+              "description": "",
+              "cardinality": [
+                0,
+                1
+              ],
+              "arguments": [
+                {
+                  "name": "bucket",
+                  "description": "",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "name": "enabled",
+                  "description": "",
+                  "required": true,
+                  "type": "bool"
+                },
+                {
+                  "name": "prefix",
+                  "description": "",
+                  "required": false,
+                  "type": "string"
+                }
+              ],
+              "blocks": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "open_monitoring",
+      "description": "(Optional) Configuration block for JMX and Node monitoring for the MSK cluster. See below.",
+      "cardinality": [
+        0,
+        1
+      ],
+      "arguments": [],
+      "blocks": [
+        {
+          "name": "prometheus",
+          "description": "",
+          "cardinality": [
+            1,
+            1
+          ],
+          "arguments": [],
+          "blocks": [
+            {
+              "name": "jmx_exporter",
+              "description": "",
+              "cardinality": [
+                0,
+                1
+              ],
+              "arguments": [
+                {
+                  "name": "enabled_in_broker",
+                  "description": "",
+                  "required": true,
+                  "type": "bool"
+                }
+              ],
+              "blocks": []
+            },
+            {
+              "name": "node_exporter",
+              "description": "",
+              "cardinality": [
+                0,
+                1
+              ],
+              "arguments": [
+                {
+                  "name": "enabled_in_broker",
+                  "description": "",
+                  "required": true,
+                  "type": "bool"
+                }
+              ],
+              "blocks": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "timeouts",
+      "description": "",
+      "cardinality": [
+        0,
+        0
+      ],
+      "arguments": [
+        {
+          "name": "create",
+          "description": "",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "delete",
+          "description": "",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "update",
+          "description": "",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    }
+  ],
+  "attributes": [
+    {
+      "name": "arn",
+      "description": "Amazon Resource Name (ARN) of the MSK cluster.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "bootstrap_brokers",
+      "description": "Comma separated list of one or more hostname:port pairs of kafka brokers suitable to bootstrap connectivity to the kafka cluster. Contains a value if `encryption_info.0.encryption_in_transit.0.client_broker` is set to `PLAINTEXT` or `TLS_PLAINTEXT`. The resource sorts values alphabetically. AWS may not always return all endpoints so this value is not guaranteed to be stable across applies.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "bootstrap_brokers_public_sasl_iam",
+      "description": "One or more DNS names (or IP addresses) and SASL IAM port pairs. For example, `b-1-public.exampleClusterName.abcde.c2.kafka.us-east-1.amazonaws.com:9198,b-2-public.exampleClusterName.abcde.c2.kafka.us-east-1.amazonaws.com:9198,b-3-public.exampleClusterName.abcde.c2.kafka.us-east-1.amazonaws.com:9198`. This attribute will have a value if `encryption_info.0.encryption_in_transit.0.client_broker` is set to `TLS_PLAINTEXT` or `TLS` and `client_authentication.0.sasl.0.iam` is set to `true` and `broker_node_group_info.0.connectivity_info.0.public_access.0.type` is set to `SERVICE_PROVIDED_EIPS` and the cluster fulfill all other requirements for public access. The resource sorts the list alphabetically. AWS may not always return all endpoints so the values may not be stable across applies.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "bootstrap_brokers_public_sasl_scram",
+      "description": "One or more DNS names (or IP addresses) and SASL SCRAM port pairs. For example, `b-1-public.exampleClusterName.abcde.c2.kafka.us-east-1.amazonaws.com:9196,b-2-public.exampleClusterName.abcde.c2.kafka.us-east-1.amazonaws.com:9196,b-3-public.exampleClusterName.abcde.c2.kafka.us-east-1.amazonaws.com:9196`. This attribute will have a value if `encryption_info.0.encryption_in_transit.0.client_broker` is set to `TLS_PLAINTEXT` or `TLS` and `client_authentication.0.sasl.0.scram` is set to `true` and `broker_node_group_info.0.connectivity_info.0.public_access.0.type` is set to `SERVICE_PROVIDED_EIPS` and the cluster fulfill all other requirements for public access. The resource sorts the list alphabetically. AWS may not always return all endpoints so the values may not be stable across applies.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "bootstrap_brokers_public_tls",
+      "description": "One or more DNS names (or IP addresses) and TLS port pairs. For example, `b-1-public.exampleClusterName.abcde.c2.kafka.us-east-1.amazonaws.com:9194,b-2-public.exampleClusterName.abcde.c2.kafka.us-east-1.amazonaws.com:9194,b-3-public.exampleClusterName.abcde.c2.kafka.us-east-1.amazonaws.com:9194`. This attribute will have a value if `encryption_info.0.encryption_in_transit.0.client_broker` is set to `TLS_PLAINTEXT` or `TLS` and `broker_node_group_info.0.connectivity_info.0.public_access.0.type` is set to `SERVICE_PROVIDED_EIPS` and the cluster fulfill all other requirements for public access. The resource sorts the list alphabetically. AWS may not always return all endpoints so the values may not be stable across applies.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "bootstrap_brokers_sasl_iam",
+      "description": "One or more DNS names (or IP addresses) and SASL IAM port pairs. For example, `b-1.exampleClusterName.abcde.c2.kafka.us-east-1.amazonaws.com:9098,b-2.exampleClusterName.abcde.c2.kafka.us-east-1.amazonaws.com:9098,b-3.exampleClusterName.abcde.c2.kafka.us-east-1.amazonaws.com:9098`. This attribute will have a value if `encryption_info.0.encryption_in_transit.0.client_broker` is set to `TLS_PLAINTEXT` or `TLS` and `client_authentication.0.sasl.0.iam` is set to `true`. The resource sorts the list alphabetically. AWS may not always return all endpoints so the values may not be stable across applies.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "bootstrap_brokers_sasl_scram",
+      "description": "One or more DNS names (or IP addresses) and SASL SCRAM port pairs. For example, `b-1.exampleClusterName.abcde.c2.kafka.us-east-1.amazonaws.com:9096,b-2.exampleClusterName.abcde.c2.kafka.us-east-1.amazonaws.com:9096,b-3.exampleClusterName.abcde.c2.kafka.us-east-1.amazonaws.com:9096`. This attribute will have a value if `encryption_info.0.encryption_in_transit.0.client_broker` is set to `TLS_PLAINTEXT` or `TLS` and `client_authentication.0.sasl.0.scram` is set to `true`. The resource sorts the list alphabetically. AWS may not always return all endpoints so the values may not be stable across applies.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "bootstrap_brokers_tls",
+      "description": "One or more DNS names (or IP addresses) and TLS port pairs. For example, `b-1.exampleClusterName.abcde.c2.kafka.us-east-1.amazonaws.com:9094,b-2.exampleClusterName.abcde.c2.kafka.us-east-1.amazonaws.com:9094,b-3.exampleClusterName.abcde.c2.kafka.us-east-1.amazonaws.com:9094`. This attribute will have a value if `encryption_info.0.encryption_in_transit.0.client_broker` is set to `TLS_PLAINTEXT` or `TLS`. The resource sorts the list alphabetically. AWS may not always return all endpoints so the values may not be stable across applies.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "bootstrap_brokers_vpc_connectivity_sasl_iam",
+      "description": "A string containing one or more DNS names (or IP addresses) and SASL IAM port pairs for VPC connectivity. AWS may not always return all endpoints so the values may not be stable across applies.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "bootstrap_brokers_vpc_connectivity_sasl_scram",
+      "description": "A string containing one or more DNS names (or IP addresses) and SASL SCRAM port pairs for VPC connectivity. AWS may not always return all endpoints so the values may not be stable across applies.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "bootstrap_brokers_vpc_connectivity_tls",
+      "description": "A string containing one or more DNS names (or IP addresses) and TLS port pairs for VPC connectivity. AWS may not always return all endpoints so the values may not be stable across applies.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "cluster_uuid",
+      "description": "UUID of the MSK cluster, for use in IAM policies.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "current_version",
+      "description": "Current version of the MSK Cluster used for updates, e.g., `K13V1IB3VIYZZH`",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "zookeeper_connect_string",
+      "description": "A comma separated list of one or more hostname:port pairs to use to connect to the Apache Zookeeper cluster. The returned values are sorted alphabetically. The AWS API may not return all endpoints, so this value is not guaranteed to be stable across applies.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "zookeeper_connect_string_tls",
+      "description": "A comma separated list of one or more hostname:port pairs to use to connect to the Apache Zookeeper cluster via TLS. The returned values are sorted alphabetically. The AWS API may not return all endpoints, so this value is not guaranteed to be stable across applies.",
+      "optional": false,
+      "type": "string"
+    }
+  ]
+}

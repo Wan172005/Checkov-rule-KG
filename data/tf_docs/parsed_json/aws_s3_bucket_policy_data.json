@@ -1,0 +1,27 @@
+{
+  "resource": {
+    "name": "aws_s3_bucket_policy",
+    "description": "Attaches a policy to an S3 bucket resource."
+  },
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_s3_bucket\" \"example\" {\n  bucket = \"my-tf-test-bucket\"\n}\n\nresource \"aws_s3_bucket_policy\" \"allow_access_from_another_account\" {\n  bucket = aws_s3_bucket.example.id\n  policy = data.aws_iam_policy_document.allow_access_from_another_account.json\n}\n\ndata \"aws_iam_policy_document\" \"allow_access_from_another_account\" {\n  statement {\n    principals {\n      type        = \"AWS\"\n      identifiers = [\"123456789012\"]\n    }\n\n    actions = [\n      \"s3:GetObject\",\n      \"s3:ListBucket\",\n    ]\n\n    resources = [\n      aws_s3_bucket.example.arn,\n      \"${aws_s3_bucket.example.arn}/*\",\n    ]\n  }\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "bucket",
+      "description": "- (Required) Name of the bucket to which to apply the policy.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "policy",
+      "description": "- (Required) Text of the policy. Although this is a bucket policy rather than an IAM policy, the aws_iam_policy_document data source may be used, so long as it specifies a principal. For more information about building AWS IAM policy documents with Terraform, see the AWS IAM Policy Document Guide. Note: Bucket policies are limited to 20 KB in size.",
+      "required": true,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": []
+}

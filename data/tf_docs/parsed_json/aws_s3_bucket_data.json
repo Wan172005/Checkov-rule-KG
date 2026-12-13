@@ -1,0 +1,506 @@
+{
+  "resource": {
+    "name": "aws_s3_bucket",
+    "description": "Provides a S3 bucket resource."
+  },
+  "examples": [
+    {
+      "title": "Private Bucket With Tags",
+      "code": "resource \"aws_s3_bucket\" \"example\" {\n  bucket = \"my-tf-test-bucket\"\n\n  tags = {\n    Name        = \"My bucket\"\n    Environment = \"Dev\"\n  }\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "bucket",
+      "description": "- (Optional, Forces new resource) Name of the bucket. If omitted, Terraform will assign a random, unique name. Must be lowercase and less than or equal to 63 characters in length. A full list of bucket naming rules may be found here. The name must not be in the format [bucket_name]--[azid]--x-s3. Use the aws_s3_directory_bucket resource to manage S3 Express buckets.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "bucket_prefix",
+      "description": "- (Optional, Forces new resource) Creates a unique bucket name beginning with the specified prefix. Conflicts with bucket. Must be lowercase and less than or equal to 37 characters in length. A full list of bucket naming rules may be found here.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "force_destroy",
+      "description": "- (Optional, Default:false) Boolean that indicates all objects (including any locked objects) should be deleted from the bucket when the bucket is destroyed so that the bucket can be destroyed without error. These objects are not recoverable. This only deletes objects when the bucket is destroyed, not when setting this parameter to true. Once this parameter is set to true, there must be a successful terraform apply run before a destroy is required to update this value in the resource state. Without a successful terraform apply after this parameter is set, this flag will have no effect. If setting this field in the same operation that would require replacing the bucket or destroying the bucket, this flag will not work. Additionally when importing a bucket, a successful terraform apply is required to set this value in state before it will take effect on a destroy operation.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "object_lock_enabled",
+      "description": "- (Optional, Forces new resource) Indicates whether this bucket has an Object Lock configuration enabled. Valid values are true or false. This argument is not supported in all regions or partitions.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "tags",
+      "description": "- (Optional) Map of tags to assign to the bucket. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "acceleration_status",
+      "description": "- (Optional, Deprecated) Sets the accelerate configuration of an existing bucket. Can be Enabled or Suspended. Cannot be used in cn-north-1 or us-gov-west-1. Terraform will only perform drift detection if a configuration value is provided.\nUse the resource aws_s3_bucket_accelerate_configuration instead.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "acl",
+      "description": "- (Optional, Deprecated) The canned ACL to apply. Valid values are private, public-read, public-read-write, aws-exec-read, authenticated-read, and log-delivery-write. Defaults to private.  Conflicts with grant. Terraform will only perform drift detection if a configuration value is provided. Use the resource aws_s3_bucket_acl instead.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "grant",
+      "description": "- (Optional, Deprecated) An ACL policy grant. See Grant below for details. Conflicts with acl. Terraform will only perform drift detection if a configuration value is provided. Use the resource aws_s3_bucket_acl instead.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "id",
+          "description": "- (Optional) Canonical user id to grant for. Used only when type is CanonicalUser.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "type",
+          "description": "- (Required) Type of grantee to apply for. Valid values are CanonicalUser and Group. AmazonCustomerByEmail is not supported.",
+          "required": true,
+          "type": "argument"
+        },
+        {
+          "name": "permissions",
+          "description": "- (Required) List of permissions to apply for grantee. Valid values are READ, WRITE, READ_ACP, WRITE_ACP, FULL_CONTROL.",
+          "required": true,
+          "type": "argument"
+        },
+        {
+          "name": "uri",
+          "description": "- (Optional) Uri address to grant for. Used only when type is Group.",
+          "required": false,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "cors_rule",
+      "description": "- (Optional, Deprecated) Rule of Cross-Origin Resource Sharing. See CORS rule below for details. Terraform will only perform drift detection if a configuration value is provided. Use the resource aws_s3_bucket_cors_configuration instead.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "allowed_headers",
+          "description": "- (Optional) List of headers allowed.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "allowed_methods",
+          "description": "- (Required) One or more HTTP methods that you allow the origin to execute. Can be GET, PUT, POST, DELETE or HEAD.",
+          "required": true,
+          "type": "argument"
+        },
+        {
+          "name": "allowed_origins",
+          "description": "- (Required) One or more origins you want customers to be able to access the bucket from.",
+          "required": true,
+          "type": "argument"
+        },
+        {
+          "name": "expose_headers",
+          "description": "- (Optional) One or more headers in the response that you want customers to be able to access from their applications (for example, from a JavaScript XMLHttpRequest object).",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "max_age_seconds",
+          "description": "- (Optional) Specifies time in seconds that browser can cache the response for a preflight request.",
+          "required": false,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "lifecycle_rule",
+      "description": "- (Optional, Deprecated) Configuration of object lifecycle management. See Lifecycle Rule below for details. Terraform will only perform drift detection if a configuration value is provided.\nUse the resource aws_s3_bucket_lifecycle_configuration instead.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "prefix",
+          "description": "- (Optional) Object key prefix identifying one or more objects to which the rule applies.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "enabled",
+          "description": "- (Required) Specifies lifecycle rule status.",
+          "required": true,
+          "type": "argument"
+        },
+        {
+          "name": "abort_incomplete_multipart_upload_days",
+          "description": "Specifies the number of days after initiating a multipart upload when the multipart upload must be completed.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "expiration",
+          "description": "- (Optional) Specifies a period in the object's expire. See Expiration below for details.",
+          "required": false,
+          "type": "block",
+          "arguments": [
+            {
+              "name": "date",
+              "description": "- (Optional) Specifies the date after which you want the corresponding action to take effect.",
+              "required": false,
+              "type": "argument"
+            },
+            {
+              "name": "days",
+              "description": "- (Optional) Specifies the number of days after object creation when the specific rule action takes effect.",
+              "required": false,
+              "type": "argument"
+            },
+            {
+              "name": "expired_object_delete_marker",
+              "description": "- (Optional) On a versioned bucket (versioning-enabled or versioning-suspended bucket), you can add this element in the lifecycle configuration to direct Amazon S3 to delete expired object delete markers. This cannot be specified with Days or Date in a Lifecycle Expiration Policy.",
+              "required": false,
+              "type": "argument"
+            }
+          ]
+        },
+        {
+          "name": "transition",
+          "description": "- (Optional) Specifies a period in the object's transitions. See Transition below for details.",
+          "required": false,
+          "type": "block",
+          "arguments": [
+            {
+              "name": "storage_class",
+              "description": "- (Required) Specifies the Amazon S3 storage class to which you want the object to transition.",
+              "required": true,
+              "type": "argument"
+            }
+          ]
+        },
+        {
+          "name": "noncurrent_version_expiration",
+          "description": "- (Optional) Specifies when noncurrent object versions expire. See Noncurrent Version Expiration below for details.",
+          "required": false,
+          "type": "block",
+          "arguments": []
+        },
+        {
+          "name": "noncurrent_version_transition",
+          "description": "- (Optional) Specifies when noncurrent object versions transitions. See Noncurrent Version Transition below for details.",
+          "required": false,
+          "type": "block",
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "name": "logging",
+      "description": "- (Optional, Deprecated) Configuration of S3 bucket logging parameters. See Logging below for details. Terraform will only perform drift detection if a configuration value is provided.\nUse the resource aws_s3_bucket_logging instead.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "target_bucket",
+          "description": "- (Required) Name of the bucket that will receive the log objects.",
+          "required": true,
+          "type": "argument"
+        },
+        {
+          "name": "target_prefix",
+          "description": "- (Optional) To specify a key prefix for log objects.",
+          "required": false,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "object_lock_configuration",
+      "description": "- (Optional, Deprecated) Configuration of S3 object locking. See Object Lock Configuration below for details.\nTerraform wil only perform drift detection if a configuration value is provided.\nUse the object_lock_enabled parameter and the resource aws_s3_bucket_object_lock_configuration instead.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "rule",
+          "description": "- (Optional) Object Lock rule in place for this bucket (documented below).",
+          "required": false,
+          "type": "block",
+          "arguments": [
+            {
+              "name": "default_retention",
+              "description": "- (Required) Default retention period that you want to apply to new objects placed in this bucket (documented below).",
+              "required": true,
+              "type": "block",
+              "arguments": [
+                {
+                  "name": "mode",
+                  "description": "- (Required) Default Object Lock retention mode you want to apply to new objects placed in this bucket. Valid values are GOVERNANCE and COMPLIANCE.",
+                  "required": true,
+                  "type": "argument"
+                },
+                {
+                  "name": "years",
+                  "description": "- (Optional) Number of years that you want to specify for the default retention period.",
+                  "required": false,
+                  "type": "argument"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "policy",
+      "description": "- (Optional, Deprecated) Valid bucket policy JSON document. Note that if the policy document is not specific enough (but still valid), Terraform may view the policy as constantly changing in a terraform plan. In this case, please make sure you use the verbose/specific version of the policy. For more information about building AWS IAM policy documents with Terraform, see the AWS IAM Policy Document Guide.\nTerraform will only perform drift detection if a configuration value is provided.\nUse the resource aws_s3_bucket_policy instead.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "replication_configuration",
+      "description": "- (Optional, Deprecated) Configuration of replication configuration. See Replication Configuration below for details. Terraform will only perform drift detection if a configuration value is provided.\nUse the resource aws_s3_bucket_replication_configuration instead.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "role",
+          "description": "- (Required) ARN of the IAM role for Amazon S3 to assume when replicating the objects.",
+          "required": true,
+          "type": "argument"
+        },
+        {
+          "name": "rules",
+          "description": "- (Required) Specifies the rules managing the replication (documented below).",
+          "required": true,
+          "type": "block",
+          "arguments": [
+            {
+              "name": "delete_marker_replication_status",
+              "description": "- (Optional) Whether delete markers are replicated. The only valid value is Enabled. To disable, omit this argument. This argument is only valid with V2 replication configurations (i.e., when filter is used).",
+              "required": false,
+              "type": "argument"
+            },
+            {
+              "name": "destination",
+              "description": "- (Required) Specifies the destination for the rule (documented below).",
+              "required": true,
+              "type": "block",
+              "arguments": [
+                {
+                  "name": "replica_kms_key_id",
+                  "description": "- (Optional) Destination KMS encryption key ARN for SSE-KMS replication. Must be used in conjunction with\nsse_kms_encrypted_objects source selection criteria.",
+                  "required": false,
+                  "type": "argument"
+                },
+                {
+                  "name": "access_control_translation",
+                  "description": "- (Optional) Specifies the overrides to use for object owners on replication (documented below). Must be used in conjunction with account_id owner override configuration.",
+                  "required": false,
+                  "type": "block",
+                  "arguments": [
+                    {
+                      "name": "owner",
+                      "description": "- (Required) Specifies the replica ownership. For default and valid values, see PUT bucket replication in the Amazon S3 API Reference. The only valid value is Destination.",
+                      "required": true,
+                      "type": "argument"
+                    }
+                  ]
+                },
+                {
+                  "name": "account_id",
+                  "description": "- (Optional) Account ID to use for overriding the object owner on replication. Must be used in conjunction with access_control_translation override configuration.",
+                  "required": false,
+                  "type": "argument"
+                },
+                {
+                  "name": "replication_time",
+                  "description": "- (Optional) Enables S3 Replication Time Control (S3 RTC) (documented below).",
+                  "required": false,
+                  "type": "block",
+                  "arguments": [
+                    {
+                      "name": "status",
+                      "description": "- (Optional) Status of RTC. Either Enabled or Disabled.",
+                      "required": false,
+                      "type": "argument"
+                    },
+                    {
+                      "name": "minutes",
+                      "description": "- (Optional) Threshold within which objects are to be replicated. The only valid value is 15.",
+                      "required": false,
+                      "type": "argument"
+                    }
+                  ]
+                },
+                {
+                  "name": "metrics",
+                  "description": "- (Optional) Enables replication metrics (required for S3 RTC) (documented below).",
+                  "required": false,
+                  "type": "block",
+                  "arguments": []
+                }
+              ]
+            },
+            {
+              "name": "filter",
+              "description": "- (Optional, Conflicts with prefix) Filter that identifies subset of objects to which the replication rule applies (documented below).",
+              "required": false,
+              "type": "block",
+              "arguments": []
+            },
+            {
+              "name": "priority",
+              "description": "- (Optional) Priority associated with the rule. Priority should only be set if filter is configured. If not provided, defaults to 0. Priority must be unique between multiple rules.",
+              "required": false,
+              "type": "argument"
+            },
+            {
+              "name": "source_selection_criteria",
+              "description": "- (Optional) Specifies special object selection criteria (documented below).",
+              "required": false,
+              "type": "block",
+              "arguments": [
+                {
+                  "name": "sse_kms_encrypted_objects",
+                  "description": "- (Optional) Match SSE-KMS encrypted objects (documented below). If specified, replica_kms_key_id\nin destination must be specified as well.",
+                  "required": false,
+                  "type": "block",
+                  "arguments": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "request_payer",
+      "description": "- (Optional, Deprecated) Specifies who should bear the cost of Amazon S3 data transfer.\nCan be either BucketOwner or Requester. By default, the owner of the S3 bucket would incur the costs of any data transfer.\nSee Requester Pays Buckets developer guide for more information.\nTerraform will only perform drift detection if a configuration value is provided.\nUse the resource aws_s3_bucket_request_payment_configuration instead.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "server_side_encryption_configuration",
+      "description": "- (Optional, Deprecated) Configuration of server-side encryption configuration. See Server Side Encryption Configuration below for details.\nTerraform will only perform drift detection if a configuration value is provided.\nUse the resource aws_s3_bucket_server_side_encryption_configuration instead.",
+      "required": false,
+      "type": "block",
+      "arguments": []
+    },
+    {
+      "name": "versioning",
+      "description": "- (Optional, Deprecated) Configuration of the S3 bucket versioning state. See Versioning below for details. Terraform will only perform drift detection if a configuration value is provided. Use the resource aws_s3_bucket_versioning instead.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "mfa_delete",
+          "description": "- (Optional) Enable MFA delete for either Change the versioning state of your bucket or Permanently delete an object version. Default is false. This cannot be used to toggle this setting but is available to allow managed buckets to reflect the state in AWS",
+          "required": false,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "website",
+      "description": "- (Optional, Deprecated) Configuration of the S3 bucket website. See Website below for details. Terraform will only perform drift detection if a configuration value is provided.\nUse the resource aws_s3_bucket_website_configuration instead.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "index_document",
+          "description": "- (Required, unless using redirect_all_requests_to) Amazon S3 returns this index document when requests are made to the root domain or any of the subfolders.",
+          "required": true,
+          "type": "argument"
+        },
+        {
+          "name": "error_document",
+          "description": "- (Optional) Absolute path to the document to return in case of a 4XX error.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "redirect_all_requests_to",
+          "description": "- (Optional) Hostname to redirect all website requests for this bucket to. Hostname can optionally be prefixed with a protocol (http:// or https://) to use when redirecting requests. The default is the protocol that is used in the original request.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "routing_rules",
+          "description": "- (Optional) JSON array containing routing rules\ndescribing redirect behavior and when redirects are applied.",
+          "required": false,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "apply_server_side_encryption_by_default",
+      "description": "- (Required) Single object for setting server-side encryption by default. (documented below)",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "bucket_key_enabled",
+      "description": "- (Optional) Whether or not to use Amazon S3 Bucket Keys for SSE-KMS.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "sse_algorithm",
+      "description": "- (Required) Server-side encryption algorithm to use. Valid values are AES256 and aws:kms",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "kms_master_key_id",
+      "description": "- (Optional) AWS KMS master key ID used for the SSE-KMS encryption. This can only be used when you set the value of sse_algorithm as aws:kms. The default aws/s3 AWS KMS master key is used if this element is absent while the sse_algorithm is aws:kms.",
+      "required": false,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "id",
+      "description": "- Name of the bucket."
+    },
+    {
+      "name": "arn",
+      "description": "- ARN of the bucket. Will be of format arn:aws:s3:::bucketname."
+    },
+    {
+      "name": "bucket_domain_name",
+      "description": "- Bucket domain name. Will be of format bucketname.s3.amazonaws.com."
+    },
+    {
+      "name": "bucket_regional_domain_name",
+      "description": "- The bucket region-specific domain name. The bucket domain name including the region name. Please refer to the S3 endpoints reference for format. Note: AWS CloudFront allows specifying an S3 region-specific endpoint when creating an S3 origin. This will prevent redirect issues from CloudFront to the S3 Origin URL. For more information, see the Virtual Hosted-Style Requests for Other Regions section in the AWS S3 User Guide."
+    },
+    {
+      "name": "hosted_zone_id",
+      "description": "- Route 53 Hosted Zone ID for this bucket's region."
+    },
+    {
+      "name": "region",
+      "description": "- AWS region this bucket resides in."
+    },
+    {
+      "name": "tags_all",
+      "description": "- Map of tags assigned to the resource, including those inherited from the provider default_tags configuration block."
+    },
+    {
+      "name": "website_endpoint",
+      "description": "- (Deprecated) Website endpoint, if the bucket is configured with a website. If not, this will be an empty string. Use the resource aws_s3_bucket_website_configuration instead."
+    },
+    {
+      "name": "website_domain",
+      "description": "- (Deprecated) Domain of the website endpoint, if the bucket is configured with a website. If not, this will be an empty string. This is used to create Route 53 alias records. Use the resource aws_s3_bucket_website_configuration instead."
+    }
+  ]
+}

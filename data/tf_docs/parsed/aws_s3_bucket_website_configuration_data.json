@@ -1,0 +1,67 @@
+{
+  "resource_name": "Resource: aws_s3_bucket_website_configuration",
+  "description": "Provides an S3 bucket website configuration resource. For more information, see Hosting Websites on S3.",
+  "examples": [
+    {
+      "title": "With routing_rule configured",
+      "code": "resource \"aws_s3_bucket_website_configuration\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n\n  index_document {\n    suffix = \"index.html\"\n  }\n\n  error_document {\n    key = \"error.html\"\n  }\n\n  routing_rule {\n    condition {\n      key_prefix_equals = \"docs/\"\n    }\n    redirect {\n      replace_key_prefix_with = \"documents/\"\n    }\n  }\n}"
+    },
+    {
+      "title": "With routing_rules configured",
+      "code": "resource \"aws_s3_bucket_website_configuration\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n\n  index_document {\n    suffix = \"index.html\"\n  }\n\n  error_document {\n    key = \"error.html\"\n  }\n\n  routing_rules = <<EOF\n[{\n    \"Condition\": {\n        \"KeyPrefixEquals\": \"docs/\"\n    },\n    \"Redirect\": {\n        \"ReplaceKeyPrefixWith\": \"\"\n    }\n}]\nEOF\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_s3_bucket_website_configuration.example\n  id = \"bucket-name\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_s3_bucket_website_configuration.example\n  id = \"bucket-name,123456789012\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_s3_bucket_website_configuration.example bucket-name"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_s3_bucket_website_configuration.example bucket-name,123456789012"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "bucket",
+      "required": false,
+      "description": "- (Required, Forces new resource) Name of the bucket."
+    },
+    {
+      "name": "error_document",
+      "required": false,
+      "description": "- (Optional, Conflicts with redirect_all_requests_to) Name of the error document for the website. See below."
+    },
+    {
+      "name": "expected_bucket_owner",
+      "required": false,
+      "description": "- (Optional, Forces new resource) Account ID of the expected bucket owner."
+    },
+    {
+      "name": "index_document",
+      "required": false,
+      "description": "- (Optional, Required if redirect_all_requests_to is not specified) Name of the index document for the website. See below."
+    },
+    {
+      "name": "redirect_all_requests_to",
+      "required": false,
+      "description": "- (Optional, Required if index_document is not specified) Redirect behavior for every request to this bucket's website endpoint. See below. Conflicts with error_document, index_document, and routing_rule."
+    },
+    {
+      "name": "routing_rule",
+      "required": false,
+      "description": "- (Optional, Conflicts with redirect_all_requests_to and routing_rules) List of rules that define when a redirect is applied and the redirect behavior. See below."
+    },
+    {
+      "name": "routing_rules",
+      "required": false,
+      "description": "- (Optional, Conflicts with routing_rule and redirect_all_requests_to) JSON array containing routing rules\ndescribing redirect behavior and when redirects are applied. Use this parameter when your routing rules contain empty String values (\"\") as seen in the example above."
+    }
+  ]
+}

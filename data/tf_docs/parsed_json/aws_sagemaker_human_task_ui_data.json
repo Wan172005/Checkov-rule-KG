@@ -1,0 +1,66 @@
+{
+  "resource": {
+    "name": "aws_sagemaker_human_task_ui",
+    "description": "Provides a SageMaker AI Human Task UI resource."
+  },
+  "examples": [
+    {
+      "title": "Example",
+      "code": "resource \"aws_sagemaker_human_task_ui\" \"example\" {\n  human_task_ui_name = \"example\"\n\n  ui_template {\n    content = file(\"sagemaker-human-task-ui-template.html\")\n  }\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "human_task_ui_name",
+      "description": "- (Required) The name of the Human Task UI.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "tags",
+      "description": "- (Optional) A map of tags to assign to the resource. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "ui_template",
+      "description": "- (Required) The Liquid template for the worker user interface. See UI Template below.",
+      "required": true,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "content",
+          "description": "- (Required) The content of the Liquid template for the worker user interface.",
+          "required": true,
+          "type": "argument"
+        }
+      ]
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "arn",
+      "description": "- The Amazon Resource Name (ARN) assigned by AWS to this Human Task UI."
+    },
+    {
+      "name": "id",
+      "description": "- The name of the Human Task UI."
+    },
+    {
+      "name": "tags_all",
+      "description": "- A map of tags assigned to the resource, including those inherited from the provider default_tags configuration block."
+    },
+    {
+      "name": "ui_template",
+      "description": "- (Required) The Liquid template for the worker user interface. See UI Template below."
+    },
+    {
+      "name": "content_sha256",
+      "description": "- The SHA-256 digest of the contents of the template."
+    },
+    {
+      "name": "url",
+      "description": "- The URL for the user interface template."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "resource_name": "Resource: aws_lambda_invocation",
+  "description": "Use this resource to invoke a lambda function. The lambda function is invoked with the RequestResponse invocation type.",
+  "examples": [
+    {
+      "title": "Basic Example",
+      "code": "resource \"aws_lambda_invocation\" \"example\" {\n  function_name = aws_lambda_function.lambda_function_test.function_name\n\n  input = jsonencode({\n    key1 = \"value1\"\n    key2 = \"value2\"\n  })\n}\n\noutput \"result_entry\" {\n  value = jsondecode(aws_lambda_invocation.example.result)[\"key1\"]\n}"
+    },
+    {
+      "title": "Dynamic Invocation Example Using Triggers",
+      "code": "resource \"aws_lambda_invocation\" \"example\" {\n  function_name = aws_lambda_function.lambda_function_test.function_name\n\n  triggers = {\n    redeployment = sha1(jsonencode([\n      aws_lambda_function.example.environment\n    ]))\n  }\n\n  input = jsonencode({\n    key1 = \"value1\"\n    key2 = \"value2\"\n  })\n}"
+    },
+    {
+      "title": "CRUD Lifecycle Scope",
+      "code": "resource \"aws_lambda_invocation\" \"example\" {\n  function_name = aws_lambda_function.lambda_function_test.function_name\n\n  input = jsonencode({\n    key1 = \"value1\"\n    key2 = \"value2\"\n  })\n\n  lifecycle_scope = \"CRUD\"\n}"
+    },
+    {
+      "title": "CRUD Lifecycle Scope",
+      "code": "{\n  \"key1\": \"value1\",\n  \"key2\": \"value2\",\n  \"tf\": {\n    \"action\": \"create\",\n    \"prev_input\": null\n  }\n}"
+    },
+    {
+      "title": "CRUD Lifecycle Scope",
+      "code": "{\n  \"key1\": \"valueB\",\n  \"key2\": \"value2\",\n  \"tf\": {\n    \"action\": \"update\",\n    \"prev_input\": {\n      \"key1\": \"value1\",\n      \"key2\": \"value2\"\n    }\n  }\n}"
+    },
+    {
+      "title": "CRUD Lifecycle Scope",
+      "code": "{\n  \"key1\": \"valueB\",\n  \"key2\": \"value2\",\n  \"tf\": {\n    \"action\": \"delete\",\n    \"prev_input\": {\n      \"key1\": \"valueB\",\n      \"key2\": \"value2\"\n    }\n  }\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "function_name",
+      "required": true,
+      "description": "- (Required) Name of the lambda function."
+    },
+    {
+      "name": "input",
+      "required": true,
+      "description": "- (Required) JSON payload to the lambda function."
+    }
+  ]
+}

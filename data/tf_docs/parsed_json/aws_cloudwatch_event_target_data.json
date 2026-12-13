@@ -1,0 +1,486 @@
+{
+  "resource": {
+    "name": "aws_cloudwatch_event_target",
+    "description": "Provides an EventBridge Target resource."
+  },
+  "examples": [
+    {
+      "title": "Kinesis Usage",
+      "code": "resource \"aws_cloudwatch_event_target\" \"yada\" {\n  target_id = \"Yada\"\n  rule      = aws_cloudwatch_event_rule.console.name\n  arn       = aws_kinesis_stream.test_stream.arn\n\n  run_command_targets {\n    key    = \"tag:Name\"\n    values = [\"FooBar\"]\n  }\n\n  run_command_targets {\n    key    = \"InstanceIds\"\n    values = [\"i-162058cd308bffec2\"]\n  }\n}\n\nresource \"aws_cloudwatch_event_rule\" \"console\" {\n  name        = \"capture-ec2-scaling-events\"\n  description = \"Capture all EC2 scaling events\"\n\n  event_pattern = jsonencode({\n    source = [\n      \"aws.autoscaling\"\n    ]\n\n    detail-type = [\n      \"EC2 Instance Launch Successful\",\n      \"EC2 Instance Terminate Successful\",\n      \"EC2 Instance Launch Unsuccessful\",\n      \"EC2 Instance Terminate Unsuccessful\"\n    ]\n  })\n}\n\nresource \"aws_kinesis_stream\" \"test_stream\" {\n  name        = \"terraform-kinesis-test\"\n  shard_count = 1\n}"
+    },
+    {
+      "title": "SSM Document Usage",
+      "code": "data \"aws_iam_policy_document\" \"ssm_lifecycle_trust\" {\n  statement {\n    actions = [\"sts:AssumeRole\"]\n\n    principals {\n      type        = \"Service\"\n      identifiers = [\"events.amazonaws.com\"]\n    }\n  }\n}\n\ndata \"aws_iam_policy_document\" \"ssm_lifecycle\" {\n  statement {\n    effect    = \"Allow\"\n    actions   = [\"ssm:SendCommand\"]\n    resources = [\"arn:aws:ec2:eu-west-1:1234567890:instance/*\"]\n\n    condition {\n      test     = \"StringEquals\"\n      variable = \"ec2:ResourceTag/Terminate\"\n      values   = [\"*\"]\n    }\n  }\n\n  statement {\n    effect    = \"Allow\"\n    actions   = [\"ssm:SendCommand\"]\n    resources = [aws_ssm_document.stop_instance.arn]\n  }\n}\n\nresource \"aws_iam_role\" \"ssm_lifecycle\" {\n  name               = \"SSMLifecycle\"\n  assume_role_policy = data.aws_iam_policy_document.ssm_lifecycle_trust.json\n}\n\nresource \"aws_iam_policy\" \"ssm_lifecycle\" {\n  name   = \"SSMLifecycle\"\n  policy = data.aws_iam_policy_document.ssm_lifecycle.json\n}\n\nresource \"aws_iam_role_policy_attachment\" \"ssm_lifecycle\" {\n  policy_arn = aws_iam_policy.ssm_lifecycle.arn\n  role       = aws_iam_role.ssm_lifecycle.name\n}\n\nresource \"aws_ssm_document\" \"stop_instance\" {\n  name          = \"stop_instance\"\n  document_type = \"Command\"\n\n  content = jsonencode({\n    schemaVersion = \"1.2\"\n    description   = \"Stop an instance\"\n    parameters    = {}\n    runtimeConfig = {\n      \"aws:runShellScript\" = {\n        properties = [\n          {\n            id         = \"0.aws:runShellScript\"\n            runCommand = [\"halt\"]\n          }\n        ]\n      }\n    }\n  })\n}\n\nresource \"aws_cloudwatch_event_rule\" \"stop_instances\" {\n  name                = \"StopInstance\"\n  description         = \"Stop instances nightly\"\n  schedule_expression = \"cron(0 0 * * ? *)\"\n}\n\nresource \"aws_cloudwatch_event_target\" \"stop_instances\" {\n  target_id = \"StopInstance\"\n  arn       = aws_ssm_document.stop_instance.arn\n  rule      = aws_cloudwatch_event_rule.stop_instances.name\n  role_arn  = aws_iam_role.ssm_lifecycle.arn\n\n  run_command_targets {\n    key    = \"tag:Terminate\"\n    values = [\"midnight\"]\n  }\n}"
+    },
+    {
+      "title": "RunCommand Usage",
+      "code": "resource \"aws_cloudwatch_event_rule\" \"stop_instances\" {\n  name                = \"StopInstance\"\n  description         = \"Stop instances nightly\"\n  schedule_expression = \"cron(0 0 * * ? *)\"\n}\n\nresource \"aws_cloudwatch_event_target\" \"stop_instances\" {\n  target_id = \"StopInstance\"\n  arn       = \"arn:aws:ssm:${var.aws_region}::document/AWS-RunShellScript\"\n  input     = \"{\\\"commands\\\":[\\\"halt\\\"]}\"\n  rule      = aws_cloudwatch_event_rule.stop_instances.name\n  role_arn  = aws_iam_role.ssm_lifecycle.arn\n\n  run_command_targets {\n    key    = \"tag:Terminate\"\n    values = [\"midnight\"]\n  }\n}"
+    },
+    {
+      "title": "ECS Run Task with Role and Task Override Usage",
+      "code": "data \"aws_iam_policy_document\" \"assume_role\" {\n  statement {\n    effect = \"Allow\"\n\n    principals {\n      type        = \"Service\"\n      identifiers = [\"events.amazonaws.com\"]\n    }\n\n    actions = [\"sts:AssumeRole\"]\n  }\n}\n\nresource \"aws_iam_role\" \"ecs_events\" {\n  name               = \"ecs_events\"\n  assume_role_policy = data.aws_iam_policy_document.assume_role.json\n}\n\ndata \"aws_iam_policy_document\" \"ecs_events_run_task_with_any_role\" {\n  statement {\n    effect    = \"Allow\"\n    actions   = [\"iam:PassRole\"]\n    resources = [\"*\"]\n  }\n\n  statement {\n    effect    = \"Allow\"\n    actions   = [\"ecs:RunTask\"]\n    resources = [replace(aws_ecs_task_definition.task_name.arn, \"/:\\\\d+$/\", \":*\")]\n  }\n}\nresource \"aws_iam_role_policy\" \"ecs_events_run_task_with_any_role\" {\n  name   = \"ecs_events_run_task_with_any_role\"\n  role   = aws_iam_role.ecs_events.id\n  policy = data.aws_iam_policy_document.ecs_events_run_task_with_any_role.json\n}\n\nresource \"aws_cloudwatch_event_target\" \"ecs_scheduled_task\" {\n  target_id = \"run-scheduled-task-every-hour\"\n  arn       = aws_ecs_cluster.cluster_name.arn\n  rule      = aws_cloudwatch_event_rule.every_hour.name\n  role_arn  = aws_iam_role.ecs_events.arn\n\n  ecs_target {\n    task_count          = 1\n    task_definition_arn = aws_ecs_task_definition.task_name.arn\n  }\n\n  input = jsonencode({\n    containerOverrides = [\n      {\n        name = \"name-of-container-to-override\",\n        command = [\n          \"bin/console\",\n          \"scheduled-task\"\n        ]\n      }\n    ]\n  })\n}"
+    },
+    {
+      "title": "API Gateway target",
+      "code": "resource \"aws_cloudwatch_event_target\" \"example\" {\n  arn  = \"${aws_api_gateway_stage.example.execution_arn}/GET\"\n  rule = aws_cloudwatch_event_rule.example.id\n\n  http_target {\n    query_string_parameters = {\n      Body = \"$.detail.body\"\n    }\n    header_parameters = {\n      Env = \"Test\"\n    }\n  }\n}\n\nresource \"aws_cloudwatch_event_rule\" \"example\" {\n  # ...\n}\n\nresource \"aws_api_gateway_deployment\" \"example\" {\n  rest_api_id = aws_api_gateway_rest_api.example.id\n  # ...\n}\n\nresource \"aws_api_gateway_stage\" \"example\" {\n  rest_api_id   = aws_api_gateway_rest_api.example.id\n  deployment_id = aws_api_gateway_deployment.example.id\n  # ...\n}"
+    },
+    {
+      "title": "Cross-Account Event Bus target",
+      "code": "data \"aws_iam_policy_document\" \"assume_role\" {\n  statement {\n    effect = \"Allow\"\n\n    principals {\n      type        = \"Service\"\n      identifiers = [\"events.amazonaws.com\"]\n    }\n\n    actions = [\"sts:AssumeRole\"]\n  }\n}\n\nresource \"aws_iam_role\" \"event_bus_invoke_remote_event_bus\" {\n  name               = \"event-bus-invoke-remote-event-bus\"\n  assume_role_policy = data.aws_iam_policy_document.assume_role.json\n}\n\ndata \"aws_iam_policy_document\" \"event_bus_invoke_remote_event_bus\" {\n  statement {\n    effect    = \"Allow\"\n    actions   = [\"events:PutEvents\"]\n    resources = [\"arn:aws:events:eu-west-1:1234567890:event-bus/My-Event-Bus\"]\n  }\n}\n\nresource \"aws_iam_policy\" \"event_bus_invoke_remote_event_bus\" {\n  name   = \"event_bus_invoke_remote_event_bus\"\n  policy = data.aws_iam_policy_document.event_bus_invoke_remote_event_bus.json\n}\n\nresource \"aws_iam_role_policy_attachment\" \"event_bus_invoke_remote_event_bus\" {\n  role       = aws_iam_role.event_bus_invoke_remote_event_bus.name\n  policy_arn = aws_iam_policy.event_bus_invoke_remote_event_bus.arn\n}\n\nresource \"aws_cloudwatch_event_rule\" \"stop_instances\" {\n  name                = \"StopInstance\"\n  description         = \"Stop instances nightly\"\n  schedule_expression = \"cron(0 0 * * ? *)\"\n}\n\nresource \"aws_cloudwatch_event_target\" \"stop_instances\" {\n  target_id = \"StopInstance\"\n  arn       = \"arn:aws:events:eu-west-1:1234567890:event-bus/My-Event-Bus\"\n  rule      = aws_cloudwatch_event_rule.stop_instances.name\n  role_arn  = aws_iam_role.event_bus_invoke_remote_event_bus.arn\n}"
+    },
+    {
+      "title": "Input Transformer Usage - JSON Object",
+      "code": "resource \"aws_cloudwatch_event_target\" \"example\" {\n  arn  = aws_lambda_function.example.arn\n  rule = aws_cloudwatch_event_rule.example.id\n\n  input_transformer {\n    input_paths = {\n      instance = \"$.detail.instance\",\n      status   = \"$.detail.status\",\n    }\n    input_template = <<EOF\n{\n  \"instance_id\": <instance>,\n  \"instance_status\": <status>\n}\nEOF\n  }\n}\n\nresource \"aws_cloudwatch_event_rule\" \"example\" {\n  # ...\n}"
+    },
+    {
+      "title": "Input Transformer Usage - Simple String",
+      "code": "resource \"aws_cloudwatch_event_target\" \"example\" {\n  arn  = aws_lambda_function.example.arn\n  rule = aws_cloudwatch_event_rule.example.id\n\n  input_transformer {\n    input_paths = {\n      instance = \"$.detail.instance\",\n      status   = \"$.detail.status\",\n    }\n    input_template = \"\\\"<instance> is in state <status>\\\"\"\n  }\n}\n\nresource \"aws_cloudwatch_event_rule\" \"example\" {\n  # ...\n}"
+    },
+    {
+      "title": "Cloudwatch Log Group Usage",
+      "code": "resource \"aws_cloudwatch_log_group\" \"example\" {\n  name              = \"/aws/events/guardduty/logs\"\n  retention_in_days = 1\n}\n\ndata \"aws_iam_policy_document\" \"example_log_policy\" {\n  statement {\n    effect = \"Allow\"\n    actions = [\n      \"logs:CreateLogStream\"\n    ]\n\n    resources = [\n      \"${aws_cloudwatch_log_group.example.arn}:*\"\n    ]\n\n    principals {\n      type = \"Service\"\n      identifiers = [\n        \"events.amazonaws.com\",\n        \"delivery.logs.amazonaws.com\"\n      ]\n    }\n  }\n  statement {\n    effect = \"Allow\"\n    actions = [\n      \"logs:PutLogEvents\"\n    ]\n\n    resources = [\n      \"${aws_cloudwatch_log_group.example.arn}:*:*\"\n    ]\n\n    principals {\n      type = \"Service\"\n      identifiers = [\n        \"events.amazonaws.com\",\n        \"delivery.logs.amazonaws.com\"\n      ]\n    }\n\n    condition {\n      test     = \"ArnEquals\"\n      values   = [aws_cloudwatch_event_rule.example.arn]\n      variable = \"aws:SourceArn\"\n    }\n  }\n}\n\nresource \"aws_cloudwatch_log_resource_policy\" \"example\" {\n  policy_document = data.aws_iam_policy_document.example_log_policy.json\n  policy_name     = \"guardduty-log-publishing-policy\"\n}\n\nresource \"aws_cloudwatch_event_rule\" \"example\" {\n  name        = \"guard-duty_event_rule\"\n  description = \"GuardDuty Findings\"\n\n  event_pattern = jsonencode(\n    {\n      \"source\" : [\n        \"aws.guardduty\"\n      ]\n    }\n  )\n\n  tags = {\n    Environment = \"example\"\n  }\n}\n\nresource \"aws_cloudwatch_event_target\" \"example\" {\n  rule = aws_cloudwatch_event_rule.example.name\n  arn  = aws_cloudwatch_log_group.example.arn\n}"
+    },
+    {
+      "title": "AppSync Usage",
+      "code": "resource \"aws_cloudwatch_event_rule\" \"invoke_appsync_mutation\" {\n  name                = \"invoke-appsync-mutation\"\n  description         = \"schedule_batch_test\"\n  schedule_expression = \"rate(5 minutes)\"\n}\n\nresource \"aws_cloudwatch_event_target\" \"invoke_appsync_mutation\" {\n  arn      = replace(aws_appsync_graphql_api.graphql-api.arn, \"apis\", \"endpoints/graphql-api\")\n  rule     = aws_cloudwatch_event_rule.invoke_appsync_mutation.id\n  role_arn = aws_iam_role.appsync_mutation_role.arn\n\n  input_transformer {\n    input_paths = {\n      input = \"$.detail.input\"\n    }\n\n    input_template = <<EOF\n      {\n        \"input\": <input>\n      }\n    EOF\n  }\n\n  appsync_target {\n    graphql_operation = \"mutation TestMutation($input:MutationInput!){testMutation(input: $input) {test}}\"\n  }\n}\n\nresource \"aws_iam_role\" \"appsync_mutation_role\" {\n  name               = \"appsync-mutation-role\"\n  assume_role_policy = data.aws_iam_policy_document.appsync_mutation_role_trust.json\n}\n\ndata \"aws_iam_policy_document\" \"appsync_mutation_role_trust\" {\n  statement {\n    actions = [\"sts:AssumeRole\"]\n\n    principals {\n      type        = \"Service\"\n      identifiers = [\"events.amazonaws.com\"]\n    }\n  }\n}\n\ndata \"aws_iam_policy_document\" \"appsync_mutation_role_policy_document\" {\n  statement {\n    actions = [\"appsync:GraphQL\"]\n    effect  = \"Allow\"\n    resources = [\n      aws_appsync_graphql_api.graphql-api.arn\n    ]\n  }\n}\n\nresource \"aws_iam_policy\" \"appsync_mutation_role_policy\" {\n  name   = \"appsync-mutation-role-policy\"\n  policy = data.aws_iam_policy_document.appsync_mutation_role_policy_document.json\n}\n\nresource \"aws_iam_role_policy_attachment\" \"appsync_mutation_role_attachment\" {\n  policy_arn = aws_iam_policy.appsync_mutation_role_policy.arn\n  role       = aws_iam_role.appsync_mutation_role.name\n}\n\nresource \"aws_appsync_graphql_api\" \"graphql-api\" {\n  name                = \"api\"\n  authentication_type = \"AWS_IAM\"\n  schema              = <<EOF\n    schema {\n      mutation: Mutation\n      query: Query\n    }\n\n    type Query {\n      testQuery: String\n    }\n\n    type Mutation {\n      testMutation(input: MutationInput!): TestMutationResult\n    }\n\n    type TestMutationResult {\n      test: String\n    }\n\n    input MutationInput {\n      testInput: String\n    }\n  EOF\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "arn",
+      "description": "- (Required) The Amazon Resource Name (ARN) of the target.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "rule",
+      "description": "- (Required) The name of the rule you want to add targets to.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "appsync_target",
+      "description": "- (Optional) Parameters used when you are using the rule to invoke an AppSync GraphQL API mutation. Documented below. A maximum of 1 are allowed.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "graphql_operation",
+          "description": "- (Optional) Contains the GraphQL mutation to be parsed and executed.",
+          "required": false,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "batch_target",
+      "description": "- (Optional) Parameters used when you are using the rule to invoke an Amazon Batch Job. Documented below. A maximum of 1 are allowed.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "job_definition",
+          "description": "- (Required) The ARN or name of the job definition to use if the event target is an AWS Batch job. This job definition must already exist.",
+          "required": true,
+          "type": "argument"
+        },
+        {
+          "name": "job_name",
+          "description": "- (Required) The name to use for this execution of the job, if the target is an AWS Batch job.",
+          "required": true,
+          "type": "argument"
+        },
+        {
+          "name": "array_size",
+          "description": "- (Optional) The size of the array, if this is an array batch job. Valid values are integers between 2 and 10,000.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "job_attempts",
+          "description": "- (Optional) The number of times to attempt to retry, if the job fails. Valid values are 1 to 10.",
+          "required": false,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "dead_letter_config",
+      "description": "- (Optional)  Parameters used when you are providing a dead letter config. Documented below. A maximum of 1 are allowed.",
+      "required": false,
+      "type": "block",
+      "arguments": []
+    },
+    {
+      "name": "ecs_target",
+      "description": "- (Optional) Parameters used when you are using the rule to invoke Amazon ECS Task. Documented below. A maximum of 1 are allowed.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "task_definition_arn",
+          "description": "- (Required) The ARN of the task definition to use if the event target is an Amazon ECS cluster.",
+          "required": true,
+          "type": "argument"
+        },
+        {
+          "name": "capacity_provider_strategy",
+          "description": "- (Optional) The capacity provider strategy to use for the task. If a capacity_provider_strategy specified, the launch_type parameter must be omitted. If no capacity_provider_strategy or launch_type is specified, the default capacity provider strategy for the cluster is used. Can be one or more. See below.",
+          "required": false,
+          "type": "block",
+          "arguments": [
+            {
+              "name": "capacity_provider",
+              "description": "- (Required) Short name of the capacity provider.",
+              "required": true,
+              "type": "argument"
+            },
+            {
+              "name": "weight",
+              "description": "- (Required) The weight value designates the relative percentage of the total number of tasks launched that should use the specified capacity provider. The weight value is taken into consideration after the base value, if defined, is satisfied.",
+              "required": true,
+              "type": "argument"
+            },
+            {
+              "name": "base",
+              "description": "- (Optional) The base value designates how many tasks, at a minimum, to run on the specified capacity provider. Only one capacity provider in a capacity provider strategy can have a base defined. Defaults to 0.",
+              "required": false,
+              "type": "argument"
+            }
+          ]
+        },
+        {
+          "name": "enable_ecs_managed_tags",
+          "description": "- (Optional) Specifies whether to enable Amazon ECS managed tags for the task.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "enable_execute_command",
+          "description": "- (Optional) Whether or not to enable the execute command functionality for the containers in this task. If true, this enables execute command functionality on all containers in the task.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "group",
+          "description": "- (Optional) Specifies an ECS task group for the task. The maximum length is 255 characters.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "launch_type",
+          "description": "- (Optional) Specifies the launch type on which your task is running. The launch type that you specify here must match one of the launch type (compatibilities) of the target task. Valid values include: EC2, EXTERNAL, or FARGATE.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "network_configuration",
+          "description": "- (Optional) Use this if the ECS task uses the awsvpc network mode. This specifies the VPC subnets and security groups associated with the task, and whether a public IP address is to be used. Required if launch_type is FARGATE because the awsvpc mode is required for Fargate tasks.",
+          "required": true,
+          "type": "block",
+          "arguments": [
+            {
+              "name": "subnets",
+              "description": "- (Required) The subnets associated with the task or service.",
+              "required": true,
+              "type": "argument"
+            },
+            {
+              "name": "security_groups",
+              "description": "- (Optional) The security groups associated with the task or service. If you do not specify a security group, the default security group for the VPC is used.",
+              "required": false,
+              "type": "argument"
+            },
+            {
+              "name": "assign_public_ip",
+              "description": "- (Optional) Assign a public IP address to the ENI (Fargate launch type only). Valid values are true or false. Defaults to false.",
+              "required": false,
+              "type": "argument"
+            }
+          ]
+        },
+        {
+          "name": "ordered_placement_strategy",
+          "description": "- (Optional) An array of placement strategy objects to use for the task. You can specify a maximum of five strategy rules per task.",
+          "required": false,
+          "type": "block",
+          "arguments": [
+            {
+              "name": "type",
+              "description": "- (Required) Type of placement strategy. The only valid values at this time are binpack, random and spread.",
+              "required": true,
+              "type": "argument"
+            },
+            {
+              "name": "field",
+              "description": "- (Optional) The field to apply the placement strategy against. For the spread placement strategy, valid values are instanceId (or host, which has the same effect), or any platform or custom attribute that is applied to a container instance, such as attribute:ecs.availability-zone. For the binpack placement strategy, valid values are cpu and memory. For the random placement strategy, this field is not used. For more information, see Amazon ECS task placement strategies.",
+              "required": false,
+              "type": "argument"
+            }
+          ]
+        },
+        {
+          "name": "placement_constraint",
+          "description": "- (Optional) An array of placement constraint objects to use for the task. You can specify up to 10 constraints per task (including constraints in the task definition and those specified at runtime). See Below.",
+          "required": false,
+          "type": "block",
+          "arguments": [
+            {
+              "name": "expression",
+              "description": "-  (Optional) Cluster Query Language expression to apply to the constraint. Does not need to be specified for the distinctInstance type. For more information, see Cluster Query Language in the Amazon EC2 Container Service Developer Guide.",
+              "required": false,
+              "type": "argument"
+            }
+          ]
+        },
+        {
+          "name": "platform_version",
+          "description": "- (Optional) Specifies the platform version for the task. Specify only the numeric portion of the platform version, such as 1.1.0. This is used only if LaunchType is FARGATE. For more information about valid platform versions, see AWS Fargate Platform Versions.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "propagate_tags",
+          "description": "- (Optional) Specifies whether to propagate the tags from the task definition to the task. If no value is specified, the tags are not propagated. Tags can only be propagated to the task during task creation. The only valid value is: TASK_DEFINITION.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "task_count",
+          "description": "- (Optional) The number of tasks to create based on the TaskDefinition. Defaults to 1.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "tags",
+          "description": "- (Optional) A map of tags to assign to ecs resources.",
+          "required": false,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "event_bus_name",
+      "description": "- (Optional) The name or ARN of the event bus to associate with the rule.\nIf you omit this, the default event bus is used.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "force_destroy",
+      "description": "- (Optional) Used to delete managed rules created by AWS. Defaults to false.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "http_target",
+      "description": "- (Optional) Parameters used when you are using the rule to invoke an API Gateway REST endpoint. Documented below. A maximum of 1 is allowed.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "header_parameters",
+          "description": "- (Optional) Enables you to specify HTTP headers to add to the request.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "path_parameter_values",
+          "description": "- (Optional) The list of values that correspond sequentially to any path variables in your endpoint ARN (for example arn:aws:execute-api:us-east-1:123456:myapi/*/POST/pets/*).",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "query_string_parameters",
+          "description": "- (Optional) Represents keys/values of query string parameters that are appended to the invoked endpoint.",
+          "required": false,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "description": "- (Optional) Valid JSON text passed to the target. Conflicts with input_path and input_transformer.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "input_path",
+      "description": "- (Optional) The value of the JSONPath that is used for extracting part of the matched event when passing it to the target. Conflicts with input and input_transformer.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "input_transformer",
+      "description": "- (Optional) Parameters used when you are providing a custom input to a target based on certain event data. Conflicts with input and input_path.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "input_template",
+          "description": "- (Required) Template to customize data sent to the target. Must be valid JSON. To send a string value, the string value must include double quotes. Values must be escaped for both JSON and Terraform, e.g., \"\\\"Your string goes here.\\\\nA new line.\\\"\"",
+          "required": true,
+          "type": "argument"
+        },
+        {
+          "name": "input_paths",
+          "description": "- (Optional) Key value pairs specified in the form of JSONPath (for example, time = $.time)\nYou can have as many as 100 key-value pairs.\nYou must use JSON dot notation, not bracket notation.\nThe keys can't start with \"AWS\".",
+          "required": false,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "kinesis_target",
+      "description": "- (Optional) Parameters used when you are using the rule to invoke an Amazon Kinesis Stream. Documented below. A maximum of 1 are allowed.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "partition_key_path",
+          "description": "- (Optional) The JSON path to be extracted from the event and used as the partition key.",
+          "required": false,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "role_arn",
+      "description": "- (Optional) The Amazon Resource Name (ARN) of the IAM role to be used for this target when the rule is triggered. Required if ecs_target is used or target in arn is EC2 instance, Kinesis data stream, Step Functions state machine, or Event Bus in different account or region.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "run_command_targets",
+      "description": "- (Optional) Parameters used when you are using the rule to invoke Amazon EC2 Run Command. Documented below. A maximum of 5 are allowed.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "key",
+          "description": "- (Required) Can be either tag:tag-key or InstanceIds.",
+          "required": true,
+          "type": "argument"
+        },
+        {
+          "name": "values",
+          "description": "- (Required) If Key is tag:tag-key, Values is a list of tag values. If Key is InstanceIds, Values is a list of Amazon EC2 instance IDs.",
+          "required": true,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "redshift_target",
+      "description": "- (Optional) Parameters used when you are using the rule to invoke an Amazon Redshift Statement. Documented below. A maximum of 1 are allowed.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "database",
+          "description": "- (Required) The name of the database.",
+          "required": true,
+          "type": "argument"
+        },
+        {
+          "name": "db_user",
+          "description": "- (Optional) The database user name.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "secrets_manager_arn",
+          "description": "- (Optional) The name or ARN of the secret that enables access to the database.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "sql",
+          "description": "- (Optional) The SQL statement text to run.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "statement_name",
+          "description": "- (Optional) The name of the SQL statement.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "with_event",
+          "description": "- (Optional) Indicates whether to send an event back to EventBridge after the SQL statement runs.",
+          "required": false,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "retry_policy",
+      "description": "- (Optional)  Parameters used when you are providing retry policies. Documented below. A maximum of 1 are allowed.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "maximum_event_age_in_seconds",
+          "description": "- (Optional) The age in seconds to continue to make retry attempts.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "maximum_retry_attempts",
+          "description": "- (Optional) maximum number of retry attempts to make before the request fails",
+          "required": false,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "sagemaker_pipeline_target",
+      "description": "- (Optional) Parameters used when you are using the rule to invoke an Amazon SageMaker AI Pipeline. Documented below. A maximum of 1 are allowed.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "pipeline_parameter_list",
+          "description": "- (Optional) List of Parameter names and values for SageMaker AI Model Building Pipeline execution.",
+          "required": false,
+          "type": "block",
+          "arguments": [
+            {
+              "name": "name",
+              "description": "- (Required) Name of parameter to start execution of a SageMaker AI Model Building Pipeline.",
+              "required": true,
+              "type": "argument"
+            },
+            {
+              "name": "value",
+              "description": "- (Required) Value of parameter to start execution of a SageMaker AI Model Building Pipeline.",
+              "required": true,
+              "type": "argument"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "sqs_target",
+      "description": "- (Optional) Parameters used when you are using the rule to invoke an Amazon SQS Queue. Documented below. A maximum of 1 are allowed.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "message_group_id",
+          "description": "- (Optional) The FIFO message group ID to use as the target.",
+          "required": false,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "target_id",
+      "description": "- (Optional) The unique target assignment ID. If missing, will generate a random, unique id.",
+      "required": false,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": []
+}

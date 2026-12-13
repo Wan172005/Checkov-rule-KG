@@ -1,0 +1,13 @@
+provider "aws" {
+  region = "us-east-1"
+}
+
+resource "aws_kinesis_stream" "example_stream" {
+  name        = "example-stream"
+  shard_count = 1
+}
+
+resource "aws_kinesis_stream_consumer" "example_consumer" {
+  name       = "example-consumer"
+  stream_arn = aws_kinesis_stream.example_stream.arn
+}

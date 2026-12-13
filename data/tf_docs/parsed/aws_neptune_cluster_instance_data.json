@@ -1,0 +1,110 @@
+{
+  "resource_name": "Resource: aws_neptune_cluster_instance",
+  "description": "A Cluster Instance Resource defines attributes that are specific to a single instance in a Neptune Cluster.",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_neptune_cluster\" \"default\" {\n  cluster_identifier                  = \"neptune-cluster-demo\"\n  engine                              = \"neptune\"\n  backup_retention_period             = 5\n  preferred_backup_window             = \"07:00-09:00\"\n  skip_final_snapshot                 = true\n  iam_database_authentication_enabled = true\n  apply_immediately                   = true\n}\n\nresource \"aws_neptune_cluster_instance\" \"example\" {\n  count              = 2\n  cluster_identifier = aws_neptune_cluster.default.id\n  engine             = \"neptune\"\n  instance_class     = \"db.r4.large\"\n  apply_immediately  = true\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_neptune_cluster_instance.example\n  id = \"my-instance\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_neptune_cluster_instance.example my-instance"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "apply_immediately",
+      "required": false,
+      "description": "- (Optional) Specifies whether any instance modifications\nare applied immediately, or during the next maintenance window. Default isfalse."
+    },
+    {
+      "name": "auto_minor_version_upgrade",
+      "required": false,
+      "description": "- (Optional) Indicates that minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is true."
+    },
+    {
+      "name": "availability_zone",
+      "required": false,
+      "description": "- (Optional) The EC2 Availability Zone that the neptune instance is created in."
+    },
+    {
+      "name": "cluster_identifier",
+      "required": true,
+      "description": "- (Required) The identifier of the aws_neptune_cluster in which to launch this instance."
+    },
+    {
+      "name": "engine",
+      "required": false,
+      "description": "- (Optional) The name of the database engine to be used for the neptune instance. Defaults to neptune. Valid Values: neptune."
+    },
+    {
+      "name": "engine_version",
+      "required": false,
+      "description": "- (Optional) The neptune engine version. Currently configuring this argumnet has no effect."
+    },
+    {
+      "name": "identifier",
+      "required": false,
+      "description": "- (Optional, Forces new resource) The identifier for the neptune instance, if omitted, Terraform will assign a random, unique identifier."
+    },
+    {
+      "name": "identifier_prefix",
+      "required": false,
+      "description": "- (Optional, Forces new resource) Creates a unique identifier beginning with the specified prefix. Conflicts with identifier."
+    },
+    {
+      "name": "instance_class",
+      "required": true,
+      "description": "- (Required) The instance class to use."
+    },
+    {
+      "name": "neptune_subnet_group_name",
+      "required": false,
+      "description": "- (Required if publicly_accessible = false, Optional otherwise) A subnet group to associate with this neptune instance. NOTE: This must match the neptune_subnet_group_name of the attached aws_neptune_cluster."
+    },
+    {
+      "name": "neptune_parameter_group_name",
+      "required": false,
+      "description": "- (Optional) The name of the neptune parameter group to associate with this instance."
+    },
+    {
+      "name": "port",
+      "required": false,
+      "description": "- (Optional) The port on which the DB accepts connections. Defaults to 8182."
+    },
+    {
+      "name": "preferred_backup_window",
+      "required": false,
+      "description": "- (Optional) The daily time range during which automated backups are created if automated backups are enabled. Eg: \"04:00-09:00\""
+    },
+    {
+      "name": "preferred_maintenance_window",
+      "required": false,
+      "description": "- (Optional) The window to perform maintenance in.\nSyntax: \"ddd:hh24:mi-ddd:hh24:mi\". Eg: \"Mon:00:00-Mon:03:00\"."
+    },
+    {
+      "name": "promotion_tier",
+      "required": false,
+      "description": "- (Optional) Default 0. Failover Priority setting on instance level. The reader who has lower tier has higher priority to get promoter to writer."
+    },
+    {
+      "name": "publicly_accessible",
+      "required": false,
+      "description": "- (Optional) Bool to control if instance is publicly accessible. Default is false."
+    },
+    {
+      "name": "skip_final_snapshot",
+      "required": false,
+      "description": "- (Optional) Determines whether a final DB snapshot is created before the DB instance is deleted."
+    },
+    {
+      "name": "tags",
+      "required": false,
+      "description": "- (Optional) A map of tags to assign to the instance. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "resource_name": "Resource: aws_redshift_snapshot_schedule_association",
+  "description": "This resource supports the following arguments:",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_redshift_cluster\" \"default\" {\n  cluster_identifier = \"tf-redshift-cluster\"\n  database_name      = \"mydb\"\n  master_username    = \"foo\"\n  master_password    = \"Mustbe8characters\"\n  node_type          = \"dc1.large\"\n  cluster_type       = \"single-node\"\n}\n\nresource \"aws_redshift_snapshot_schedule\" \"default\" {\n  identifier = \"tf-redshift-snapshot-schedule\"\n  definitions = [\n    \"rate(12 hours)\",\n  ]\n}\n\nresource \"aws_redshift_snapshot_schedule_association\" \"default\" {\n  cluster_identifier  = aws_redshift_cluster.default.id\n  schedule_identifier = aws_redshift_snapshot_schedule.default.id\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_redshift_snapshot_schedule_association.default\n  id = \"tf-redshift-cluster/tf-redshift-snapshot-schedule\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_redshift_snapshot_schedule_association.default tf-redshift-cluster/tf-redshift-snapshot-schedule"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "cluster_identifier",
+      "required": false,
+      "description": "- (Required, Forces new resource) The cluster identifier."
+    },
+    {
+      "name": "schedule_identifier",
+      "required": false,
+      "description": "- (Required, Forces new resource) The snapshot schedule identifier."
+    }
+  ]
+}

@@ -1,0 +1,365 @@
+{
+  "resource": {
+    "name": "aws_eks_cluster",
+    "description": "Manages an EKS Cluster."
+  },
+  "examples": [
+    {
+      "title": "EKS Cluster",
+      "code": "resource \"aws_eks_cluster\" \"example\" {\n  name = \"example\"\n\n  access_config {\n    authentication_mode = \"API\"\n  }\n\n  role_arn = aws_iam_role.example.arn\n  version  = \"1.31\"\n\n  vpc_config {\n    subnet_ids = [\n      aws_subnet.az1.id,\n      aws_subnet.az2.id,\n      aws_subnet.az3.id,\n    ]\n  }\n\n  # Ensure that IAM Role permissions are created before and deleted\n  # after EKS Cluster handling. Otherwise, EKS will not be able to\n  # properly delete EKS managed EC2 infrastructure such as Security Groups.\n  depends_on = [\n    aws_iam_role_policy_attachment.cluster_AmazonEKSClusterPolicy,\n  ]\n}\n\nresource \"aws_iam_role\" \"cluster\" {\n  name = \"eks-cluster-example\"\n  assume_role_policy = jsonencode({\n    Version = \"2012-10-17\"\n    Statement = [\n      {\n        Action = [\n          \"sts:AssumeRole\",\n          \"sts:TagSession\"\n        ]\n        Effect = \"Allow\"\n        Principal = {\n          Service = \"eks.amazonaws.com\"\n        }\n      },\n    ]\n  })\n}\n\nresource \"aws_iam_role_policy_attachment\" \"cluster_AmazonEKSClusterPolicy\" {\n  policy_arn = \"arn:aws:iam::aws:policy/AmazonEKSClusterPolicy\"\n  role       = aws_iam_role.cluster.name\n}"
+    },
+    {
+      "title": "EKS Cluster with EKS Auto Mode",
+      "code": "resource \"aws_eks_cluster\" \"example\" {\n  name = \"example\"\n\n  access_config {\n    authentication_mode = \"API\"\n  }\n\n  role_arn = aws_iam_role.cluster.arn\n  version  = \"1.31\"\n\n  bootstrap_self_managed_addons = false\n\n  compute_config {\n    enabled       = true\n    node_pools    = [\"general-purpose\"]\n    node_role_arn = aws_iam_role.node.arn\n  }\n\n  kubernetes_network_config {\n    elastic_load_balancing {\n      enabled = true\n    }\n  }\n\n  storage_config {\n    block_storage {\n      enabled = true\n    }\n  }\n\n  vpc_config {\n    endpoint_private_access = true\n    endpoint_public_access  = true\n\n    subnet_ids = [\n      aws_subnet.az1.id,\n      aws_subnet.az2.id,\n      aws_subnet.az3.id,\n    ]\n  }\n\n  # Ensure that IAM Role permissions are created before and deleted\n  # after EKS Cluster handling. Otherwise, EKS will not be able to\n  # properly delete EKS managed EC2 infrastructure such as Security Groups.\n  depends_on = [\n    aws_iam_role_policy_attachment.cluster_AmazonEKSClusterPolicy,\n    aws_iam_role_policy_attachment.cluster_AmazonEKSComputePolicy,\n    aws_iam_role_policy_attachment.cluster_AmazonEKSBlockStoragePolicy,\n    aws_iam_role_policy_attachment.cluster_AmazonEKSLoadBalancingPolicy,\n    aws_iam_role_policy_attachment.cluster_AmazonEKSNetworkingPolicy,\n  ]\n}\n\nresource \"aws_iam_role\" \"node\" {\n  name = \"eks-auto-node-example\"\n  assume_role_policy = jsonencode({\n    Version = \"2012-10-17\"\n    Statement = [\n      {\n        Action = [\"sts:AssumeRole\"]\n        Effect = \"Allow\"\n        Principal = {\n          Service = \"ec2.amazonaws.com\"\n        }\n      },\n    ]\n  })\n}\n\nresource \"aws_iam_role_policy_attachment\" \"node_AmazonEKSWorkerNodeMinimalPolicy\" {\n  policy_arn = \"arn:aws:iam::aws:policy/AmazonEKSWorkerNodeMinimalPolicy\"\n  role       = aws_iam_role.node.name\n}\n\nresource \"aws_iam_role_policy_attachment\" \"node_AmazonEC2ContainerRegistryPullOnly\" {\n  policy_arn = \"arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryPullOnly\"\n  role       = aws_iam_role.node.name\n}\n\nresource \"aws_iam_role\" \"cluster\" {\n  name = \"eks-cluster-example\"\n  assume_role_policy = jsonencode({\n    Version = \"2012-10-17\"\n    Statement = [\n      {\n        Action = [\n          \"sts:AssumeRole\",\n          \"sts:TagSession\"\n        ]\n        Effect = \"Allow\"\n        Principal = {\n          Service = \"eks.amazonaws.com\"\n        }\n      },\n    ]\n  })\n}\n\nresource \"aws_iam_role_policy_attachment\" \"cluster_AmazonEKSClusterPolicy\" {\n  policy_arn = \"arn:aws:iam::aws:policy/AmazonEKSClusterPolicy\"\n  role       = aws_iam_role.cluster.name\n}\n\nresource \"aws_iam_role_policy_attachment\" \"cluster_AmazonEKSComputePolicy\" {\n  policy_arn = \"arn:aws:iam::aws:policy/AmazonEKSComputePolicy\"\n  role       = aws_iam_role.cluster.name\n}\n\nresource \"aws_iam_role_policy_attachment\" \"cluster_AmazonEKSBlockStoragePolicy\" {\n  policy_arn = \"arn:aws:iam::aws:policy/AmazonEKSBlockStoragePolicy\"\n  role       = aws_iam_role.cluster.name\n}\n\nresource \"aws_iam_role_policy_attachment\" \"cluster_AmazonEKSLoadBalancingPolicy\" {\n  policy_arn = \"arn:aws:iam::aws:policy/AmazonEKSLoadBalancingPolicy\"\n  role       = aws_iam_role.cluster.name\n}\n\nresource \"aws_iam_role_policy_attachment\" \"cluster_AmazonEKSNetworkingPolicy\" {\n  policy_arn = \"arn:aws:iam::aws:policy/AmazonEKSNetworkingPolicy\"\n  role       = aws_iam_role.cluster.name\n}"
+    },
+    {
+      "title": "EKS Cluster with EKS Hybrid Nodes",
+      "code": "resource \"aws_eks_cluster\" \"example\" {\n  name = \"example\"\n\n  access_config {\n    authentication_mode = \"API\"\n  }\n\n  role_arn = aws_iam_role.cluster.arn\n  version  = \"1.31\"\n\n  remote_network_config {\n    remote_node_networks {\n      cidrs = [\"172.16.0.0/18\"]\n    }\n    remote_pod_networks {\n      cidrs = [\"172.16.64.0/18\"]\n    }\n  }\n\n  vpc_config {\n    endpoint_private_access = true\n    endpoint_public_access  = true\n\n    subnet_ids = [\n      aws_subnet.az1.id,\n      aws_subnet.az2.id,\n      aws_subnet.az3.id,\n    ]\n  }\n\n  # Ensure that IAM Role permissions are created before and deleted\n  # after EKS Cluster handling. Otherwise, EKS will not be able to\n  # properly delete EKS managed EC2 infrastructure such as Security Groups.\n  depends_on = [\n    aws_iam_role_policy_attachment.cluster_AmazonEKSClusterPolicy,\n  ]\n}\n\nresource \"aws_iam_role\" \"cluster\" {\n  name = \"eks-cluster-example\"\n  assume_role_policy = jsonencode({\n    Version = \"2012-10-17\"\n    Statement = [\n      {\n        Action = [\n          \"sts:AssumeRole\",\n          \"sts:TagSession\"\n        ]\n        Effect = \"Allow\"\n        Principal = {\n          Service = \"eks.amazonaws.com\"\n        }\n      },\n    ]\n  })\n}\n\nresource \"aws_iam_role_policy_attachment\" \"cluster_AmazonEKSClusterPolicy\" {\n  policy_arn = \"arn:aws:iam::aws:policy/AmazonEKSClusterPolicy\"\n  role       = aws_iam_role.cluster.name\n}"
+    },
+    {
+      "title": "Local EKS Cluster on AWS Outpost",
+      "code": "resource \"aws_eks_cluster\" \"example\" {\n  name = \"example\"\n\n  access_config {\n    authentication_mode = \"CONFIG_MAP\"\n  }\n\n  role_arn = aws_iam_role.example.arn\n  version  = \"1.31\"\n\n  vpc_config {\n    endpoint_private_access = true\n    endpoint_public_access  = false\n\n    subnet_ids = [\n      aws_subnet.az1.id,\n      aws_subnet.az2.id,\n      aws_subnet.az3.id,\n    ]\n  }\n\n  outpost_config {\n    control_plane_instance_type = \"m5.large\"\n    outpost_arns                = [data.aws_outposts_outpost.example.arn]\n  }\n\n  # Ensure that IAM Role permissions are created before and deleted\n  # after EKS Cluster handling. Otherwise, EKS will not be able to\n  # properly delete EKS managed EC2 infrastructure such as Security Groups.\n  depends_on = [\n    aws_iam_role_policy_attachment.cluster_AmazonEKSLocalOutpostClusterPolicy,\n  ]\n}\n\ndata \"aws_outposts_outpost\" \"example\" {\n  name = \"example\"\n}\n\nresource \"aws_iam_role\" \"cluster\" {\n  name = \"eks-cluster-example\"\n  assume_role_policy = jsonencode({\n    Version = \"2012-10-17\"\n    Statement = [\n      {\n        Action = [\n          \"sts:AssumeRole\",\n          \"sts:TagSession\"\n        ]\n        Effect = \"Allow\"\n        Principal = {\n          Service = [\n            \"eks.amazonaws.com\",\n            \"ec2.amazonaws.com\"\n          ]\n        }\n      },\n    ]\n  })\n}\n\nresource \"aws_iam_role_policy_attachment\" \"cluster_AmazonEKSLocalOutpostClusterPolicy\" {\n  policy_arn = \"arn:aws:iam::aws:policy/AmazonEKSLocalOutpostClusterPolicy\"\n  role       = aws_iam_role.cluster.name\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "name",
+      "description": "\u2013 (Required) Name of the cluster. Must be between 1-100 characters in length. Must begin with an alphanumeric character, and must only contain alphanumeric characters, dashes and underscores (^[0-9A-Za-z][A-Za-z0-9\\-_]*$).",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "role_arn",
+      "description": "- (Required) ARN of the IAM role that provides permissions for the Kubernetes control plane to make calls to AWS API operations on your behalf. Ensure the resource configuration includes explicit dependencies on the IAM Role permissions by adding depends_on if using the aws_iam_role_policy resource or aws_iam_role_policy_attachment resource, otherwise EKS cannot delete EKS managed EC2 infrastructure such as Security Groups on EKS Cluster deletion.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "vpc_config",
+      "description": "- (Required) Configuration block for the VPC associated with your cluster. Amazon EKS VPC resources have specific requirements to work properly with Kubernetes. For more information, see Cluster VPC Considerations and Cluster Security Group Considerations in the Amazon EKS User Guide. Detailed below. Also contains attributes detailed in the Attributes section.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "access_config",
+      "description": "- (Optional) Configuration block for the access config associated with your cluster, see Amazon EKS Access Entries. Detailed below.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "authentication_mode",
+          "description": "- (Optional) The authentication mode for the cluster. Valid values are CONFIG_MAP, API or API_AND_CONFIG_MAP",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "bootstrap_cluster_creator_admin_permissions",
+          "description": "- (Optional) Whether or not to bootstrap the access config values to the cluster. Default is false.",
+          "required": false,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "bootstrap_self_managed_addons",
+      "description": "- (Optional) Install default unmanaged add-ons, such as aws-cni, kube-proxy, and CoreDNS during cluster creation. If false, you must manually install desired add-ons. Changing this value will force a new cluster to be created. Defaults to true.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "compute_config",
+      "description": "- (Optional) Configuration block with compute configuration for EKS Auto Mode. Detailed below.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "enabled",
+          "description": "- (Optional) Request to enable or disable the compute capability on your EKS Auto Mode cluster. If the compute capability is enabled, EKS Auto Mode will create and delete EC2 Managed Instances in your Amazon Web Services account.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "node_pools",
+          "description": "- (Optional) Configuration for node pools that defines the compute resources for your EKS Auto Mode cluster. Valid options are general-purpose and system.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "node_role_arn",
+          "description": "- (Optional) The ARN of the IAM Role EKS will assign to EC2 Managed Instances in your EKS Auto Mode cluster. This value cannot be changed after the compute capability of EKS Auto Mode is enabled..",
+          "required": false,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "enabled_cluster_log_types",
+      "description": "- (Optional) List of the desired control plane logging to enable. For more information, see Amazon EKS Control Plane Logging.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "encryption_config",
+      "description": "- (Optional) Configuration block with encryption configuration for the cluster. Detailed below.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "provider",
+          "description": "- (Required) Configuration block with provider for encryption. Detailed below.",
+          "required": true,
+          "type": "block",
+          "arguments": [
+            {
+              "name": "key_arn",
+              "description": "- (Required) ARN of the Key Management Service (KMS) customer master key (CMK). The CMK must be symmetric, created in the same region as the cluster, and if the CMK was created in a different account, the user must have access to the CMK. For more information, see Allowing Users in Other Accounts to Use a CMK in the AWS Key Management Service Developer Guide.",
+              "required": true,
+              "type": "argument"
+            }
+          ]
+        },
+        {
+          "name": "resources",
+          "description": "- (Required) List of strings with resources to be encrypted. Valid values: secrets.",
+          "required": true,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "kubernetes_network_config",
+      "description": "- (Optional) Configuration block with kubernetes network configuration for the cluster. Detailed below. If removed, Terraform will only perform drift detection if a configuration value is provided.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "elastic_load_balancing",
+          "description": "- (Optional) Configuration block with elastic load balancing configuration for the cluster. Detailed below.",
+          "required": false,
+          "type": "block",
+          "arguments": []
+        },
+        {
+          "name": "service_ipv4_cidr",
+          "description": "- (Optional) The CIDR block to assign Kubernetes pod and service IP addresses from. If you don't specify a block, Kubernetes assigns addresses from either the 10.100.0.0/16 or 172.20.0.0/16 CIDR blocks. We recommend that you specify a block that does not overlap with resources in other networks that are peered or connected to your VPC. You can only specify a custom CIDR block when you create a cluster, changing this value will force a new cluster to be created. The block must meet the following requirements:\n\nWithin one of the following private IP address blocks: 10.0.0.0/8, 172.16.0.0/12, or 192.168.0.0/16.\nDoesn't overlap with any CIDR block assigned to the VPC that you selected for VPC.\nBetween /24 and /12.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "service_ipv6_cidr",
+          "description": "- (Computed) The CIDR block that Kubernetes pod and service IP addresses are assigned from if you specify ipv6 for ip_family when you create the cluster. Kubernetes assigns service addresses from the unique local address range (fc00::/7) because you can't specify a custom IPv6 CIDR block when you create the cluster.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "ip_family",
+          "description": "- (Optional) The IP family used to assign Kubernetes pod and service addresses. Valid values are ipv4 (default) and ipv6. You can only specify an IP family when you create a cluster, changing this value will force a new cluster to be created.",
+          "required": false,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "outpost_config",
+      "description": "- (Optional) Configuration block representing the configuration of your local Amazon EKS cluster on an AWS Outpost. This block isn't available for creating Amazon EKS clusters on the AWS cloud.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "control_plane_instance_type",
+          "description": "- (Required) The Amazon EC2 instance type that you want to use for your local Amazon EKS cluster on Outposts. The instance type that you specify is used for all Kubernetes control plane instances. The instance type can't be changed after cluster creation. Choose an instance type based on the number of nodes that your cluster will have. If your cluster will have:\n\n1\u201320 nodes, then we recommend specifying a large instance type.\n21\u2013100 nodes, then we recommend specifying an xlarge instance type.\n101\u2013250 nodes, then we recommend specifying a 2xlarge instance type.\nFor a list of the available Amazon EC2 instance types, see Compute and storage in AWS Outposts rack features  The control plane is not automatically scaled by Amazon EKS.",
+          "required": true,
+          "type": "argument"
+        },
+        {
+          "name": "control_plane_placement",
+          "description": "- (Optional) An object representing the placement configuration for all the control plane instances of your local Amazon EKS cluster on AWS Outpost.\nThe control_plane_placement configuration block supports the following arguments:\n\ngroup_name - (Required) The name of the placement group for the Kubernetes control plane instances. This setting can't be changed after cluster creation.",
+          "required": true,
+          "type": "argument",
+          "options": [
+            "group_name"
+          ]
+        },
+        {
+          "name": "outpost_arns",
+          "description": "- (Required) The ARN of the Outpost that you want to use for your local Amazon EKS cluster on Outposts. This argument is a list of arns, but only a single Outpost ARN is supported currently.",
+          "required": true,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "remote_network_config",
+      "description": "- (Optional) Configuration block with remote network configuration for EKS Hybrid Nodes. Detailed below.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "remote_node_networks",
+          "description": "- (Optional) Configuration block with remote node network configuration for EKS Hybrid Nodes. Detailed below.",
+          "required": false,
+          "type": "block",
+          "arguments": [
+            {
+              "name": "cidrs",
+              "description": "- (Required) List of network CIDRs that can contain hybrid nodes.",
+              "required": true,
+              "type": "argument"
+            }
+          ]
+        },
+        {
+          "name": "remote_pod_networks",
+          "description": "- (Optional) Configuration block with remote pod network configuration for EKS Hybrid Nodes. Detailed below.",
+          "required": false,
+          "type": "block",
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "name": "storage_config",
+      "description": "- (Optional) Configuration block with storage configuration for EKS Auto Mode. Detailed below.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "block_storage",
+          "description": "- (Optional) Configuration block with block storage configuration for the cluster. Detailed below.",
+          "required": false,
+          "type": "block",
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "name": "tags",
+      "description": "- (Optional) Key-value map of resource tags. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "upgrade_policy",
+      "description": "- (Optional) Configuration block for the support policy to use for the cluster.  See upgrade_policy for details.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "support_type",
+          "description": "- (Optional) Support type to use for the cluster. If the cluster is set to EXTENDED, it will enter extended support at the end of standard support. If the cluster is set to STANDARD, it will be automatically upgraded at the end of standard support. Valid values are EXTENDED, STANDARD",
+          "required": false,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "version",
+      "description": "\u2013 (Optional) Desired Kubernetes master version. If you do not specify a value, the latest available version at resource creation is used and no upgrades will occur except those automatically triggered by EKS. The value must be configured and increased to upgrade the version when desired. Downgrades are not supported by EKS.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "zonal_shift_config",
+      "description": "- (Optional) Configuration block with zonal shift configuration for the cluster. Detailed below.",
+      "required": false,
+      "type": "block",
+      "arguments": []
+    },
+    {
+      "name": "cluster_security_group_id",
+      "description": "- (Computed) Cluster security group that is created by Amazon EKS for the cluster. Managed node groups use this security group for control-plane-to-data-plane communication.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "endpoint_private_access",
+      "description": "- (Optional) Whether the Amazon EKS private API server endpoint is enabled. Default is false.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "endpoint_public_access",
+      "description": "- (Optional) Whether the Amazon EKS public API server endpoint is enabled. Default is true.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "public_access_cidrs",
+      "description": "- (Optional) List of CIDR blocks. Indicates which CIDR blocks can access the Amazon EKS public API server endpoint when enabled. EKS defaults this to a list with 0.0.0.0/0. Terraform will only perform drift detection of its value when present in a configuration.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "security_group_ids",
+      "description": "\u2013 (Optional) List of security group IDs for the cross-account elastic network interfaces that Amazon EKS creates to use to allow communication between your worker nodes and the Kubernetes control plane.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "subnet_ids",
+      "description": "\u2013 (Required) List of subnet IDs. Must be in at least two different availability zones. Amazon EKS creates cross-account elastic network interfaces in these subnets to allow communication between your worker nodes and the Kubernetes control plane.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "vpc_id",
+      "description": "- (Computed) ID of the VPC associated with your cluster.",
+      "required": false,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "arn",
+      "description": "- ARN of the cluster."
+    },
+    {
+      "name": "certificate_authority",
+      "description": "- Attribute block containing certificate-authority-data for your cluster. Detailed below."
+    },
+    {
+      "name": "cluster_id",
+      "description": "- The ID of your local Amazon EKS cluster on the AWS Outpost. This attribute isn't available for an AWS EKS cluster on AWS cloud."
+    },
+    {
+      "name": "created_at",
+      "description": "- Unix epoch timestamp in seconds for when the cluster was created."
+    },
+    {
+      "name": "endpoint",
+      "description": "- Endpoint for your Kubernetes API server."
+    },
+    {
+      "name": "id",
+      "description": "- Name of the cluster."
+    },
+    {
+      "name": "identity",
+      "description": "- Attribute block containing identity provider information for your cluster. Only available on Kubernetes version 1.13 and 1.14 clusters created or upgraded on or after September 3, 2019. Detailed below."
+    },
+    {
+      "name": "platform_version",
+      "description": "- Platform version for the cluster."
+    },
+    {
+      "name": "status",
+      "description": "- Status of the EKS cluster. One of CREATING, ACTIVE, DELETING, FAILED."
+    },
+    {
+      "name": "tags_all",
+      "description": "- Map of tags assigned to the resource, including those inherited from the provider default_tags configuration block."
+    },
+    {
+      "name": "data",
+      "description": "- Base64 encoded certificate data required to communicate with your cluster. Add this to the certificate-authority-data section of the kubeconfig file for your cluster."
+    },
+    {
+      "name": "oidc",
+      "description": "- Nested block containing OpenID Connect identity provider information for the cluster. Detailed below."
+    },
+    {
+      "name": "issuer",
+      "description": "- Issuer URL for the OpenID Connect identity provider."
+    }
+  ]
+}

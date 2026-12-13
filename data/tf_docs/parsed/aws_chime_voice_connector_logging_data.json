@@ -1,0 +1,35 @@
+{
+  "resource_name": "Resource: aws_chime_voice_connector_logging",
+  "description": "Adds a logging configuration for the specified Amazon Chime Voice Connector. The logging configuration specifies whether SIP message logs are enabled for sending to Amazon CloudWatch Logs.",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_chime_voice_connector\" \"default\" {\n  name               = \"vc-name-test\"\n  require_encryption = true\n}\n\nresource \"aws_chime_voice_connector_logging\" \"default\" {\n  enable_sip_logs          = true\n  enable_media_metric_logs = true\n  voice_connector_id       = aws_chime_voice_connector.default.id\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_chime_voice_connector_logging.default\n  id = \"abcdef1ghij2klmno3pqr4\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_chime_voice_connector_logging.default abcdef1ghij2klmno3pqr4"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "voice_connector_id",
+      "required": true,
+      "description": "- (Required) The Amazon Chime Voice Connector ID."
+    },
+    {
+      "name": "enable_sip_logs",
+      "required": false,
+      "description": "- (Optional) When true, enables SIP message logs for sending to Amazon CloudWatch Logs."
+    },
+    {
+      "name": "enable_media_metric_logs",
+      "required": false,
+      "description": "- (Optional) When true, enables logging of detailed media metrics for Voice Connectors to Amazon CloudWatch logs."
+    }
+  ]
+}

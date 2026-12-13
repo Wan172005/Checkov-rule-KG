@@ -1,0 +1,46 @@
+variables:
+  experiment_name: "graph_rag_4o_GR-OptMatch"
+  llm: "azure_gpt_4o"
+
+name: "Graph RAG Experiment"
+description: "Complete flow for generating and validating Terraform with Graph RAG"
+
+common_args:
+  log-dir: "logs"
+
+steps:
+  - name: "Generate Terraform with Graph RAG"
+    script: "scripts/graph_rag/graph.py"
+    args:
+      experiment-name: ${experiment_name}
+    continue_on_error: false
+
+  - name: "Copy Generated Terraform"
+    script: "scripts/file_operations.py"
+    args:
+      operation: "replace_files"
+      source-dir: "validation/runs/${experiment_name}/generated"
+      target-dir: "validation/dataset"
+    continue_on_error: false
+
+  - name: "Technical validation"
+    script: "scripts/run_validation.py"
+    args:
+      base-dir: "validation/dataset"
+      output: "validation/runs/${experiment_name}/init_results/"
+    continue_on_error: false
+
+  - name: "Intent validation"
+    script: "scripts/analyze_opa.py"
+    args:
+      base-dir: "validation/dataset"
+      output-dir: "validation/runs/${experiment_name}/init_results"
+    continue_on_error: false
+
+  - name: "Error analysis"
+    script: "scripts/run_error_analysis.py"
+    args:
+      terraform-results: "validation/runs/${experiment_name}/init_results/terraform_results.csv"
+      opa-results: "validation/runs/${experiment_name}/init_results/opa_results.csv"
+      output-dir: "validation/runs/${experiment_name}/error_analysis_results"
+    continue_on_error: false

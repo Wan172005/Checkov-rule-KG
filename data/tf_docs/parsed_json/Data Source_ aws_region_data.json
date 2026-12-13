@@ -1,0 +1,40 @@
+{
+  "resource": {
+    "name": "Data Source: aws_region",
+    "description": "aws_region provides details about a specific AWS region."
+  },
+  "examples": [
+    {
+      "title": "Example",
+      "code": "data \"aws_region\" \"current\" {}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "name",
+      "description": "- (Optional) Full name of the region to select.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "endpoint",
+      "description": "- (Optional) EC2 endpoint of the region to select.",
+      "required": false,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "name",
+      "description": "- Name of the selected region."
+    },
+    {
+      "name": "endpoint",
+      "description": "- EC2 endpoint for the selected region."
+    },
+    {
+      "name": "description",
+      "description": "- Region's description in this format: \"Location (Region name)\"."
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "resource": {
+    "name": "aws_s3_bucket_acl",
+    "description": "Provides an S3 bucket ACL resource. terraform destroy does not delete the S3 Bucket ACL but does remove the resource from Terraform state. This resource cannot be used with S3 directory buckets."
+  },
+  "examples": [
+    {
+      "title": "With private ACL",
+      "code": "resource \"aws_s3_bucket\" \"example\" {\n  bucket = \"my-tf-example-bucket\"\n}\n\nresource \"aws_s3_bucket_ownership_controls\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n  rule {\n    object_ownership = \"BucketOwnerPreferred\"\n  }\n}\n\nresource \"aws_s3_bucket_acl\" \"example\" {\n  depends_on = [aws_s3_bucket_ownership_controls.example]\n\n  bucket = aws_s3_bucket.example.id\n  acl    = \"private\"\n}"
+    },
+    {
+      "title": "With public-read ACL",
+      "code": "resource \"aws_s3_bucket\" \"example\" {\n  bucket = \"my-tf-example-bucket\"\n}\n\nresource \"aws_s3_bucket_ownership_controls\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n  rule {\n    object_ownership = \"BucketOwnerPreferred\"\n  }\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n\n  block_public_acls       = false\n  block_public_policy     = false\n  ignore_public_acls      = false\n  restrict_public_buckets = false\n}\n\nresource \"aws_s3_bucket_acl\" \"example\" {\n  depends_on = [\n    aws_s3_bucket_ownership_controls.example,\n    aws_s3_bucket_public_access_block.example,\n  ]\n\n  bucket = aws_s3_bucket.example.id\n  acl    = \"public-read\"\n}"
+    },
+    {
+      "title": "With Grants",
+      "code": "data \"aws_canonical_user_id\" \"current\" {}\n\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"my-tf-example-bucket\"\n}\n\nresource \"aws_s3_bucket_ownership_controls\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n  rule {\n    object_ownership = \"BucketOwnerPreferred\"\n  }\n}\n\nresource \"aws_s3_bucket_acl\" \"example\" {\n  depends_on = [aws_s3_bucket_ownership_controls.example]\n\n  bucket = aws_s3_bucket.example.id\n  access_control_policy {\n    grant {\n      grantee {\n        id   = data.aws_canonical_user_id.current.id\n        type = \"CanonicalUser\"\n      }\n      permission = \"READ\"\n    }\n\n    grant {\n      grantee {\n        type = \"Group\"\n        uri  = \"http://acs.amazonaws.com/groups/s3/LogDelivery\"\n      }\n      permission = \"READ_ACP\"\n    }\n\n    owner {\n      id = data.aws_canonical_user_id.current.id\n    }\n  }\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "acl",
+      "description": "(Optional, either `access_control_policy` or `acl` is required) Specifies the Canned ACL to apply to the bucket. Valid values: `private`, `public-read`, `public-read-write`, `aws-exec-read`, `authenticated-read`, `bucket-owner-read`, `bucket-owner-full-control`, `log-delivery-write`. Full details are available on the AWS documentation.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "bucket",
+      "description": "(Required, Forces new resource) Bucket to which to apply the ACL.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "expected_bucket_owner",
+      "description": "(Optional, Forces new resource) Account ID of the expected bucket owner.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "access_control_policy",
+      "description": "(Optional, either `access_control_policy` or `acl` is required) Configuration block that sets the ACL permissions for an object per grantee. See below.",
+      "cardinality": [
+        0,
+        1
+      ],
+      "arguments": [],
+      "blocks": [
+        {
+          "name": "grant",
+          "description": "(Required) Set of `grant` configuration blocks. See below.",
+          "cardinality": [
+            0,
+            0
+          ],
+          "arguments": [
+            {
+              "name": "permission",
+              "description": "(Required) Logging permissions assigned to the grantee for the bucket. Valid values: `FULL_CONTROL`, `WRITE`, `WRITE_ACP`, `READ`, `READ_ACP`. See What permissions can I grant? for more details about what each permission means in the context of buckets.",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "blocks": [
+            {
+              "name": "grantee",
+              "description": "(Required) Configuration block for the person being granted permissions. See below.",
+              "cardinality": [
+                0,
+                1
+              ],
+              "arguments": [
+                {
+                  "name": "display_name",
+                  "description": "",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "name": "email_address",
+                  "description": "(Optional) Email address of the grantee. See Regions and Endpoints for supported AWS regions where this argument can be specified.",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "name": "id",
+                  "description": "(Optional) Canonical user ID of the grantee.",
+                  "required": false,
+                  "type": "string"
+                },
+                {
+                  "name": "type",
+                  "description": "(Required) Type of grantee. Valid values: `CanonicalUser`, `AmazonCustomerByEmail`, `Group`.",
+                  "required": true,
+                  "type": "string"
+                },
+                {
+                  "name": "uri",
+                  "description": "(Optional) URI of the grantee group.",
+                  "required": false,
+                  "type": "string"
+                }
+              ],
+              "blocks": []
+            }
+          ]
+        },
+        {
+          "name": "owner",
+          "description": "(Required) Configuration block for the bucket owner's display name and ID. See below.",
+          "cardinality": [
+            1,
+            1
+          ],
+          "arguments": [
+            {
+              "name": "display_name",
+              "description": "(Optional) Display name of the owner.",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "id",
+              "description": "(Required) ID of the owner.",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "blocks": []
+        }
+      ]
+    }
+  ],
+  "attributes": []
+}

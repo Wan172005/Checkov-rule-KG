@@ -1,0 +1,83 @@
+{
+  "resource": {
+    "name": "aws_elastic_beanstalk_application_version",
+    "description": "Provides an Elastic Beanstalk Application Version Resource. Elastic Beanstalk allows you to deploy and manage applications in the AWS cloud without worrying about the infrastructure that runs those applications. This resource creates a Beanstalk Application Version that can be deployed to a Beanstalk Environment. When using the Application Version resource with multiple Elastic Beanstalk Environments it is possible that an error may be returned when attempting to delete an Application Version while it is still in use by a different environment. To work around this you can either create each environment in a separate AWS account or create your aws_elastic_beanstalk_application_version resources with a unique names in your Elastic Beanstalk Application. For example <revision>-<environment>."
+  },
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_s3_bucket\" \"default\" {\n  bucket = \"tftest.applicationversion.bucket\"\n}\n\nresource \"aws_s3_object\" \"default\" {\n  bucket = aws_s3_bucket.default.id\n  key    = \"beanstalk/go-v1.zip\"\n  source = \"go-v1.zip\"\n}\n\nresource \"aws_elastic_beanstalk_application\" \"default\" {\n  name        = \"tf-test-name\"\n  description = \"tf-test-desc\"\n}\n\nresource \"aws_elastic_beanstalk_application_version\" \"default\" {\n  name        = \"tf-test-version-label\"\n  application = \"tf-test-name\"\n  description = \"application version created by terraform\"\n  bucket      = aws_s3_bucket.default.id\n  key         = aws_s3_object.default.id\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "application",
+      "description": "(Required) Name of the Beanstalk Application the version is associated with.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "bucket",
+      "description": "(Required) S3 bucket that contains the Application Version source bundle.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "description",
+      "description": "(Optional) Short description of the Application Version.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "force_delete",
+      "description": "(Optional) On delete, force an Application Version to be deleted when it may be in use by multiple Elastic Beanstalk Environments.",
+      "required": false,
+      "type": "bool"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "key",
+      "description": "(Required) S3 object that is the Application Version source bundle.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "name",
+      "description": "(Required) Unique name for the this Application Version. The following arguments are optional:",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "process",
+      "description": "(Optional) Pre-processes and validates the environment manifest (env.yaml ) and configuration files (*.config files in the .ebextensions folder) in the source bundle. Validating configuration files can identify issues prior to deploying the application version to an environment. You must turn processing on for application versions that you create using AWS CodeBuild or AWS CodeCommit. For application versions built from a source bundle in Amazon S3, processing is optional. It validates Elastic Beanstalk configuration files. It doesn\u2019t validate your application\u2019s configuration files, like proxy server or Docker configuration.",
+      "required": false,
+      "type": "bool"
+    },
+    {
+      "name": "tags",
+      "description": "(Optional) Key-value map of tags for the Elastic Beanstalk Application Version. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "map(string)"
+    },
+    {
+      "name": "tags_all",
+      "description": "",
+      "required": false,
+      "type": "map(string)"
+    }
+  ],
+  "blocks": [],
+  "attributes": [
+    {
+      "name": "arn",
+      "description": "ARN assigned by AWS for this Elastic Beanstalk Application.",
+      "optional": false,
+      "type": "string"
+    }
+  ]
+}

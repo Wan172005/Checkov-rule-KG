@@ -1,0 +1,37 @@
+{
+  "resource_name": "Resource: aws_default_network_acl",
+  "description": "Provides a resource to manage a VPC's default network ACL. This resource can manage the default network ACL of the default or a non-default VPC.",
+  "examples": [
+    {
+      "title": "Basic Example",
+      "code": "resource \"aws_vpc\" \"mainvpc\" {\n  cidr_block = \"10.1.0.0/16\"\n}\n\nresource \"aws_default_network_acl\" \"default\" {\n  default_network_acl_id = aws_vpc.mainvpc.default_network_acl_id\n\n  ingress {\n    protocol   = -1\n    rule_no    = 100\n    action     = \"allow\"\n    cidr_block = \"0.0.0.0/0\"\n    from_port  = 0\n    to_port    = 0\n  }\n\n  egress {\n    protocol   = -1\n    rule_no    = 100\n    action     = \"allow\"\n    cidr_block = \"0.0.0.0/0\"\n    from_port  = 0\n    to_port    = 0\n  }\n}"
+    },
+    {
+      "title": "Example: Deny All Egress Traffic, Allow Ingress",
+      "code": "resource \"aws_vpc\" \"mainvpc\" {\n  cidr_block = \"10.1.0.0/16\"\n}\n\nresource \"aws_default_network_acl\" \"default\" {\n  default_network_acl_id = aws_vpc.mainvpc.default_network_acl_id\n\n  ingress {\n    protocol   = -1\n    rule_no    = 100\n    action     = \"allow\"\n    cidr_block = aws_default_vpc.mainvpc.cidr_block\n    from_port  = 0\n    to_port    = 0\n  }\n}"
+    },
+    {
+      "title": "Example: Deny All Traffic To Any Subnet In The Default Network ACL",
+      "code": "resource \"aws_vpc\" \"mainvpc\" {\n  cidr_block = \"10.1.0.0/16\"\n}\n\nresource \"aws_default_network_acl\" \"default\" {\n  default_network_acl_id = aws_vpc.mainvpc.default_network_acl_id\n\n  # no rules defined, deny all traffic in this ACL\n}"
+    },
+    {
+      "title": "Managing Subnets In A Default Network ACL",
+      "code": "resource \"aws_default_network_acl\" \"default\" {\n  # ... other configuration ...\n\n  lifecycle {\n    ignore_changes = [subnet_ids]\n  }\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_default_network_acl.sample\n  id = \"acl-7aaabd18\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_default_network_acl.sample acl-7aaabd18"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "default_network_acl_id",
+      "required": true,
+      "description": "- (Required) Network ACL ID to manage. This attribute is exported from aws_vpc, or manually found via the AWS Console."
+    }
+  ]
+}

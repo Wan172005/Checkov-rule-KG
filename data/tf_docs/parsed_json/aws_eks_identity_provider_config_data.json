@@ -1,0 +1,100 @@
+{
+  "resource": {
+    "name": "aws_eks_identity_provider_config",
+    "description": "Manages an EKS Identity Provider Configuration."
+  },
+  "examples": [
+    {
+      "title": "Example",
+      "code": "resource \"aws_eks_identity_provider_config\" \"example\" {\n  cluster_name = aws_eks_cluster.example.name\n\n  oidc {\n    client_id                     = \"your client_id\"\n    identity_provider_config_name = \"example\"\n    issuer_url                    = \"your issuer_url\"\n  }\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "cluster_name",
+      "description": "\u2013 (Required) Name of the EKS Cluster.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "oidc",
+      "description": "- (Required) Nested attribute containing OpenID Connect identity provider information for the cluster. Detailed below.",
+      "required": true,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "client_id",
+          "description": "\u2013 (Required) Client ID for the OpenID Connect identity provider.",
+          "required": true,
+          "type": "argument"
+        },
+        {
+          "name": "groups_claim",
+          "description": "- (Optional) The JWT claim that the provider will use to return groups.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "groups_prefix",
+          "description": "- (Optional) A prefix that is prepended to group claims e.g., oidc:.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "identity_provider_config_name",
+          "description": "\u2013 (Required) The name of the identity provider config.",
+          "required": true,
+          "type": "argument"
+        },
+        {
+          "name": "issuer_url",
+          "description": "- (Required) Issuer URL for the OpenID Connect identity provider.",
+          "required": true,
+          "type": "argument"
+        },
+        {
+          "name": "required_claims",
+          "description": "- (Optional) The key value pairs that describe required claims in the identity token.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "username_claim",
+          "description": "- (Optional) The JWT claim that the provider will use as the username.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "username_prefix",
+          "description": "- (Optional) A prefix that is prepended to username claims.",
+          "required": false,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "tags",
+      "description": "- (Optional) Key-value map of resource tags. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "arn",
+      "description": "- Amazon Resource Name (ARN) of the EKS Identity Provider Configuration."
+    },
+    {
+      "name": "id",
+      "description": "- EKS Cluster name and EKS Identity Provider Configuration name separated by a colon (:)."
+    },
+    {
+      "name": "status",
+      "description": "- Status of the EKS Identity Provider Configuration."
+    },
+    {
+      "name": "tags_all",
+      "description": "- A map of tags assigned to the resource, including those inherited from the provider default_tags configuration block."
+    }
+  ]
+}

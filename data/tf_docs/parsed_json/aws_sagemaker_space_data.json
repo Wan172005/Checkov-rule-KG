@@ -1,0 +1,284 @@
+{
+  "resource": {
+    "name": "aws_sagemaker_space",
+    "description": "Provides a SageMaker AI Space resource."
+  },
+  "examples": [
+    {
+      "title": "Basic usage",
+      "code": "resource \"aws_sagemaker_space\" \"example\" {\n  domain_id  = aws_sagemaker_domain.test.id\n  space_name = \"example\"\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "domain_id",
+      "description": "- (Required) The ID of the associated Domain.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "ownership_settings",
+      "description": "- (Optional) A collection of ownership settings. Required if space_sharing_settings is set. See ownership_settings Block below.",
+      "required": true,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "owner_user_profile_name",
+          "description": "- (Required) The user profile who is the owner of the private space.",
+          "required": true,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "space_display_name",
+      "description": "- (Optional) The name of the space that appears in the SageMaker AI Studio UI.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "space_name",
+      "description": "- (Required) The name of the space.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "space_settings",
+      "description": "- (Required) A collection of space settings. See space_settings Block below.",
+      "required": true,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "app_type",
+          "description": "- (Optional) The type of app created within the space.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "code_editor_app_settings",
+          "description": "- (Optional) The Code Editor application settings. See code_editor_app_settings Block below.",
+          "required": false,
+          "type": "block",
+          "arguments": [
+            {
+              "name": "app_lifecycle_management",
+              "description": "- (Optional) Settings that are used to configure and manage the lifecycle of JupyterLab applications in a space. See app_lifecycle_management Block below.",
+              "required": false,
+              "type": "block",
+              "arguments": [
+                {
+                  "name": "idle_settings",
+                  "description": "- (Optional) Settings related to idle shutdown of Studio applications. See idle_settings Block below.",
+                  "required": false,
+                  "type": "block",
+                  "arguments": [
+                    {
+                      "name": "idle_timeout_in_minutes",
+                      "description": "- (Optional) The time that SageMaker AI waits after the application becomes idle before shutting it down. Valid values are between 60 and 525600.",
+                      "required": false,
+                      "type": "argument"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "default_resource_spec",
+              "description": "- (Required) The default instance type and the Amazon Resource Name (ARN) of the SageMaker AI image created on the instance. See default_resource_spec Block below.",
+              "required": true,
+              "type": "block",
+              "arguments": [
+                {
+                  "name": "instance_type",
+                  "description": "- (Optional) The instance type.",
+                  "required": false,
+                  "type": "argument"
+                },
+                {
+                  "name": "lifecycle_config_arn",
+                  "description": "- (Optional) The Amazon Resource Name (ARN) of the Lifecycle Configuration attached to the Resource.",
+                  "required": false,
+                  "type": "argument"
+                },
+                {
+                  "name": "sagemaker_image_arn",
+                  "description": "- (Optional) The Amazon Resource Name (ARN) of the SageMaker AI image created on the instance.",
+                  "required": false,
+                  "type": "argument"
+                },
+                {
+                  "name": "sagemaker_image_version_alias",
+                  "description": "- (Optional) The SageMaker AI Image Version Alias.",
+                  "required": false,
+                  "type": "argument"
+                },
+                {
+                  "name": "sagemaker_image_version_arn",
+                  "description": "- (Optional) The ARN of the image version created on the instance.",
+                  "required": false,
+                  "type": "argument"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "custom_file_system",
+          "description": "- (Optional) A file system, created by you, that you assign to a space for an Amazon SageMaker AI Domain. See custom_file_system Block below.",
+          "required": false,
+          "type": "block",
+          "arguments": [
+            {
+              "name": "efs_file_system",
+              "description": "- (Required) A custom file system in Amazon EFS. See efs_file_system Block below.",
+              "required": true,
+              "type": "block",
+              "arguments": [
+                {
+                  "name": "file_system_id",
+                  "description": "- (Required) The ID of your Amazon EFS file system.",
+                  "required": true,
+                  "type": "argument"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "jupyter_lab_app_settings",
+          "description": "- (Optional) The settings for the JupyterLab application. See jupyter_lab_app_settings Block below.",
+          "required": false,
+          "type": "block",
+          "arguments": [
+            {
+              "name": "code_repository",
+              "description": "- (Optional) A list of Git repositories that SageMaker AI automatically displays to users for cloning in the JupyterLab application. See code_repository Block below.",
+              "required": false,
+              "type": "block",
+              "arguments": [
+                {
+                  "name": "repository_url",
+                  "description": "- (Required) The URL of the Git repository.",
+                  "required": true,
+                  "type": "argument"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "jupyter_server_app_settings",
+          "description": "- (Optional) The Jupyter server's app settings. See jupyter_server_app_settings Block below.",
+          "required": false,
+          "type": "block",
+          "arguments": [
+            {
+              "name": "lifecycle_config_arns",
+              "description": "- (Optional) The Amazon Resource Name (ARN) of the Lifecycle Configurations.",
+              "required": false,
+              "type": "argument"
+            }
+          ]
+        },
+        {
+          "name": "kernel_gateway_app_settings",
+          "description": "- (Optional) The kernel gateway app settings. See kernel_gateway_app_settings Block below.",
+          "required": false,
+          "type": "block",
+          "arguments": [
+            {
+              "name": "custom_image",
+              "description": "- (Optional) A list of custom SageMaker AI images that are configured to run as a KernelGateway app. See custom_image Block below.",
+              "required": false,
+              "type": "block",
+              "arguments": [
+                {
+                  "name": "app_image_config_name",
+                  "description": "- (Required) The name of the App Image Config.",
+                  "required": true,
+                  "type": "argument"
+                },
+                {
+                  "name": "image_name",
+                  "description": "- (Required) The name of the Custom Image.",
+                  "required": true,
+                  "type": "argument"
+                },
+                {
+                  "name": "image_version_number",
+                  "description": "- (Optional) The version number of the Custom Image.",
+                  "required": false,
+                  "type": "argument"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "space_storage_settings",
+          "description": "- (Optional) The storage settings. See space_storage_settings Block below.",
+          "required": false,
+          "type": "block",
+          "arguments": [
+            {
+              "name": "ebs_storage_settings",
+              "description": "- (Required) A collection of EBS storage settings for a space. See ebs_storage_settings Block below.",
+              "required": true,
+              "type": "block",
+              "arguments": [
+                {
+                  "name": "ebs_volume_size_in_gb",
+                  "description": "- (Required) The size of an EBS storage volume for a space.",
+                  "required": true,
+                  "type": "argument"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "space_sharing_settings",
+      "description": "- (Optional) A collection of space sharing settings. Required if ownership_settings is set. See space_sharing_settings Block below.",
+      "required": true,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "sharing_type",
+          "description": "- (Required) Specifies the sharing type of the space. Valid values are Private and Shared.",
+          "required": true,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "tags",
+      "description": "- (Optional) A map of tags to assign to the resource. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "arn",
+      "description": "- The space's Amazon Resource Name (ARN)."
+    },
+    {
+      "name": "home_efs_file_system_uid",
+      "description": "- The ID of the space's profile in the Amazon Elastic File System volume."
+    },
+    {
+      "name": "id",
+      "description": "- The space's Amazon Resource Name (ARN)."
+    },
+    {
+      "name": "tags_all",
+      "description": "- A map of tags assigned to the resource, including those inherited from the provider default_tags configuration block."
+    },
+    {
+      "name": "url",
+      "description": "- Returns the URL of the space. If the space is created with Amazon Web Services IAM Identity Center (Successor to Amazon Web Services Single Sign-On) authentication, users can navigate to the URL after appending the respective redirect parameter for the application type to be federated through Amazon Web Services IAM Identity Center."
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "resource": {
+    "name": "aws_api_gateway_integration",
+    "description": "Provides an HTTP Method Integration for an API Gateway Integration."
+  },
+  "examples": [
+    {
+      "title": "Example",
+      "code": "resource \"aws_api_gateway_rest_api\" \"MyDemoAPI\" {\n  name        = \"MyDemoAPI\"\n  description = \"This is my API for demonstration purposes\"\n}\n\nresource \"aws_api_gateway_resource\" \"MyDemoResource\" {\n  rest_api_id = aws_api_gateway_rest_api.MyDemoAPI.id\n  parent_id   = aws_api_gateway_rest_api.MyDemoAPI.root_resource_id\n  path_part   = \"mydemoresource\"\n}\n\nresource \"aws_api_gateway_method\" \"MyDemoMethod\" {\n  rest_api_id   = aws_api_gateway_rest_api.MyDemoAPI.id\n  resource_id   = aws_api_gateway_resource.MyDemoResource.id\n  http_method   = \"GET\"\n  authorization = \"NONE\"\n}\n\nresource \"aws_api_gateway_integration\" \"MyDemoIntegration\" {\n  rest_api_id          = aws_api_gateway_rest_api.MyDemoAPI.id\n  resource_id          = aws_api_gateway_resource.MyDemoResource.id\n  http_method          = aws_api_gateway_method.MyDemoMethod.http_method\n  type                 = \"MOCK\"\n  cache_key_parameters = [\"method.request.path.param\"]\n  cache_namespace      = \"foobar\"\n  timeout_milliseconds = 29000\n\n  request_parameters = {\n    \"integration.request.header.X-Authorization\" = \"'static'\"\n  }\n\n  # Transforms the incoming XML request to JSON\n  request_templates = {\n    \"application/xml\" = <<EOF\n{\n   \"body\" : $input.json('$')\n}\nEOF\n  }\n}"
+    },
+    {
+      "title": "Lambda integration",
+      "code": "# Variables\nvariable \"myregion\" {}\n\nvariable \"accountId\" {}\n\n# API Gateway\nresource \"aws_api_gateway_rest_api\" \"api\" {\n  name = \"myapi\"\n}\n\nresource \"aws_api_gateway_resource\" \"resource\" {\n  path_part   = \"resource\"\n  parent_id   = aws_api_gateway_rest_api.api.root_resource_id\n  rest_api_id = aws_api_gateway_rest_api.api.id\n}\n\nresource \"aws_api_gateway_method\" \"method\" {\n  rest_api_id   = aws_api_gateway_rest_api.api.id\n  resource_id   = aws_api_gateway_resource.resource.id\n  http_method   = \"GET\"\n  authorization = \"NONE\"\n}\n\nresource \"aws_api_gateway_integration\" \"integration\" {\n  rest_api_id             = aws_api_gateway_rest_api.api.id\n  resource_id             = aws_api_gateway_resource.resource.id\n  http_method             = aws_api_gateway_method.method.http_method\n  integration_http_method = \"POST\"\n  type                    = \"AWS_PROXY\"\n  uri                     = aws_lambda_function.lambda.invoke_arn\n}\n\n# Lambda\nresource \"aws_lambda_permission\" \"apigw_lambda\" {\n  statement_id  = \"AllowExecutionFromAPIGateway\"\n  action        = \"lambda:InvokeFunction\"\n  function_name = aws_lambda_function.lambda.function_name\n  principal     = \"apigateway.amazonaws.com\"\n\n  # More: http://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-control-access-using-iam-policies-to-invoke-api.html\n  source_arn = \"arn:aws:execute-api:${var.myregion}:${var.accountId}:${aws_api_gateway_rest_api.api.id}/*/${aws_api_gateway_method.method.http_method}${aws_api_gateway_resource.resource.path}\"\n}\n\nresource \"aws_lambda_function\" \"lambda\" {\n  filename      = \"lambda.zip\"\n  function_name = \"mylambda\"\n  role          = aws_iam_role.role.arn\n  handler       = \"lambda.lambda_handler\"\n  runtime       = \"python3.12\"\n\n  source_code_hash = filebase64sha256(\"lambda.zip\")\n}\n\n# IAM\ndata \"aws_iam_policy_document\" \"assume_role\" {\n  statement {\n    effect = \"Allow\"\n\n    principals {\n      type        = \"Service\"\n      identifiers = [\"lambda.amazonaws.com\"]\n    }\n\n    actions = [\"sts:AssumeRole\"]\n  }\n}\n\nresource \"aws_iam_role\" \"role\" {\n  name               = \"myrole\"\n  assume_role_policy = data.aws_iam_policy_document.assume_role.json\n}"
+    },
+    {
+      "title": "VPC Link",
+      "code": "variable \"name\" {}\nvariable \"subnet_id\" {}\n\nresource \"aws_lb\" \"test\" {\n  name               = var.name\n  internal           = true\n  load_balancer_type = \"network\"\n  subnets            = [var.subnet_id]\n}\n\nresource \"aws_api_gateway_vpc_link\" \"test\" {\n  name        = var.name\n  target_arns = [aws_lb.test.arn]\n}\n\nresource \"aws_api_gateway_rest_api\" \"test\" {\n  name = var.name\n}\n\nresource \"aws_api_gateway_resource\" \"test\" {\n  rest_api_id = aws_api_gateway_rest_api.test.id\n  parent_id   = aws_api_gateway_rest_api.test.root_resource_id\n  path_part   = \"test\"\n}\n\nresource \"aws_api_gateway_method\" \"test\" {\n  rest_api_id   = aws_api_gateway_rest_api.test.id\n  resource_id   = aws_api_gateway_resource.test.id\n  http_method   = \"GET\"\n  authorization = \"NONE\"\n\n  request_models = {\n    \"application/json\" = \"Error\"\n  }\n}\n\nresource \"aws_api_gateway_integration\" \"test\" {\n  rest_api_id = aws_api_gateway_rest_api.test.id\n  resource_id = aws_api_gateway_resource.test.id\n  http_method = aws_api_gateway_method.test.http_method\n\n  request_templates = {\n    \"application/json\" = \"\"\n    \"application/xml\"  = \"#set($inputRoot = $input.path('$'))\\n{ }\"\n  }\n\n  request_parameters = {\n    \"integration.request.header.X-Authorization\" = \"'static'\"\n    \"integration.request.header.X-Foo\"           = \"'Bar'\"\n  }\n\n  type                    = \"HTTP\"\n  uri                     = \"https://www.google.de\"\n  integration_http_method = \"GET\"\n  passthrough_behavior    = \"WHEN_NO_MATCH\"\n  content_handling        = \"CONVERT_TO_TEXT\"\n\n  connection_type = \"VPC_LINK\"\n  connection_id   = aws_api_gateway_vpc_link.test.id\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "rest_api_id",
+      "description": "- (Required) ID of the associated REST API.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "resource_id",
+      "description": "- (Required) API resource ID.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "http_method",
+      "description": "- (Required) HTTP method (GET, POST, PUT, DELETE, HEAD, OPTION, ANY)\nwhen calling the associated resource.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "integration_http_method",
+      "description": "- (Optional) Integration HTTP method\n(GET, POST, PUT, DELETE, HEAD, OPTIONs, ANY, PATCH) specifying how API Gateway will interact with the back end.\nRequired if type is AWS, AWS_PROXY, HTTP or HTTP_PROXY.\nNot all methods are compatible with all AWS integrations.\ne.g., Lambda function can only be invoked via POST.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "type",
+      "description": "- (Required) Integration input's type. Valid values are HTTP (for HTTP backends), MOCK (not calling any real backend), AWS (for AWS services), AWS_PROXY (for Lambda proxy integration) and HTTP_PROXY (for HTTP proxy integration). An HTTP or HTTP_PROXY integration with a connection_type of VPC_LINK is referred to as a private integration and uses a VpcLink to connect API Gateway to a network load balancer of a VPC.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "connection_type",
+      "description": "- (Optional) Integration input's connectionType. Valid values are INTERNET (default for connections through the public routable internet), and VPC_LINK (for private connections between API Gateway and a network load balancer in a VPC).",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "connection_id",
+      "description": "- (Optional) ID of the VpcLink used for the integration. Required if connection_type is VPC_LINK",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "uri",
+      "description": "- (Optional) Input's URI. Required if type is AWS, AWS_PROXY, HTTP or HTTP_PROXY.\nFor HTTP integrations, the URI must be a fully formed, encoded HTTP(S) URL according to the RFC-3986 specification . For AWS integrations, the URI should be of the form arn:aws:apigateway:{region}:{subdomain.service|service}:{path|action}/{service_api}. region, subdomain and service are used to determine the right endpoint.\ne.g., arn:aws:apigateway:eu-west-1:lambda:path/2015-03-31/functions/arn:aws:lambda:eu-west-1:123456789012:function:my-func/invocations. For private integrations, the URI parameter is not used for routing requests to your endpoint, but is used for setting the Host header and for certificate validation.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "credentials",
+      "description": "- (Optional) Credentials required for the integration. For AWS integrations, 2 options are available. To specify an IAM Role for Amazon API Gateway to assume, use the role's ARN. To require that the caller's identity be passed through from the request, specify the string arn:aws:iam::\\*:user/\\*.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "request_templates",
+      "description": "- (Optional) Map of the integration's request templates.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "request_parameters",
+      "description": "- (Optional) Map of request query string parameters and headers that should be passed to the backend responder.\nFor example: request_parameters = { \"integration.request.header.X-Some-Other-Header\" = \"method.request.header.X-Some-Header\" }",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "passthrough_behavior",
+      "description": "- (Optional) Integration passthrough behavior (WHEN_NO_MATCH, WHEN_NO_TEMPLATES, NEVER).  Required if request_templates is used.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "cache_key_parameters",
+      "description": "- (Optional) List of cache key parameters for the integration.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "cache_namespace",
+      "description": "- (Optional) Integration's cache namespace.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "content_handling",
+      "description": "- (Optional) How to handle request payload content type conversions. Supported values are CONVERT_TO_BINARY and CONVERT_TO_TEXT. If this property is not defined, the request payload will be passed through from the method request to integration request without modification, provided that the passthroughBehaviors is configured to support payload pass-through.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "timeout_milliseconds",
+      "description": "- (Optional) Custom timeout between 50 and 300,000 milliseconds. The default value is 29,000 milliseconds. You need to raise a Service Quota Ticket to increase time beyond 29,000 milliseconds.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "tls_config",
+      "description": "- (Optional) TLS configuration. See below.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "insecure_skip_verification",
+          "description": "- (Optional) Whether or not API Gateway skips verification that the certificate for an integration endpoint is issued by a supported certificate authority. This isn\u2019t recommended, but it enables you to use certificates that are signed by private certificate authorities, or certificates that are self-signed. If enabled, API Gateway still performs basic certificate validation, which includes checking the certificate's expiration date, hostname, and presence of a root certificate authority. Supported only for HTTP and HTTP_PROXY integrations.",
+          "required": false,
+          "type": "argument"
+        }
+      ]
+    }
+  ],
+  "attribute_reference": []
+}

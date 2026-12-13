@@ -1,0 +1,35 @@
+{
+  "resource_name": "Resource: aws_redshift_cluster_iam_roles",
+  "description": "Provides a Redshift Cluster IAM Roles resource.",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_redshift_cluster_iam_roles\" \"example\" {\n  cluster_identifier = aws_redshift_cluster.example.cluster_identifier\n  iam_role_arns      = [aws_iam_role.example.arn]\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_redshift_cluster_iam_roles.examplegroup1\n  id = \"example\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_redshift_cluster_iam_roles.examplegroup1 example"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "cluster_identifier",
+      "required": true,
+      "description": "- (Required) The name of the Redshift Cluster IAM Roles."
+    },
+    {
+      "name": "iam_role_arns",
+      "required": false,
+      "description": "- (Optional) A list of IAM Role ARNs to associate with the cluster. A Maximum of 10 can be associated to the cluster at any time."
+    },
+    {
+      "name": "default_iam_role_arn",
+      "required": false,
+      "description": "- (Optional) The Amazon Resource Name (ARN) for the IAM role that was set as default for the cluster when the cluster was created."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "resource": {
+    "name": "Data Source: aws_connect_instance",
+    "description": "Provides details about a specific Amazon Connect Instance."
+  },
+  "examples": [
+    {
+      "title": "Example",
+      "code": "data \"aws_connect_instance\" \"foo\" {\n  instance_alias = \"foo\"\n}"
+    },
+    {
+      "title": "Example",
+      "code": "data \"aws_connect_instance\" \"foo\" {\n  instance_id = \"97afc98d-101a-ba98-ab97-ae114fc115ec\"\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "instance_id",
+      "description": "- (Optional) Returns information on a specific connect instance by id",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "instance_alias",
+      "description": "- (Optional) Returns information on a specific connect instance by alias",
+      "required": false,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "created_time",
+      "description": "- When the instance was created."
+    },
+    {
+      "name": "arn",
+      "description": "- ARN of the instance."
+    },
+    {
+      "name": "identity_management_type",
+      "description": "- Specifies The identity management type attached to the instance."
+    },
+    {
+      "name": "inbound_calls_enabled",
+      "description": "- Whether inbound calls are enabled."
+    },
+    {
+      "name": "outbound_calls_enabled",
+      "description": "- Whether outbound calls are enabled."
+    },
+    {
+      "name": "early_media_enabled",
+      "description": "- Whether early media for outbound calls is enabled ."
+    },
+    {
+      "name": "contact_flow_logs_enabled",
+      "description": "- Whether contact flow logs are enabled."
+    },
+    {
+      "name": "contact_lens_enabled",
+      "description": "- Whether contact lens is enabled."
+    },
+    {
+      "name": "auto_resolve_best_voices",
+      "description": "- Whether auto resolve best voices is enabled."
+    },
+    {
+      "name": "multi_party_conference_enabled",
+      "description": "- Whether multi-party calls/conference is enabled."
+    },
+    {
+      "name": "use_custom_tts_voices",
+      "description": "- Whether use custom tts voices is enabled."
+    },
+    {
+      "name": "status",
+      "description": "- State of the instance."
+    },
+    {
+      "name": "service_role",
+      "description": "- Service role of the instance."
+    },
+    {
+      "name": "tags",
+      "description": "- A map of tags to assigned to the instance."
+    }
+  ]
+}

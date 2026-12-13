@@ -1,0 +1,17 @@
+{
+  "resource_name": "Resource: aws_lightsail_static_ip",
+  "description": "Allocates a static IP address.",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_lightsail_static_ip\" \"test\" {\n  name = \"example\"\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "required": true,
+      "description": "- (Required) The name for the allocated static IP"
+    }
+  ]
+}

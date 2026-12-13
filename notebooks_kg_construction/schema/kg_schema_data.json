@@ -1,0 +1,60 @@
+{
+  "resource": {
+    "name": "aws_resource_name",
+    "description": "aws resource description"
+  },
+  "examples":[
+    {
+      "title": "aws_example_name",
+      "code": "resource \"aws_resource_name\""
+    }
+  ],
+  "arguments": [
+    {
+      "name": "argument 1",
+      "description": "aws_example_name description",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "argument 2",
+      "description": "aws_example_name2 description",
+      "required": false,
+      "type": "bool"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "block_name",
+      "description": "block type description",
+      "min_blocks": 0,
+      "max_blocks": 1,
+      "arguments": [
+        {
+          "name": "argument 1",
+          "description": "attribute description",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "argument 2",
+          "description": "attribute description",
+          "required": false,
+          "type": "bool"
+        }
+      ]
+    }
+  ],
+  "attributes": [
+    {
+      "name": "attribute 1",
+      "description": "attribute description",
+      "type": "string"
+    },
+    {
+      "name": "attribute 2",
+      "description": "attribute description",
+      "type": "bool"
+    }
+  ]
+}

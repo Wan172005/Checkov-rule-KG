@@ -1,0 +1,64 @@
+{
+  "resource": {
+    "name": "aws_redshift_parameter_group",
+    "description": "Provides a Redshift Cluster parameter group resource."
+  },
+  "examples": [
+    {
+      "title": "Example",
+      "code": "resource \"aws_redshift_parameter_group\" \"bar\" {\n  name   = \"parameter-group-test-terraform\"\n  family = \"redshift-1.0\"\n\n  parameter {\n    name  = \"require_ssl\"\n    value = \"true\"\n  }\n\n  parameter {\n    name  = \"query_group\"\n    value = \"example\"\n  }\n\n  parameter {\n    name  = \"enable_user_activity_logging\"\n    value = \"true\"\n  }\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "name",
+      "description": "- (Required) The name of the Redshift parameter group.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "family",
+      "description": "- (Required) The family of the Redshift parameter group.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "description",
+      "description": "- (Optional) The description of the Redshift parameter group. Defaults to \"Managed by Terraform\".",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "parameter",
+      "description": "- (Optional) A list of Redshift parameters to apply.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "value",
+      "description": "- (Required) The value of the Redshift parameter.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "tags",
+      "description": "- (Optional) A map of tags to assign to the resource. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "arn",
+      "description": "- Amazon Resource Name (ARN) of parameter group"
+    },
+    {
+      "name": "id",
+      "description": "- The Redshift parameter group name."
+    },
+    {
+      "name": "tags_all",
+      "description": "- A map of tags assigned to the resource, including those inherited from the provider default_tags configuration block."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "resource": {
+    "name": "aws_cloudwatch_log_resource_policy",
+    "description": "Provides a resource to manage a CloudWatch log resource policy."
+  },
+  "examples": [
+    {
+      "title": "Elasticsearch Log Publishing",
+      "code": "data \"aws_iam_policy_document\" \"elasticsearch-log-publishing-policy\" {\n  statement {\n    actions = [\n      \"logs:CreateLogStream\",\n      \"logs:PutLogEvents\",\n      \"logs:PutLogEventsBatch\",\n    ]\n\n    resources = [\"arn:aws:logs:*\"]\n\n    principals {\n      identifiers = [\"es.amazonaws.com\"]\n      type        = \"Service\"\n    }\n  }\n}\n\nresource \"aws_cloudwatch_log_resource_policy\" \"elasticsearch-log-publishing-policy\" {\n  policy_document = data.aws_iam_policy_document.elasticsearch-log-publishing-policy.json\n  policy_name     = \"elasticsearch-log-publishing-policy\"\n}"
+    },
+    {
+      "title": "Route53 Query Logging",
+      "code": "data \"aws_iam_policy_document\" \"route53-query-logging-policy\" {\n  statement {\n    actions = [\n      \"logs:CreateLogStream\",\n      \"logs:PutLogEvents\",\n    ]\n\n    resources = [\"arn:aws:logs:*:*:log-group:/aws/route53/*\"]\n\n    principals {\n      identifiers = [\"route53.amazonaws.com\"]\n      type        = \"Service\"\n    }\n  }\n}\n\nresource \"aws_cloudwatch_log_resource_policy\" \"route53-query-logging-policy\" {\n  policy_document = data.aws_iam_policy_document.route53-query-logging-policy.json\n  policy_name     = \"route53-query-logging-policy\"\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "policy_document",
+      "description": "- (Required) Details of the resource policy, including the identity of the principal that is enabled to put logs to this account. This is formatted as a JSON string. Maximum length of 5120 characters.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "policy_name",
+      "description": "- (Required) Name of the resource policy.",
+      "required": true,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "id",
+      "description": "- The name of the CloudWatch log resource policy"
+    }
+  ]
+}

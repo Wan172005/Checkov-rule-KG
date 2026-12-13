@@ -1,0 +1,45 @@
+{
+  "resource_name": "Resource: aws_placement_group",
+  "description": "Provides an EC2 placement group. Read more about placement groups\nin AWS Docs.",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_placement_group\" \"web\" {\n  name     = \"hunky-dory-pg\"\n  strategy = \"cluster\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_placement_group.prod_pg\n  id = \"production-placement-group\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_placement_group.prod_pg production-placement-group"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "required": true,
+      "description": "- (Required) The name of the placement group."
+    },
+    {
+      "name": "partition_count",
+      "required": false,
+      "description": "- (Optional) The number of partitions to create in the\nplacement group.  Can only be specified when the strategy is set to\npartition.  Valid values are 1 - 7 (default is 2)."
+    },
+    {
+      "name": "spread_level",
+      "required": false,
+      "description": "- (Optional) Determines how placement groups spread instances. Can only be used\nwhen the strategy is set to spread. Can be host or rack. host can only be used for Outpost placement groups. Defaults to rack."
+    },
+    {
+      "name": "strategy",
+      "required": true,
+      "description": "- (Required) The placement strategy. Can be cluster, partition or spread."
+    },
+    {
+      "name": "tags",
+      "required": false,
+      "description": "- (Optional) Key-value map of resource tags. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level."
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "resource": {
+    "name": "aws_network_acl",
+    "description": "Provides an network ACL resource. You might set up network ACLs with rules similar to your security groups in order to add an additional layer of security to your VPC. Terraform currently provides both a standalone Network ACL Rule resource and a Network ACL resource with rules defined in-line. At this time you cannot use a Network ACL with in-line rules in conjunction with any Network ACL Rule resources. Doing so will cause a conflict of rule settings and will overwrite rules. Terraform provides both a standalone network ACL association resource and a network ACL resource with a subnet_ids attribute. Do not use the same subnet ID in both a network ACL resource and a network ACL association resource. Doing so will cause a conflict of associations and will overwrite the association."
+  },
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_network_acl\" \"main\" {\n  vpc_id = aws_vpc.main.id\n\n  egress {\n    protocol   = \"tcp\"\n    rule_no    = 200\n    action     = \"allow\"\n    cidr_block = \"10.3.0.0/18\"\n    from_port  = 443\n    to_port    = 443\n  }\n\n  ingress {\n    protocol   = \"tcp\"\n    rule_no    = 100\n    action     = \"allow\"\n    cidr_block = \"10.3.0.0/18\"\n    from_port  = 80\n    to_port    = 80\n  }\n\n  tags = {\n    Name = \"main\"\n  }\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "egress",
+      "description": "(Optional) Specifies an egress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.",
+      "required": false,
+      "type": "set(object({action=string,cidr_block=string,from_port=number,icmp_code=number,icmp_type=number,ipv6_cidr_block=string,protocol=string,rule_no=number,to_port=number}))"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "ingress",
+      "description": "(Optional) Specifies an ingress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.",
+      "required": false,
+      "type": "set(object({action=string,cidr_block=string,from_port=number,icmp_code=number,icmp_type=number,ipv6_cidr_block=string,protocol=string,rule_no=number,to_port=number}))"
+    },
+    {
+      "name": "subnet_ids",
+      "description": "(Optional) A list of Subnet IDs to apply the ACL to",
+      "required": false,
+      "type": "set(string)"
+    },
+    {
+      "name": "tags",
+      "description": "(Optional) A map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "map(string)"
+    },
+    {
+      "name": "tags_all",
+      "description": "",
+      "required": false,
+      "type": "map(string)"
+    },
+    {
+      "name": "vpc_id",
+      "description": "(Required) The ID of the associated VPC.",
+      "required": true,
+      "type": "string"
+    }
+  ],
+  "blocks": [],
+  "attributes": [
+    {
+      "name": "arn",
+      "description": "The ARN of the network ACL",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "owner_id",
+      "description": "The ID of the AWS account that owns the network ACL.",
+      "optional": false,
+      "type": "string"
+    }
+  ]
+}

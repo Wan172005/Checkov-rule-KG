@@ -1,0 +1,92 @@
+{
+  "resource_name": "Resource: aws_kendra_data_source",
+  "description": "Terraform resource for managing an AWS Kendra Data Source.",
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_kendra_data_source\" \"example\" {\n  index_id      = aws_kendra_index.example.id\n  name          = \"example\"\n  description   = \"example\"\n  language_code = \"en\"\n  type          = \"CUSTOM\"\n\n  tags = {\n    \"hello\" = \"world\"\n  }\n}"
+    },
+    {
+      "title": "S3 Connector",
+      "code": "resource \"aws_kendra_data_source\" \"example\" {\n  index_id = aws_kendra_index.example.id\n  name     = \"example\"\n  type     = \"S3\"\n  role_arn = aws_iam_role.example.arn\n  schedule = \"cron(9 10 1 * ? *)\"\n\n  configuration {\n    s3_configuration {\n      bucket_name = aws_s3_bucket.example.id\n    }\n  }\n}"
+    },
+    {
+      "title": "S3 Connector",
+      "code": "resource \"aws_kendra_data_source\" \"example\" {\n  index_id = aws_kendra_index.example.id\n  name     = \"example\"\n  type     = \"S3\"\n  role_arn = aws_iam_role.example.arn\n\n  configuration {\n    s3_configuration {\n      bucket_name = aws_s3_bucket.example.id\n\n      access_control_list_configuration {\n        key_path = \"s3://${aws_s3_bucket.example.id}/path-1\"\n      }\n    }\n  }\n}"
+    },
+    {
+      "title": "S3 Connector",
+      "code": "resource \"aws_kendra_data_source\" \"example\" {\n  index_id = aws_kendra_index.example.id\n  name     = \"example\"\n  type     = \"S3\"\n  role_arn = aws_iam_role.example.arn\n\n  configuration {\n    s3_configuration {\n      bucket_name        = aws_s3_bucket.example.id\n      exclusion_patterns = [\"example\"]\n      inclusion_patterns = [\"hello\"]\n      inclusion_prefixes = [\"world\"]\n\n      documents_metadata_configuration {\n        s3_prefix = \"example\"\n      }\n    }\n  }\n}"
+    },
+    {
+      "title": "Web Crawler Connector",
+      "code": "resource \"aws_kendra_data_source\" \"example\" {\n  index_id = aws_kendra_index.example.id\n  name     = \"example\"\n  type     = \"WEBCRAWLER\"\n  role_arn = aws_iam_role.example.arn\n\n  configuration {\n    web_crawler_configuration {\n      urls {\n        seed_url_configuration {\n          seed_urls = [\n            \"REPLACE_WITH_YOUR_URL\"\n          ]\n        }\n      }\n    }\n  }\n}"
+    },
+    {
+      "title": "Web Crawler Connector",
+      "code": "resource \"aws_kendra_data_source\" \"example\" {\n  index_id = aws_kendra_index.example.id\n  name     = \"example\"\n  type     = \"WEBCRAWLER\"\n  role_arn = aws_iam_role.example.arn\n\n  configuration {\n    web_crawler_configuration {\n      urls {\n        site_maps_configuration {\n          site_maps = [\n            \"REPLACE_WITH_YOUR_URL\"\n          ]\n        }\n      }\n    }\n  }\n}"
+    },
+    {
+      "title": "Web Crawler Connector",
+      "code": "resource \"aws_kendra_data_source\" \"example\" {\n  index_id = aws_kendra_index.example.id\n  name     = \"example\"\n  type     = \"WEBCRAWLER\"\n  role_arn = aws_iam_role.example.arn\n\n  configuration {\n    web_crawler_configuration {\n      urls {\n        seed_url_configuration {\n          web_crawler_mode = \"SUBDOMAINS\"\n\n          seed_urls = [\n            \"REPLACE_WITH_YOUR_URL\"\n          ]\n        }\n      }\n    }\n  }\n}"
+    },
+    {
+      "title": "Web Crawler Connector",
+      "code": "resource \"aws_kendra_data_source\" \"example\" {\n  depends_on = [\n    aws_secretsmanager_secret_version.example\n  ]\n\n  index_id = aws_kendra_index.example.id\n  name     = \"example\"\n  type     = \"WEBCRAWLER\"\n  role_arn = aws_iam_role.example.arn\n\n  configuration {\n    web_crawler_configuration {\n      authentication_configuration {\n        basic_authentication {\n          credentials = aws_secretsmanager_secret.example.arn\n          host        = \"a.example.com\"\n          port        = \"443\"\n        }\n      }\n\n      urls {\n        seed_url_configuration {\n          seed_urls = [\n            \"REPLACE_WITH_YOUR_URL\"\n          ]\n        }\n      }\n    }\n  }\n}"
+    },
+    {
+      "title": "Web Crawler Connector",
+      "code": "resource \"aws_kendra_data_source\" \"example\" {\n  index_id = aws_kendra_index.example.id\n  name     = \"example\"\n  type     = \"WEBCRAWLER\"\n  role_arn = aws_iam_role.example.arn\n\n  configuration {\n    web_crawler_configuration {\n      crawl_depth = 3\n\n      urls {\n        seed_url_configuration {\n          seed_urls = [\n            \"REPLACE_WITH_YOUR_URL\"\n          ]\n        }\n      }\n    }\n  }\n}"
+    },
+    {
+      "title": "Web Crawler Connector",
+      "code": "resource \"aws_kendra_data_source\" \"example\" {\n  index_id = aws_kendra_index.example.id\n  name     = \"example\"\n  type     = \"WEBCRAWLER\"\n  role_arn = aws_iam_role.example.arn\n\n  configuration {\n    web_crawler_configuration {\n      max_links_per_page = 100\n\n      urls {\n        seed_url_configuration {\n          seed_urls = [\n            \"REPLACE_WITH_YOUR_URL\"\n          ]\n        }\n      }\n    }\n  }\n}"
+    },
+    {
+      "title": "Web Crawler Connector",
+      "code": "resource \"aws_kendra_data_source\" \"example\" {\n  index_id = aws_kendra_index.example.id\n  name     = \"example\"\n  type     = \"WEBCRAWLER\"\n  role_arn = aws_iam_role.example.arn\n\n  configuration {\n    web_crawler_configuration {\n      max_urls_per_minute_crawl_rate = 300\n\n      urls {\n        seed_url_configuration {\n          seed_urls = [\n            \"REPLACE_WITH_YOUR_URL\"\n          ]\n        }\n      }\n    }\n  }\n}"
+    },
+    {
+      "title": "Web Crawler Connector",
+      "code": "resource \"aws_kendra_data_source\" \"example\" {\n  depends_on = [\n    aws_secretsmanager_secret_version.example\n  ]\n\n  index_id = aws_kendra_index.example.id\n  name     = \"example\"\n  type     = \"WEBCRAWLER\"\n  role_arn = aws_iam_role.example.arn\n\n  configuration {\n    web_crawler_configuration {\n      proxy_configuration {\n        credentials = aws_secretsmanager_secret.example.arn\n        host        = \"a.example.com\"\n        port        = \"443\"\n      }\n\n      urls {\n        seed_url_configuration {\n          seed_urls = [\n            \"REPLACE_WITH_YOUR_URL\"\n          ]\n        }\n      }\n    }\n  }\n}"
+    },
+    {
+      "title": "Web Crawler Connector",
+      "code": "resource \"aws_kendra_data_source\" \"example\" {\n  index_id = aws_kendra_index.example.id\n  name     = \"example\"\n  type     = \"WEBCRAWLER\"\n  role_arn = aws_iam_role.example.arn\n\n  configuration {\n    web_crawler_configuration {\n      url_exclusion_patterns = [\"example\"]\n      url_inclusion_patterns = [\"hello\"]\n\n      urls {\n        seed_url_configuration {\n          seed_urls = [\n            \"REPLACE_WITH_YOUR_URL\"\n          ]\n        }\n      }\n    }\n  }\n}"
+    },
+    {
+      "title": "Web Crawler Connector",
+      "code": "resource \"aws_kendra_data_source\" \"example\" {\n  index_id = aws_kendra_index.example.id\n  name     = \"example\"\n  type     = \"TEMPLATE\"\n  role_arn = aws_iam_role.example.arn\n\n  configuration {\n    template_configuration {\n      template = jsonencode({\n        connectionConfiguration = {\n          repositoryEndpointMetadata = {\n            seedUrlConnections = [\n              {\n                seedUrl = \"https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/kendra_index\"\n              },\n            ]\n          }\n        }\n        additionalProperties = {\n          inclusionURLIndexPatterns = [\n            \"https:\\\\/\\\\/registry[.]terraform[.]io\\\\/providers\\\\/hashicorp\\\\/aws\\\\/latest\\\\/docs\\\\/resources\\\\/kendra_index\",\n          ]\n        }\n        version  = \"1.0.0\"\n        syncMode = \"FULL_CRAWL\"\n        type     = \"WEBCRAWLERV2\"\n      })\n    }\n  }\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_kendra_data_source.example\n  id = \"1045d08d-66ef-4882-b3ed-dfb7df183e90/b34dfdf7-1f2b-4704-9581-79e00296845f\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_kendra_data_source.example 1045d08d-66ef-4882-b3ed-dfb7df183e90/b34dfdf7-1f2b-4704-9581-79e00296845f"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "index_id",
+      "required": false,
+      "description": "- (Required, Forces new resource) The identifier of the index for your Amazon Kendra data source."
+    },
+    {
+      "name": "name",
+      "required": true,
+      "description": "- (Required) A name for your data source connector."
+    },
+    {
+      "name": "role_arn",
+      "required": false,
+      "description": "- (Required, Optional in one scenario) The Amazon Resource Name (ARN) of a role with permission to access the data source connector. For more information, see IAM roles for Amazon Kendra. You can't specify the role_arn parameter when the type parameter is set to CUSTOM. The role_arn parameter is required for all other data sources."
+    },
+    {
+      "name": "type",
+      "required": false,
+      "description": "- (Required, Forces new resource) The type of data source repository. For an updated list of values, refer to Valid Values for Type."
+    }
+  ]
+}

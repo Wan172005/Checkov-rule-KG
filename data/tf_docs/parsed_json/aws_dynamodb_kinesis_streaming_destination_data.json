@@ -1,0 +1,38 @@
+{
+  "resource": {
+    "name": "aws_dynamodb_kinesis_streaming_destination",
+    "description": "Enables a Kinesis streaming destination for data replication of a DynamoDB table."
+  },
+  "examples": [
+    {
+      "title": "Example",
+      "code": "resource \"aws_dynamodb_table\" \"example\" {\n  name     = \"orders\"\n  hash_key = \"id\"\n\n  attribute {\n    name = \"id\"\n    type = \"S\"\n  }\n}\n\nresource \"aws_kinesis_stream\" \"example\" {\n  name        = \"order_item_changes\"\n  shard_count = 1\n}\n\nresource \"aws_dynamodb_kinesis_streaming_destination\" \"example\" {\n  stream_arn                               = aws_kinesis_stream.example.arn\n  table_name                               = aws_dynamodb_table.example.name\n  approximate_creation_date_time_precision = \"MICROSECOND\"\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "approximate_creation_date_time_precision",
+      "description": "- (Optional) Toggle for the precision of Kinesis data stream timestamp. Valid values: MILLISECOND and MICROSECOND.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "stream_arn",
+      "description": "- (Required) The ARN for a Kinesis data stream. This must exist in the same account and region as the DynamoDB table.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "table_name",
+      "description": "- (Required) The name of the DynamoDB table. There can only be one Kinesis streaming destination for a given DynamoDB table.",
+      "required": true,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "id",
+      "description": "- The table_name and stream_arn separated by a comma (,)."
+    }
+  ]
+}

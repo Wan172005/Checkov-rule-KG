@@ -1,0 +1,84 @@
+{
+  "resource_name": "Resource: aws_s3_bucket_lifecycle_configuration",
+  "description": "Provides an independent configuration resource for S3 bucket lifecycle configuration.",
+  "examples": [
+    {
+      "title": "With neither a filter nor prefix specified",
+      "code": "resource \"aws_s3_bucket_lifecycle_configuration\" \"example\" {\n  bucket = aws_s3_bucket.bucket.id\n\n  rule {\n    id = \"rule-1\"\n\n    # ... other transition/expiration actions ...\n\n    status = \"Enabled\"\n  }\n}"
+    },
+    {
+      "title": "Specifying an empty filter",
+      "code": "resource \"aws_s3_bucket_lifecycle_configuration\" \"example\" {\n  bucket = aws_s3_bucket.bucket.id\n\n  rule {\n    id = \"rule-1\"\n\n    filter {}\n\n    # ... other transition/expiration actions ...\n\n    status = \"Enabled\"\n  }\n}"
+    },
+    {
+      "title": "Specifying a filter using key prefixes",
+      "code": "resource \"aws_s3_bucket_lifecycle_configuration\" \"example\" {\n  bucket = aws_s3_bucket.bucket.id\n\n  rule {\n    id = \"rule-1\"\n\n    filter {\n      prefix = \"logs/\"\n    }\n\n    # ... other transition/expiration actions ...\n\n    status = \"Enabled\"\n  }\n}"
+    },
+    {
+      "title": "Specifying a filter using key prefixes",
+      "code": "resource \"aws_s3_bucket_lifecycle_configuration\" \"example\" {\n  bucket = aws_s3_bucket.bucket.id\n\n  rule {\n    id = \"rule-1\"\n\n    filter {\n      prefix = \"logs/\"\n    }\n\n    # ... other transition/expiration actions ...\n\n    status = \"Enabled\"\n  }\n\n  rule {\n    id = \"rule-2\"\n\n    filter {\n      prefix = \"tmp/\"\n    }\n\n    # ... other transition/expiration actions ...\n\n    status = \"Enabled\"\n  }\n}"
+    },
+    {
+      "title": "Specifying a filter based on an object tag",
+      "code": "resource \"aws_s3_bucket_lifecycle_configuration\" \"example\" {\n  bucket = aws_s3_bucket.bucket.id\n\n  rule {\n    id = \"rule-1\"\n\n    filter {\n      tag {\n        key   = \"Name\"\n        value = \"Staging\"\n      }\n    }\n\n    # ... other transition/expiration actions ...\n\n    status = \"Enabled\"\n  }\n}"
+    },
+    {
+      "title": "Specifying a filter based on multiple tags",
+      "code": "resource \"aws_s3_bucket_lifecycle_configuration\" \"example\" {\n  bucket = aws_s3_bucket.bucket.id\n\n  rule {\n    id = \"rule-1\"\n\n    filter {\n      and {\n        tags = {\n          Key1 = \"Value1\"\n          Key2 = \"Value2\"\n        }\n      }\n    }\n\n    # ... other transition/expiration actions ...\n\n    status = \"Enabled\"\n  }\n}"
+    },
+    {
+      "title": "Specifying a filter based on both prefix and one or more tags",
+      "code": "resource \"aws_s3_bucket_lifecycle_configuration\" \"example\" {\n  bucket = aws_s3_bucket.bucket.id\n\n  rule {\n    id = \"rule-1\"\n\n    filter {\n      and {\n        prefix = \"logs/\"\n        tags = {\n          Key1 = \"Value1\"\n          Key2 = \"Value2\"\n        }\n      }\n    }\n\n    # ... other transition/expiration actions ...\n\n    status = \"Enabled\"\n  }\n}"
+    },
+    {
+      "title": "Specifying a filter based on object size",
+      "code": "resource \"aws_s3_bucket_lifecycle_configuration\" \"example\" {\n  bucket = aws_s3_bucket.bucket.id\n\n  rule {\n    id = \"Allow small object transitions\"\n\n    filter {\n      object_size_greater_than = 1\n    }\n\n    status = \"Enabled\"\n\n    transition {\n      days          = 365\n      storage_class = \"GLACIER_IR\"\n    }\n  }\n}"
+    },
+    {
+      "title": "Specifying a filter based on object size range and prefix",
+      "code": "resource \"aws_s3_bucket_lifecycle_configuration\" \"example\" {\n  bucket = aws_s3_bucket.bucket.id\n\n  rule {\n    id = \"rule-1\"\n\n    filter {\n      and {\n        prefix                   = \"logs/\"\n        object_size_greater_than = 500\n        object_size_less_than    = 64000\n      }\n    }\n\n    # ... other transition/expiration actions ...\n\n    status = \"Enabled\"\n  }\n}"
+    },
+    {
+      "title": "Creating a Lifecycle Configuration for a bucket with versioning",
+      "code": "resource \"aws_s3_bucket\" \"bucket\" {\n  bucket = \"my-bucket\"\n}\n\nresource \"aws_s3_bucket_acl\" \"bucket_acl\" {\n  bucket = aws_s3_bucket.bucket.id\n  acl    = \"private\"\n}\n\nresource \"aws_s3_bucket_lifecycle_configuration\" \"bucket-config\" {\n  bucket = aws_s3_bucket.bucket.id\n\n  rule {\n    id = \"log\"\n\n    expiration {\n      days = 90\n    }\n\n    filter {\n      and {\n        prefix = \"log/\"\n\n        tags = {\n          rule      = \"log\"\n          autoclean = \"true\"\n        }\n      }\n    }\n\n    status = \"Enabled\"\n\n    transition {\n      days          = 30\n      storage_class = \"STANDARD_IA\"\n    }\n\n    transition {\n      days          = 60\n      storage_class = \"GLACIER\"\n    }\n  }\n\n  rule {\n    id = \"tmp\"\n\n    filter {\n      prefix = \"tmp/\"\n    }\n\n    expiration {\n      date = \"2023-01-13T00:00:00Z\"\n    }\n\n    status = \"Enabled\"\n  }\n}\n\nresource \"aws_s3_bucket\" \"versioning_bucket\" {\n  bucket = \"my-versioning-bucket\"\n}\n\nresource \"aws_s3_bucket_acl\" \"versioning_bucket_acl\" {\n  bucket = aws_s3_bucket.versioning_bucket.id\n  acl    = \"private\"\n}\n\nresource \"aws_s3_bucket_versioning\" \"versioning\" {\n  bucket = aws_s3_bucket.versioning_bucket.id\n  versioning_configuration {\n    status = \"Enabled\"\n  }\n}\n\nresource \"aws_s3_bucket_lifecycle_configuration\" \"versioning-bucket-config\" {\n  # Must have bucket versioning enabled first\n  depends_on = [aws_s3_bucket_versioning.versioning]\n\n  bucket = aws_s3_bucket.versioning_bucket.id\n\n  rule {\n    id = \"config\"\n\n    filter {\n      prefix = \"config/\"\n    }\n\n    noncurrent_version_expiration {\n      noncurrent_days = 90\n    }\n\n    noncurrent_version_transition {\n      noncurrent_days = 30\n      storage_class   = \"STANDARD_IA\"\n    }\n\n    noncurrent_version_transition {\n      noncurrent_days = 60\n      storage_class   = \"GLACIER\"\n    }\n\n    status = \"Enabled\"\n  }\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_s3_bucket_lifecycle_configuration.example\n  id = \"bucket-name\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_s3_bucket_lifecycle_configuration.example\n  id = \"bucket-name,123456789012\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_s3_bucket_lifecycle_configuration.example bucket-name"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_s3_bucket_lifecycle_configuration.example bucket-name,123456789012"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "bucket",
+      "required": true,
+      "description": "- (Required) Name of the source S3 bucket you want Amazon S3 to monitor."
+    },
+    {
+      "name": "expected_bucket_owner",
+      "required": false,
+      "description": "- (Optional) Account ID of the expected bucket owner. If the bucket is owned by a different account, the request will fail with an HTTP 403 (Access Denied) error."
+    },
+    {
+      "name": "rule",
+      "required": true,
+      "description": "- (Required) List of configuration blocks describing the rules managing the replication. See below."
+    },
+    {
+      "name": "transition_default_minimum_object_size",
+      "required": false,
+      "description": "- (Optional) The default minimum object size behavior applied to the lifecycle configuration. Valid values: all_storage_classes_128K (default), varies_by_storage_class. To customize the minimum object size for any transition you can add a filter that specifies a custom object_size_greater_than or object_size_less_than value. Custom filters always take precedence over the default transition behavior."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "resource_name": "archive_file (Data Source)",
+  "description": "Generates an archive from content, a file, or directory of files. The archive is built during the terraform plan, so you must persist the archive through to the terraform apply. See the archive_file resource for an alternative if you cannot persist the file, such as in a multi-phase CI or build server context.",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "# Archive a single file.\n\ndata \"archive_file\" \"init\" {\n  type        = \"zip\"\n  source_file = \"${path.module}/init.tpl\"\n  output_path = \"${path.module}/files/init.zip\"\n}"
+    },
+    {
+      "title": "Example Usage",
+      "code": "# Archive multiple files and exclude file.\n\ndata \"archive_file\" \"dotfiles\" {\n  type        = \"zip\"\n  output_path = \"${path.module}/files/dotfiles.zip\"\n  excludes    = [\"${path.module}/unwanted.zip\"]\n\n  source {\n    content  = data.template_file.vimrc.rendered\n    filename = \".vimrc\"\n  }\n\n  source {\n    content  = data.template_file.ssh_config.rendered\n    filename = \".ssh/config\"\n  }\n}"
+    },
+    {
+      "title": "Example Usage",
+      "code": "# Archive a file to be used with Lambda using consistent file mode\n\ndata \"archive_file\" \"lambda_my_function\" {\n  type             = \"zip\"\n  source_file      = \"${path.module}/../lambda/my-function/index.js\"\n  output_file_mode = \"0666\"\n  output_path      = \"${path.module}/files/lambda-my-function.js.zip\"\n}"
+    }
+  ],
+  "arguments": []
+}

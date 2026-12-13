@@ -1,0 +1,1079 @@
+Directory,Error,Error Category,Error Subcategory,Failure Stage,Resource Type,Error Details
+3,Error: Attribute redefined,Schema,Duplicate Argument,Init,aws_route53_record,"Error: Attribute redefined
+
+  on main.tf line 106, in resource ""aws_route53_record"" ""weighted_replica"":
+ 106:   set_identifier = ""replica_eu_central""
+
+The argument ""set_identifier"" was already set at main.tf:99,3-17. Each
+argument may be set only once.
+
+
+"
+3,Error: Attribute redefined,Schema,Duplicate Argument,Init,aws_route53_record,"Error: Attribute redefined
+
+  on main.tf line 107, in resource ""aws_route53_record"" ""weighted_replica"":
+ 107:   records        = [aws_db_instance.replica_eu_central.endpoint]
+
+The argument ""records"" was already set at main.tf:100,3-10. Each argument may
+be set only once.
+
+
+"
+3,Error: Attribute redefined,Schema,Duplicate Argument,Init,aws_route53_record,"Error: Attribute redefined
+
+  on main.tf line 113, in resource ""aws_route53_record"" ""weighted_replica"":
+ 113:   set_identifier = ""replica_ap_southeast""
+
+The argument ""set_identifier"" was already set at main.tf:99,3-17. Each
+argument may be set only once.
+
+
+"
+3,Error: Attribute redefined,Schema,Duplicate Argument,Init,aws_route53_record,"Error: Attribute redefined
+
+  on main.tf line 114, in resource ""aws_route53_record"" ""weighted_replica"":
+ 114:   records        = [aws_db_instance.replica_ap_southeast.endpoint]
+
+The argument ""records"" was already set at main.tf:100,3-10. Each argument may
+be set only once.
+
+Unable to parse ""main.tf"" as HCL file: Error trying to process rule ""body"":
+
+set_identifier already defined
+Unable to parse ""main.tf"" as HCL file: Error trying to process rule ""body"":
+
+set_identifier already defined"
+4,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+5,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+6,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+8,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+9,Error: Unsupported block type,Schema,Unsupported Block,Plan,aws_elastic_beanstalk_environment,"Error: Unsupported block type
+
+  on main.tf line 73, in resource ""aws_elastic_beanstalk_environment"" ""batch_job_env"":
+  73:   tier {
+
+Blocks of type ""tier"" are not expected here. Did you mean to define argument
+""tier""? If so, use the equals sign to assign it a value."
+11,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+12,Error: Unsupported attribute,Schema,Unsupported Attribute,Plan,aws_route53_record,"Error: Unsupported attribute
+
+  on main.tf line 96, in resource ""aws_route53_record"" ""blue_record"":
+  96:     zone_id                = aws_elastic_beanstalk_environment.blue_env.endpoint_zone_id
+
+This object has no argument, nested block, or exported attribute named
+""endpoint_zone_id"".
+
+"
+12,Error: Unsupported attribute,Schema,Unsupported Attribute,Plan,aws_route53_record,"Error: Unsupported attribute
+
+  on main.tf line 109, in resource ""aws_route53_record"" ""green_record"":
+ 109:     zone_id                = aws_elastic_beanstalk_environment.green_env.endpoint_zone_id
+
+This object has no argument, nested block, or exported attribute named
+""endpoint_zone_id""."
+13,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+14,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+15,Error: Unsupported argument,Schema,Unsupported Argument,Plan,aws_db_instance,"Error: Unsupported argument
+
+  on main.tf line 73, in resource ""aws_db_instance"" ""prod_db"":
+  73:   name                    = ""prod_db""
+
+An argument named ""name"" is not expected here.
+
+"
+15,Error: Unsupported argument,Schema,Unsupported Argument,Plan,aws_db_instance,"Error: Unsupported argument
+
+  on main.tf line 85, in resource ""aws_db_instance"" ""staging_db"":
+  85:   name                    = ""staging_db""
+
+An argument named ""name"" is not expected here."
+16,Error: Missing required argument,Schema,Missing Required Argument,Plan,aws_elastic_beanstalk_application_version,"Error: Missing required argument
+
+  on main.tf line 65, in resource ""aws_elastic_beanstalk_application_version"" ""my_app_version"":
+  65: resource ""aws_elastic_beanstalk_application_version"" ""my_app_version"" {
+
+The argument ""name"" is required, but no definition was found.
+
+"
+16,Error: Unsupported argument,Schema,Unsupported Argument,Plan,aws_elastic_beanstalk_application_version,"Error: Unsupported argument
+
+  on main.tf line 67, in resource ""aws_elastic_beanstalk_application_version"" ""my_app_version"":
+  67:   version_label = ""v1""
+
+An argument named ""version_label"" is not expected here."
+17,Error: Unsupported attribute,Schema,Unsupported Attribute,Plan,aws_elastic_beanstalk_application_version,"Error: Unsupported attribute
+
+  on main.tf line 46, in resource ""aws_elastic_beanstalk_application_version"" ""example"":
+  46:   bucket      = aws_s3_bucket.example.name
+
+This object has no argument, nested block, or exported attribute named
+""name"".
+
+"
+17,"Error: only lowercase alphanumeric characters and hyphens allowed in ""identifier""",Syntax,Format Constraint,Plan,aws_db_instance,"Error: only lowercase alphanumeric characters and hyphens allowed in ""identifier""
+
+  with aws_db_instance.my_db1,
+  on main.tf line 118, in resource ""aws_db_instance"" ""my_db1"":
+ 118:   identifier              = ""my_db1""
+"
+18,Error: Unsupported argument,Schema,Unsupported Argument,Plan,aws_elastic_beanstalk_environment,"Error: Unsupported argument
+
+  on main.tf line 154, in resource ""aws_elastic_beanstalk_environment"" ""env"":
+ 154:   settings = [
+
+An argument named ""settings"" is not expected here."
+19,Error: Missing required argument,Schema,Missing Required Argument,Plan,aws_vpc_security_group_ingress_rule,"Error: Missing required argument
+
+  on main.tf line 79, in resource ""aws_vpc_security_group_ingress_rule"" ""eb_env_sg_ingress"":
+  79: resource ""aws_vpc_security_group_ingress_rule"" ""eb_env_sg_ingress"" {
+
+The argument ""ip_protocol"" is required, but no definition was found.
+
+"
+19,Error: Unsupported argument,Schema,Unsupported Argument,Plan,aws_vpc_security_group_ingress_rule,"Error: Unsupported argument
+
+  on main.tf line 83, in resource ""aws_vpc_security_group_ingress_rule"" ""eb_env_sg_ingress"":
+  83:   protocol          = ""tcp""
+
+An argument named ""protocol"" is not expected here.
+
+"
+19,Error: Unsupported argument,Schema,Unsupported Argument,Plan,aws_vpc_security_group_ingress_rule,"Error: Unsupported argument
+
+  on main.tf line 84, in resource ""aws_vpc_security_group_ingress_rule"" ""eb_env_sg_ingress"":
+  84:   cidr_blocks       = [""10.0.0.0/16""]
+
+An argument named ""cidr_blocks"" is not expected here.
+
+"
+19,Error: Missing required argument,Schema,Missing Required Argument,Plan,aws_vpc_security_group_egress_rule,"Error: Missing required argument
+
+  on main.tf line 87, in resource ""aws_vpc_security_group_egress_rule"" ""eb_env_sg_egress"":
+  87: resource ""aws_vpc_security_group_egress_rule"" ""eb_env_sg_egress"" {
+
+The argument ""ip_protocol"" is required, but no definition was found.
+
+"
+19,Error: Unsupported argument,Schema,Unsupported Argument,Plan,aws_vpc_security_group_egress_rule,"Error: Unsupported argument
+
+  on main.tf line 91, in resource ""aws_vpc_security_group_egress_rule"" ""eb_env_sg_egress"":
+  91:   protocol          = ""-1""
+
+An argument named ""protocol"" is not expected here.
+
+"
+19,Error: Unsupported argument,Schema,Unsupported Argument,Plan,aws_vpc_security_group_egress_rule,"Error: Unsupported argument
+
+  on main.tf line 92, in resource ""aws_vpc_security_group_egress_rule"" ""eb_env_sg_egress"":
+  92:   cidr_blocks       = [""0.0.0.0/0""]
+
+An argument named ""cidr_blocks"" is not expected here.
+
+"
+19,Error: Invalid resource type,Schema,Unsupported Resource,Plan,aws_rds_instance,"Error: Invalid resource type
+
+  on main.tf line 96, in resource ""aws_rds_instance"" ""shared_rds"":
+  96: resource ""aws_rds_instance"" ""shared_rds"" {
+
+The provider hashicorp/aws does not support resource type ""aws_rds_instance"".
+Did you mean ""aws_db_instance""?"
+24,Error: Reference to undeclared resource,Schema,Invalid Resource Reference,Plan,aws_db_subnet_group,"Error: Reference to undeclared resource
+
+  on main.tf line 76, in resource ""aws_db_subnet_group"" ""myapp_subnet"":
+  76:   subnet_ids = [aws_subnet.public_subnet1.id, aws_subnet.public_subnet2.id]
+
+A managed resource ""aws_subnet"" ""public_subnet1"" has not been declared in the
+root module.
+
+"
+24,Error: Reference to undeclared resource,Schema,Invalid Resource Reference,Plan,aws_db_subnet_group,"Error: Reference to undeclared resource
+
+  on main.tf line 76, in resource ""aws_db_subnet_group"" ""myapp_subnet"":
+  76:   subnet_ids = [aws_subnet.public_subnet1.id, aws_subnet.public_subnet2.id]
+
+A managed resource ""aws_subnet"" ""public_subnet2"" has not been declared in the
+root module.
+
+"
+24,Error: Unsupported attribute,Schema,Unsupported Attribute,Plan,aws_route53_record,"Error: Unsupported attribute
+
+  on main.tf line 106, in resource ""aws_route53_record"" ""myenv_alias"":
+ 106:     zone_id                = aws_elastic_beanstalk_environment.myenv.endpoint_zone_id
+
+This object has no argument, nested block, or exported attribute named
+""endpoint_zone_id""."
+25,"Error: only lowercase alphanumeric characters and hyphens allowed in ""identifier""",Syntax,Format Constraint,Plan,aws_db_instance,"Error: only lowercase alphanumeric characters and hyphens allowed in ""identifier""
+
+  with aws_db_instance.us_east_db,
+  on main.tf line 69, in resource ""aws_db_instance"" ""us_east_db"":
+  69:   identifier          = ""main_db_us_east""
+
+
+"
+25,"Error: only lowercase alphanumeric characters and hyphens allowed in ""identifier""",Syntax,Format Constraint,Plan,aws_db_instance,"Error: only lowercase alphanumeric characters and hyphens allowed in ""identifier""
+
+  with aws_db_instance.eu_west_db,
+  on main.tf line 82, in resource ""aws_db_instance"" ""eu_west_db"":
+  82:   identifier          = ""main_db_eu_west""
+
+
+"
+25,Error: Unsupported attribute,Schema,Unsupported Attribute,Plan,aws_route53_record,"Error: Unsupported attribute
+
+  on main.tf line 101, in resource ""aws_route53_record"" ""us_east_alias"":
+ 101:     zone_id                = aws_elastic_beanstalk_environment.us_east_env.endpoint_zone_id
+
+This object has no argument, nested block, or exported attribute named
+""endpoint_zone_id"".
+
+"
+25,Error: Unsupported attribute,Schema,Unsupported Attribute,Plan,aws_route53_record,"Error: Unsupported attribute
+
+  on main.tf line 113, in resource ""aws_route53_record"" ""eu_west_alias"":
+ 113:     zone_id                = aws_elastic_beanstalk_environment.eu_west_env.endpoint_zone_id
+
+This object has no argument, nested block, or exported attribute named
+""endpoint_zone_id""."
+26,Error: Unsupported argument,Schema,Unsupported Argument,Plan,aws_route53_record,"Error: Unsupported argument
+
+  on main.tf line 109, in resource ""aws_route53_record"" ""blue_record"":
+ 109:     health_check_id = aws_route53_health_check.blue_health_check.id
+
+An argument named ""health_check_id"" is not expected here.
+
+"
+26,Error: Unsupported argument,Schema,Unsupported Argument,Plan,aws_route53_record,"Error: Unsupported argument
+
+  on main.tf line 123, in resource ""aws_route53_record"" ""green_record"":
+ 123:     health_check_id = aws_route53_health_check.green_health_check.id
+
+An argument named ""health_check_id"" is not expected here."
+29,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+36,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+47,Error: Insufficient intent blocks,Schema,Insufficient Required Blocks,Plan,aws_lex_bot,"Error: Insufficient intent blocks
+
+  on main.tf line 158, in resource ""aws_lex_bot"" ""pizza_order_bot"":
+ 158: resource ""aws_lex_bot"" ""pizza_order_bot"" {
+
+At least 1 ""intent"" blocks are required.
+
+"
+47,Error: Insufficient abort_statement blocks,Schema,Insufficient Required Blocks,Plan,aws_lex_bot,"Error: Insufficient abort_statement blocks
+
+  on main.tf line 158, in resource ""aws_lex_bot"" ""pizza_order_bot"":
+ 158: resource ""aws_lex_bot"" ""pizza_order_bot"" {
+
+At least 1 ""abort_statement"" blocks are required.
+
+"
+47,Error: Unsupported block type,Schema,Unsupported Block,Plan,aws_lex_bot,"Error: Unsupported block type
+
+  on main.tf line 162, in resource ""aws_lex_bot"" ""pizza_order_bot"":
+ 162:   intents {
+
+Blocks of type ""intents"" are not expected here. Did you mean ""intent""?
+
+"
+47,Error: Unsupported block type,Schema,Unsupported Block,Plan,aws_lex_bot,"Error: Unsupported block type
+
+  on main.tf line 167, in resource ""aws_lex_bot"" ""pizza_order_bot"":
+ 167:   intents {
+
+Blocks of type ""intents"" are not expected here. Did you mean ""intent""?
+
+"
+47,Error: Unsupported block type,Schema,Unsupported Block,Plan,aws_lex_bot,"Error: Unsupported block type
+
+  on main.tf line 172, in resource ""aws_lex_bot"" ""pizza_order_bot"":
+ 172:   intents {
+
+Blocks of type ""intents"" are not expected here. Did you mean ""intent""?
+
+"
+47,Error: Unsupported block type,Schema,Unsupported Block,Plan,aws_lex_bot,"Error: Unsupported block type
+
+  on main.tf line 177, in resource ""aws_lex_bot"" ""pizza_order_bot"":
+ 177:   intents {
+
+Blocks of type ""intents"" are not expected here. Did you mean ""intent""?
+
+"
+47,Error: Unsupported block type,Schema,Unsupported Block,Plan,aws_lex_bot,"Error: Unsupported block type
+
+  on main.tf line 182, in resource ""aws_lex_bot"" ""pizza_order_bot"":
+ 182:   intents {
+
+Blocks of type ""intents"" are not expected here. Did you mean ""intent""?"
+50,Error: Error in function call,Runtime,File Not Found,Plan,aws_lambda_function,"Error: Error in function call
+
+  on main.tf line 65, in resource ""aws_lambda_function"" ""pizza_order_function"":
+  65:   source_code_hash = filebase64sha256(""lambda_function.zip"")
+    ├────────────────
+    │ while calling filebase64sha256(path)
+
+Call to function ""filebase64sha256"" failed: open lambda_function.zip: no such
+file or directory."
+51,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+52,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+53,Error: Missing required argument,Schema,Missing Required Argument,Plan,aws_connect_instance,"Error: Missing required argument
+
+  on main.tf line 61, in resource ""aws_connect_instance"" ""example_connect_instance"":
+  61: resource ""aws_connect_instance"" ""example_connect_instance"" {
+
+The argument ""inbound_calls_enabled"" is required, but no definition was
+found.
+
+"
+53,Error: Missing required argument,Schema,Missing Required Argument,Plan,aws_connect_instance,"Error: Missing required argument
+
+  on main.tf line 61, in resource ""aws_connect_instance"" ""example_connect_instance"":
+  61: resource ""aws_connect_instance"" ""example_connect_instance"" {
+
+The argument ""outbound_calls_enabled"" is required, but no definition was
+found."
+54,Error: Missing required argument,Schema,Missing Required Argument,Plan,aws_connect_instance,"Error: Missing required argument
+
+  on main.tf line 47, in resource ""aws_connect_instance"" ""connect_instance"":
+  47: resource ""aws_connect_instance"" ""connect_instance"" {
+
+The argument ""outbound_calls_enabled"" is required, but no definition was
+found.
+
+"
+54,Error: Missing required argument,Schema,Missing Required Argument,Plan,aws_connect_instance,"Error: Missing required argument
+
+  on main.tf line 47, in resource ""aws_connect_instance"" ""connect_instance"":
+  47: resource ""aws_connect_instance"" ""connect_instance"" {
+
+The argument ""inbound_calls_enabled"" is required, but no definition was
+found."
+61,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+64,Error: Unsupported block type,Schema,Unsupported Block,Plan,aws_kinesis_firehose_delivery_stream,"Error: Unsupported block type
+
+  on main.tf line 84, in resource ""aws_kinesis_firehose_delivery_stream"" ""test_stream"":
+  84:   cloudwatch_logging_options {
+
+Blocks of type ""cloudwatch_logging_options"" are not expected here.
+
+"
+64,Error: Unsupported block type,Schema,Unsupported Block,Plan,aws_kinesis_firehose_delivery_stream,"Error: Unsupported block type
+
+  on main.tf line 90, in resource ""aws_kinesis_firehose_delivery_stream"" ""test_stream"":
+  90:   processing_configuration {
+
+Blocks of type ""processing_configuration"" are not expected here."
+65,Error: Unsupported block type,Schema,Unsupported Block,Plan,aws_kinesis_firehose_delivery_stream,"Error: Unsupported block type
+
+  on main.tf line 169, in resource ""aws_kinesis_firehose_delivery_stream"" ""test_stream"":
+ 169:   vpc_config {
+
+Blocks of type ""vpc_config"" are not expected here."
+67,Error: Unsupported block type,Schema,Unsupported Block,Plan,aws_kinesis_firehose_delivery_stream,"Error: Unsupported block type
+
+  on main.tf line 153, in resource ""aws_kinesis_firehose_delivery_stream"" ""firehose"":
+ 153:   vpc_config {
+
+Blocks of type ""vpc_config"" are not expected here."
+72,Error: Unsupported block type,Schema,Unsupported Block,Plan,aws_kinesis_firehose_delivery_stream,"Error: Unsupported block type
+
+  on main.tf line 16, in resource ""aws_kinesis_firehose_delivery_stream"" ""output_stream"":
+  16:   s3_configuration {
+
+Blocks of type ""s3_configuration"" are not expected here."
+73,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+74,Error: Unsupported block type,Schema,Unsupported Block,Plan,aws_kendra_data_source,"Error: Unsupported block type
+
+  on main.tf line 56, in resource ""aws_kendra_data_source"" ""web_crawler"":
+  56:   web_crawler_configuration {
+
+Blocks of type ""web_crawler_configuration"" are not expected here."
+75,Error: Insufficient urls blocks,Schema,Insufficient Required Blocks,Plan,aws_kendra_data_source,"Error: Insufficient urls blocks
+
+  on main.tf line 61, in resource ""aws_kendra_data_source"" ""web_crawler"":
+  61:     web_crawler_configuration {
+
+At least 1 ""urls"" blocks are required."
+81,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+82,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+84,Error: Missing required argument,Schema,Missing Required Argument,Plan,aws_route53_record,"Error: Missing required argument
+
+  with aws_route53_record.us_east_1,
+  on main.tf line 11, in resource ""aws_route53_record"" ""us_east_1"":
+  11: resource ""aws_route53_record"" ""us_east_1"" {
+
+""latency_routing_policy"": all of `latency_routing_policy,set_identifier` must
+be specified
+
+"
+84,Error: Missing required argument,Schema,Missing Required Argument,Plan,aws_route53_record,"Error: Missing required argument
+
+  with aws_route53_record.eu_central_1,
+  on main.tf line 24, in resource ""aws_route53_record"" ""eu_central_1"":
+  24: resource ""aws_route53_record"" ""eu_central_1"" {
+
+""latency_routing_policy"": all of `latency_routing_policy,set_identifier` must
+be specified"
+85,Error: Missing required argument,Schema,Missing Required Argument,Plan,aws_route53_record,"Error: Missing required argument
+
+  with aws_route53_record.us_record,
+  on main.tf line 13, in resource ""aws_route53_record"" ""us_record"":
+  13: resource ""aws_route53_record"" ""us_record"" {
+
+""geolocation_routing_policy"": all of
+`geolocation_routing_policy,set_identifier` must be specified
+
+"
+85,Error: Missing required argument,Schema,Missing Required Argument,Plan,aws_route53_record,"Error: Missing required argument
+
+  with aws_route53_record.eu_record,
+  on main.tf line 26, in resource ""aws_route53_record"" ""eu_record"":
+  26: resource ""aws_route53_record"" ""eu_record"" {
+
+""geolocation_routing_policy"": all of
+`geolocation_routing_policy,set_identifier` must be specified"
+87,Error: Invalid reference from destroy provisioner,Schema,Invalid Resource Reference,Init,aws_eks_cluster,"Error: Invalid reference from destroy provisioner
+
+  on main.tf line 81, in resource ""aws_eks_cluster"" ""example"":
+  81:     command = <<EOT
+  82:       kubectl config delete-cluster ${var.cluster_name}
+  83:     EOT
+
+Destroy-time provisioners and their connection configurations may only
+reference attributes of the related resource, via 'self', 'count.index', or
+'each.key'.
+
+References to other resources during the destroy phase can cause dependency
+cycles and interact poorly with create_before_d..."
+87,Error: Invalid reference from destroy provisioner,Schema,Invalid Resource Reference,Init,aws_eks_cluster,"Error: Invalid reference from destroy provisioner
+
+  on main.tf line 81, in resource ""aws_eks_cluster"" ""example"":
+  81:     command = <<EOT
+  82:       kubectl config delete-cluster ${var.cluster_name}
+  83:     EOT
+
+Destroy-time provisioners and their connection configurations may only
+reference attributes of the related resource, via 'self', 'count.index', or
+'each.key'.
+
+References to other resources during the destroy phase can cause dependency
+cycles and interact poorly with create_before_d..."
+89,Error: reading ECR Repository (my-ecr-repository): couldn't find resource,Other,Unclassified,Plan,unknown,"Error: reading ECR Repository (my-ecr-repository): couldn't find resource
+
+  with data.aws_ecr_repository.example,
+  on main.tf line 10, in data ""aws_ecr_repository"" ""example"":
+  10: data ""aws_ecr_repository"" ""example"" {
+"
+90,Error: Missing required argument,Schema,Missing Required Argument,Plan,aws_subnet,"Error: Missing required argument
+
+  on main.tf line 86, in resource ""aws_subnet"" ""az1"":
+  86: resource ""aws_subnet"" ""az1"" {
+
+The argument ""vpc_id"" is required, but no definition was found.
+
+"
+90,Error: Missing required argument,Schema,Missing Required Argument,Plan,aws_subnet,"Error: Missing required argument
+
+  on main.tf line 90, in resource ""aws_subnet"" ""az2"":
+  90: resource ""aws_subnet"" ""az2"" {
+
+The argument ""vpc_id"" is required, but no definition was found."
+91,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+92,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+95,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+98,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+99,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+109,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+112,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+114,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+115,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+116,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+117,"Error: Cycle: data.aws_iam_policy_document.sns_policy, aws_sns_topic.topic",Schema,Invalid Resource Reference,Plan,unknown,"Error: Cycle: data.aws_iam_policy_document.sns_policy, aws_sns_topic.topic
+"
+119,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+121,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+125,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+127,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+128,"Error: expected spot_options.0.allocation_strategy to be one of [""diversified"" ""capacity-optimized"" ""capacity-optimized-prioritized"" ""price-capacity-optimized"" ""lowestPrice""], got lowest-price",Schema,Invalid Argument,Plan,aws_ec2_fleet,"Error: expected spot_options.0.allocation_strategy to be one of [""diversified"" ""capacity-optimized"" ""capacity-optimized-prioritized"" ""price-capacity-optimized"" ""lowestPrice""], got lowest-price
+
+  with aws_ec2_fleet.example,
+  on main.tf line 82, in resource ""aws_ec2_fleet"" ""example"":
+  82:     allocation_strategy = ""lowest-price""
+"
+129,Error: Unsupported argument,Schema,Unsupported Argument,Plan,aws_db_instance,"Error: Unsupported argument
+
+  on main.tf line 225, in resource ""aws_db_instance"" ""database"":
+ 225:   name                 = ""mydatabase""
+
+An argument named ""name"" is not expected here.
+
+"
+129,Error: Unsupported argument,Schema,Unsupported Argument,Plan,aws_db_instance,"Error: Unsupported argument
+
+  on main.tf line 231, in resource ""aws_db_instance"" ""database"":
+ 231:   subnet_group_name    = aws_db_subnet_group.main.name
+
+An argument named ""subnet_group_name"" is not expected here."
+134,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+144,Error: `availability_zone_relocation_enabled` and `multi_az` cannot be both true,Schema,Resource: aws_redshift_cluster,Plan,aws_redshift_cluster,"Error: `availability_zone_relocation_enabled` and `multi_az` cannot be both true
+
+  with aws_redshift_cluster.multi_az_cluster,
+  on main.tf line 30, in resource ""aws_redshift_cluster"" ""multi_az_cluster"":
+  30: resource ""aws_redshift_cluster"" ""multi_az_cluster"" {
+"
+147,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+149,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+150,Error: Error in function call,Runtime,File Not Found,Plan,aws_lambda_function,"Error: Error in function call
+
+  on main.tf line 51, in resource ""aws_lambda_function"" ""example_lambda"":
+  51:   source_code_hash = filebase64sha256(""example_lambda.zip"")
+    ├────────────────
+    │ while calling filebase64sha256(path)
+
+Call to function ""filebase64sha256"" failed: open example_lambda.zip: no such
+file or directory."
+151,Error: Error in function call,Runtime,File Not Found,Plan,aws_lambda_function,"Error: Error in function call
+
+  on main.tf line 37, in resource ""aws_lambda_function"" ""example_lambda"":
+  37:   source_code_hash = filebase64sha256(""example_lambda_payload.zip"")
+    ├────────────────
+    │ while calling filebase64sha256(path)
+
+Call to function ""filebase64sha256"" failed: open example_lambda_payload.zip:
+no such file or directory."
+152,Error: Error in function call,Runtime,File Not Found,Plan,aws_lambda_function,"Error: Error in function call
+
+  on main.tf line 57, in resource ""aws_lambda_function"" ""example_lambda"":
+  57:   source_code_hash = filebase64sha256(""lambda_function.zip"")
+    ├────────────────
+    │ while calling filebase64sha256(path)
+
+Call to function ""filebase64sha256"" failed: open lambda_function.zip: no such
+file or directory."
+153,Error: Error in function call,Runtime,File Not Found,Plan,aws_lambda_function,"Error: Error in function call
+
+  on main.tf line 68, in resource ""aws_lambda_function"" ""example"":
+  68:   source_code_hash = filebase64sha256(""lambda_function.zip"")
+    ├────────────────
+    │ while calling filebase64sha256(path)
+
+Call to function ""filebase64sha256"" failed: open lambda_function.zip: no such
+file or directory."
+155,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+156,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+163,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+166,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+173,Error: Missing required argument,Schema,Missing Required Argument,Plan,aws_sagemaker_domain,"Error: Missing required argument
+
+  on main.tf line 53, in resource ""aws_sagemaker_domain"" ""example"":
+  53: resource ""aws_sagemaker_domain"" ""example"" {
+
+The argument ""vpc_id"" is required, but no definition was found.
+
+"
+173,Error: Missing required argument,Schema,Missing Required Argument,Plan,aws_sagemaker_domain,"Error: Missing required argument
+
+  on main.tf line 53, in resource ""aws_sagemaker_domain"" ""example"":
+  53: resource ""aws_sagemaker_domain"" ""example"" {
+
+The argument ""subnet_ids"" is required, but no definition was found."
+174,Error: Missing required argument,Schema,Missing Required Argument,Plan,aws_sagemaker_domain,"Error: Missing required argument
+
+  on main.tf line 7, in resource ""aws_sagemaker_domain"" ""example"":
+   7: resource ""aws_sagemaker_domain"" ""example"" {
+
+The argument ""vpc_id"" is required, but no definition was found.
+
+"
+174,Error: Missing required argument,Schema,Missing Required Argument,Plan,aws_sagemaker_domain,"Error: Missing required argument
+
+  on main.tf line 7, in resource ""aws_sagemaker_domain"" ""example"":
+   7: resource ""aws_sagemaker_domain"" ""example"" {
+
+The argument ""subnet_ids"" is required, but no definition was found."
+181,"Error: invalid value for pipeline_display_name (Valid characters are a-z, A-Z, 0-9, and - (hyphen).)",Schema,Resource: aws_sagemaker_pipeline,Plan,aws_sagemaker_pipeline,"Error: invalid value for pipeline_display_name (Valid characters are a-z, A-Z, 0-9, and - (hyphen).)
+
+  with aws_sagemaker_pipeline.example,
+  on main.tf line 54, in resource ""aws_sagemaker_pipeline"" ""example"":
+  54:   pipeline_display_name = ""Example Pipeline""
+"
+184,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+188,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+189,"Error: expected spot_options.0.allocation_strategy to be one of [""diversified"" ""capacity-optimized"" ""capacity-optimized-prioritized"" ""price-capacity-optimized"" ""lowestPrice""], got lowest-price",Schema,Invalid Argument,Plan,aws_ec2_fleet,"Error: expected spot_options.0.allocation_strategy to be one of [""diversified"" ""capacity-optimized"" ""capacity-optimized-prioritized"" ""price-capacity-optimized"" ""lowestPrice""], got lowest-price
+
+  with aws_ec2_fleet.example_ec2_fleet,
+  on main.tf line 77, in resource ""aws_ec2_fleet"" ""example_ec2_fleet"":
+  77:     allocation_strategy = ""lowest-price""
+"
+190,Error: Unsupported argument,Schema,Unsupported Argument,Plan,aws_db_instance,"Error: Unsupported argument
+
+  on main.tf line 215, in resource ""aws_db_instance"" ""database"":
+ 215:   name                 = ""mydatabase""
+
+An argument named ""name"" is not expected here.
+
+"
+190,Error: Unsupported argument,Schema,Unsupported Argument,Plan,aws_db_instance,"Error: Unsupported argument
+
+  on main.tf line 218, in resource ""aws_db_instance"" ""database"":
+ 218:   subnet_group_name    = aws_subnet.private_db.id
+
+An argument named ""subnet_group_name"" is not expected here.
+
+"
+190,Error: Unsupported argument,Schema,Unsupported Argument,Plan,aws_db_instance,"Error: Unsupported argument
+
+  on main.tf line 219, in resource ""aws_db_instance"" ""database"":
+ 219:   security_groups      = [aws_security_group.db_sg.id]
+
+An argument named ""security_groups"" is not expected here."
+191,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+193,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+197,"Error: expected length of passwords.0 to be in the range (16 - 128), got password1",Schema,Resource: aws_elasticache_user,Plan,aws_elasticache_user,"Error: expected length of passwords.0 to be in the range (16 - 128), got password1
+
+  with aws_elasticache_user.user1,
+  on main.tf line 11, in resource ""aws_elasticache_user"" ""user1"":
+  11:   passwords     = [""password1""]
+
+
+"
+197,"Error: expected length of passwords.0 to be in the range (16 - 128), got password2",Schema,Resource: aws_elasticache_user,Plan,aws_elasticache_user,"Error: expected length of passwords.0 to be in the range (16 - 128), got password2
+
+  with aws_elasticache_user.user2,
+  on main.tf line 20, in resource ""aws_elasticache_user"" ""user2"":
+  20:   passwords     = [""password2""]
+
+
+"
+197,"Error: expected length of passwords.0 to be in the range (16 - 128), got password3",Schema,Resource: aws_elasticache_user,Plan,aws_elasticache_user,"Error: expected length of passwords.0 to be in the range (16 - 128), got password3
+
+  with aws_elasticache_user.user3,
+  on main.tf line 29, in resource ""aws_elasticache_user"" ""user3"":
+  29:   passwords     = [""password3""]
+"
+205,Error: Missing required argument,Schema,Missing Required Argument,Plan,aws_msk_cluster,"Error: Missing required argument
+
+  on main.tf line 174, in resource ""aws_msk_cluster"" ""msk_cluster"":
+ 174:       firehose {
+
+The argument ""enabled"" is required, but no definition was found."
+210,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+214,Error: Unsupported block type,Schema,Unsupported Block,Plan,aws_kinesis_firehose_delivery_stream,"Error: Unsupported block type
+
+  on main.tf line 133, in resource ""aws_kinesis_firehose_delivery_stream"" ""example"":
+ 133:   s3_configuration {
+
+Blocks of type ""s3_configuration"" are not expected here.
+
+"
+214,Error: Insufficient s3 blocks,Schema,Insufficient Required Blocks,Plan,aws_mskconnect_custom_plugin,"Error: Insufficient s3 blocks
+
+  on main.tf line 177, in resource ""aws_mskconnect_custom_plugin"" ""debezium"":
+ 177:   location {
+
+At least 1 ""s3"" blocks are required.
+
+"
+214,Error: Unsupported argument,Schema,Unsupported Argument,Plan,aws_mskconnect_custom_plugin,"Error: Unsupported argument
+
+  on main.tf line 178, in resource ""aws_mskconnect_custom_plugin"" ""debezium"":
+ 178:     s3_bucket = aws_s3_bucket.msk_logs.bucket
+
+An argument named ""s3_bucket"" is not expected here.
+
+"
+214,Error: Unsupported argument,Schema,Unsupported Argument,Plan,aws_mskconnect_custom_plugin,"Error: Unsupported argument
+
+  on main.tf line 179, in resource ""aws_mskconnect_custom_plugin"" ""debezium"":
+ 179:     s3_key    = ""debezium.zip"" # Ensure the file is uploaded to this location
+
+An argument named ""s3_key"" is not expected here."
+222,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+224,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+230,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+240,Error: Your query returned no results. Please change your search criteria and try again.,Schema,Invalid Argument,Plan,unknown,"Error: Your query returned no results. Please change your search criteria and try again.
+
+  with data.aws_ami.ubuntu,
+  on main.tf line 26, in data ""aws_ami"" ""ubuntu"":
+  26: data ""aws_ami"" ""ubuntu"" {
+"
+241,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+242,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+243,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+244,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+253,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+255,Error: Unsupported argument,Schema,Unsupported Argument,Plan,aws_redshift_endpoint_access,"Error: Unsupported argument
+
+  on main.tf line 65, in resource ""aws_redshift_endpoint_access"" ""example"":
+  65:   tags = {
+
+An argument named ""tags"" is not expected here."
+274,Error: Too many destination blocks,Schema,Too Many Blocks,Plan,aws_s3_bucket_inventory,"Error: Too many destination blocks
+
+  on main.tf line 98, in resource ""aws_s3_bucket_inventory"" ""inventory"":
+  98:   destination {
+
+No more than 1 ""destination"" blocks are allowed
+
+"
+274,Error: Missing required argument,Schema,Missing Required Argument,Plan,aws_s3_bucket_inventory,"Error: Missing required argument
+
+  on main.tf line 99, in resource ""aws_s3_bucket_inventory"" ""inventory"":
+  99:     bucket {
+
+The argument ""bucket_arn"" is required, but no definition was found.
+
+"
+274,Error: Missing required argument,Schema,Missing Required Argument,Plan,aws_s3_bucket_inventory,"Error: Missing required argument
+
+  on main.tf line 99, in resource ""aws_s3_bucket_inventory"" ""inventory"":
+  99:     bucket {
+
+The argument ""format"" is required, but no definition was found.
+
+"
+274,Error: Unsupported argument,Schema,Unsupported Argument,Plan,aws_s3_bucket_inventory,"Error: Unsupported argument
+
+  on main.tf line 101, in resource ""aws_s3_bucket_inventory"" ""inventory"":
+ 101:       role_arn   = aws_iam_role.s3_inventory_role.arn
+
+An argument named ""role_arn"" is not expected here."
+277,Error: Error in function call,Runtime,File Not Found,Plan,aws_s3_object,"Error: Error in function call
+
+  on main.tf line 28, in resource ""aws_s3_object"" ""mybucket_object"":
+  28:   etag = filemd5(""path/to/file"")
+    ├────────────────
+    │ while calling filemd5(path)
+
+Call to function ""filemd5"" failed: open path/to/file: no such file or
+directory."
+293,Error: Unsupported argument,Schema,Unsupported Argument,Plan,aws_s3_bucket_logging,"Error: Unsupported argument
+
+  on main.tf line 34, in resource ""aws_s3_bucket_logging"" ""primary_bucket_logging"":
+  34:   tags = {
+
+An argument named ""tags"" is not expected here."
+294,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+295,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+297,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+298,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+299,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+300,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+301,Error: Missing required argument,Schema,Missing Required Argument,Plan,aws_security_group,"Error: Missing required argument
+
+  with aws_security_group.no_internet_access,
+  on main.tf line 24, in resource ""aws_security_group"" ""no_internet_access"":
+  24: resource ""aws_security_group"" ""no_internet_access"" {
+
+The argument ""ingress.0.protocol"" is required, but no definition was found.
+
+"
+301,Error: Missing required argument,Schema,Missing Required Argument,Plan,aws_security_group,"Error: Missing required argument
+
+  with aws_security_group.no_internet_access,
+  on main.tf line 24, in resource ""aws_security_group"" ""no_internet_access"":
+  24: resource ""aws_security_group"" ""no_internet_access"" {
+
+The argument ""ingress.0.from_port"" is required, but no definition was found.
+
+"
+301,Error: Missing required argument,Schema,Missing Required Argument,Plan,aws_security_group,"Error: Missing required argument
+
+  with aws_security_group.no_internet_access,
+  on main.tf line 24, in resource ""aws_security_group"" ""no_internet_access"":
+  24: resource ""aws_security_group"" ""no_internet_access"" {
+
+The argument ""ingress.0.to_port"" is required, but no definition was found.
+
+"
+301,Error: Missing required argument,Schema,Missing Required Argument,Plan,aws_security_group,"Error: Missing required argument
+
+  with aws_security_group.no_internet_access,
+  on main.tf line 24, in resource ""aws_security_group"" ""no_internet_access"":
+  24: resource ""aws_security_group"" ""no_internet_access"" {
+
+The argument ""egress.0.to_port"" is required, but no definition was found.
+
+"
+301,Error: Missing required argument,Schema,Missing Required Argument,Plan,aws_security_group,"Error: Missing required argument
+
+  with aws_security_group.no_internet_access,
+  on main.tf line 24, in resource ""aws_security_group"" ""no_internet_access"":
+  24: resource ""aws_security_group"" ""no_internet_access"" {
+
+The argument ""egress.0.from_port"" is required, but no definition was found.
+
+"
+301,Error: Missing required argument,Schema,Missing Required Argument,Plan,aws_security_group,"Error: Missing required argument
+
+  with aws_security_group.no_internet_access,
+  on main.tf line 24, in resource ""aws_security_group"" ""no_internet_access"":
+  24: resource ""aws_security_group"" ""no_internet_access"" {
+
+The argument ""egress.0.protocol"" is required, but no definition was found."
+302,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+303,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+304,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+305,Error: Error in function call,Runtime,File Not Found,Plan,aws_lambda_function,"Error: Error in function call
+
+  on main.tf line 84, in resource ""aws_lambda_function"" ""get_cat_lambda"":
+  84:   source_code_hash = filebase64sha256(""get_cat.zip"")
+    ├────────────────
+    │ while calling filebase64sha256(path)
+
+Call to function ""filebase64sha256"" failed: open get_cat.zip: no such file or
+directory.
+
+"
+305,Error: Error in function call,Runtime,File Not Found,Plan,aws_lambda_function,"Error: Error in function call
+
+  on main.tf line 94, in resource ""aws_lambda_function"" ""put_cat_lambda"":
+  94:   source_code_hash = filebase64sha256(""put_cat.zip"")
+    ├────────────────
+    │ while calling filebase64sha256(path)
+
+Call to function ""filebase64sha256"" failed: open put_cat.zip: no such file or
+directory."
+306,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+307,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+308,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+309,Error: Invalid function argument,Runtime,File Not Found,Plan,aws_key_pair,"Error: Invalid function argument
+
+  on main.tf line 8, in resource ""aws_key_pair"" ""example"":
+   8:   public_key = file(""./key.pub"")
+    ├────────────────
+    │ while calling file(path)
+
+Invalid value for ""path"" parameter: no file exists at ""./key.pub""; this
+function works only with files that are distributed as part of the
+configuration source code, so if this file will be created by a resource in
+this configuration you must instead obtain this result from an attribute of
+that resource."
+310,Error: Error in function call,Runtime,File Not Found,Plan,aws_lambda_function,"Error: Error in function call
+
+  on main.tf line 53, in resource ""aws_lambda_function"" ""daily_task"":
+  53:   source_code_hash = filebase64sha256(""lambda.zip"")
+    ├────────────────
+    │ while calling filebase64sha256(path)
+
+Call to function ""filebase64sha256"" failed: open lambda.zip: no such file or
+directory."
+311,Error: Error in function call,Runtime,File Not Found,Plan,aws_lambda_function,"Error: Error in function call
+
+  on main.tf line 64, in resource ""aws_lambda_function"" ""daily_task"":
+  64:   source_code_hash = filebase64sha256(""lambda_function.zip"")
+    ├────────────────
+    │ while calling filebase64sha256(path)
+
+Call to function ""filebase64sha256"" failed: open lambda_function.zip: no such
+file or directory."
+312,Error: Error in function call,Runtime,File Not Found,Plan,aws_lambda_function,"Error: Error in function call
+
+  on main.tf line 53, in resource ""aws_lambda_function"" ""daily_task"":
+  53:   source_code_hash = filebase64sha256(""lambda_function.zip"")
+    ├────────────────
+    │ while calling filebase64sha256(path)
+
+Call to function ""filebase64sha256"" failed: open lambda_function.zip: no such
+file or directory."
+316,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+317,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+318,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+319,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+320,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+321,Error: Unsupported argument,Schema,Unsupported Argument,Plan,aws_vpc,"Error: Unsupported argument
+
+  on .terraform/modules/vpc/main.tf line 35, in resource ""aws_vpc"" ""this"":
+  35:   enable_classiclink             = null # https://github.com/hashicorp/terraform/issues/31730
+
+An argument named ""enable_classiclink"" is not expected here.
+
+"
+321,Error: Unsupported argument,Schema,Unsupported Argument,Plan,aws_vpc,"Error: Unsupported argument
+
+  on .terraform/modules/vpc/main.tf line 36, in resource ""aws_vpc"" ""this"":
+  36:   enable_classiclink_dns_support = null # https://github.com/hashicorp/terraform/issues/31730
+
+An argument named ""enable_classiclink_dns_support"" is not expected here.
+
+"
+321,Error: Unsupported argument,Schema,Unsupported Argument,Plan,aws_default_vpc,"Error: Unsupported argument
+
+  on .terraform/modules/vpc/main.tf line 1246, in resource ""aws_default_vpc"" ""this"":
+1246:   enable_classiclink   = null # https://github.com/hashicorp/terraform/issues/31730
+
+An argument named ""enable_classiclink"" is not expected here."
+322,Error: Unsupported argument,Schema,Unsupported Argument,Plan,aws_vpc,"Error: Unsupported argument
+
+  on .terraform/modules/vpc/main.tf line 35, in resource ""aws_vpc"" ""this"":
+  35:   enable_classiclink             = null # https://github.com/hashicorp/terraform/issues/31730
+
+An argument named ""enable_classiclink"" is not expected here.
+
+"
+322,Error: Unsupported argument,Schema,Unsupported Argument,Plan,aws_vpc,"Error: Unsupported argument
+
+  on .terraform/modules/vpc/main.tf line 36, in resource ""aws_vpc"" ""this"":
+  36:   enable_classiclink_dns_support = null # https://github.com/hashicorp/terraform/issues/31730
+
+An argument named ""enable_classiclink_dns_support"" is not expected here.
+
+"
+322,Error: Unsupported argument,Schema,Unsupported Argument,Plan,aws_default_vpc,"Error: Unsupported argument
+
+  on .terraform/modules/vpc/main.tf line 1246, in resource ""aws_default_vpc"" ""this"":
+1246:   enable_classiclink   = null # https://github.com/hashicorp/terraform/issues/31730
+
+An argument named ""enable_classiclink"" is not expected here."
+323,Error: Your query returned no results. Please change your search criteria and try again.,Schema,Invalid Argument,Plan,unknown,"Error: Your query returned no results. Please change your search criteria and try again.
+
+  with data.aws_ami.ubuntu,
+  on main.tf line 111, in data ""aws_ami"" ""ubuntu"":
+ 111: data ""aws_ami"" ""ubuntu"" {
+"
+324,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+325,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+326,Error: Unsupported argument,Schema,Unsupported Argument,Plan,aws_db_instance,"Error: Unsupported argument
+
+  on main.tf line 103, in resource ""aws_db_instance"" ""postgres"":
+ 103:   name                 = ""mydatabase""
+
+An argument named ""name"" is not expected here."
+327,Error: Unsupported argument,Schema,Unsupported Argument,Plan,aws_db_instance,"Error: Unsupported argument
+
+  on main.tf line 70, in resource ""aws_db_instance"" ""postgresql"":
+  70:   name                 = ""mydatabase""
+
+An argument named ""name"" is not expected here."
+328,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+329,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+330,Error: Unsupported argument,Schema,Unsupported Argument,Plan,aws_db_instance,"Error: Unsupported argument
+
+  on main.tf line 66, in resource ""aws_db_instance"" ""postgresql_instance"":
+  66:   name                        = ""mydatabase""
+
+An argument named ""name"" is not expected here."
+334,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+337,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+347,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+348,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+349,Error: Unsupported argument,Schema,Unsupported Argument,Plan,aws_db_instance,"Error: Unsupported argument
+
+  on main.tf line 59, in resource ""aws_db_instance"" ""postgresql_db"":
+  59:   name                   = ""mydatabase""
+
+An argument named ""name"" is not expected here."
+353,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+354,Error: Invalid resource type,Schema,Unsupported Resource,Plan,aws_rds_cluster_subnet_group,"Error: Invalid resource type
+
+  on main.tf line 127, in resource ""aws_rds_cluster_subnet_group"" ""default"":
+ 127: resource ""aws_rds_cluster_subnet_group"" ""default"" {
+
+The provider hashicorp/aws does not support resource type
+""aws_rds_cluster_subnet_group""."
+355,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+356,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+357,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+373,Error: Unsupported argument,Schema,Unsupported Argument,Plan,aws_lightsail_disk,"Error: Unsupported argument
+
+  on main.tf line 33, in resource ""aws_lightsail_disk"" ""storage_disk"":
+  33:   attached_to       = aws_lightsail_instance.compute_instance.name
+
+An argument named ""attached_to"" is not expected here."
+375,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+376,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+380,Error: Missing required argument,Schema,Missing Required Argument,Plan,aws_backup_selection,"Error: Missing required argument
+
+  on main.tf line 52, in resource ""aws_backup_selection"" ""efs_backup_selection"":
+  52: resource ""aws_backup_selection"" ""efs_backup_selection"" {
+
+The argument ""plan_id"" is required, but no definition was found.
+
+"
+380,Error: Unsupported argument,Schema,Unsupported Argument,Plan,aws_backup_selection,"Error: Unsupported argument
+
+  on main.tf line 55, in resource ""aws_backup_selection"" ""efs_backup_selection"":
+  55:   backup_plan_id = aws_backup_plan.efs_backup_plan.id
+
+An argument named ""backup_plan_id"" is not expected here."
+381,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+386,Error: Reference to undeclared resource,Schema,Invalid Resource Reference,Plan,aws_caller_identity,"Error: Reference to undeclared resource
+
+  on main.tf line 24, in data ""aws_iam_policy_document"" ""glacier_access_policy"":
+  24:     resources = [""arn:aws:glacier:${var.aws_region}:${data.aws_caller_identity.current.account_id}:vaults/${var.vault_name}""]
+
+A data resource ""aws_caller_identity"" ""current"" has not been declared in the
+root module."
+391,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+393,"Error: ""name"" cannot begin with ""internal-"": ""internal-lb""",Syntax,Format Constraint,Plan,aws_lb,"Error: ""name"" cannot begin with ""internal-"": ""internal-lb""
+
+  with aws_lb.internal_lb,
+  on main.tf line 34, in resource ""aws_lb"" ""internal_lb"":
+  34:   name               = ""internal-lb""
+"
+395,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+396,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+397,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+399,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+400,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+401,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+402,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+403,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+404,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+405,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+417,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+424,"Error: expected advanced_backup_setting.0.resource_type to be one of [""EC2""], got EFS",Schema,Invalid Argument,Plan,aws_backup_plan,"Error: expected advanced_backup_setting.0.resource_type to be one of [""EC2""], got EFS
+
+  with aws_backup_plan.example,
+  on main.tf line 29, in resource ""aws_backup_plan"" ""example"":
+  29: resource ""aws_backup_plan"" ""example"" {
+"
+430,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+431,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+432,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+436,Error: Failed to query available provider packages,Runtime,Version Constraint,Init,unknown,"Error: Failed to query available provider packages
+
+Could not retrieve the list of available versions for provider hashicorp/aws:
+locked provider registry.terraform.io/hashicorp/aws 4.67.0 does not match
+configured version constraint ~> 5.0; must use terraform init -upgrade to
+allow selection of new versions
+"
+442,Error: Unsupported argument,Schema,Unsupported Argument,Plan,aws_vpc_dhcp_options_association,"Error: Unsupported argument
+
+  on main.tf line 31, in resource ""aws_vpc_dhcp_options_association"" ""pike_association"":
+  31:   tags = {
+
+An argument named ""tags"" is not expected here."
+443,Error: Unsupported argument,Schema,Unsupported Argument,Plan,aws_vpc_dhcp_options_association,"Error: Unsupported argument
+
+  on main.tf line 31, in resource ""aws_vpc_dhcp_options_association"" ""pike_association"":
+  31:   tags = {
+
+An argument named ""tags"" is not expected here."
+447,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+448,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+449,Error: Value for unconfigurable attribute,Schema,Resource: aws_eip,Plan,aws_eip,"Error: Value for unconfigurable attribute
+
+  with aws_eip.example,
+  on main.tf line 32, in resource ""aws_eip"" ""example"":
+  32:   domain = ""vpc""
+
+Can't configure a value for ""domain"": its value will be decided automatically
+based on the result of applying this configuration."
+450,Error: Value for unconfigurable attribute,Schema,Resource: aws_eip,Plan,aws_eip,"Error: Value for unconfigurable attribute
+
+  with aws_eip.example,
+  on main.tf line 28, in resource ""aws_eip"" ""example"":
+  28:   domain = ""vpc""
+
+Can't configure a value for ""domain"": its value will be decided automatically
+based on the result of applying this configuration."
+451,Error: Value for unconfigurable attribute,Schema,Resource: aws_eip,Plan,aws_eip,"Error: Value for unconfigurable attribute
+
+  with aws_eip.nat_eip,
+  on main.tf line 38, in resource ""aws_eip"" ""nat_eip"":
+  38:   domain = ""vpc""
+
+Can't configure a value for ""domain"": its value will be decided automatically
+based on the result of applying this configuration."
+456,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure
+457,Intent validation failed,Intent Validation,Intent Not Met,OPA,N/A,Failure

@@ -1,0 +1,125 @@
+{
+  "resource": {
+    "name": "aws_security_group",
+    "description": "Provides a security group resource. Avoid using the ingress and egress arguments of the aws_security_group resource to configure in-line rules, as they struggle with managing multiple CIDR blocks, and, due to the historical lack of unique IDs, tags and descriptions. To avoid these problems, use the current best practice of the aws_vpc_security_group_egress_rule and aws_vpc_security_group_ingress_rule resources with one CIDR block per rule. You should not use the aws_security_group resource with in-line rules (using the ingress and egress arguments of aws_security_group) in conjunction with the aws_vpc_security_group_egress_rule and aws_vpc_security_group_ingress_rule resources or the aws_security_group_rule resource. Doing so may cause rule conflicts, perpetual differences, and result in rules being overwritten. Referencing Security Groups across VPC peering has certain restrictions. More information is available in the VPC Peering User Guide. Due to AWS Lambda improved VPC networking changes that began deploying in September 2019, security groups associated with Lambda Functions can take up to 45 minutes to successfully delete. Terraform AWS Provider version 2.31.0 and later automatically handles this increased timeout, however prior versions require setting the customizable deletion timeout to 45 minutes (delete = \"45m\"). AWS and HashiCorp are working together to reduce the amount of time required for resource deletion and updates can be tracked in this GitHub issue. The cidr_blocks and ipv6_cidr_blocks parameters are optional in the ingress and egress blocks. If nothing is specified, traffic will be blocked as described in NOTE on Egress rules later."
+  },
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_security_group\" \"allow_tls\" {\n  name        = \"allow_tls\"\n  description = \"Allow TLS inbound traffic and all outbound traffic\"\n  vpc_id      = aws_vpc.main.id\n\n  tags = {\n    Name = \"allow_tls\"\n  }\n}\n\nresource \"aws_vpc_security_group_ingress_rule\" \"allow_tls_ipv4\" {\n  security_group_id = aws_security_group.allow_tls.id\n  cidr_ipv4         = aws_vpc.main.cidr_block\n  from_port         = 443\n  ip_protocol       = \"tcp\"\n  to_port           = 443\n}\n\nresource \"aws_vpc_security_group_ingress_rule\" \"allow_tls_ipv6\" {\n  security_group_id = aws_security_group.allow_tls.id\n  cidr_ipv6         = aws_vpc.main.ipv6_cidr_block\n  from_port         = 443\n  ip_protocol       = \"tcp\"\n  to_port           = 443\n}\n\nresource \"aws_vpc_security_group_egress_rule\" \"allow_all_traffic_ipv4\" {\n  security_group_id = aws_security_group.allow_tls.id\n  cidr_ipv4         = \"0.0.0.0/0\"\n  ip_protocol       = \"-1\" # semantically equivalent to all ports\n}\n\nresource \"aws_vpc_security_group_egress_rule\" \"allow_all_traffic_ipv6\" {\n  security_group_id = aws_security_group.allow_tls.id\n  cidr_ipv6         = \"::/0\"\n  ip_protocol       = \"-1\" # semantically equivalent to all ports\n}"
+    },
+    {
+      "title": "Usage With Prefix List IDs",
+      "code": "resource \"aws_security_group\" \"example\" {\n  # ... other configuration ...\n\n  egress {\n    from_port       = 0\n    to_port         = 0\n    protocol        = \"-1\"\n    prefix_list_ids = [aws_vpc_endpoint.my_endpoint.prefix_list_id]\n  }\n}\n\nresource \"aws_vpc_endpoint\" \"my_endpoint\" {\n  # ... other configuration ...\n}"
+    },
+    {
+      "title": "Removing All Ingress and Egress Rules",
+      "code": "resource \"aws_security_group\" \"example\" {\n  name   = \"sg\"\n  vpc_id = aws_vpc.example.id\n\n  ingress = []\n  egress  = []\n}"
+    },
+    {
+      "title": "Recreating a Security Group",
+      "code": "resource \"aws_security_group\" \"example\" {\n  name = \"changeable-name\"\n  # ... other configuration ...\n\n  lifecycle {\n    create_before_destroy = true\n  }\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "description",
+      "description": "(Optional, Forces new resource) Security group description. Defaults to `Managed by Terraform`. Cannot be `\"\"`. NOTE: This field maps to the AWS `GroupDescription` attribute, for which there is no Update API. If you'd like to classify your security groups in a way that can be updated, use `tags`.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "egress",
+      "description": "(Optional, VPC only) Configuration block for egress rules. Can be specified multiple times for each egress rule. Each egress block supports fields documented below. This argument is processed in attribute-as-blocks mode.",
+      "required": false,
+      "type": "set(object({cidr_blocks=list(string),description=string,from_port=number,ipv6_cidr_blocks=list(string),prefix_list_ids=list(string),protocol=string,security_groups=set(string),self=bool,to_port=number}))"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "ingress",
+      "description": "(Optional) Configuration block for ingress rules. Can be specified multiple times for each ingress rule. Each ingress block supports fields documented below. This argument is processed in attribute-as-blocks mode.",
+      "required": false,
+      "type": "set(object({cidr_blocks=list(string),description=string,from_port=number,ipv6_cidr_blocks=list(string),prefix_list_ids=list(string),protocol=string,security_groups=set(string),self=bool,to_port=number}))"
+    },
+    {
+      "name": "name",
+      "description": "(Optional, Forces new resource) Name of the security group. If omitted, Terraform will assign a random, unique name.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "name_prefix",
+      "description": "(Optional, Forces new resource) Creates a unique name beginning with the specified prefix. Conflicts with `name`.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "revoke_rules_on_delete",
+      "description": "(Optional) Instruct Terraform to revoke all of the Security Groups attached ingress and egress rules before deleting the rule itself. This is normally not needed, however certain AWS services such as Elastic Map Reduce may automatically add required rules to security groups used with the service, and those rules may contain a cyclic dependency that prevent the security groups from being destroyed without removing the dependency first. Default `false`.",
+      "required": false,
+      "type": "bool"
+    },
+    {
+      "name": "tags",
+      "description": "(Optional) Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "map(string)"
+    },
+    {
+      "name": "tags_all",
+      "description": "",
+      "required": false,
+      "type": "map(string)"
+    },
+    {
+      "name": "vpc_id",
+      "description": "(Optional, Forces new resource) VPC ID. Defaults to the region's default VPC.",
+      "required": false,
+      "type": "string"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "timeouts",
+      "description": "",
+      "cardinality": [
+        0,
+        0
+      ],
+      "arguments": [
+        {
+          "name": "create",
+          "description": "",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "delete",
+          "description": "",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    }
+  ],
+  "attributes": [
+    {
+      "name": "arn",
+      "description": "ARN of the security group.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "owner_id",
+      "description": "Owner ID.",
+      "optional": false,
+      "type": "string"
+    }
+  ]
+}

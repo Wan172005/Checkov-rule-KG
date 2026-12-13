@@ -1,0 +1,42 @@
+{
+  "resource_name": "Resource: aws_cognito_user_pool_client",
+  "description": "Provides a Cognito User Pool Client resource.",
+  "examples": [
+    {
+      "title": "Create a basic user pool client",
+      "code": "resource \"aws_cognito_user_pool_client\" \"client\" {\n  name = \"client\"\n\n  user_pool_id = aws_cognito_user_pool.pool.id\n}\n\nresource \"aws_cognito_user_pool\" \"pool\" {\n  name = \"pool\"\n}"
+    },
+    {
+      "title": "Create a user pool client with no SRP authentication",
+      "code": "resource \"aws_cognito_user_pool_client\" \"client\" {\n  name = \"client\"\n\n  user_pool_id = aws_cognito_user_pool.pool.id\n\n  generate_secret     = true\n  explicit_auth_flows = [\"ADMIN_NO_SRP_AUTH\"]\n}\n\nresource \"aws_cognito_user_pool\" \"pool\" {\n  name = \"pool\"\n}"
+    },
+    {
+      "title": "Create a user pool client with pinpoint analytics",
+      "code": "resource \"aws_cognito_user_pool_client\" \"test\" {\n  name         = \"pool_client\"\n  user_pool_id = aws_cognito_user_pool.test.id\n\n  analytics_configuration {\n    application_id   = aws_pinpoint_app.test.application_id\n    external_id      = \"some_id\"\n    role_arn         = aws_iam_role.test.arn\n    user_data_shared = true\n  }\n}\n\nresource \"aws_cognito_user_pool\" \"test\" {\n  name = \"pool\"\n}\n\ndata \"aws_caller_identity\" \"current\" {}\n\nresource \"aws_pinpoint_app\" \"test\" {\n  name = \"pinpoint\"\n}\n\ndata \"aws_iam_policy_document\" \"assume_role\" {\n  statement {\n    effect = \"Allow\"\n\n    principals {\n      type        = \"Service\"\n      identifiers = [\"cognito-idp.amazonaws.com\"]\n    }\n\n    actions = [\"sts:AssumeRole\"]\n  }\n}\n\nresource \"aws_iam_role\" \"test\" {\n  name               = \"role\"\n  assume_role_policy = data.aws_iam_policy_document.assume_role.json\n}\n\ndata \"aws_iam_policy_document\" \"test\" {\n  statement {\n    effect = \"Allow\"\n\n    actions = [\n      \"mobiletargeting:UpdateEndpoint\",\n      \"mobiletargeting:PutEvents\",\n    ]\n\n    resources = [\"arn:aws:mobiletargeting:*:${data.aws_caller_identity.current.account_id}:apps/${aws_pinpoint_app.test.application_id}*\"]\n  }\n}\n\nresource \"aws_iam_role_policy\" \"test\" {\n  name   = \"role_policy\"\n  role   = aws_iam_role.test.id\n  policy = data.aws_iam_policy_document.test.json\n}"
+    },
+    {
+      "title": "Create a user pool client with Cognito as the identity provider",
+      "code": "resource \"aws_cognito_user_pool_client\" \"userpool_client\" {\n  name                                 = \"client\"\n  user_pool_id                         = aws_cognito_user_pool.pool.id\n  callback_urls                        = [\"https://example.com\"]\n  allowed_oauth_flows_user_pool_client = true\n  allowed_oauth_flows                  = [\"code\", \"implicit\"]\n  allowed_oauth_scopes                 = [\"email\", \"openid\"]\n  supported_identity_providers         = [\"COGNITO\"]\n}\n\nresource \"aws_cognito_user_pool\" \"pool\" {\n  name = \"pool\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_cognito_user_pool_client.client\n  id = \"us-west-2_abc123/3ho4ek12345678909nh3fmhpko\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_cognito_user_pool_client.client us-west-2_abc123/3ho4ek12345678909nh3fmhpko"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "required": true,
+      "description": "- (Required) Name of the application client."
+    },
+    {
+      "name": "user_pool_id",
+      "required": true,
+      "description": "- (Required) User pool the client belongs to."
+    }
+  ]
+}

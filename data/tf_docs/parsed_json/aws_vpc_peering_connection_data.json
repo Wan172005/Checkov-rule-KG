@@ -1,0 +1,94 @@
+{
+  "resource": {
+    "name": "aws_vpc_peering_connection",
+    "description": "Provides a resource to manage a VPC peering connection."
+  },
+  "examples": [
+    {
+      "title": "Example",
+      "code": "resource \"aws_vpc_peering_connection\" \"foo\" {\n  peer_owner_id = var.peer_owner_id\n  peer_vpc_id   = aws_vpc.bar.id\n  vpc_id        = aws_vpc.foo.id\n}"
+    },
+    {
+      "title": "Example",
+      "code": "resource \"aws_vpc_peering_connection\" \"foo\" {\n  peer_owner_id = var.peer_owner_id\n  peer_vpc_id   = aws_vpc.bar.id\n  vpc_id        = aws_vpc.foo.id\n\n  accepter {\n    allow_remote_vpc_dns_resolution = true\n  }\n\n  requester {\n    allow_remote_vpc_dns_resolution = true\n  }\n}"
+    },
+    {
+      "title": "Example",
+      "code": "resource \"aws_vpc_peering_connection\" \"foo\" {\n  peer_owner_id = var.peer_owner_id\n  peer_vpc_id   = aws_vpc.bar.id\n  vpc_id        = aws_vpc.foo.id\n  auto_accept   = true\n\n  tags = {\n    Name = \"VPC Peering between foo and bar\"\n  }\n}\n\nresource \"aws_vpc\" \"foo\" {\n  cidr_block = \"10.1.0.0/16\"\n}\n\nresource \"aws_vpc\" \"bar\" {\n  cidr_block = \"10.2.0.0/16\"\n}"
+    },
+    {
+      "title": "Example",
+      "code": "resource \"aws_vpc_peering_connection\" \"foo\" {\n  peer_owner_id = var.peer_owner_id\n  peer_vpc_id   = aws_vpc.bar.id\n  vpc_id        = aws_vpc.foo.id\n  peer_region   = \"us-east-1\"\n}\n\nresource \"aws_vpc\" \"foo\" {\n  provider   = aws.us-west-2\n  cidr_block = \"10.1.0.0/16\"\n}\n\nresource \"aws_vpc\" \"bar\" {\n  provider   = aws.us-east-1\n  cidr_block = \"10.2.0.0/16\"\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "peer_owner_id",
+      "description": "- (Optional) The AWS account ID of the target peer VPC.\nDefaults to the account ID the AWS provider is currently connected to, so must be managed if connecting cross-account.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "peer_vpc_id",
+      "description": "- (Required) The ID of the target VPC with which you are creating the VPC Peering Connection.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "vpc_id",
+      "description": "- (Required) The ID of the requester VPC.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "auto_accept",
+      "description": "- (Optional) Accept the peering (both VPCs need to be in the same AWS account and region).",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "peer_region",
+      "description": "- (Optional) The region of the accepter VPC of the VPC Peering Connection. auto_accept must be false,\nand use the aws_vpc_peering_connection_accepter to manage the accepter side.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "accepter",
+      "description": "- An optional configuration block that allows for VPC Peering Connection options to be set for the VPC that accepts\nthe peering connection (a maximum of one).",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "requester",
+      "description": "- A optional configuration block that allows for VPC Peering Connection options to be set for the VPC that requests\nthe peering connection (a maximum of one).",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "tags",
+      "description": "- (Optional) A map of tags to assign to the resource. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "allow_remote_vpc_dns_resolution",
+      "description": "- (Optional) Allow a local VPC to resolve public DNS hostnames to\nprivate IP addresses when queried from instances in the peer VPC.",
+      "required": false,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "id",
+      "description": "- The ID of the VPC Peering Connection."
+    },
+    {
+      "name": "accept_status",
+      "description": "- The status of the VPC Peering Connection request."
+    },
+    {
+      "name": "tags_all",
+      "description": "- A map of tags assigned to the resource, including those inherited from the provider default_tags configuration block."
+    }
+  ]
+}

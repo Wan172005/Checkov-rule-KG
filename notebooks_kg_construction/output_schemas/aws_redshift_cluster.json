@@ -1,0 +1,421 @@
+{
+  "resource": {
+    "name": "aws_redshift_cluster",
+    "description": "Provides a Redshift Cluster Resource. All arguments including the username and password will be stored in the raw state as plain-text. Read more about sensitive data in state. A Redshift cluster's default IAM role can be managed both by this resource's default_iam_role_arn argument and the aws_redshift_cluster_iam_roles resource's default_iam_role_arn argument. Do not configure different values for both arguments. Doing so will cause a conflict of default IAM roles. Write-Only argument master_password_wo is available to use in place of master_password. Write-Only arguments are supported in HashiCorp Terraform 1.11.0 and later. Learn more."
+  },
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_redshift_cluster\" \"example\" {\n  cluster_identifier = \"tf-redshift-cluster\"\n  database_name      = \"mydb\"\n  master_username    = \"exampleuser\"\n  master_password    = \"Mustbe8characters\"\n  node_type          = \"dc1.large\"\n  cluster_type       = \"single-node\"\n}"
+    },
+    {
+      "title": "With Managed Credentials",
+      "code": "resource \"aws_redshift_cluster\" \"example\" {\n  cluster_identifier = \"tf-redshift-cluster\"\n  database_name      = \"mydb\"\n  master_username    = \"exampleuser\"\n  node_type          = \"dc1.large\"\n  cluster_type       = \"single-node\"\n\n  manage_master_password = true\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "allow_version_upgrade",
+      "description": "(Optional) If true , major version upgrades can be applied during the maintenance window to the Amazon Redshift engine that is running on the cluster. Default is `true`.",
+      "required": false,
+      "type": "bool"
+    },
+    {
+      "name": "apply_immediately",
+      "description": "(Optional) Specifies whether any cluster modifications are applied immediately, or during the next maintenance window. Default is `false`.",
+      "required": false,
+      "type": "bool"
+    },
+    {
+      "name": "aqua_configuration_status",
+      "description": "(Optional, Deprecated) The value represents how the cluster is configured to use AQUA (Advanced Query Accelerator) after the cluster is restored. No longer supported by the AWS API. Always returns `auto`.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "automated_snapshot_retention_period",
+      "description": "(Optional) The number of days that automated snapshots are retained. If the value is 0, automated snapshots are disabled. Even if automated snapshots are disabled, you can still create manual snapshots when you want with create-cluster-snapshot. Default is 1.",
+      "required": false,
+      "type": "number"
+    },
+    {
+      "name": "availability_zone",
+      "description": "(Optional) The EC2 Availability Zone (AZ) in which you want Amazon Redshift to provision the cluster. For example, if you have several EC2 instances running in a specific Availability Zone, then you might want the cluster to be provisioned in the same zone in order to decrease network latency. Can only be changed if `availability_zone_relocation_enabled` is `true`.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "availability_zone_relocation_enabled",
+      "description": "(Optional) If true, the cluster can be relocated to another availabity zone, either automatically by AWS or when requested. Default is `false`. Available for use on clusters from the RA3 instance family.",
+      "required": false,
+      "type": "bool"
+    },
+    {
+      "name": "cluster_identifier",
+      "description": "(Required) The Cluster Identifier. Must be a lower case string.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "cluster_parameter_group_name",
+      "description": "(Optional) The name of the parameter group to be associated with this cluster.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "cluster_public_key",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "cluster_revision_number",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "cluster_subnet_group_name",
+      "description": "(Optional) The name of a cluster subnet group to be associated with this cluster. If this parameter is not provided the resulting cluster will be deployed outside virtual private cloud (VPC).",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "cluster_type",
+      "description": "(Optional) The cluster type to use. Either `single-node` or `multi-node`.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "cluster_version",
+      "description": "(Optional) The version of the Amazon Redshift engine software that you want to deploy on the cluster. The version selected runs on all the nodes in the cluster.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "database_name",
+      "description": "(Optional) The name of the first database to be created when the cluster is created. If you do not provide a name, Amazon Redshift will create a default database called `dev`.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "default_iam_role_arn",
+      "description": "(Optional) The Amazon Resource Name (ARN) for the IAM role that was set as default for the cluster when the cluster was created.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "elastic_ip",
+      "description": "(Optional) The Elastic IP (EIP) address for the cluster.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "encrypted",
+      "description": "(Optional) If true , the data in the cluster is encrypted at rest.",
+      "required": false,
+      "type": "bool"
+    },
+    {
+      "name": "endpoint",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "enhanced_vpc_routing",
+      "description": "(Optional) If true , enhanced VPC routing is enabled.",
+      "required": false,
+      "type": "bool"
+    },
+    {
+      "name": "final_snapshot_identifier",
+      "description": "(Optional) The identifier of the final snapshot that is to be created immediately before deleting the cluster. If this parameter is provided, `skip_final_snapshot` must be false.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "iam_roles",
+      "description": "(Optional) A list of IAM Role ARNs to associate with the cluster. A Maximum of 10 can be associated to the cluster at any time.",
+      "required": false,
+      "type": "set(string)"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "kms_key_id",
+      "description": "(Optional) The ARN for the KMS encryption key. When specifying `kms_key_id`, `encrypted` needs to be set to true.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "maintenance_track_name",
+      "description": "(Optional) The name of the maintenance track for the restored cluster. When you take a snapshot, the snapshot inherits the MaintenanceTrack value from the cluster. The snapshot might be on a different track than the cluster that was the source for the snapshot. For example, suppose that you take a snapshot of a cluster that is on the current track and then change the cluster to be on the trailing track. In this case, the snapshot and the source cluster are on different tracks. Default value is `current`.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "manage_master_password",
+      "description": "(Optional) Whether to use AWS SecretsManager to manage the cluster admin credentials. Conflicts with `master_password` and `master_password_wo`. One of `master_password` or `manage_master_password` is required unless `snapshot_identifier` is provided.",
+      "required": false,
+      "type": "bool"
+    },
+    {
+      "name": "manual_snapshot_retention_period",
+      "description": "(Optional) The default number of days to retain a manual snapshot. If the value is -1, the snapshot is retained indefinitely. This setting doesn't change the retention period of existing snapshots. Valid values are between `-1` and `3653`. Default value is `-1`.",
+      "required": false,
+      "type": "number"
+    },
+    {
+      "name": "master_password",
+      "description": "(Optional) Password for the master DB user. Conflicts with `manage_master_password` and `master_password_wo`. One of `master_password`, `master_password_wo` or `manage_master_password` is required unless `snapshot_identifier` is provided. Note that this may show up in logs, and it will be stored in the state file. Password must contain at least 8 characters and contain at least one uppercase letter, one lowercase letter, and one number.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "master_password_secret_kms_key_id",
+      "description": "(Optional) ID of the KMS key used to encrypt the cluster admin credentials secret.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "master_password_wo",
+      "description": "(Optional, Write-Only) Password for the master DB user. Conflicts with `manage_master_password` and `master_password`. One of `master_password_wo`, `master_password` or `manage_master_password` is required unless `snapshot_identifier` is provided. Note that this may show up in logs. Password must contain at least 8 characters and contain at least one uppercase letter, one lowercase letter, and one number.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "master_password_wo_version",
+      "description": "(Optional) Used together with `master_password_wo` to trigger an update. Increment this value when an update to the `master_password_wo` is required.",
+      "required": false,
+      "type": "number"
+    },
+    {
+      "name": "master_username",
+      "description": "(Required unless a `snapshot_identifier` is provided) Username for the master DB user.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "multi_az",
+      "description": "(Optional) Specifies if the Redshift cluster is multi-AZ.",
+      "required": false,
+      "type": "bool"
+    },
+    {
+      "name": "node_type",
+      "description": "(Required) The node type to be provisioned for the cluster.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "number_of_nodes",
+      "description": "(Optional) The number of compute nodes in the cluster. This parameter is required when the ClusterType parameter is specified as multi-node. Default is 1.",
+      "required": false,
+      "type": "number"
+    },
+    {
+      "name": "owner_account",
+      "description": "(Optional) The AWS customer account used to create or copy the snapshot. Required if you are restoring a snapshot you do not own, optional if you own the snapshot.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "port",
+      "description": "(Optional) The port number on which the cluster accepts incoming connections. Valid values are between `1115` and `65535`. The cluster is accessible only via the JDBC and ODBC connection strings. Part of the connection string requires the port on which the cluster will listen for incoming connections. Default port is `5439`.",
+      "required": false,
+      "type": "number"
+    },
+    {
+      "name": "preferred_maintenance_window",
+      "description": "(Optional) The weekly time range (in UTC) during which automated cluster maintenance can occur. Format: ddd:hh24:mi-ddd:hh24:mi",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "publicly_accessible",
+      "description": "(Optional) If true, the cluster can be accessed from a public network. Default is `true`.",
+      "required": false,
+      "type": "bool"
+    },
+    {
+      "name": "skip_final_snapshot",
+      "description": "(Optional) Determines whether a final snapshot of the cluster is created before Amazon Redshift deletes the cluster. If true , a final cluster snapshot is not created. If false , a final cluster snapshot is created before the cluster is deleted. Default is false.",
+      "required": false,
+      "type": "bool"
+    },
+    {
+      "name": "snapshot_arn",
+      "description": "(Optional) The ARN of the snapshot from which to create the new cluster. Conflicts with `snapshot_identifier`.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "snapshot_cluster_identifier",
+      "description": "(Optional) The name of the cluster the source snapshot was created from.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "snapshot_identifier",
+      "description": "(Optional) The name of the snapshot from which to create the new cluster. Conflicts with `snapshot_arn`.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "tags",
+      "description": "(Optional) A map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "map(string)"
+    },
+    {
+      "name": "tags_all",
+      "description": "",
+      "required": false,
+      "type": "map(string)"
+    },
+    {
+      "name": "vpc_security_group_ids",
+      "description": "(Optional) A list of Virtual Private Cloud (VPC) security groups to be associated with the cluster.",
+      "required": false,
+      "type": "set(string)"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "logging",
+      "description": "(Optional, Deprecated) Logging, documented below.",
+      "cardinality": [
+        0,
+        1
+      ],
+      "arguments": [
+        {
+          "name": "bucket_name",
+          "description": "(Optional, required when `enable` is `true` and `log_destination_type` is `s3`) The name of an existing S3 bucket where the log files are to be stored. Must be in the same region as the cluster and the cluster must have read bucket and put object permissions. For more information on the permissions required for the bucket, please read the AWS documentation",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "enable",
+          "description": "(Required) Enables logging information such as queries and connection attempts, for the specified Amazon Redshift cluster.",
+          "required": true,
+          "type": "bool"
+        },
+        {
+          "name": "log_destination_type",
+          "description": "(Optional) The log destination type. An enum with possible values of `s3` and `cloudwatch`.",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "log_exports",
+          "description": "(Optional) The collection of exported log types. Log types include the connection log, user log and user activity log. Required when `log_destination_type` is `cloudwatch`. Valid log types are `connectionlog`, `userlog`, and `useractivitylog`.",
+          "required": false,
+          "type": "set(string)"
+        },
+        {
+          "name": "s3_key_prefix",
+          "description": "(Optional) The prefix applied to the log file names.",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "name": "snapshot_copy",
+      "description": "(Optional, Deprecated) Configuration of automatic copy of snapshots from one region to another. Documented below.",
+      "cardinality": [
+        0,
+        1
+      ],
+      "arguments": [
+        {
+          "name": "destination_region",
+          "description": "(Required) The destination region that you want to copy snapshots to.",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "grant_name",
+          "description": "(Optional) The name of the snapshot copy grant to use when snapshots of an AWS KMS-encrypted cluster are copied to the destination region.",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "retention_period",
+          "description": "(Optional) The number of days to retain automated snapshots in the destination region after they are copied from the source region. Defaults to `7`.",
+          "required": false,
+          "type": "number"
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "name": "timeouts",
+      "description": "",
+      "cardinality": [
+        0,
+        0
+      ],
+      "arguments": [
+        {
+          "name": "create",
+          "description": "",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "delete",
+          "description": "",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "update",
+          "description": "",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    }
+  ],
+  "attributes": [
+    {
+      "name": "arn",
+      "description": "Amazon Resource Name (ARN) of cluster",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "cluster_namespace_arn",
+      "description": "The namespace Amazon Resource Name (ARN) of the cluster",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "cluster_nodes",
+      "description": "The nodes in the cluster. Cluster node blocks are documented below",
+      "optional": false,
+      "type": "list(object({node_role=string,private_ip_address=string,public_ip_address=string}))"
+    },
+    {
+      "name": "dns_name",
+      "description": "The DNS name of the cluster",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "master_password_secret_arn",
+      "description": "ARN of the cluster admin credentials secret",
+      "optional": false,
+      "type": "string"
+    }
+  ]
+}

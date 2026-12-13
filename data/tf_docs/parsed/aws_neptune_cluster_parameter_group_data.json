@@ -1,0 +1,50 @@
+{
+  "resource_name": "Resource: aws_neptune_cluster_parameter_group",
+  "description": "Manages a Neptune Cluster Parameter Group",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_neptune_cluster_parameter_group\" \"example\" {\n  family      = \"neptune1\"\n  name        = \"example\"\n  description = \"neptune cluster parameter group\"\n\n  parameter {\n    name  = \"neptune_enable_audit_log\"\n    value = 1\n  }\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_neptune_cluster_parameter_group.cluster_pg\n  id = \"production-pg-1\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_neptune_cluster_parameter_group.cluster_pg production-pg-1"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "required": false,
+      "description": "- (Optional, Forces new resource) The name of the neptune cluster parameter group. If omitted, Terraform will assign a random, unique name."
+    },
+    {
+      "name": "name_prefix",
+      "required": false,
+      "description": "- (Optional, Forces new resource) Creates a unique name beginning with the specified prefix. Conflicts with name."
+    },
+    {
+      "name": "family",
+      "required": true,
+      "description": "- (Required) The family of the neptune cluster parameter group."
+    },
+    {
+      "name": "description",
+      "required": false,
+      "description": "- (Optional) The description of the neptune cluster parameter group. Defaults to \"Managed by Terraform\"."
+    },
+    {
+      "name": "parameter",
+      "required": false,
+      "description": "- (Optional) A list of neptune parameters to apply."
+    },
+    {
+      "name": "tags",
+      "required": false,
+      "description": "- (Optional) A map of tags to assign to the resource. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level."
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "resource_name": "Resource: aws_elastic_beanstalk_environment",
+  "description": "Provides an Elastic Beanstalk Environment Resource. Elastic Beanstalk allows\nyou to deploy and manage applications in the AWS cloud without worrying about\nthe infrastructure that runs those applications.",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_elastic_beanstalk_application\" \"tftest\" {\n  name        = \"tf-test-name\"\n  description = \"tf-test-desc\"\n}\n\nresource \"aws_elastic_beanstalk_environment\" \"tfenvtest\" {\n  name                = \"tf-test-name\"\n  application         = aws_elastic_beanstalk_application.tftest.name\n  solution_stack_name = \"64bit Amazon Linux 2015.03 v2.0.3 running Go 1.4\"\n}"
+    },
+    {
+      "title": "Example With Options",
+      "code": "resource \"aws_elastic_beanstalk_application\" \"tftest\" {\n  name        = \"tf-test-name\"\n  description = \"tf-test-desc\"\n}\n\nresource \"aws_elastic_beanstalk_environment\" \"tfenvtest\" {\n  name                = \"tf-test-name\"\n  application         = aws_elastic_beanstalk_application.tftest.name\n  solution_stack_name = \"64bit Amazon Linux 2015.03 v2.0.3 running Go 1.4\"\n\n  setting {\n    namespace = \"aws:ec2:vpc\"\n    name      = \"VPCId\"\n    value     = \"vpc-xxxxxxxx\"\n  }\n\n  setting {\n    namespace = \"aws:ec2:vpc\"\n    name      = \"Subnets\"\n    value     = \"subnet-xxxxxxxx\"\n  }\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_elastic_beanstalk_environment.prodenv\n  id = \"e-rpqsewtp2j\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_elastic_beanstalk_environment.prodenv e-rpqsewtp2j"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "required": true,
+      "description": "- (Required) A unique name for this Environment. This name is used\nin the application URL"
+    },
+    {
+      "name": "application",
+      "required": true,
+      "description": "\u2013 (Required) Name of the application that contains the version\nto be deployed"
+    },
+    {
+      "name": "cname_prefix",
+      "required": false,
+      "description": "- (Optional) Prefix to use for the fully qualified DNS name of\nthe Environment."
+    },
+    {
+      "name": "description",
+      "required": false,
+      "description": "- (Optional) Short description of the Environment"
+    },
+    {
+      "name": "tier",
+      "required": false,
+      "description": "- (Optional) Elastic Beanstalk Environment tier. Valid values are Worker\nor WebServer. If tier is left blank WebServer will be used."
+    },
+    {
+      "name": "setting",
+      "required": false,
+      "description": "\u2013 (Optional) Option settings to configure the new Environment. These\noverride specific values that are set as defaults. The format is detailed\nbelow in Option Settings"
+    },
+    {
+      "name": "solution_stack_name",
+      "required": false,
+      "description": "\u2013 (Optional) A solution stack to base your environment\noff of. Example stacks can be found in the Amazon API documentation"
+    },
+    {
+      "name": "template_name",
+      "required": false,
+      "description": "\u2013 (Optional) The name of the Elastic Beanstalk Configuration\ntemplate to use in deployment"
+    },
+    {
+      "name": "platform_arn",
+      "required": false,
+      "description": "\u2013 (Optional) The ARN of the Elastic Beanstalk Platform\nto use in deployment"
+    },
+    {
+      "name": "wait_for_ready_timeout",
+      "required": false,
+      "description": "- (Default 20m) The maximum\nduration that Terraform should\nwait for an Elastic Beanstalk Environment to be in a ready state before timing\nout."
+    },
+    {
+      "name": "poll_interval",
+      "required": false,
+      "description": "\u2013 The time between polling the AWS API to\ncheck if changes have been applied. Use this to adjust the rate of API calls\nfor any create or update action. Minimum 10s, maximum 180s. Omit this to\nuse the default behavior, which is an exponential backoff"
+    },
+    {
+      "name": "version_label",
+      "required": false,
+      "description": "- (Optional) The name of the Elastic Beanstalk Application Version\nto use in deployment."
+    },
+    {
+      "name": "tags",
+      "required": false,
+      "description": "- (Optional) A set of tags to apply to the Environment. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level."
+    }
+  ]
+}

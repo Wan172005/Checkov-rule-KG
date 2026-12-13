@@ -1,0 +1,45 @@
+{
+  "resource_name": "Resource: aws_iam_role",
+  "description": "Provides an IAM role.",
+  "examples": [
+    {
+      "title": "Basic Example",
+      "code": "resource \"aws_iam_role\" \"test_role\" {\n  name = \"test_role\"\n\n  # Terraform's \"jsonencode\" function converts a\n  # Terraform expression result to valid JSON syntax.\n  assume_role_policy = jsonencode({\n    Version = \"2012-10-17\"\n    Statement = [\n      {\n        Action = \"sts:AssumeRole\"\n        Effect = \"Allow\"\n        Sid    = \"\"\n        Principal = {\n          Service = \"ec2.amazonaws.com\"\n        }\n      },\n    ]\n  })\n\n  tags = {\n    tag-key = \"tag-value\"\n  }\n}"
+    },
+    {
+      "title": "Example of Using Data Source for Assume Role Policy",
+      "code": "data \"aws_iam_policy_document\" \"instance_assume_role_policy\" {\n  statement {\n    actions = [\"sts:AssumeRole\"]\n\n    principals {\n      type        = \"Service\"\n      identifiers = [\"ec2.amazonaws.com\"]\n    }\n  }\n}\n\nresource \"aws_iam_role\" \"instance\" {\n  name               = \"instance_role\"\n  path               = \"/system/\"\n  assume_role_policy = data.aws_iam_policy_document.instance_assume_role_policy.json\n}"
+    },
+    {
+      "title": "Example of Exclusive Inline Policies",
+      "code": "resource \"aws_iam_role\" \"example\" {\n  name               = \"yak_role\"\n  assume_role_policy = data.aws_iam_policy_document.instance_assume_role_policy.json # (not shown)\n\n  inline_policy {\n    name = \"my_inline_policy\"\n\n    policy = jsonencode({\n      Version = \"2012-10-17\"\n      Statement = [\n        {\n          Action   = [\"ec2:Describe*\"]\n          Effect   = \"Allow\"\n          Resource = \"*\"\n        },\n      ]\n    })\n  }\n\n  inline_policy {\n    name   = \"policy-8675309\"\n    policy = data.aws_iam_policy_document.inline_policy.json\n  }\n}\n\ndata \"aws_iam_policy_document\" \"inline_policy\" {\n  statement {\n    actions   = [\"ec2:DescribeAccountAttributes\"]\n    resources = [\"*\"]\n  }\n}"
+    },
+    {
+      "title": "Example of Removing Inline Policies",
+      "code": "resource \"aws_iam_role\" \"example\" {\n  name               = \"yak_role\"\n  assume_role_policy = data.aws_iam_policy_document.instance_assume_role_policy.json # (not shown)\n\n  inline_policy {}\n}"
+    },
+    {
+      "title": "Example of Exclusive Managed Policies",
+      "code": "resource \"aws_iam_role\" \"example\" {\n  name                = \"yak_role\"\n  assume_role_policy  = data.aws_iam_policy_document.instance_assume_role_policy.json # (not shown)\n  managed_policy_arns = [aws_iam_policy.policy_one.arn, aws_iam_policy.policy_two.arn]\n}\n\nresource \"aws_iam_policy\" \"policy_one\" {\n  name = \"policy-618033\"\n\n  policy = jsonencode({\n    Version = \"2012-10-17\"\n    Statement = [\n      {\n        Action   = [\"ec2:Describe*\"]\n        Effect   = \"Allow\"\n        Resource = \"*\"\n      },\n    ]\n  })\n}\n\nresource \"aws_iam_policy\" \"policy_two\" {\n  name = \"policy-381966\"\n\n  policy = jsonencode({\n    Version = \"2012-10-17\"\n    Statement = [\n      {\n        Action   = [\"s3:ListAllMyBuckets\", \"s3:ListBucket\", \"s3:HeadBucket\"]\n        Effect   = \"Allow\"\n        Resource = \"*\"\n      },\n    ]\n  })\n}"
+    },
+    {
+      "title": "Example of Removing Managed Policies",
+      "code": "resource \"aws_iam_role\" \"example\" {\n  name                = \"yak_role\"\n  assume_role_policy  = data.aws_iam_policy_document.instance_assume_role_policy.json # (not shown)\n  managed_policy_arns = []\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_iam_role.developer\n  id = \"developer_name\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_iam_role.developer developer_name"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "assume_role_policy",
+      "required": true,
+      "description": "- (Required) Policy that grants an entity permission to assume the role."
+    }
+  ]
+}

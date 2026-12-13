@@ -1,0 +1,229 @@
+{
+  "resource_name": "Resource: aws_launch_template",
+  "description": "Provides an EC2 launch template resource. Can be used to create instances or auto scaling groups.",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_launch_template\" \"foo\" {\n  name = \"foo\"\n\n  block_device_mappings {\n    device_name = \"/dev/sdf\"\n\n    ebs {\n      volume_size = 20\n    }\n  }\n\n  capacity_reservation_specification {\n    capacity_reservation_preference = \"open\"\n  }\n\n  cpu_options {\n    core_count       = 4\n    threads_per_core = 2\n  }\n\n  credit_specification {\n    cpu_credits = \"standard\"\n  }\n\n  disable_api_stop        = true\n  disable_api_termination = true\n\n  ebs_optimized = true\n\n  elastic_gpu_specifications {\n    type = \"test\"\n  }\n\n  elastic_inference_accelerator {\n    type = \"eia1.medium\"\n  }\n\n  iam_instance_profile {\n    name = \"test\"\n  }\n\n  image_id = \"ami-test\"\n\n  instance_initiated_shutdown_behavior = \"terminate\"\n\n  instance_market_options {\n    market_type = \"spot\"\n  }\n\n  instance_type = \"t2.micro\"\n\n  kernel_id = \"test\"\n\n  key_name = \"test\"\n\n  license_specification {\n    license_configuration_arn = \"arn:aws:license-manager:eu-west-1:123456789012:license-configuration:lic-0123456789abcdef0123456789abcdef\"\n  }\n\n  metadata_options {\n    http_endpoint               = \"enabled\"\n    http_tokens                 = \"required\"\n    http_put_response_hop_limit = 1\n    instance_metadata_tags      = \"enabled\"\n  }\n\n  monitoring {\n    enabled = true\n  }\n\n  network_interfaces {\n    associate_public_ip_address = true\n  }\n\n  placement {\n    availability_zone = \"us-west-2a\"\n  }\n\n  ram_disk_id = \"test\"\n\n  vpc_security_group_ids = [\"sg-12345678\"]\n\n  tag_specifications {\n    resource_type = \"instance\"\n\n    tags = {\n      Name = \"test\"\n    }\n  }\n\n  user_data = filebase64(\"${path.module}/example.sh\")\n}"
+    },
+    {
+      "title": "Instance Requirements",
+      "code": "Valid names:\n  * amazon-web-services\n  * amd\n  * nvidia\n  * xilinx"
+    },
+    {
+      "title": "Instance Requirements",
+      "code": "Valid names:\n  * a100            - NVIDIA A100 GPUs\n  * v100            - NVIDIA V100 GPUs\n  * k80             - NVIDIA K80 GPUs\n  * t4              - NVIDIA T4 GPUs\n  * m60             - NVIDIA M60 GPUs\n  * radeon-pro-v520 - AMD Radeon Pro V520 GPUs\n  * vu9p            - Xilinx VU9P FPGAs"
+    },
+    {
+      "title": "Instance Requirements",
+      "code": "Valid types:\n  * fpga\n  * gpu\n  * inference"
+    },
+    {
+      "title": "Instance Requirements",
+      "code": "Valid names:\n  * amazon-web-services\n  * amd\n  * intel"
+    },
+    {
+      "title": "Instance Requirements",
+      "code": "Valid names:\n  * current  - Recommended for best performance.\n  * previous - For existing applications optimized for older instance types."
+    },
+    {
+      "title": "Instance Requirements",
+      "code": "Value names:\n  * hdd - hard disk drive\n  * ssd - solid state drive"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_launch_template.web\n  id = \"lt-12345678\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_launch_template.web lt-12345678"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "block_device_mappings",
+      "required": false,
+      "description": "- (Optional) Specify volumes to attach to the instance besides the volumes specified by the AMI.\nSee Block Devices below for details."
+    },
+    {
+      "name": "capacity_reservation_specification",
+      "required": false,
+      "description": "- (Optional) Targeting for EC2 capacity reservations. See Capacity Reservation Specification below for more details."
+    },
+    {
+      "name": "cpu_options",
+      "required": false,
+      "description": "- (Optional) The CPU options for the instance. See CPU Options below for more details."
+    },
+    {
+      "name": "credit_specification",
+      "required": false,
+      "description": "- (Optional) Customize the credit specification of the instance. See Credit\nSpecification below for more details."
+    },
+    {
+      "name": "default_version",
+      "required": false,
+      "description": "- (Optional) Default Version of the launch template."
+    },
+    {
+      "name": "description",
+      "required": false,
+      "description": "- (Optional) Description of the launch template."
+    },
+    {
+      "name": "disable_api_stop",
+      "required": false,
+      "description": "- (Optional) If true, enables EC2 Instance Stop Protection."
+    },
+    {
+      "name": "disable_api_termination",
+      "required": false,
+      "description": "- (Optional) If true, enables EC2 Instance\nTermination Protection"
+    },
+    {
+      "name": "ebs_optimized",
+      "required": false,
+      "description": "- (Optional) If true, the launched EC2 instance will be EBS-optimized."
+    },
+    {
+      "name": "elastic_gpu_specifications",
+      "required": false,
+      "description": "- (Optional) DEPRECATED The elastic GPU to attach to the instance. See Elastic GPU\nbelow for more details."
+    },
+    {
+      "name": "elastic_inference_accelerator",
+      "required": false,
+      "description": "- (Optional) DEPRECATED Configuration block containing an Elastic Inference Accelerator to attach to the instance. See Elastic Inference Accelerator below for more details."
+    },
+    {
+      "name": "enclave_options",
+      "required": false,
+      "description": "- (Optional) Enable Nitro Enclaves on launched instances. See Enclave Options below for more details."
+    },
+    {
+      "name": "hibernation_options",
+      "required": false,
+      "description": "- (Optional) The hibernation options for the instance. See Hibernation Options below for more details."
+    },
+    {
+      "name": "iam_instance_profile",
+      "required": false,
+      "description": "- (Optional) The IAM Instance Profile to launch the instance with. See Instance Profile\nbelow for more details."
+    },
+    {
+      "name": "image_id",
+      "required": false,
+      "description": "- (Optional) The AMI from which to launch the instance or use a Systems Manager parameter convention e.g. resolve:ssm:parameter-name. See docs for more details."
+    },
+    {
+      "name": "instance_initiated_shutdown_behavior",
+      "required": false,
+      "description": "- (Optional) Shutdown behavior for the instance. Can be stop or terminate.\n(Default: stop)."
+    },
+    {
+      "name": "instance_market_options",
+      "required": false,
+      "description": "- (Optional) The market (purchasing) option for the instance. See Market Options\nbelow for details."
+    },
+    {
+      "name": "instance_requirements",
+      "required": false,
+      "description": "- (Optional) The attribute requirements for the type of instance. If present then instance_type cannot be present."
+    },
+    {
+      "name": "instance_type",
+      "required": false,
+      "description": "- (Optional) The type of the instance. If present then instance_requirements cannot be present."
+    },
+    {
+      "name": "kernel_id",
+      "required": false,
+      "description": "- (Optional) The kernel ID."
+    },
+    {
+      "name": "key_name",
+      "required": false,
+      "description": "- (Optional) The key name to use for the instance."
+    },
+    {
+      "name": "license_specification",
+      "required": false,
+      "description": "- (Optional) A list of license specifications to associate with. See License Specification below for more details."
+    },
+    {
+      "name": "maintenance_options",
+      "required": false,
+      "description": "- (Optional) The maintenance options for the instance. See Maintenance Options below for more details."
+    },
+    {
+      "name": "metadata_options",
+      "required": false,
+      "description": "- (Optional) Customize the metadata options for the instance. See Metadata Options below for more details."
+    },
+    {
+      "name": "monitoring",
+      "required": false,
+      "description": "- (Optional) The monitoring option for the instance. See Monitoring below for more details."
+    },
+    {
+      "name": "name",
+      "required": false,
+      "description": "- (Optional) The name of the launch template. If you leave this blank, Terraform will auto-generate a unique name."
+    },
+    {
+      "name": "name_prefix",
+      "required": false,
+      "description": "- (Optional) Creates a unique name beginning with the specified prefix. Conflicts with name."
+    },
+    {
+      "name": "network_interfaces",
+      "required": false,
+      "description": "- (Optional) Customize network interfaces to be attached at instance boot time. See Network\nInterfaces below for more details."
+    },
+    {
+      "name": "placement",
+      "required": false,
+      "description": "- (Optional) The placement of the instance. See Placement below for more details."
+    },
+    {
+      "name": "private_dns_name_options",
+      "required": false,
+      "description": "- (Optional) The options for the instance hostname. The default values are inherited from the subnet. See Private DNS Name Options below for more details."
+    },
+    {
+      "name": "ram_disk_id",
+      "required": false,
+      "description": "- (Optional) The ID of the RAM disk."
+    },
+    {
+      "name": "security_group_names",
+      "required": false,
+      "description": "- (Optional) A list of security group names to associate with. If you are creating Instances in a VPC, use\nvpc_security_group_ids instead."
+    },
+    {
+      "name": "tag_specifications",
+      "required": false,
+      "description": "- (Optional) The tags to apply to the resources during launch. See Tag Specifications below for more details. Default tags are currently not propagated to ASG created resources so you may wish to inject your default tags into this variable against the relevant child resource types created."
+    },
+    {
+      "name": "tags",
+      "required": false,
+      "description": "- (Optional) A map of tags to assign to the launch template. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level."
+    },
+    {
+      "name": "update_default_version",
+      "required": false,
+      "description": "- (Optional) Whether to update Default Version each update. Conflicts with default_version."
+    },
+    {
+      "name": "user_data",
+      "required": false,
+      "description": "- (Optional) The base64-encoded user data to provide when launching the instance."
+    },
+    {
+      "name": "vpc_security_group_ids",
+      "required": false,
+      "description": "- (Optional) A list of security group IDs to associate with. Conflicts with network_interfaces.security_groups"
+    }
+  ]
+}

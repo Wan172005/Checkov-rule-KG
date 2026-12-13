@@ -1,0 +1,40 @@
+{
+  "resource_name": "Resource: aws_backup_vault",
+  "description": "Provides an AWS Backup vault resource.",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_backup_vault\" \"example\" {\n  name        = \"example_backup_vault\"\n  kms_key_arn = aws_kms_key.example.arn\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_backup_vault.test-vault\n  id = \"TestVault\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_backup_vault.test-vault TestVault"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "force_destroy",
+      "required": false,
+      "description": "- (Optional, Default: false) A boolean that indicates that all recovery points stored in the vault are deleted so that the vault can be destroyed without error."
+    },
+    {
+      "name": "kms_key_arn",
+      "required": false,
+      "description": "- (Optional) The server-side encryption key that is used to protect your backups."
+    },
+    {
+      "name": "name",
+      "required": true,
+      "description": "- (Required) Name of the backup vault to create."
+    },
+    {
+      "name": "tags",
+      "required": false,
+      "description": "- (Optional) Metadata that you can assign to help organize the resources that you create. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level."
+    }
+  ]
+}

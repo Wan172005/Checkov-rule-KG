@@ -1,0 +1,43 @@
+{
+  "resource_name": "Resource: aws_s3_bucket_cors_configuration",
+  "description": "Provides an S3 bucket CORS configuration resource. For more information about CORS, go to Enabling Cross-Origin Resource Sharing in the Amazon S3 User Guide.",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_s3_bucket\" \"example\" {\n  bucket = \"mybucket\"\n}\n\nresource \"aws_s3_bucket_cors_configuration\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n\n  cors_rule {\n    allowed_headers = [\"*\"]\n    allowed_methods = [\"PUT\", \"POST\"]\n    allowed_origins = [\"https://s3-website-test.hashicorp.com\"]\n    expose_headers  = [\"ETag\"]\n    max_age_seconds = 3000\n  }\n\n  cors_rule {\n    allowed_methods = [\"GET\"]\n    allowed_origins = [\"*\"]\n  }\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_s3_bucket_cors_configuration.example\n  id = \"bucket-name\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_s3_bucket_cors_configuration.example\n  id = \"bucket-name,123456789012\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_s3_bucket_cors_configuration.example bucket-name"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_s3_bucket_cors_configuration.example bucket-name,123456789012"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "bucket",
+      "required": false,
+      "description": "- (Required, Forces new resource) Name of the bucket."
+    },
+    {
+      "name": "expected_bucket_owner",
+      "required": false,
+      "description": "- (Optional, Forces new resource) Account ID of the expected bucket owner."
+    },
+    {
+      "name": "cors_rule",
+      "required": true,
+      "description": "- (Required) Set of origins and methods (cross-origin access that you want to allow). See below. You can configure up to 100 rules."
+    }
+  ]
+}

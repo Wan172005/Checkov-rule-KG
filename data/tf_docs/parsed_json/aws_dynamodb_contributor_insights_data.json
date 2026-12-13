@@ -1,0 +1,27 @@
+{
+  "resource": {
+    "name": "aws_dynamodb_contributor_insights",
+    "description": "Provides a DynamoDB contributor insights resource"
+  },
+  "examples": [
+    {
+      "title": "Example",
+      "code": "resource \"aws_dynamodb_contributor_insights\" \"test\" {\n  table_name = \"ExampleTableName\"\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "table_name",
+      "description": "- (Required) The name of the table to enable contributor insights",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "index_name",
+      "description": "- (Optional) The global secondary index name",
+      "required": false,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": []
+}

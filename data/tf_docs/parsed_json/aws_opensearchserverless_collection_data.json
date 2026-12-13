@@ -1,0 +1,66 @@
+{
+  "resource": {
+    "name": "aws_opensearchserverless_collection",
+    "description": "Terraform resource for managing an AWS OpenSearch Serverless Collection."
+  },
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_opensearchserverless_security_policy\" \"example\" {\n  name = \"example\"\n  type = \"encryption\"\n  policy = jsonencode({\n    \"Rules\" = [\n      {\n        \"Resource\" = [\n          \"collection/example\"\n        ],\n        \"ResourceType\" = \"collection\"\n      }\n    ],\n    \"AWSOwnedKey\" = true\n  })\n}\n\nresource \"aws_opensearchserverless_collection\" \"example\" {\n  name = \"example\"\n\n  depends_on = [aws_opensearchserverless_security_policy.example]\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "name",
+      "description": "- (Required) Name of the collection.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "description",
+      "description": "- (Optional) Description of the collection.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "standby_replicas",
+      "description": "- (Optional) Indicates whether standby replicas should be used for a collection. One of ENABLED or DISABLED. Defaults to ENABLED.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "tags",
+      "description": "- (Optional) A map of tags to assign to the collection. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "type",
+      "description": "- (Optional) Type of collection. One of SEARCH, TIMESERIES, or VECTORSEARCH. Defaults to TIMESERIES.",
+      "required": false,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "arn",
+      "description": "- Amazon Resource Name (ARN) of the collection."
+    },
+    {
+      "name": "collection_endpoint",
+      "description": "- Collection-specific endpoint used to submit index, search, and data upload requests to an OpenSearch Serverless collection."
+    },
+    {
+      "name": "dashboard_endpoint",
+      "description": "- Collection-specific endpoint used to access OpenSearch Dashboards."
+    },
+    {
+      "name": "kms_key_arn",
+      "description": "- The ARN of the Amazon Web Services KMS key used to encrypt the collection."
+    },
+    {
+      "name": "id",
+      "description": "- Unique identifier for the collection."
+    }
+  ]
+}

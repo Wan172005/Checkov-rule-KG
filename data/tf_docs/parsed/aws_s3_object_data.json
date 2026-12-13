@@ -1,0 +1,58 @@
+{
+  "resource_name": "Resource: aws_s3_object",
+  "description": "Provides an S3 object resource.",
+  "examples": [
+    {
+      "title": "Uploading a file to a bucket",
+      "code": "resource \"aws_s3_object\" \"object\" {\n  bucket = \"your_bucket_name\"\n  key    = \"new_object_key\"\n  source = \"path/to/file\"\n\n  # The filemd5() function is available in Terraform 0.11.12 and later\n  # For Terraform 0.11.11 and earlier, use the md5() function and the file() function:\n  # etag = \"${md5(file(\"path/to/file\"))}\"\n  etag = filemd5(\"path/to/file\")\n}"
+    },
+    {
+      "title": "Encrypting with KMS Key",
+      "code": "resource \"aws_kms_key\" \"examplekms\" {\n  description             = \"KMS key 1\"\n  deletion_window_in_days = 7\n}\n\nresource \"aws_s3_bucket\" \"examplebucket\" {\n  bucket = \"examplebuckettftest\"\n}\n\nresource \"aws_s3_bucket_acl\" \"example\" {\n  bucket = aws_s3_bucket.examplebucket.id\n  acl    = \"private\"\n}\n\nresource \"aws_s3_object\" \"example\" {\n  key        = \"someobject\"\n  bucket     = aws_s3_bucket.examplebucket.id\n  source     = \"index.html\"\n  kms_key_id = aws_kms_key.examplekms.arn\n}"
+    },
+    {
+      "title": "Server Side Encryption with S3 Default Master Key",
+      "code": "resource \"aws_s3_bucket\" \"examplebucket\" {\n  bucket = \"examplebuckettftest\"\n}\n\nresource \"aws_s3_bucket_acl\" \"example\" {\n  bucket = aws_s3_bucket.examplebucket.id\n  acl    = \"private\"\n}\n\nresource \"aws_s3_object\" \"example\" {\n  key                    = \"someobject\"\n  bucket                 = aws_s3_bucket.examplebucket.id\n  source                 = \"index.html\"\n  server_side_encryption = \"aws:kms\"\n}"
+    },
+    {
+      "title": "Server Side Encryption with AWS-Managed Key",
+      "code": "resource \"aws_s3_bucket\" \"examplebucket\" {\n  bucket = \"examplebuckettftest\"\n}\n\nresource \"aws_s3_bucket_acl\" \"example\" {\n  bucket = aws_s3_bucket.examplebucket.id\n  acl    = \"private\"\n}\n\nresource \"aws_s3_object\" \"example\" {\n  key                    = \"someobject\"\n  bucket                 = aws_s3_bucket.examplebucket.id\n  source                 = \"index.html\"\n  server_side_encryption = \"AES256\"\n}"
+    },
+    {
+      "title": "S3 Object Lock",
+      "code": "resource \"aws_s3_bucket\" \"examplebucket\" {\n  bucket = \"examplebuckettftest\"\n\n  object_lock_enabled = true\n}\n\nresource \"aws_s3_bucket_acl\" \"example\" {\n  bucket = aws_s3_bucket.examplebucket.id\n  acl    = \"private\"\n}\n\nresource \"aws_s3_bucket_versioning\" \"example\" {\n  bucket = aws_s3_bucket.examplebucket.id\n  versioning_configuration {\n    status = \"Enabled\"\n  }\n}\n\nresource \"aws_s3_object\" \"examplebucket_object\" {\n  # Must have bucket versioning enabled first\n  depends_on = [aws_s3_bucket_versioning.example]\n\n  key    = \"someobject\"\n  bucket = aws_s3_bucket.examplebucket.id\n  source = \"important.txt\"\n\n  object_lock_legal_hold_status = \"ON\"\n  object_lock_mode              = \"GOVERNANCE\"\n  object_lock_retain_until_date = \"2021-12-31T23:59:60Z\"\n\n  force_destroy = true\n}"
+    },
+    {
+      "title": "Ignoring Provider default_tags",
+      "code": "resource \"aws_s3_bucket\" \"examplebucket\" {\n  bucket = \"examplebuckettftest\"\n}\n\nresource \"aws_s3_object\" \"examplebucket_object\" {\n  key    = \"someobject\"\n  bucket = aws_s3_bucket.examplebucket.id\n  source = \"important.txt\"\n\n  tags = {\n    Env = \"test\"\n  }\n\n  override_provider {\n    default_tags {\n      tags = {}\n    }\n  }\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_s3_object.example\n  id = \"some-bucket-name/some/key.txt\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_s3_object.example\n  id = \"s3://some-bucket-name/some/key.txt\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_s3_object.example some-bucket-name/some/key.txt"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_s3_object.example s3://some-bucket-name/some/key.txt"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "bucket",
+      "required": true,
+      "description": "- (Required) Name of the bucket to put the file in. Alternatively, an S3 access point ARN can be specified."
+    },
+    {
+      "name": "key",
+      "required": true,
+      "description": "- (Required) Name of the object once it is in the bucket."
+    }
+  ]
+}

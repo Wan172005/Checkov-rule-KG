@@ -1,0 +1,176 @@
+{
+  "resource": {
+    "name": "aws_s3_bucket_inventory",
+    "description": "Provides a S3 bucket inventory configuration resource. This resource cannot be used with S3 directory buckets."
+  },
+  "examples": [
+    {
+      "title": "Add inventory configuration",
+      "code": "resource \"aws_s3_bucket\" \"test\" {\n  bucket = \"my-tf-test-bucket\"\n}\n\nresource \"aws_s3_bucket\" \"inventory\" {\n  bucket = \"my-tf-inventory-bucket\"\n}\n\nresource \"aws_s3_bucket_inventory\" \"test\" {\n  bucket = aws_s3_bucket.test.id\n  name   = \"EntireBucketDaily\"\n\n  included_object_versions = \"All\"\n\n  schedule {\n    frequency = \"Daily\"\n  }\n\n  destination {\n    bucket {\n      format     = \"ORC\"\n      bucket_arn = aws_s3_bucket.inventory.arn\n    }\n  }\n}"
+    },
+    {
+      "title": "Add inventory configuration with S3 object prefix",
+      "code": "resource \"aws_s3_bucket\" \"test\" {\n  bucket = \"my-tf-test-bucket\"\n}\n\nresource \"aws_s3_bucket\" \"inventory\" {\n  bucket = \"my-tf-inventory-bucket\"\n}\n\nresource \"aws_s3_bucket_inventory\" \"test-prefix\" {\n  bucket = aws_s3_bucket.test.id\n  name   = \"DocumentsWeekly\"\n\n  included_object_versions = \"All\"\n\n  schedule {\n    frequency = \"Daily\"\n  }\n\n  filter {\n    prefix = \"documents/\"\n  }\n\n  destination {\n    bucket {\n      format     = \"ORC\"\n      bucket_arn = aws_s3_bucket.inventory.arn\n      prefix     = \"inventory\"\n    }\n  }\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "bucket",
+      "description": "(Required) S3 bucket configuration where inventory results are published (documented below). The bucket configuration supports the following:",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "enabled",
+      "description": "(Optional, Default: `true`) Specifies whether the inventory is enabled or disabled.",
+      "required": false,
+      "type": "bool"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "included_object_versions",
+      "description": "(Required) Object versions to include in the inventory list. Valid values: `All`, `Current`.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "name",
+      "description": "(Required) Unique identifier of the inventory configuration for the bucket.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "optional_fields",
+      "description": "(Optional) List of optional fields that are included in the inventory results. Please refer to the S3 documentation for more details. The filter configuration supports the following:",
+      "required": false,
+      "type": "set(string)"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "destination",
+      "description": "(Required) Contains information about where to publish the inventory results (documented below).",
+      "cardinality": [
+        1,
+        1
+      ],
+      "arguments": [],
+      "blocks": [
+        {
+          "name": "bucket",
+          "description": "(Required) S3 bucket configuration where inventory results are published (documented below).  The bucket configuration supports the following:",
+          "cardinality": [
+            1,
+            1
+          ],
+          "arguments": [
+            {
+              "name": "account_id",
+              "description": "(Optional) ID of the account that owns the destination bucket. Recommended to be set to prevent problems if the destination bucket ownership changes.",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "bucket_arn",
+              "description": "(Required) Amazon S3 bucket ARN of the destination.",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "format",
+              "description": "(Required) Specifies the output format of the inventory results. Can be `CSV`, `ORC` or `Parquet`.",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "prefix",
+              "description": "(Optional) Prefix that is prepended to all inventory results.",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "blocks": [
+            {
+              "name": "encryption",
+              "description": "(Optional) Contains the type of server-side encryption to use to encrypt the inventory (documented below).  The encryption configuration supports the following:",
+              "cardinality": [
+                0,
+                1
+              ],
+              "arguments": [],
+              "blocks": [
+                {
+                  "name": "sse_kms",
+                  "description": "(Optional) Specifies to use server-side encryption with AWS KMS-managed keys to encrypt the inventory file (documented below).",
+                  "cardinality": [
+                    0,
+                    1
+                  ],
+                  "arguments": [
+                    {
+                      "name": "key_id",
+                      "description": "(Required) ARN of the KMS customer master key (CMK) used to encrypt the inventory file.",
+                      "required": true,
+                      "type": "string"
+                    }
+                  ],
+                  "blocks": []
+                },
+                {
+                  "name": "sse_s3",
+                  "description": "(Optional) Specifies to use server-side encryption with Amazon S3-managed keys (SSE-S3) to encrypt the inventory file.  The sse_kms configuration supports the following:",
+                  "cardinality": [
+                    0,
+                    1
+                  ],
+                  "arguments": [],
+                  "blocks": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "filter",
+      "description": "(Optional) Specifies an inventory filter. The inventory only includes objects that meet the filter's criteria (documented below).",
+      "cardinality": [
+        0,
+        1
+      ],
+      "arguments": [
+        {
+          "name": "prefix",
+          "description": "(Optional) Prefix that is prepended to all inventory results.",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "name": "schedule",
+      "description": "(Required) Specifies the schedule for generating inventory results (documented below).",
+      "cardinality": [
+        1,
+        1
+      ],
+      "arguments": [
+        {
+          "name": "frequency",
+          "description": "(Required) Specifies how frequently inventory results are produced. Valid values: `Daily`, `Weekly`. The destination configuration supports the following:",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    }
+  ],
+  "attributes": []
+}

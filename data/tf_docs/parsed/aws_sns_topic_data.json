@@ -1,0 +1,167 @@
+{
+  "resource_name": "Resource: aws_sns_topic",
+  "description": "Provides an SNS topic resource",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_sns_topic\" \"user_updates\" {\n  name = \"user-updates-topic\"\n}"
+    },
+    {
+      "title": "Example with Delivery Policy",
+      "code": "resource \"aws_sns_topic\" \"user_updates\" {\n  name            = \"user-updates-topic\"\n  delivery_policy = <<EOF\n{\n  \"http\": {\n    \"defaultHealthyRetryPolicy\": {\n      \"minDelayTarget\": 20,\n      \"maxDelayTarget\": 20,\n      \"numRetries\": 3,\n      \"numMaxDelayRetries\": 0,\n      \"numNoDelayRetries\": 0,\n      \"numMinDelayRetries\": 0,\n      \"backoffFunction\": \"linear\"\n    },\n    \"disableSubscriptionOverrides\": false,\n    \"defaultThrottlePolicy\": {\n      \"maxReceivesPerSecond\": 1\n    }\n  }\n}\nEOF\n}"
+    },
+    {
+      "title": "Example with Server-side encryption (SSE)",
+      "code": "resource \"aws_sns_topic\" \"user_updates\" {\n  name              = \"user-updates-topic\"\n  kms_master_key_id = \"alias/aws/sns\"\n}"
+    },
+    {
+      "title": "Example with First-In-First-Out (FIFO)",
+      "code": "resource \"aws_sns_topic\" \"user_updates\" {\n  name                        = \"user-updates-topic.fifo\"\n  fifo_topic                  = true\n  content_based_deduplication = true\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_sns_topic.user_updates\n  id = \"arn:aws:sns:us-west-2:123456789012:my-topic\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_sns_topic.user_updates arn:aws:sns:us-west-2:123456789012:my-topic"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "required": false,
+      "description": "- (Optional) The name of the topic. Topic names must be made up of only uppercase and lowercase ASCII letters, numbers, underscores, and hyphens, and must be between 1 and 256 characters long. For a FIFO (first-in-first-out) topic, the name must end with the .fifo suffix. If omitted, Terraform will assign a random, unique name. Conflicts with name_prefix"
+    },
+    {
+      "name": "name_prefix",
+      "required": false,
+      "description": "- (Optional) Creates a unique name beginning with the specified prefix. Conflicts with name"
+    },
+    {
+      "name": "display_name",
+      "required": false,
+      "description": "- (Optional) The display name for the topic"
+    },
+    {
+      "name": "policy",
+      "required": false,
+      "description": "- (Optional) The fully-formed AWS policy as JSON. For more information about building AWS IAM policy documents with Terraform, see the AWS IAM Policy Document Guide."
+    },
+    {
+      "name": "delivery_policy",
+      "required": false,
+      "description": "- (Optional) The SNS delivery policy. More details in the AWS documentation."
+    },
+    {
+      "name": "application_success_feedback_role_arn",
+      "required": false,
+      "description": "- (Optional) The IAM role permitted to receive success feedback for this topic"
+    },
+    {
+      "name": "application_success_feedback_sample_rate",
+      "required": false,
+      "description": "- (Optional) Percentage of success to sample"
+    },
+    {
+      "name": "application_failure_feedback_role_arn",
+      "required": false,
+      "description": "- (Optional) IAM role for failure feedback"
+    },
+    {
+      "name": "http_success_feedback_role_arn",
+      "required": false,
+      "description": "- (Optional) The IAM role permitted to receive success feedback for this topic"
+    },
+    {
+      "name": "http_success_feedback_sample_rate",
+      "required": false,
+      "description": "- (Optional) Percentage of success to sample"
+    },
+    {
+      "name": "http_failure_feedback_role_arn",
+      "required": false,
+      "description": "- (Optional) IAM role for failure feedback"
+    },
+    {
+      "name": "kms_master_key_id",
+      "required": false,
+      "description": "- (Optional) The ID of an AWS-managed customer master key (CMK) for Amazon SNS or a custom CMK. For more information, see Key Terms"
+    },
+    {
+      "name": "signature_version",
+      "required": false,
+      "description": "- (Optional) If SignatureVersion should be 1 (SHA1) or 2 (SHA256). The signature version corresponds to the hashing algorithm used while creating the signature of the notifications, subscription confirmations, or unsubscribe confirmation messages sent by Amazon SNS."
+    },
+    {
+      "name": "tracing_config",
+      "required": false,
+      "description": "- (Optional) Tracing mode of an Amazon SNS topic. Valid values: \"PassThrough\", \"Active\"."
+    },
+    {
+      "name": "fifo_topic",
+      "required": false,
+      "description": "- (Optional) Boolean indicating whether or not to create a FIFO (first-in-first-out) topic. FIFO topics can't deliver messages to customer managed endpoints, such as email addresses, mobile apps, SMS, or HTTP(S) endpoints. These endpoint types aren't guaranteed to preserve strict message ordering. Default is false."
+    },
+    {
+      "name": "archive_policy",
+      "required": false,
+      "description": "- (Optional) The message archive policy for FIFO topics. More details in the AWS documentation."
+    },
+    {
+      "name": "content_based_deduplication",
+      "required": false,
+      "description": "- (Optional) Enables content-based deduplication for FIFO topics. For more information, see the related documentation"
+    },
+    {
+      "name": "lambda_success_feedback_role_arn",
+      "required": false,
+      "description": "- (Optional) The IAM role permitted to receive success feedback for this topic"
+    },
+    {
+      "name": "lambda_success_feedback_sample_rate",
+      "required": false,
+      "description": "- (Optional) Percentage of success to sample"
+    },
+    {
+      "name": "lambda_failure_feedback_role_arn",
+      "required": false,
+      "description": "- (Optional) IAM role for failure feedback"
+    },
+    {
+      "name": "sqs_success_feedback_role_arn",
+      "required": false,
+      "description": "- (Optional) The IAM role permitted to receive success feedback for this topic"
+    },
+    {
+      "name": "sqs_success_feedback_sample_rate",
+      "required": false,
+      "description": "- (Optional) Percentage of success to sample"
+    },
+    {
+      "name": "sqs_failure_feedback_role_arn",
+      "required": false,
+      "description": "- (Optional) IAM role for failure feedback"
+    },
+    {
+      "name": "firehose_success_feedback_role_arn",
+      "required": false,
+      "description": "- (Optional) The IAM role permitted to receive success feedback for this topic"
+    },
+    {
+      "name": "firehose_success_feedback_sample_rate",
+      "required": false,
+      "description": "- (Optional) Percentage of success to sample"
+    },
+    {
+      "name": "firehose_failure_feedback_role_arn",
+      "required": false,
+      "description": "- (Optional) IAM role for failure feedback"
+    },
+    {
+      "name": "tags",
+      "required": false,
+      "description": "- (Optional) Key-value map of resource tags. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level."
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "resource": {
+    "name": "aws_eks_addon",
+    "description": "Manages an EKS add-on."
+  },
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_eks_addon\" \"example\" {\n  cluster_name = aws_eks_cluster.example.name\n  addon_name   = \"vpc-cni\"\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "addon_name",
+      "description": "\u2013 (Required) Name of the EKS add-on. The name must match one of the names returned by describe-addon-versions.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "addon_version",
+      "description": "\u2013 (Optional) The version of the EKS add-on. The version must match one of the versions returned by describe-addon-versions.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "cluster_name",
+      "description": "\u2013 (Required) Name of the EKS Cluster. The following arguments are optional:",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "configuration_values",
+      "description": "(Optional) custom configuration values for addons with single JSON string. This JSON string value must match the JSON schema derived from describe-addon-configuration.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "preserve",
+      "description": "(Optional) Indicates if you want to preserve the created resources when deleting the EKS add-on.",
+      "required": false,
+      "type": "bool"
+    },
+    {
+      "name": "resolve_conflicts",
+      "description": "(Deprecated use the `resolve_conflicts_on_create` and `resolve_conflicts_on_update` attributes instead) Define how to resolve parameter value conflicts when migrating an existing add-on to an Amazon EKS add-on or when applying version updates to the add-on. Valid values are `NONE`, `OVERWRITE` and `PRESERVE`. Note that `PRESERVE` is only valid on addon update, not for initial addon creation. If you need to set this to `PRESERVE`, use the `resolve_conflicts_on_create` and `resolve_conflicts_on_update` attributes instead. For more details check UpdateAddon API Docs.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "resolve_conflicts_on_create",
+      "description": "(Optional) How to resolve field value conflicts when migrating a self-managed add-on to an Amazon EKS add-on. Valid values are `NONE` and `OVERWRITE`. For more details see the CreateAddon API Docs.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "resolve_conflicts_on_update",
+      "description": "(Optional) How to resolve field value conflicts for an Amazon EKS add-on if you've changed a value from the Amazon EKS default value. Valid values are `NONE`, `OVERWRITE`, and `PRESERVE`. For more details see the UpdateAddon API Docs.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "service_account_role_arn",
+      "description": "(Optional) The Amazon Resource Name (ARN) of an existing IAM role to bind to the add-on's service account. The role must be assigned the IAM permissions required by the add-on. If you don't specify an existing IAM role, then the add-on uses the permissions assigned to the node IAM role. For more information, see Amazon EKS node IAM role in the Amazon EKS User Guide. Note:To specify an existing IAM role, you must have an IAM OpenID Connect (OIDC) provider created for your cluster. For more information, see Enabling IAM roles for service accounts on your cluster in the Amazon EKS User Guide. addon_version \u2013 (Optional) The version of the EKS add-on. The version must match one of the versions returned by describe-addon-versions. configuration_values - (Optional) custom configuration values for addons with single JSON string. This JSON string value must match the JSON schema derived from describe-addon-configuration. resolve_conflicts_on_create - (Optional) How to resolve field value conflicts when migrating a self-managed add-on to an Amazon EKS add-on. Valid values are NONE and OVERWRITE. For more details see the CreateAddon API Docs. resolve_conflicts_on_update - (Optional) How to resolve field value conflicts for an Amazon EKS add-on if you've changed a value from the Amazon EKS default value. Valid values are NONE, OVERWRITE, and PRESERVE. For more details see the UpdateAddon API Docs. resolve_conflicts - (Deprecated use the resolve_conflicts_on_create and resolve_conflicts_on_update attributes instead) Define how to resolve parameter value conflicts when migrating an existing add-on to an Amazon EKS add-on or when applying version updates to the add-on. Valid values are NONE, OVERWRITE and PRESERVE. Note that PRESERVE is only valid on addon update, not for initial addon creation. If you need to set this to PRESERVE, use the resolve_conflicts_on_create and resolve_conflicts_on_update attributes instead. For more details check UpdateAddon API Docs. tags - (Optional) Key-value map of resource tags. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level. pod_identity_association - (Optional) Configuration block with EKS Pod Identity association settings. See pod_identity_association below for details. preserve - (Optional) Indicates if you want to preserve the created resources when deleting the EKS add-on. service_account_role_arn - (Optional) The Amazon Resource Name (ARN) of an existing IAM role to bind to the add-on's service account. The role must be assigned the IAM permissions required by the add-on. If you don't specify an existing IAM role, then the add-on uses the permissions assigned to the node IAM role. For more information, see Amazon EKS node IAM role in the Amazon EKS User Guide. To specify an existing IAM role, you must have an IAM OpenID Connect (OIDC) provider created for your cluster. For more information, see Enabling IAM roles for service accounts on your cluster in the Amazon EKS User Guide.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "tags",
+      "description": "(Optional) Key-value map of resource tags. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "map(string)"
+    },
+    {
+      "name": "tags_all",
+      "description": "",
+      "required": false,
+      "type": "map(string)"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "pod_identity_association",
+      "description": "(Optional) Configuration block with EKS Pod Identity association settings. See `pod_identity_association` below for details.",
+      "cardinality": [
+        0,
+        0
+      ],
+      "arguments": [
+        {
+          "name": "role_arn",
+          "description": "(Required) The Amazon Resource Name (ARN) of the IAM role to associate with the service account. The EKS Pod Identity agent manages credentials to assume this role for applications in the containers in the pods that use this service account.",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "service_account",
+          "description": "(Required) The name of the Kubernetes service account inside the cluster to associate the IAM credentials with.",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "name": "timeouts",
+      "description": "",
+      "cardinality": [
+        0,
+        0
+      ],
+      "arguments": [
+        {
+          "name": "create",
+          "description": "",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "delete",
+          "description": "",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "update",
+          "description": "",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    }
+  ],
+  "attributes": [
+    {
+      "name": "arn",
+      "description": "Amazon Resource Name (ARN) of the EKS add-on.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "created_at",
+      "description": "Date and time in RFC3339 format that the EKS add-on was created.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "modified_at",
+      "description": "Date and time in RFC3339 format that the EKS add-on was updated.",
+      "optional": false,
+      "type": "string"
+    }
+  ]
+}

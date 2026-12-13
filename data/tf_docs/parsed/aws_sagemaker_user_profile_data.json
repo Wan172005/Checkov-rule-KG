@@ -1,0 +1,50 @@
+{
+  "resource_name": "Resource: aws_sagemaker_user_profile",
+  "description": "Provides a SageMaker AI User Profile resource.",
+  "examples": [
+    {
+      "title": "Basic usage",
+      "code": "resource \"aws_sagemaker_user_profile\" \"example\" {\n  domain_id         = aws_sagemaker_domain.test.id\n  user_profile_name = \"example\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_sagemaker_user_profile.test_user_profile\n  id = \"arn:aws:sagemaker:us-west-2:123456789012:user-profile/domain-id/profile-name\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_sagemaker_user_profile.test_user_profile arn:aws:sagemaker:us-west-2:123456789012:user-profile/domain-id/profile-name"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "domain_id",
+      "required": true,
+      "description": "- (Required) The ID of the associated Domain."
+    },
+    {
+      "name": "single_sign_on_user_identifier",
+      "required": false,
+      "description": "- (Optional) A specifier for the type of value specified in single_sign_on_user_value. Currently, the only supported value is UserName. If the Domain's AuthMode is SSO, this field is required. If the Domain's AuthMode is not SSO, this field cannot be specified."
+    },
+    {
+      "name": "single_sign_on_user_value",
+      "required": true,
+      "description": "- (Required) The username of the associated AWS Single Sign-On User for this User Profile. If the Domain's AuthMode is SSO, this field is required, and must match a valid username of a user in your directory. If the Domain's AuthMode is not SSO, this field cannot be specified."
+    },
+    {
+      "name": "tags",
+      "required": false,
+      "description": "- (Optional) A map of tags to assign to the resource. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level."
+    },
+    {
+      "name": "user_profile_name",
+      "required": true,
+      "description": "- (Required) The name for the User Profile."
+    },
+    {
+      "name": "user_settings",
+      "required": true,
+      "description": "- (Required) The user settings. See User Settings below."
+    }
+  ]
+}

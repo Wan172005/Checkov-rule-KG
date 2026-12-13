@@ -1,0 +1,66 @@
+{
+  "resource": {
+    "name": "aws_s3_bucket_server_side_encryption_configuration",
+    "description": "Provides a S3 bucket server-side encryption configuration resource."
+  },
+  "examples": [
+    {
+      "title": "Example",
+      "code": "resource \"aws_kms_key\" \"mykey\" {\n  description             = \"This key is used to encrypt bucket objects\"\n  deletion_window_in_days = 10\n}\n\nresource \"aws_s3_bucket\" \"mybucket\" {\n  bucket = \"mybucket\"\n}\n\nresource \"aws_s3_bucket_server_side_encryption_configuration\" \"example\" {\n  bucket = aws_s3_bucket.mybucket.id\n\n  rule {\n    apply_server_side_encryption_by_default {\n      kms_master_key_id = aws_kms_key.mykey.arn\n      sse_algorithm     = \"aws:kms\"\n    }\n  }\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "bucket",
+      "description": "- (Required, Forces new resource) ID (name) of the bucket.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "expected_bucket_owner",
+      "description": "- (Optional, Forces new resource) Account ID of the expected bucket owner.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "rule",
+      "description": "- (Required) Set of server-side encryption configuration rules. See below. Currently, only a single rule is supported.",
+      "required": true,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "apply_server_side_encryption_by_default",
+          "description": "- (Optional) Single object for setting server-side encryption by default. See below.",
+          "required": false,
+          "type": "block",
+          "arguments": [
+            {
+              "name": "sse_algorithm",
+              "description": "- (Required) Server-side encryption algorithm to use. Valid values are AES256, aws:kms, and aws:kms:dsse",
+              "required": true,
+              "type": "argument"
+            },
+            {
+              "name": "kms_master_key_id",
+              "description": "- (Optional) AWS KMS master key ID used for the SSE-KMS encryption. This can only be used when you set the value of sse_algorithm as aws:kms. The default aws/s3 AWS KMS master key is used if this element is absent while the sse_algorithm is aws:kms.",
+              "required": false,
+              "type": "argument"
+            }
+          ]
+        },
+        {
+          "name": "bucket_key_enabled",
+          "description": "- (Optional) Whether or not to use Amazon S3 Bucket Keys for SSE-KMS.",
+          "required": false,
+          "type": "argument"
+        }
+      ]
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "id",
+      "description": "- The bucket or bucket and expected_bucket_owner separated by a comma (,) if the latter is provided."
+    }
+  ]
+}

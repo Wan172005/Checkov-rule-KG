@@ -1,0 +1,53 @@
+{
+  "resource_name": "Resource: aws_dlm_lifecycle_policy",
+  "description": "Provides a Data Lifecycle Manager (DLM) lifecycle policy for managing snapshots.",
+  "examples": [
+    {
+      "title": "Basic",
+      "code": "data \"aws_iam_policy_document\" \"assume_role\" {\n  statement {\n    effect = \"Allow\"\n\n    principals {\n      type        = \"Service\"\n      identifiers = [\"dlm.amazonaws.com\"]\n    }\n\n    actions = [\"sts:AssumeRole\"]\n  }\n}\n\nresource \"aws_iam_role\" \"dlm_lifecycle_role\" {\n  name               = \"dlm-lifecycle-role\"\n  assume_role_policy = data.aws_iam_policy_document.assume_role.json\n}\n\ndata \"aws_iam_policy_document\" \"dlm_lifecycle\" {\n  statement {\n    effect = \"Allow\"\n\n    actions = [\n      \"ec2:CreateSnapshot\",\n      \"ec2:CreateSnapshots\",\n      \"ec2:DeleteSnapshot\",\n      \"ec2:DescribeInstances\",\n      \"ec2:DescribeVolumes\",\n      \"ec2:DescribeSnapshots\",\n    ]\n\n    resources = [\"*\"]\n  }\n\n  statement {\n    effect    = \"Allow\"\n    actions   = [\"ec2:CreateTags\"]\n    resources = [\"arn:aws:ec2:*::snapshot/*\"]\n  }\n}\n\nresource \"aws_iam_role_policy\" \"dlm_lifecycle\" {\n  name   = \"dlm-lifecycle-policy\"\n  role   = aws_iam_role.dlm_lifecycle_role.id\n  policy = data.aws_iam_policy_document.dlm_lifecycle.json\n}\n\nresource \"aws_dlm_lifecycle_policy\" \"example\" {\n  description        = \"example DLM lifecycle policy\"\n  execution_role_arn = aws_iam_role.dlm_lifecycle_role.arn\n  state              = \"ENABLED\"\n\n  policy_details {\n    resource_types = [\"VOLUME\"]\n\n    schedule {\n      name = \"2 weeks of daily snapshots\"\n\n      create_rule {\n        interval      = 24\n        interval_unit = \"HOURS\"\n        times         = [\"23:45\"]\n      }\n\n      retain_rule {\n        count = 14\n      }\n\n      tags_to_add = {\n        SnapshotCreator = \"DLM\"\n      }\n\n      copy_tags = false\n    }\n\n    target_tags = {\n      Snapshot = \"true\"\n    }\n  }\n}"
+    },
+    {
+      "title": "Example Cross-Region Snapshot Copy Usage",
+      "code": "# ...other configuration...\ndata \"aws_caller_identity\" \"current\" {}\n\ndata \"aws_iam_policy_document\" \"key\" {\n  statement {\n    sid    = \"Enable IAM User Permissions\"\n    effect = \"Allow\"\n\n    principals {\n      type        = \"AWS\"\n      identifiers = [\"arn:aws:iam::${data.aws_caller_identity.current.account_id}:root\"]\n    }\n\n    actions   = [\"kms:*\"]\n    resources = [\"*\"]\n  }\n}\n\nresource \"aws_kms_key\" \"dlm_cross_region_copy_cmk\" {\n  provider    = aws.alternate\n  description = \"Example Alternate Region KMS Key\"\n  policy      = data.aws_iam_policy_document.key.json\n}\n\nresource \"aws_dlm_lifecycle_policy\" \"example\" {\n  description        = \"example DLM lifecycle policy\"\n  execution_role_arn = aws_iam_role.dlm_lifecycle_role.arn\n  state              = \"ENABLED\"\n\n  policy_details {\n    resource_types = [\"VOLUME\"]\n\n    schedule {\n      name = \"2 weeks of daily snapshots\"\n\n      create_rule {\n        interval      = 24\n        interval_unit = \"HOURS\"\n        times         = [\"23:45\"]\n      }\n\n      retain_rule {\n        count = 14\n      }\n\n      tags_to_add = {\n        SnapshotCreator = \"DLM\"\n      }\n\n      copy_tags = false\n\n      cross_region_copy_rule {\n        target    = \"us-west-2\"\n        encrypted = true\n        cmk_arn   = aws_kms_key.dlm_cross_region_copy_cmk.arn\n        copy_tags = true\n        retain_rule {\n          interval      = 30\n          interval_unit = \"DAYS\"\n        }\n      }\n    }\n\n    target_tags = {\n      Snapshot = \"true\"\n    }\n  }\n}"
+    },
+    {
+      "title": "Example Event Based Policy Usage",
+      "code": "data \"aws_caller_identity\" \"current\" {}\n\nresource \"aws_dlm_lifecycle_policy\" \"example\" {\n  description        = \"tf-acc-basic\"\n  execution_role_arn = aws_iam_role.example.arn\n\n  policy_details {\n    policy_type = \"EVENT_BASED_POLICY\"\n\n    action {\n      name = \"tf-acc-basic\"\n      cross_region_copy {\n        encryption_configuration {}\n        retain_rule {\n          interval      = 15\n          interval_unit = \"MONTHS\"\n        }\n\n        target = \"us-east-1\"\n      }\n    }\n\n    event_source {\n      type = \"MANAGED_CWE\"\n      parameters {\n        description_regex = \"^.*Created for policy: policy-1234567890abcdef0.*$\"\n        event_type        = \"shareSnapshot\"\n        snapshot_owner    = [data.aws_caller_identity.current.account_id]\n      }\n    }\n  }\n}\n\ndata \"aws_iam_policy\" \"example\" {\n  name = \"AWSDataLifecycleManagerServiceRole\"\n}\n\nresource \"aws_iam_role_policy_attachment\" \"example\" {\n  role       = aws_iam_role.example.id\n  policy_arn = data.aws_iam_policy.example.arn\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_dlm_lifecycle_policy.example\n  id = \"policy-abcdef12345678901\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_dlm_lifecycle_policy.example policy-abcdef12345678901"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "description",
+      "required": true,
+      "description": "- (Required) A description for the DLM lifecycle policy."
+    },
+    {
+      "name": "execution_role_arn",
+      "required": true,
+      "description": "- (Required) The ARN of an IAM role that is able to be assumed by the DLM service."
+    },
+    {
+      "name": "policy_details",
+      "required": true,
+      "description": "- (Required) See the policy_details configuration block. Max of 1."
+    },
+    {
+      "name": "state",
+      "required": false,
+      "description": "- (Optional) Whether the lifecycle policy should be enabled or disabled. ENABLED or DISABLED are valid values. Defaults to ENABLED."
+    },
+    {
+      "name": "tags",
+      "required": false,
+      "description": "- (Optional) Key-value map of resource tags. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level."
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "resource": {
+    "name": "aws_cloudfront_origin_access_control",
+    "description": "Manages an AWS CloudFront Origin Access Control, which is used by CloudFront Distributions with an Amazon S3 bucket as the origin."
+  },
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_cloudfront_origin_access_control\" \"example\" {\n  name                              = \"example\"\n  description                       = \"Example Policy\"\n  origin_access_control_origin_type = \"s3\"\n  signing_behavior                  = \"always\"\n  signing_protocol                  = \"sigv4\"\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "name",
+      "description": "- (Required) A name that identifies the Origin Access Control.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "description",
+      "description": "- (Optional) The description of the Origin Access Control. Defaults to \"Managed by Terraform\" if omitted.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "origin_access_control_origin_type",
+      "description": "- (Required) The type of origin that this Origin Access Control is for. Valid values are lambda, mediapackagev2, mediastore, and s3.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "signing_behavior",
+      "description": "- (Required) Specifies which requests CloudFront signs. Specify always for the most common use case. Allowed values: always, never, and no-override.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "signing_protocol",
+      "description": "- (Required) Determines how CloudFront signs (authenticates) requests. The only valid value is sigv4.",
+      "required": true,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "arn",
+      "description": "- The Origin Access Control ARN."
+    },
+    {
+      "name": "id",
+      "description": "- The unique identifier of this Origin Access Control."
+    },
+    {
+      "name": "etag",
+      "description": "- The current version of this Origin Access Control."
+    }
+  ]
+}

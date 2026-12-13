@@ -1,0 +1,49 @@
+{
+  "resource_name": "Resource: aws_eks_fargate_profile",
+  "description": "Manages an EKS Fargate Profile.",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_eks_fargate_profile\" \"example\" {\n  cluster_name           = aws_eks_cluster.example.name\n  fargate_profile_name   = \"example\"\n  pod_execution_role_arn = aws_iam_role.example.arn\n  subnet_ids             = aws_subnet.example[*].id\n\n  selector {\n    namespace = \"example\"\n  }\n}"
+    },
+    {
+      "title": "Example IAM Role for EKS Fargate Profile",
+      "code": "resource \"aws_iam_role\" \"example\" {\n  name = \"eks-fargate-profile-example\"\n\n  assume_role_policy = jsonencode({\n    Statement = [{\n      Action = \"sts:AssumeRole\"\n      Effect = \"Allow\"\n      Principal = {\n        Service = \"eks-fargate-pods.amazonaws.com\"\n      }\n    }]\n    Version = \"2012-10-17\"\n  })\n}\n\nresource \"aws_iam_role_policy_attachment\" \"example-AmazonEKSFargatePodExecutionRolePolicy\" {\n  policy_arn = \"arn:aws:iam::aws:policy/AmazonEKSFargatePodExecutionRolePolicy\"\n  role       = aws_iam_role.example.name\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_eks_fargate_profile.my_fargate_profile\n  id = \"my_cluster:my_fargate_profile\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_eks_fargate_profile.my_fargate_profile my_cluster:my_fargate_profile"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "cluster_name",
+      "required": true,
+      "description": "\u2013 (Required) Name of the EKS Cluster."
+    },
+    {
+      "name": "fargate_profile_name",
+      "required": true,
+      "description": "\u2013 (Required) Name of the EKS Fargate Profile."
+    },
+    {
+      "name": "pod_execution_role_arn",
+      "required": true,
+      "description": "\u2013 (Required) Amazon Resource Name (ARN) of the IAM Role that provides permissions for the EKS Fargate Profile."
+    },
+    {
+      "name": "selector",
+      "required": true,
+      "description": "- (Required) Configuration block(s) for selecting Kubernetes Pods to execute with this EKS Fargate Profile. Detailed below."
+    },
+    {
+      "name": "subnet_ids",
+      "required": true,
+      "description": "\u2013 (Required) Identifiers of private EC2 Subnets to associate with the EKS Fargate Profile. These subnets must have the following resource tag: kubernetes.io/cluster/CLUSTER_NAME (where CLUSTER_NAME is replaced with the name of the EKS Cluster)."
+    }
+  ]
+}

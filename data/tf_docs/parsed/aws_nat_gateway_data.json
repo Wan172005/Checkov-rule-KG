@@ -1,0 +1,72 @@
+{
+  "resource_name": "Resource: aws_nat_gateway",
+  "description": "Provides a resource to create a VPC NAT Gateway.",
+  "examples": [
+    {
+      "title": "Public NAT",
+      "code": "resource \"aws_nat_gateway\" \"example\" {\n  allocation_id = aws_eip.example.id\n  subnet_id     = aws_subnet.example.id\n\n  tags = {\n    Name = \"gw NAT\"\n  }\n\n  # To ensure proper ordering, it is recommended to add an explicit dependency\n  # on the Internet Gateway for the VPC.\n  depends_on = [aws_internet_gateway.example]\n}"
+    },
+    {
+      "title": "Public NAT with Secondary Private IP Addresses",
+      "code": "resource \"aws_nat_gateway\" \"example\" {\n  allocation_id                  = aws_eip.example.id\n  subnet_id                      = aws_subnet.example.id\n  secondary_allocation_ids       = [aws_eip.secondary.id]\n  secondary_private_ip_addresses = [\"10.0.1.5\"]\n}"
+    },
+    {
+      "title": "Private NAT",
+      "code": "resource \"aws_nat_gateway\" \"example\" {\n  connectivity_type = \"private\"\n  subnet_id         = aws_subnet.example.id\n}"
+    },
+    {
+      "title": "Private NAT with Secondary Private IP Addresses",
+      "code": "resource \"aws_nat_gateway\" \"example\" {\n  connectivity_type                  = \"private\"\n  subnet_id                          = aws_subnet.example.id\n  secondary_private_ip_address_count = 7\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_nat_gateway.private_gw\n  id = \"nat-05dba92075d71c408\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_nat_gateway.private_gw nat-05dba92075d71c408"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "allocation_id",
+      "required": false,
+      "description": "- (Optional) The Allocation ID of the Elastic IP address for the NAT Gateway. Required for connectivity_type of public."
+    },
+    {
+      "name": "connectivity_type",
+      "required": false,
+      "description": "- (Optional) Connectivity type for the NAT Gateway. Valid values are private and public. Defaults to public."
+    },
+    {
+      "name": "private_ip",
+      "required": false,
+      "description": "- (Optional) The private IPv4 address to assign to the NAT Gateway. If you don't provide an address, a private IPv4 address will be automatically assigned."
+    },
+    {
+      "name": "subnet_id",
+      "required": true,
+      "description": "- (Required) The Subnet ID of the subnet in which to place the NAT Gateway."
+    },
+    {
+      "name": "secondary_allocation_ids",
+      "required": false,
+      "description": "- (Optional) A list of secondary allocation EIP IDs for this NAT Gateway."
+    },
+    {
+      "name": "secondary_private_ip_address_count",
+      "required": false,
+      "description": "- (Optional) [Private NAT Gateway only] The number of secondary private IPv4 addresses you want to assign to the NAT Gateway."
+    },
+    {
+      "name": "secondary_private_ip_addresses",
+      "required": false,
+      "description": "- (Optional) A list of secondary private IPv4 addresses to assign to the NAT Gateway."
+    },
+    {
+      "name": "tags",
+      "required": false,
+      "description": "- (Optional) A map of tags to assign to the resource. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "resource_name": "Resource: aws_opensearchserverless_collection",
+  "description": "Terraform resource for managing an AWS OpenSearch Serverless Collection.",
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_opensearchserverless_security_policy\" \"example\" {\n  name = \"example\"\n  type = \"encryption\"\n  policy = jsonencode({\n    \"Rules\" = [\n      {\n        \"Resource\" = [\n          \"collection/example\"\n        ],\n        \"ResourceType\" = \"collection\"\n      }\n    ],\n    \"AWSOwnedKey\" = true\n  })\n}\n\nresource \"aws_opensearchserverless_collection\" \"example\" {\n  name = \"example\"\n\n  depends_on = [aws_opensearchserverless_security_policy.example]\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_opensearchserverless_collection.example\n  id = \"example\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_opensearchserverless_collection.example example"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "required": true,
+      "description": "- (Required) Name of the collection."
+    }
+  ]
+}

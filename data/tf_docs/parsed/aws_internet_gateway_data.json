@@ -1,0 +1,34 @@
+{
+  "resource_name": "Resource: aws_internet_gateway",
+  "description": "Provides a resource to create a VPC Internet Gateway.",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_internet_gateway\" \"gw\" {\n  vpc_id = aws_vpc.main.id\n\n  tags = {\n    Name = \"main\"\n  }\n}"
+    },
+    {
+      "title": "Argument Reference",
+      "code": "resource \"aws_internet_gateway\" \"gw\" {\n  vpc_id = aws_vpc.main.id\n}\n\nresource \"aws_instance\" \"foo\" {\n  # ... other arguments ...\n\n  depends_on = [aws_internet_gateway.gw]\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_internet_gateway.gw\n  id = \"igw-c0a643a9\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_internet_gateway.gw igw-c0a643a9"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "vpc_id",
+      "required": false,
+      "description": "- (Optional) The VPC ID to create in.  See the aws_internet_gateway_attachment resource for an alternate way to attach an Internet Gateway to a VPC."
+    },
+    {
+      "name": "tags",
+      "required": false,
+      "description": "- (Optional) A map of tags to assign to the resource. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level."
+    }
+  ]
+}

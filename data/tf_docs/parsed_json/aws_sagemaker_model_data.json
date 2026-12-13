@@ -1,0 +1,208 @@
+{
+  "resource": {
+    "name": "aws_sagemaker_model",
+    "description": "Provides a SageMaker AI model resource."
+  },
+  "examples": [
+    {
+      "title": "Example",
+      "code": "resource \"aws_sagemaker_model\" \"example\" {\n  name               = \"my-model\"\n  execution_role_arn = aws_iam_role.example.arn\n\n  primary_container {\n    image = data.aws_sagemaker_prebuilt_ecr_image.test.registry_path\n  }\n}\n\nresource \"aws_iam_role\" \"example\" {\n  assume_role_policy = data.aws_iam_policy_document.assume_role.json\n}\n\ndata \"aws_iam_policy_document\" \"assume_role\" {\n  statement {\n    actions = [\"sts:AssumeRole\"]\n\n    principals {\n      type        = \"Service\"\n      identifiers = [\"sagemaker.amazonaws.com\"]\n    }\n  }\n}\n\ndata \"aws_sagemaker_prebuilt_ecr_image\" \"test\" {\n  repository_name = \"kmeans\"\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "name",
+      "description": "- (Optional) The name of the model (must be unique). If omitted, Terraform will assign a random, unique name.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "primary_container",
+      "description": "- (Optional) The primary docker image containing inference code that is used when the model is deployed for predictions.  If not specified, the container argument is required. Fields are documented below.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "execution_role_arn",
+      "description": "- (Required) A role that SageMaker AI can assume to access model artifacts and docker images for deployment.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "inference_execution_config",
+      "description": "- (Optional) Specifies details of how containers in a multi-container endpoint are called. see Inference Execution Config.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "container",
+      "description": "-  Specifies containers in the inference pipeline. If not specified, the primary_container argument is required. Fields are documented below.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "enable_network_isolation",
+      "description": "- Isolates the model container. No inbound or outbound network calls can be made to or from the model container.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "vpc_config",
+      "description": "- Specifies the VPC that you want your model to connect to. VpcConfig is used in hosting services and in batch transform.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "tags",
+      "description": "- (Optional) A map of tags to assign to the resource. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "image",
+      "description": "- (Optional) The registry path where the inference code image is stored in Amazon ECR.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "mode",
+      "description": "- (Optional) The container hosts value SingleModel/MultiModel. The default value is SingleModel.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "model_data_url",
+      "description": "- (Optional) The URL for the S3 location where model artifacts are stored.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "model_package_name",
+      "description": "- (Optional) The Amazon Resource Name (ARN) of the model package to use to create the model.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "model_data_source",
+      "description": "- (Optional) The location of model data to deploy. Use this for uncompressed model deployment. For information about how to deploy an uncompressed model, see Deploying uncompressed models in the AWS SageMaker AI Developer Guide.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "s3_data_source",
+          "description": "- (Required) The S3 location of model data to deploy.",
+          "required": true,
+          "type": "block",
+          "arguments": [
+            {
+              "name": "compression_type",
+              "description": "- (Required) How the model data is prepared. Allowed values are: None and Gzip.",
+              "required": true,
+              "type": "argument"
+            },
+            {
+              "name": "s3_data_type",
+              "description": "- (Required) The type of model data to deploy. Allowed values are: S3Object and S3Prefix.",
+              "required": true,
+              "type": "argument"
+            },
+            {
+              "name": "s3_uri",
+              "description": "- (Required) The S3 path of model data to deploy.",
+              "required": true,
+              "type": "argument"
+            },
+            {
+              "name": "model_access_config",
+              "description": "- (Optional) Specifies the access configuration file for the ML model. You can explicitly accept the model end-user license agreement (EULA) within the [model_access_config configuration block]. see Model Access Config.",
+              "required": false,
+              "type": "block",
+              "arguments": [
+                {
+                  "name": "accept_eula",
+                  "description": "- (Required) Specifies agreement to the model end-user license agreement (EULA). The AcceptEula value must be explicitly defined as true in order to accept the EULA that this model requires. You are responsible for reviewing and complying with any applicable license terms and making sure they are acceptable for your use case before downloading or using a model.",
+                  "required": true,
+                  "type": "argument"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "container_hostname",
+      "description": "- (Optional) The DNS host name for the container.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "environment",
+      "description": "- (Optional) Environment variables for the Docker container.\nA list of key value pairs.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "image_config",
+      "description": "- (Optional) Specifies whether the model container is in Amazon ECR or a private Docker registry accessible from your Amazon Virtual Private Cloud (VPC). For more information see Using a Private Docker Registry for Real-Time Inference Containers. see Image Config.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "repository_access_mode",
+          "description": "- (Required) Specifies whether the model container is in Amazon ECR or a private Docker registry accessible from your Amazon Virtual Private Cloud (VPC). Allowed values are: Platform and Vpc.",
+          "required": true,
+          "type": "argument"
+        },
+        {
+          "name": "repository_auth_config",
+          "description": "- (Optional) Specifies an authentication configuration for the private docker registry where your model image is hosted. Specify a value for this property only if you specified Vpc as the value for the RepositoryAccessMode field, and the private Docker registry where the model image is hosted requires authentication. see Repository Auth Config.",
+          "required": false,
+          "type": "block",
+          "arguments": [
+            {
+              "name": "repository_credentials_provider_arn",
+              "description": "- (Required) The Amazon Resource Name (ARN) of an AWS Lambda function that provides credentials to authenticate to the private Docker registry where your model image is hosted. For information about how to create an AWS Lambda function, see Create a Lambda function with the console in the AWS Lambda Developer Guide.",
+              "required": true,
+              "type": "argument"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "inference_specification_name",
+      "description": "- (Optional) The inference specification name in the model package version.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "multi_model_config",
+      "description": "- (Optional) Specifies additional configuration for multi-model endpoints. see Multi Model Config.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "model_cache_setting",
+          "description": "- (Optional) Whether to cache models for a multi-model endpoint. By default, multi-model endpoints cache models so that a model does not have to be loaded into memory each time it is invoked. Some use cases do not benefit from model caching. For example, if an endpoint hosts a large number of models that are each invoked infrequently, the endpoint might perform better if you disable model caching. To disable model caching, set the value of this parameter to Disabled. Allowed values are: Enabled and Disabled.",
+          "required": false,
+          "type": "argument"
+        }
+      ]
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "name",
+      "description": "- The name of the model."
+    },
+    {
+      "name": "arn",
+      "description": "- The Amazon Resource Name (ARN) assigned by AWS to this model."
+    },
+    {
+      "name": "tags_all",
+      "description": "- A map of tags assigned to the resource, including those inherited from the provider default_tags configuration block."
+    }
+  ]
+}

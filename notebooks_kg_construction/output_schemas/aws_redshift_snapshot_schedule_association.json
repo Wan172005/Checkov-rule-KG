@@ -1,0 +1,34 @@
+{
+  "resource": {
+    "name": "aws_redshift_snapshot_schedule_association",
+    "description": ""
+  },
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_redshift_cluster\" \"default\" {\n  cluster_identifier = \"tf-redshift-cluster\"\n  database_name      = \"mydb\"\n  master_username    = \"foo\"\n  master_password    = \"Mustbe8characters\"\n  node_type          = \"dc1.large\"\n  cluster_type       = \"single-node\"\n}\n\nresource \"aws_redshift_snapshot_schedule\" \"default\" {\n  identifier = \"tf-redshift-snapshot-schedule\"\n  definitions = [\n    \"rate(12 hours)\",\n  ]\n}\n\nresource \"aws_redshift_snapshot_schedule_association\" \"default\" {\n  cluster_identifier  = aws_redshift_cluster.default.id\n  schedule_identifier = aws_redshift_snapshot_schedule.default.id\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "cluster_identifier",
+      "description": "(Required, Forces new resource) The cluster identifier.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "schedule_identifier",
+      "description": "(Required, Forces new resource) The snapshot schedule identifier.",
+      "required": true,
+      "type": "string"
+    }
+  ],
+  "blocks": [],
+  "attributes": []
+}

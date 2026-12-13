@@ -1,0 +1,91 @@
+{
+  "checkov_revision": "375ed1dc5ea2cf679e6fa60fd4777d62d18ca1cf",
+  "scope": "Single root Terraform file. Each row is a reviewed rule/resource pair, not a verdict for the entire file.",
+  "cases": [
+    {
+      "case": "0",
+      "checks": [
+        {"rule_id": "CKV2_AWS_39", "resource": "aws_route53_zone.primary", "expected": "pass", "evidence": "aws_route53_query_log.example_com uses this hosted zone's zone_id."}
+      ]
+    },
+    {
+      "case": "1",
+      "checks": [
+        {"rule_id": "CKV2_AWS_11", "resource": "aws_vpc.example", "expected": "fail", "evidence": "The VPC is referenced by the hosted zone but has no linked VPC flow log."},
+        {"rule_id": "CKV2_AWS_11", "resource": "aws_vpc.alternate", "expected": "fail", "evidence": "The alternate VPC is associated with the hosted zone but has no linked VPC flow log."}
+      ]
+    },
+    {
+      "case": "2",
+      "checks": [
+        {"rule_id": "CKV2_AWS_39", "resource": "aws_route53_zone.primary", "expected": "fail", "evidence": "The hosted zone is public. The Route 53 DNS record references it, but a query logging configuration is absent."}
+      ]
+    },
+    {
+      "case": "4",
+      "checks": [
+        {"rule_id": "CKV2_AWS_39", "resource": "aws_route53_zone.public", "expected": "fail", "evidence": "The public hosted zone has a DNS record and no query logging configuration."},
+        {"rule_id": "CKV2_AWS_39", "resource": "aws_route53_zone.private", "expected": "pass", "evidence": "The vpc block identifies a private hosted zone and satisfies the alternative branch of the policy."}
+      ]
+    },
+    {
+      "case": "9",
+      "checks": [
+        {"rule_id": "CKV2_AWS_6", "resource": "aws_s3_bucket.sample_bucket", "expected": "fail", "evidence": "The bucket has an object referencing it and no linked Public Access Block."},
+        {"rule_id": "CKV2_AWS_61", "resource": "aws_s3_bucket.sample_bucket", "expected": "fail", "evidence": "There is neither an inline lifecycle rule nor a referenced bucket lifecycle configuration."},
+        {"rule_id": "CKV2_AWS_62", "resource": "aws_s3_bucket.sample_bucket", "expected": "fail", "evidence": "No bucket notification resource is linked to this bucket."},
+        {"rule_id": "CKV_AWS_18", "resource": "aws_s3_bucket.sample_bucket", "expected": "fail", "evidence": "Neither inline logging nor a linked S3 logging configuration is defined."},
+        {"rule_id": "CKV_AWS_21", "resource": "aws_s3_bucket.sample_bucket", "expected": "fail", "evidence": "There is neither enabled inline versioning nor a linked enabled versioning resource."}
+      ]
+    },
+    {
+      "case": "106",
+      "checks": [
+        {"rule_id": "CKV2_AWS_6", "resource": "aws_s3_bucket.backstage", "expected": "pass", "evidence": "The Public Access Block references the backstage bucket and sets both block_public_acls and block_public_policy to true."}
+      ]
+    },
+    {
+      "case": "109",
+      "checks": [
+        {"rule_id": "CKV2_AWS_61", "resource": "aws_s3_bucket.wellcomecollection-platform-infra", "expected": "pass", "evidence": "The bucket lifecycle configuration references this specific bucket."}
+      ]
+    },
+    {
+      "case": "117",
+      "checks": [
+        {"rule_id": "CKV2_AWS_62", "resource": "aws_s3_bucket.bucket", "expected": "pass", "evidence": "The bucket property of the notification resource refers to this bucket."}
+      ]
+    },
+    {
+      "case": "121",
+      "checks": [
+        {"rule_id": "CKV_AWS_18", "resource": "aws_s3_bucket.example", "expected": "pass", "evidence": "The bucket field of the logging resource refers to this source bucket. The target_bucket field identifies a separate log destination."},
+        {"rule_id": "CKV_AWS_18", "resource": "aws_s3_bucket.log_bucket", "expected": "fail", "evidence": "This bucket is the destination in target_bucket and has no logging configuration of its own. The source bucket is specified separately in the bucket field."}
+      ]
+    },
+    {
+      "case": "151",
+      "checks": [
+        {"rule_id": "CKV2_AWS_75", "resource": "aws_lambda_function.example_lambda", "expected": "pass", "evidence": "There is a function invocation but no associated Lambda Function URL. The rule allows the branch without a Function URL."}
+      ]
+    },
+    {
+      "case": "286",
+      "checks": [
+        {"rule_id": "CKV2_AWS_6", "resource": "aws_s3_bucket.example", "expected": "pass", "evidence": "The separate Public Access Block is attached to this bucket and enables both required flags."}
+      ]
+    },
+    {
+      "case": "290",
+      "checks": [
+        {"rule_id": "CKV_AWS_21", "resource": "aws_s3_bucket.example", "expected": "pass", "evidence": "A linked versioning configuration has status Enabled."}
+      ]
+    },
+    {
+      "case": "291",
+      "checks": [
+        {"rule_id": "CKV_AWS_21", "resource": "aws_s3_bucket.example", "expected": "fail", "evidence": "A linked versioning resource exists, but its status is Disabled."}
+      ]
+    }
+  ]
+}

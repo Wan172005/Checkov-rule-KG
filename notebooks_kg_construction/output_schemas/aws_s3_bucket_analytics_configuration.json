@@ -1,0 +1,137 @@
+{
+  "resource": {
+    "name": "aws_s3_bucket_analytics_configuration",
+    "description": "Provides a S3 bucket analytics configuration resource. This resource cannot be used with S3 directory buckets."
+  },
+  "examples": [
+    {
+      "title": "Add analytics configuration for entire S3 bucket and export results to a second S3 bucket",
+      "code": "resource \"aws_s3_bucket_analytics_configuration\" \"example-entire-bucket\" {\n  bucket = aws_s3_bucket.example.id\n  name   = \"EntireBucket\"\n\n  storage_class_analysis {\n    data_export {\n      destination {\n        s3_bucket_destination {\n          bucket_arn = aws_s3_bucket.analytics.arn\n        }\n      }\n    }\n  }\n}\n\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example\"\n}\n\nresource \"aws_s3_bucket\" \"analytics\" {\n  bucket = \"analytics-destination\"\n}"
+    },
+    {
+      "title": "Add analytics configuration with S3 object filter",
+      "code": "resource \"aws_s3_bucket_analytics_configuration\" \"example-filtered\" {\n  bucket = aws_s3_bucket.example.id\n  name   = \"ImportantBlueDocuments\"\n\n  filter {\n    prefix = \"documents/\"\n\n    tags = {\n      priority = \"high\"\n      class    = \"blue\"\n    }\n  }\n}\n\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example\"\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "bucket",
+      "description": "(Required) Name of the bucket this analytics configuration is associated with.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "name",
+      "description": "(Required) Unique identifier of the analytics configuration for the bucket.",
+      "required": true,
+      "type": "string"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "filter",
+      "description": "(Optional) Object filtering that accepts a prefix, tags, or a logical AND of prefix and tags (documented below).",
+      "cardinality": [
+        0,
+        1
+      ],
+      "arguments": [
+        {
+          "name": "prefix",
+          "description": "(Optional) Prefix to append to exported analytics data.",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "tags",
+          "description": "(Optional) Set of object tags for filtering. The storage_class_analysis configuration supports the following:",
+          "required": false,
+          "type": "map(string)"
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "name": "storage_class_analysis",
+      "description": "(Optional) Configuration for the analytics data export (documented below).  The filter configuration supports the following:",
+      "cardinality": [
+        0,
+        1
+      ],
+      "arguments": [],
+      "blocks": [
+        {
+          "name": "data_export",
+          "description": "(Required) Data export configuration (documented below).  The data_export configuration supports the following:",
+          "cardinality": [
+            1,
+            1
+          ],
+          "arguments": [
+            {
+              "name": "output_schema_version",
+              "description": "(Optional) Schema version of exported analytics data. Allowed values: `V_1`. Default value: `V_1`.",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "blocks": [
+            {
+              "name": "destination",
+              "description": "(Required) Specifies the destination for the exported analytics data (documented below).  The destination configuration supports the following:",
+              "cardinality": [
+                1,
+                1
+              ],
+              "arguments": [],
+              "blocks": [
+                {
+                  "name": "s3_bucket_destination",
+                  "description": "(Required) Analytics data export currently only supports an S3 bucket destination (documented below).  The s3_bucket_destination configuration supports the following:",
+                  "cardinality": [
+                    1,
+                    1
+                  ],
+                  "arguments": [
+                    {
+                      "name": "bucket_account_id",
+                      "description": "(Optional) Account ID that owns the destination bucket.",
+                      "required": false,
+                      "type": "string"
+                    },
+                    {
+                      "name": "bucket_arn",
+                      "description": "(Required) ARN of the destination bucket.",
+                      "required": true,
+                      "type": "string"
+                    },
+                    {
+                      "name": "format",
+                      "description": "(Optional) Output format of exported analytics data. Allowed values: `CSV`. Default value: `CSV`.",
+                      "required": false,
+                      "type": "string"
+                    },
+                    {
+                      "name": "prefix",
+                      "description": "(Optional) Prefix to append to exported analytics data.",
+                      "required": false,
+                      "type": "string"
+                    }
+                  ],
+                  "blocks": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "attributes": []
+}

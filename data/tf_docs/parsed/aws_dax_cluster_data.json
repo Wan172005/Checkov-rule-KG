@@ -1,0 +1,90 @@
+{
+  "resource_name": "Resource: aws_dax_cluster",
+  "description": "Provides a DAX Cluster resource.",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_dax_cluster\" \"bar\" {\n  cluster_name       = \"cluster-example\"\n  iam_role_arn       = data.aws_iam_role.example.arn\n  node_type          = \"dax.r4.large\"\n  replication_factor = 1\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_dax_cluster.my_cluster\n  id = \"my_cluster\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_dax_cluster.my_cluster my_cluster"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "cluster_endpoint_encryption_type",
+      "required": false,
+      "description": "\u2013 (Optional) The type of encryption the\ncluster's endpoint should support. Valid values are: NONE and TLS.\nDefault value is NONE."
+    },
+    {
+      "name": "cluster_name",
+      "required": true,
+      "description": "\u2013 (Required) Group identifier. DAX converts this name to\nlowercase"
+    },
+    {
+      "name": "iam_role_arn",
+      "required": true,
+      "description": "- (Required) A valid Amazon Resource Name (ARN) that identifies\nan IAM role. At runtime, DAX will assume this role and use the role's\npermissions to access DynamoDB on your behalf"
+    },
+    {
+      "name": "node_type",
+      "required": true,
+      "description": "\u2013 (Required) The compute and memory capacity of the nodes. See\nNodes for supported node types"
+    },
+    {
+      "name": "replication_factor",
+      "required": true,
+      "description": "\u2013 (Required) The number of nodes in the DAX cluster. A\nreplication factor of 1 will create a single-node cluster, without any read\nreplicas"
+    },
+    {
+      "name": "availability_zones",
+      "required": false,
+      "description": "- (Optional) List of Availability Zones in which the\nnodes will be created"
+    },
+    {
+      "name": "description",
+      "required": false,
+      "description": "\u2013 (Optional) Description for the cluster"
+    },
+    {
+      "name": "notification_topic_arn",
+      "required": false,
+      "description": "\u2013 (Optional) An Amazon Resource Name (ARN) of an\nSNS topic to send DAX notifications to. Example:\narn:aws:sns:us-east-1:012345678999:my_sns_topic"
+    },
+    {
+      "name": "parameter_group_name",
+      "required": false,
+      "description": "\u2013 (Optional) Name of the parameter group to associate\nwith this DAX cluster"
+    },
+    {
+      "name": "maintenance_window",
+      "required": false,
+      "description": "\u2013 (Optional) Specifies the weekly time range for when\nmaintenance on the cluster is performed. The format is ddd:hh24:mi-ddd:hh24:mi\n(24H Clock UTC). The minimum maintenance window is a 60 minute period. Example:\nsun:05:00-sun:09:00"
+    },
+    {
+      "name": "security_group_ids",
+      "required": false,
+      "description": "\u2013 (Optional) One or more VPC security groups associated\nwith the cluster"
+    },
+    {
+      "name": "server_side_encryption",
+      "required": false,
+      "description": "- (Optional) Encrypt at rest options"
+    },
+    {
+      "name": "subnet_group_name",
+      "required": false,
+      "description": "\u2013 (Optional) Name of the subnet group to be used for the\ncluster"
+    },
+    {
+      "name": "tags",
+      "required": false,
+      "description": "- (Optional) A map of tags to assign to the resource. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level."
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "resource": {
+    "name": "Data Source: aws_sagemaker_prebuilt_ecr_image",
+    "description": "Get information about prebuilt Amazon SageMaker AI  Docker images."
+  },
+  "examples": [
+    {
+      "title": "Example",
+      "code": "data \"aws_sagemaker_prebuilt_ecr_image\" \"test\" {\n  repository_name = \"sagemaker-scikit-learn\"\n  image_tag       = \"2.2-1.0.11.0\"\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "repository_name",
+      "description": "- (Required) Name of the repository, which is generally the algorithm or library. Values include autogluon-inference, autogluon-training, blazingtext, djl-inference, factorization-machines, forecasting-deepar, huggingface-pytorch-inference, huggingface-pytorch-inference-neuron, huggingface-pytorch-inference-neuronx, huggingface-pytorch-tgi-inference, huggingface-pytorch-training, huggingface-pytorch-training-neuronx, huggingface-pytorch-trcomp-training, huggingface-tensorflow-inference, huggingface-tensorflow-training, huggingface-tensorflow-trcomp-training, image-classification, image-classification-neo, ipinsights, kmeans, knn, lda, linear-learner, mxnet-inference, mxnet-inference-eia, mxnet-training, ntm, object-detection, object2vec, pca, pytorch-inference, pytorch-inference-eia, pytorch-inference-graviton, pytorch-inference-neuronx, pytorch-training, pytorch-training-neuronx, pytorch-trcomp-training, randomcutforest, sagemaker-base-python, sagemaker-chainer, sagemaker-clarify-processing, sagemaker-data-wrangler-container, sagemaker-debugger-rules, sagemaker-geospatial-v1-0, sagemaker-inference-mxnet, sagemaker-inference-pytorch, sagemaker-inference-tensorflow, sagemaker-model-monitor-analyzer, sagemaker-mxnet, sagemaker-mxnet-eia, sagemaker-mxnet-serving, sagemaker-mxnet-serving-eia, sagemaker-neo-mxnet, sagemaker-neo-pytorch, sagemaker-neo-tensorflow, sagemaker-pytorch, sagemaker-rl-coach-container, sagemaker-rl-mxnet, sagemaker-rl-ray-container, sagemaker-rl-tensorflow, sagemaker-rl-vw-container, sagemaker-scikit-learn, sagemaker-spark-processing, sagemaker-sparkml-serving, sagemaker-tensorflow, sagemaker-tensorflow-eia, sagemaker-tensorflow-scriptmode, sagemaker-tensorflow-serving, sagemaker-tensorflow-serving-eia, sagemaker-tritonserver, sagemaker-xgboost, semantic-segmentation, seq2seq, stabilityai-pytorch-inference, tei, tei-cpu, tensorflow-inference, tensorflow-inference-eia, tensorflow-inference-graviton, tensorflow-training, and xgboost-neo.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "dns_suffix",
+      "description": "- (Optional) DNS suffix to use in the registry path. If not specified, the AWS provider sets it to the DNS suffix for the current region.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "image_tag",
+      "description": "- (Optional) Image tag for the Docker image. If not specified, the AWS provider sets the value to 1, which for many repositories indicates the latest version. Some repositories, such as XGBoost, do not support 1 or latest and specific version must be used.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "region",
+      "description": "- Region to use in the registry path. If not specified, the AWS provider sets it to the current region.",
+      "required": false,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "registry_id",
+      "description": "- Account ID containing the image. For example, 469771592824."
+    },
+    {
+      "name": "registry_path",
+      "description": "- Docker image URL. For example, 341280168497.dkr.ecr.ca-central-1.amazonaws.com/sagemaker-sparkml-serving:2.4."
+    }
+  ]
+}

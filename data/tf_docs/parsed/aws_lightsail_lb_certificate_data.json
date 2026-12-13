@@ -1,0 +1,45 @@
+{
+  "resource_name": "Resource: aws_lightsail_lb_certificate",
+  "description": "Creates a Lightsail load balancer Certificate resource.",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_lightsail_lb\" \"test\" {\n  name              = \"test-load-balancer\"\n  health_check_path = \"/\"\n  instance_port     = \"80\"\n  tags = {\n    foo = \"bar\"\n  }\n}\n\nresource \"aws_lightsail_lb_certificate\" \"test\" {\n  name        = \"test-load-balancer-certificate\"\n  lb_name     = aws_lightsail_lb.test.id\n  domain_name = \"test.com\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_lightsail_lb_certificate.test\n  id = \"example-load-balancer,example-load-balancer-certificate\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_lightsail_lb_certificate.test example-load-balancer,example-load-balancer-certificate"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "domain_name",
+      "required": true,
+      "description": "- (Required) The domain name (e.g., example.com) for your SSL/TLS certificate."
+    },
+    {
+      "name": "lb_name",
+      "required": true,
+      "description": "- (Required) The load balancer name where you want to create the SSL/TLS certificate."
+    },
+    {
+      "name": "name",
+      "required": true,
+      "description": "- (Required) The SSL/TLS certificate name."
+    },
+    {
+      "name": "name",
+      "required": true,
+      "description": "- (Required) The SSL/TLS certificate name."
+    },
+    {
+      "name": "subject_alternative_names",
+      "required": false,
+      "description": "- (Optional) Set of domains that should be SANs in the issued certificate. domain_name attribute is automatically added as a Subject Alternative Name."
+    }
+  ]
+}

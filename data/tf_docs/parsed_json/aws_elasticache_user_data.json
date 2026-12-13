@@ -1,0 +1,84 @@
+{
+  "resource": {
+    "name": "aws_elasticache_user",
+    "description": "Provides an ElastiCache user resource."
+  },
+  "examples": [
+    {
+      "title": "Example",
+      "code": "resource \"aws_elasticache_user\" \"test\" {\n  user_id       = \"testUserId\"\n  user_name     = \"testUserName\"\n  access_string = \"on ~app::* -@all +@read +@hash +@bitmap +@geo -setbit -bitfield -hset -hsetnx -hmset -hincrby -hincrbyfloat -hdel -bitop -geoadd -georadius -georadiusbymember\"\n  engine        = \"redis\"\n  passwords     = [\"password123456789\"]\n}"
+    },
+    {
+      "title": "Example",
+      "code": "resource \"aws_elasticache_user\" \"test\" {\n  user_id       = \"testUserId\"\n  user_name     = \"testUserName\"\n  access_string = \"on ~* +@all\"\n  engine        = \"redis\"\n\n  authentication_mode {\n    type = \"iam\"\n  }\n}"
+    },
+    {
+      "title": "Example",
+      "code": "resource \"aws_elasticache_user\" \"test\" {\n  user_id       = \"testUserId\"\n  user_name     = \"testUserName\"\n  access_string = \"on ~* +@all\"\n  engine        = \"redis\"\n\n  authentication_mode {\n    type      = \"password\"\n    passwords = [\"password1\", \"password2\"]\n  }\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "access_string",
+      "description": "- (Required) Access permissions string used for this user. See Specifying Permissions Using an Access String for more details.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "engine",
+      "description": "- (Required) The current supported values are redis, valkey (case insensitive).",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "user_id",
+      "description": "- (Required) The ID of the user.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "user_name",
+      "description": "- (Required) The username of the user.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "authentication_mode",
+      "description": "- (Optional) Denotes the user's authentication properties. Detailed below.",
+      "required": false,
+      "type": "block",
+      "arguments": [
+        {
+          "name": "passwords",
+          "description": "- (Optional) Specifies the passwords to use for authentication if type is set to password.",
+          "required": false,
+          "type": "argument"
+        },
+        {
+          "name": "type",
+          "description": "- (Required) Specifies the authentication type. Possible options are: password, no-password-required or iam.",
+          "required": true,
+          "type": "argument"
+        }
+      ]
+    },
+    {
+      "name": "no_password_required",
+      "description": "- (Optional) Indicates a password is not required for this user.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "tags",
+      "description": "- (Optional) A list of tags to be added to this resource. A tag is a key-value pair.",
+      "required": false,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "arn",
+      "description": "- The ARN of the created ElastiCache User."
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "resource_name": "Resource: aws_kendra_index",
+  "description": "Provides an Amazon Kendra Index resource.",
+  "examples": [
+    {
+      "title": "Basic",
+      "code": "resource \"aws_kendra_index\" \"example\" {\n  name        = \"example\"\n  description = \"example\"\n  edition     = \"DEVELOPER_EDITION\"\n  role_arn    = aws_iam_role.this.arn\n\n  tags = {\n    \"Key1\" = \"Value1\"\n  }\n}"
+    },
+    {
+      "title": "With capacity units",
+      "code": "resource \"aws_kendra_index\" \"example\" {\n  name     = \"example\"\n  edition  = \"DEVELOPER_EDITION\"\n  role_arn = aws_iam_role.this.arn\n\n  capacity_units {\n    query_capacity_units   = 2\n    storage_capacity_units = 2\n  }\n}"
+    },
+    {
+      "title": "With server side encryption configuration",
+      "code": "resource \"aws_kendra_index\" \"example\" {\n  name     = \"example\"\n  role_arn = aws_iam_role.this.arn\n\n  server_side_encryption_configuration {\n    kms_key_id = data.aws_kms_key.this.arn\n  }\n}"
+    },
+    {
+      "title": "With user group resolution configuration",
+      "code": "resource \"aws_kendra_index\" \"example\" {\n  name     = \"example\"\n  role_arn = aws_iam_role.this.arn\n\n  user_group_resolution_configuration {\n    user_group_resolution_mode = \"AWS_SSO\"\n  }\n}"
+    },
+    {
+      "title": "With Document Metadata Configuration Updates",
+      "code": "resource \"aws_kendra_index\" \"example\" {\n  name     = \"example\"\n  role_arn = aws_iam_role.this.arn\n\n  document_metadata_configuration_updates {\n    name = \"_authors\"\n    type = \"STRING_LIST_VALUE\"\n    search {\n      displayable = false\n      facetable   = false\n      searchable  = false\n      sortable    = false\n    }\n    relevance {\n      importance = 1\n    }\n  }\n\n  document_metadata_configuration_updates {\n    name = \"_category\"\n    type = \"STRING_VALUE\"\n    search {\n      displayable = false\n      facetable   = false\n      searchable  = false\n      sortable    = true\n    }\n    relevance {\n      importance            = 1\n      values_importance_map = {}\n    }\n  }\n\n  document_metadata_configuration_updates {\n    name = \"_created_at\"\n    type = \"DATE_VALUE\"\n    search {\n      displayable = false\n      facetable   = false\n      searchable  = false\n      sortable    = true\n    }\n    relevance {\n      freshness  = false\n      importance = 1\n      duration   = \"25920000s\"\n      rank_order = \"ASCENDING\"\n    }\n  }\n\n  document_metadata_configuration_updates {\n    name = \"_data_source_id\"\n    type = \"STRING_VALUE\"\n    search {\n      displayable = false\n      facetable   = false\n      searchable  = false\n      sortable    = true\n    }\n    relevance {\n      importance            = 1\n      values_importance_map = {}\n    }\n  }\n\n  document_metadata_configuration_updates {\n    name = \"_document_title\"\n    type = \"STRING_VALUE\"\n    search {\n      displayable = true\n      facetable   = false\n      searchable  = true\n      sortable    = true\n    }\n    relevance {\n      importance            = 2\n      values_importance_map = {}\n    }\n  }\n\n  document_metadata_configuration_updates {\n    name = \"_excerpt_page_number\"\n    type = \"LONG_VALUE\"\n    search {\n      displayable = false\n      facetable   = false\n      searchable  = false\n      sortable    = false\n    }\n    relevance {\n      importance = 2\n      rank_order = \"ASCENDING\"\n    }\n  }\n\n  document_metadata_configuration_updates {\n    name = \"_faq_id\"\n    type = \"STRING_VALUE\"\n    search {\n      displayable = false\n      facetable   = false\n      searchable  = false\n      sortable    = true\n    }\n    relevance {\n      importance            = 1\n      values_importance_map = {}\n    }\n  }\n\n  document_metadata_configuration_updates {\n    name = \"_file_type\"\n    type = \"STRING_VALUE\"\n    search {\n      displayable = false\n      facetable   = false\n      searchable  = false\n      sortable    = true\n    }\n    relevance {\n      importance            = 1\n      values_importance_map = {}\n    }\n  }\n\n  document_metadata_configuration_updates {\n    name = \"_language_code\"\n    type = \"STRING_VALUE\"\n    search {\n      displayable = false\n      facetable   = false\n      searchable  = false\n      sortable    = true\n    }\n    relevance {\n      importance            = 1\n      values_importance_map = {}\n    }\n  }\n\n  document_metadata_configuration_updates {\n    name = \"_last_updated_at\"\n    type = \"DATE_VALUE\"\n    search {\n      displayable = false\n      facetable   = false\n      searchable  = false\n      sortable    = true\n    }\n    relevance {\n      freshness  = false\n      importance = 1\n      duration   = \"25920000s\"\n      rank_order = \"ASCENDING\"\n    }\n  }\n\n  document_metadata_configuration_updates {\n    name = \"_source_uri\"\n    type = \"STRING_VALUE\"\n    search {\n      displayable = true\n      facetable   = false\n      searchable  = false\n      sortable    = false\n    }\n    relevance {\n      importance            = 1\n      values_importance_map = {}\n    }\n  }\n\n  document_metadata_configuration_updates {\n    name = \"_tenant_id\"\n    type = \"STRING_VALUE\"\n    search {\n      displayable = false\n      facetable   = false\n      searchable  = false\n      sortable    = true\n    }\n    relevance {\n      importance            = 1\n      values_importance_map = {}\n    }\n  }\n\n  document_metadata_configuration_updates {\n    name = \"_version\"\n    type = \"STRING_VALUE\"\n    search {\n      displayable = false\n      facetable   = false\n      searchable  = false\n      sortable    = true\n    }\n    relevance {\n      importance            = 1\n      values_importance_map = {}\n    }\n  }\n\n  document_metadata_configuration_updates {\n    name = \"_view_count\"\n    type = \"LONG_VALUE\"\n    search {\n      displayable = false\n      facetable   = false\n      searchable  = false\n      sortable    = true\n    }\n    relevance {\n      importance = 1\n      rank_order = \"ASCENDING\"\n    }\n  }\n}"
+    },
+    {
+      "title": "With Document Metadata Configuration Updates",
+      "code": "resource \"aws_kendra_index\" \"example\" {\n  name     = \"example\"\n  role_arn = aws_iam_role.this.arn\n\n  document_metadata_configuration_updates {\n    name = \"_authors\"\n    type = \"STRING_LIST_VALUE\"\n    search {\n      displayable = false\n      facetable   = false\n      searchable  = false\n      sortable    = false\n    }\n    relevance {\n      importance = 1\n    }\n  }\n\n  document_metadata_configuration_updates {\n    name = \"_category\"\n    type = \"STRING_VALUE\"\n    search {\n      displayable = false\n      facetable   = false\n      searchable  = false\n      sortable    = true\n    }\n    relevance {\n      importance            = 1\n      values_importance_map = {}\n    }\n  }\n\n  document_metadata_configuration_updates {\n    name = \"_created_at\"\n    type = \"DATE_VALUE\"\n    search {\n      displayable = false\n      facetable   = false\n      searchable  = false\n      sortable    = true\n    }\n    relevance {\n      freshness  = false\n      importance = 1\n      duration   = \"25920000s\"\n      rank_order = \"ASCENDING\"\n    }\n  }\n\n  document_metadata_configuration_updates {\n    name = \"_data_source_id\"\n    type = \"STRING_VALUE\"\n    search {\n      displayable = false\n      facetable   = false\n      searchable  = false\n      sortable    = true\n    }\n    relevance {\n      importance            = 1\n      values_importance_map = {}\n    }\n  }\n\n  document_metadata_configuration_updates {\n    name = \"_document_title\"\n    type = \"STRING_VALUE\"\n    search {\n      displayable = true\n      facetable   = false\n      searchable  = true\n      sortable    = true\n    }\n    relevance {\n      importance            = 2\n      values_importance_map = {}\n    }\n  }\n\n  document_metadata_configuration_updates {\n    name = \"_excerpt_page_number\"\n    type = \"LONG_VALUE\"\n    search {\n      displayable = false\n      facetable   = false\n      searchable  = false\n      sortable    = false\n    }\n    relevance {\n      importance = 2\n      rank_order = \"ASCENDING\"\n    }\n  }\n\n  document_metadata_configuration_updates {\n    name = \"_faq_id\"\n    type = \"STRING_VALUE\"\n    search {\n      displayable = false\n      facetable   = false\n      searchable  = false\n      sortable    = true\n    }\n    relevance {\n      importance            = 1\n      values_importance_map = {}\n    }\n  }\n\n  document_metadata_configuration_updates {\n    name = \"_file_type\"\n    type = \"STRING_VALUE\"\n    search {\n      displayable = false\n      facetable   = false\n      searchable  = false\n      sortable    = true\n    }\n    relevance {\n      importance            = 1\n      values_importance_map = {}\n    }\n  }\n\n  document_metadata_configuration_updates {\n    name = \"_language_code\"\n    type = \"STRING_VALUE\"\n    search {\n      displayable = false\n      facetable   = false\n      searchable  = false\n      sortable    = true\n    }\n    relevance {\n      importance            = 1\n      values_importance_map = {}\n    }\n  }\n\n  document_metadata_configuration_updates {\n    name = \"_last_updated_at\"\n    type = \"DATE_VALUE\"\n    search {\n      displayable = false\n      facetable   = false\n      searchable  = false\n      sortable    = true\n    }\n    relevance {\n      freshness  = false\n      importance = 1\n      duration   = \"25920000s\"\n      rank_order = \"ASCENDING\"\n    }\n  }\n\n  document_metadata_configuration_updates {\n    name = \"_source_uri\"\n    type = \"STRING_VALUE\"\n    search {\n      displayable = true\n      facetable   = false\n      searchable  = false\n      sortable    = false\n    }\n    relevance {\n      importance            = 1\n      values_importance_map = {}\n    }\n  }\n\n  document_metadata_configuration_updates {\n    name = \"_tenant_id\"\n    type = \"STRING_VALUE\"\n    search {\n      displayable = false\n      facetable   = false\n      searchable  = false\n      sortable    = true\n    }\n    relevance {\n      importance            = 1\n      values_importance_map = {}\n    }\n  }\n\n  document_metadata_configuration_updates {\n    name = \"_version\"\n    type = \"STRING_VALUE\"\n    search {\n      displayable = false\n      facetable   = false\n      searchable  = false\n      sortable    = true\n    }\n    relevance {\n      importance            = 1\n      values_importance_map = {}\n    }\n  }\n\n  document_metadata_configuration_updates {\n    name = \"_view_count\"\n    type = \"LONG_VALUE\"\n    search {\n      displayable = false\n      facetable   = false\n      searchable  = false\n      sortable    = true\n    }\n    relevance {\n      importance = 1\n      rank_order = \"ASCENDING\"\n    }\n  }\n\n  document_metadata_configuration_updates {\n    name = \"example-string-value\"\n    type = \"STRING_VALUE\"\n    search {\n      displayable = true\n      facetable   = true\n      searchable  = true\n      sortable    = true\n    }\n    relevance {\n      importance            = 1\n      values_importance_map = {}\n    }\n  }\n\n  document_metadata_configuration_updates {\n    name = \"example-long-value\"\n    type = \"LONG_VALUE\"\n    search {\n      displayable = true\n      facetable   = true\n      searchable  = false\n      sortable    = true\n    }\n    relevance {\n      importance = 1\n      rank_order = \"ASCENDING\"\n    }\n  }\n\n  document_metadata_configuration_updates {\n    name = \"example-string-list-value\"\n    type = \"STRING_LIST_VALUE\"\n    search {\n      displayable = true\n      facetable   = true\n      searchable  = true\n      sortable    = false\n    }\n    relevance {\n      importance = 1\n    }\n  }\n\n  document_metadata_configuration_updates {\n    name = \"example-date-value\"\n    type = \"DATE_VALUE\"\n    search {\n      displayable = true\n      facetable   = true\n      searchable  = false\n      sortable    = false\n    }\n    relevance {\n      freshness  = false\n      importance = 1\n      duration   = \"25920000s\"\n      rank_order = \"ASCENDING\"\n    }\n  }\n}"
+    },
+    {
+      "title": "With JSON token type configuration",
+      "code": "resource \"aws_kendra_index\" \"example\" {\n  name     = \"example\"\n  role_arn = aws_iam_role.this.arn\n\n  user_token_configurations {\n    json_token_type_configuration {\n      group_attribute_field     = \"groups\"\n      user_name_attribute_field = \"username\"\n    }\n  }\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_kendra_index.example\n  id = \"12345678-1234-5678-9123-123456789123\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_kendra_index.example 12345678-1234-5678-9123-123456789123"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "capacity_units",
+      "required": false,
+      "description": "- (Optional) A block that sets the number of additional document storage and query capacity units that should be used by the index. Detailed below."
+    },
+    {
+      "name": "description",
+      "required": false,
+      "description": "- (Optional) The description of the Index."
+    },
+    {
+      "name": "document_metadata_configuration_updates",
+      "required": false,
+      "description": "- (Optional) One or more blocks that specify the configuration settings for any metadata applied to the documents in the index. Minimum number of 0 items. Maximum number of 500 items. If specified, you must define all elements, including those that are provided by default. These index fields are documented at Amazon Kendra Index documentation. For an example resource that defines these default index fields, refer to the default example above. For an example resource that appends additional index fields, refer to the append example above. All arguments for each block must be specified. Note that blocks cannot be removed since index fields cannot be deleted. This argument is detailed below."
+    },
+    {
+      "name": "edition",
+      "required": false,
+      "description": "- (Optional) The Amazon Kendra edition to use for the index. Choose DEVELOPER_EDITION for indexes intended for development, testing, or proof of concept. Use ENTERPRISE_EDITION for your production databases. Use GEN_AI_ENTERPRISE_EDITION for creating generative AI applications. Once you set the edition for an index, it can't be changed. Defaults to ENTERPRISE_EDITION."
+    },
+    {
+      "name": "name",
+      "required": true,
+      "description": "- (Required) Specifies the name of the Index."
+    },
+    {
+      "name": "role_arn",
+      "required": true,
+      "description": "- (Required) An AWS Identity and Access Management (IAM) role that gives Amazon Kendra permissions to access your Amazon CloudWatch logs and metrics. This is also the role you use when you call the BatchPutDocument API to index documents from an Amazon S3 bucket."
+    },
+    {
+      "name": "server_side_encryption_configuration",
+      "required": false,
+      "description": "- (Optional) A block that specifies the identifier of the AWS KMS customer managed key (CMK) that's used to encrypt data indexed by Amazon Kendra. Amazon Kendra doesn't support asymmetric CMKs. Detailed below."
+    },
+    {
+      "name": "user_context_policy",
+      "required": false,
+      "description": "- (Optional) The user context policy. Valid values are ATTRIBUTE_FILTER or USER_TOKEN. For more information, refer to UserContextPolicy. Defaults to ATTRIBUTE_FILTER."
+    },
+    {
+      "name": "user_group_resolution_configuration",
+      "required": false,
+      "description": "- (Optional) A block that enables fetching access levels of groups and users from an AWS Single Sign-On identity source. To configure this, see UserGroupResolutionConfiguration. Detailed below."
+    },
+    {
+      "name": "user_token_configurations",
+      "required": false,
+      "description": "- (Optional) A block that specifies the user token configuration. Detailed below."
+    },
+    {
+      "name": "tags",
+      "required": false,
+      "description": "- (Optional) Tags to apply to the Index. If configured with a provider\ndefault_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level."
+    }
+  ]
+}

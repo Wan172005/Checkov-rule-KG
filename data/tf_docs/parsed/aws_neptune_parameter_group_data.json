@@ -1,0 +1,50 @@
+{
+  "resource_name": "Resource: aws_neptune_parameter_group",
+  "description": "Manages a Neptune Parameter Group",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_neptune_parameter_group\" \"example\" {\n  family = \"neptune1\"\n  name   = \"example\"\n\n  parameter {\n    name  = \"neptune_query_timeout\"\n    value = \"25\"\n  }\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_neptune_parameter_group.some_pg\n  id = \"some-pg\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_neptune_parameter_group.some_pg some-pg"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "required": false,
+      "description": "- (Optional, Forces new resource) The name of the Neptune parameter group."
+    },
+    {
+      "name": "name_prefix",
+      "required": false,
+      "description": "- (Optional, Forces new resource) Creates a unique name beginning with the specified prefix. Conflicts with name."
+    },
+    {
+      "name": "family",
+      "required": true,
+      "description": "- (Required) The family of the Neptune parameter group."
+    },
+    {
+      "name": "description",
+      "required": false,
+      "description": "- (Optional) The description of the Neptune parameter group. Defaults to \"Managed by Terraform\"."
+    },
+    {
+      "name": "parameter",
+      "required": false,
+      "description": "- (Optional) A list of Neptune parameters to apply."
+    },
+    {
+      "name": "tags",
+      "required": false,
+      "description": "- (Optional) A map of tags to assign to the resource. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level."
+    }
+  ]
+}

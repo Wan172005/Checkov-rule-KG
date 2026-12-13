@@ -1,0 +1,76 @@
+{
+  "resource": {
+    "name": "aws_lambda_invocation",
+    "description": "Use this resource to invoke a lambda function. The lambda function is invoked with the RequestResponse invocation type."
+  },
+  "examples": [
+    {
+      "title": "Basic Example",
+      "code": "resource \"aws_lambda_invocation\" \"example\" {\n  function_name = aws_lambda_function.lambda_function_test.function_name\n\n  input = jsonencode({\n    key1 = \"value1\"\n    key2 = \"value2\"\n  })\n}\n\noutput \"result_entry\" {\n  value = jsondecode(aws_lambda_invocation.example.result)[\"key1\"]\n}"
+    },
+    {
+      "title": "Dynamic Invocation Example Using Triggers",
+      "code": "resource \"aws_lambda_invocation\" \"example\" {\n  function_name = aws_lambda_function.lambda_function_test.function_name\n\n  triggers = {\n    redeployment = sha1(jsonencode([\n      aws_lambda_function.example.environment\n    ]))\n  }\n\n  input = jsonencode({\n    key1 = \"value1\"\n    key2 = \"value2\"\n  })\n}"
+    },
+    {
+      "title": "CRUD Lifecycle Scope",
+      "code": "resource \"aws_lambda_invocation\" \"example\" {\n  function_name = aws_lambda_function.lambda_function_test.function_name\n\n  input = jsonencode({\n    key1 = \"value1\"\n    key2 = \"value2\"\n  })\n\n  lifecycle_scope = \"CRUD\"\n}"
+    },
+    {
+      "title": "CRUD Lifecycle Scope",
+      "code": "{\n  \"key1\": \"value1\",\n  \"key2\": \"value2\",\n  \"tf\": {\n    \"action\": \"create\",\n    \"prev_input\": null\n  }\n}"
+    },
+    {
+      "title": "CRUD Lifecycle Scope",
+      "code": "{\n  \"key1\": \"valueB\",\n  \"key2\": \"value2\",\n  \"tf\": {\n    \"action\": \"update\",\n    \"prev_input\": {\n      \"key1\": \"value1\",\n      \"key2\": \"value2\"\n    }\n  }\n}"
+    },
+    {
+      "title": "CRUD Lifecycle Scope",
+      "code": "{\n  \"key1\": \"valueB\",\n  \"key2\": \"value2\",\n  \"tf\": {\n    \"action\": \"delete\",\n    \"prev_input\": {\n      \"key1\": \"valueB\",\n      \"key2\": \"value2\"\n    }\n  }\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "function_name",
+      "description": "- (Required) Name of the lambda function.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "input",
+      "description": "- (Required) JSON payload to the lambda function.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "lifecycle_scope",
+      "description": "- (Optional) Lifecycle scope of the resource to manage. Valid values are CREATE_ONLY and CRUD. Defaults to CREATE_ONLY. CREATE_ONLY will invoke the function only on creation or replacement. CRUD will invoke the function on each lifecycle event, and augment the input JSON payload with additional lifecycle information.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "qualifier",
+      "description": "- (Optional) Qualifier (i.e., version) of the lambda function. Defaults to $LATEST.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "terraform_key",
+      "description": "- (Optional) The JSON key used to store lifecycle information in the input JSON payload. Defaults to tf. This additional key is only included when lifecycle_scope is set to CRUD.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "triggers",
+      "description": "- (Optional) Map of arbitrary keys and values that, when changed, will trigger a re-invocation. To force a re-invocation without changing these keys/values, use the terraform taint command.",
+      "required": false,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "result",
+      "description": "- String result of the lambda function invocation."
+    }
+  ]
+}

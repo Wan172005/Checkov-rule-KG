@@ -1,0 +1,77 @@
+{
+  "resource": {
+    "name": "aws_db_subnet_group",
+    "description": "Provides an RDS DB subnet group resource. Hands-on: For an example of the aws_db_subnet_group in use, follow the Manage AWS RDS Instances tutorial on HashiCorp Learn."
+  },
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_db_subnet_group\" \"default\" {\n  name       = \"main\"\n  subnet_ids = [aws_subnet.frontend.id, aws_subnet.backend.id]\n\n  tags = {\n    Name = \"My DB subnet group\"\n  }\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "description",
+      "description": "(Optional) The description of the DB subnet group. Defaults to \"Managed by Terraform\".",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "name",
+      "description": "(Optional, Forces new resource) The name of the DB subnet group. If omitted, Terraform will assign a random, unique name.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "name_prefix",
+      "description": "(Optional, Forces new resource) Creates a unique name beginning with the specified prefix. Conflicts with `name`.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "subnet_ids",
+      "description": "(Required) A list of VPC subnet IDs.",
+      "required": true,
+      "type": "set(string)"
+    },
+    {
+      "name": "tags",
+      "description": "(Optional) A map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "map(string)"
+    },
+    {
+      "name": "tags_all",
+      "description": "",
+      "required": false,
+      "type": "map(string)"
+    }
+  ],
+  "blocks": [],
+  "attributes": [
+    {
+      "name": "arn",
+      "description": "The ARN of the db subnet group.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "supported_network_types",
+      "description": "The network type of the db subnet group.",
+      "optional": false,
+      "type": "set(string)"
+    },
+    {
+      "name": "vpc_id",
+      "description": "Provides the VPC ID of the DB subnet group.",
+      "optional": false,
+      "type": "string"
+    }
+  ]
+}

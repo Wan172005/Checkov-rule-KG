@@ -1,0 +1,65 @@
+{
+  "resource": {
+    "name": "aws_chime_voice_connector",
+    "description": "Enables you to connect your phone system to the telephone network at a substantial cost savings by using SIP trunking."
+  },
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_chime_voice_connector\" \"test\" {\n  name               = \"connector-test-1\"\n  require_encryption = true\n  aws_region         = \"us-east-1\"\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "aws_region",
+      "description": "(Optional) The AWS Region in which the Amazon Chime Voice Connector is created. Default value: `us-east-1`",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "name",
+      "description": "(Required) The name of the Amazon Chime Voice Connector.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "require_encryption",
+      "description": "(Required) When enabled, requires encryption for the Amazon Chime Voice Connector. The following arguments are optional:",
+      "required": true,
+      "type": "bool"
+    },
+    {
+      "name": "tags",
+      "description": "(Optional) Key-value mapping of resource tags. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "map(string)"
+    },
+    {
+      "name": "tags_all",
+      "description": "",
+      "required": false,
+      "type": "map(string)"
+    }
+  ],
+  "blocks": [],
+  "attributes": [
+    {
+      "name": "arn",
+      "description": "ARN (Amazon Resource Name) of the Amazon Chime Voice Connector.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "outbound_host_name",
+      "description": "The outbound host name for the Amazon Chime Voice Connector.",
+      "optional": false,
+      "type": "string"
+    }
+  ]
+}

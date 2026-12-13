@@ -1,0 +1,40 @@
+{
+  "resource_name": "Resource: aws_mskconnect_custom_plugin",
+  "description": "Provides an Amazon MSK Connect Custom Plugin Resource.",
+  "examples": [
+    {
+      "title": "Basic configuration",
+      "code": "resource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example\"\n}\n\nresource \"aws_s3_object\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n  key    = \"debezium.zip\"\n  source = \"debezium.zip\"\n}\n\nresource \"aws_mskconnect_custom_plugin\" \"example\" {\n  name         = \"debezium-example\"\n  content_type = \"ZIP\"\n  location {\n    s3 {\n      bucket_arn = aws_s3_bucket.example.arn\n      file_key   = aws_s3_object.example.key\n    }\n  }\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_mskconnect_custom_plugin.example\n  id = \"arn:aws:kafkaconnect:eu-central-1:123456789012:custom-plugin/debezium-example/abcdefgh-1234-5678-9abc-defghijklmno-4\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_mskconnect_custom_plugin.example 'arn:aws:kafkaconnect:eu-central-1:123456789012:custom-plugin/debezium-example/abcdefgh-1234-5678-9abc-defghijklmno-4'"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "required": false,
+      "description": "- (Required, Forces new resource) The name of the custom plugin.."
+    },
+    {
+      "name": "content_type",
+      "required": false,
+      "description": "- (Required, Forces new resource) The type of the plugin file. Allowed values are ZIP and JAR."
+    },
+    {
+      "name": "location",
+      "required": false,
+      "description": "- (Required, Forces new resource) Information about the location of a custom plugin. See location Block for details."
+    },
+    {
+      "name": "tags",
+      "required": false,
+      "description": "- (Optional) A map of tags to assign to the resource. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level."
+    }
+  ]
+}

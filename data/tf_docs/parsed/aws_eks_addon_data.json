@@ -1,0 +1,46 @@
+{
+  "resource_name": "Resource: aws_eks_addon",
+  "description": "Manages an EKS add-on.",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_eks_addon\" \"example\" {\n  cluster_name = aws_eks_cluster.example.name\n  addon_name   = \"vpc-cni\"\n}"
+    },
+    {
+      "title": "Example Update add-on usage with resolve_conflicts_on_update and PRESERVE",
+      "code": "resource \"aws_eks_addon\" \"example\" {\n  cluster_name                = aws_eks_cluster.example.name\n  addon_name                  = \"coredns\"\n  addon_version               = \"v1.10.1-eksbuild.1\" #e.g., previous version v1.9.3-eksbuild.3 and the new version is v1.10.1-eksbuild.1\n  resolve_conflicts_on_update = \"PRESERVE\"\n}"
+    },
+    {
+      "title": "Example add-on usage with custom configuration_values",
+      "code": "aws eks describe-addon-configuration \\\n --addon-name coredns \\\n --addon-version v1.10.1-eksbuild.1"
+    },
+    {
+      "title": "Example add-on usage with custom configuration_values",
+      "code": "resource \"aws_eks_addon\" \"example\" {\n  cluster_name                = \"mycluster\"\n  addon_name                  = \"coredns\"\n  addon_version               = \"v1.10.1-eksbuild.1\"\n  resolve_conflicts_on_create = \"OVERWRITE\"\n\n  configuration_values = jsonencode({\n    replicaCount = 4\n    resources = {\n      limits = {\n        cpu    = \"100m\"\n        memory = \"150Mi\"\n      }\n      requests = {\n        cpu    = \"100m\"\n        memory = \"150Mi\"\n      }\n    }\n  })\n}"
+    },
+    {
+      "title": "Example IAM Role for EKS Addon \"vpc-cni\" with AWS managed policy",
+      "code": "resource \"aws_eks_cluster\" \"example\" {\n  # ... other configuration ...\n}\n\ndata \"tls_certificate\" \"example\" {\n  url = aws_eks_cluster.example.identity[0].oidc[0].issuer\n}\n\nresource \"aws_iam_openid_connect_provider\" \"example\" {\n  client_id_list  = [\"sts.amazonaws.com\"]\n  thumbprint_list = [data.tls_certificate.example.certificates[0].sha1_fingerprint]\n  url             = aws_eks_cluster.example.identity[0].oidc[0].issuer\n}\n\ndata \"aws_iam_policy_document\" \"example_assume_role_policy\" {\n  statement {\n    actions = [\"sts:AssumeRoleWithWebIdentity\"]\n    effect  = \"Allow\"\n\n    condition {\n      test     = \"StringEquals\"\n      variable = \"${replace(aws_iam_openid_connect_provider.example.url, \"https://\", \"\")}:sub\"\n      values   = [\"system:serviceaccount:kube-system:aws-node\"]\n    }\n\n    principals {\n      identifiers = [aws_iam_openid_connect_provider.example.arn]\n      type        = \"Federated\"\n    }\n  }\n}\n\nresource \"aws_iam_role\" \"example\" {\n  assume_role_policy = data.aws_iam_policy_document.example_assume_role_policy.json\n  name               = \"example-vpc-cni-role\"\n}\n\nresource \"aws_iam_role_policy_attachment\" \"example\" {\n  policy_arn = \"arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy\"\n  role       = aws_iam_role.example.name\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_eks_addon.my_eks_addon\n  id = \"my_cluster_name:my_addon_name\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_eks_addon.my_eks_addon my_cluster_name:my_addon_name"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "addon_name",
+      "required": true,
+      "description": "\u2013 (Required) Name of the EKS add-on. The name must match one of\nthe names returned by describe-addon-versions."
+    },
+    {
+      "name": "cluster_name",
+      "required": true,
+      "description": "\u2013 (Required) Name of the EKS Cluster."
+    }
+  ]
+}

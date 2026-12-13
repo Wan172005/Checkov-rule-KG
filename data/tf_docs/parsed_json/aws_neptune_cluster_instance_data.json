@@ -1,0 +1,164 @@
+{
+  "resource": {
+    "name": "aws_neptune_cluster_instance",
+    "description": "A Cluster Instance Resource defines attributes that are specific to a single instance in a Neptune Cluster."
+  },
+  "examples": [
+    {
+      "title": "Example",
+      "code": "resource \"aws_neptune_cluster\" \"default\" {\n  cluster_identifier                  = \"neptune-cluster-demo\"\n  engine                              = \"neptune\"\n  backup_retention_period             = 5\n  preferred_backup_window             = \"07:00-09:00\"\n  skip_final_snapshot                 = true\n  iam_database_authentication_enabled = true\n  apply_immediately                   = true\n}\n\nresource \"aws_neptune_cluster_instance\" \"example\" {\n  count              = 2\n  cluster_identifier = aws_neptune_cluster.default.id\n  engine             = \"neptune\"\n  instance_class     = \"db.r4.large\"\n  apply_immediately  = true\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "apply_immediately",
+      "description": "- (Optional) Specifies whether any instance modifications\nare applied immediately, or during the next maintenance window. Default isfalse.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "auto_minor_version_upgrade",
+      "description": "- (Optional) Indicates that minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is true.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "availability_zone",
+      "description": "- (Optional) The EC2 Availability Zone that the neptune instance is created in.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "cluster_identifier",
+      "description": "- (Required) The identifier of the aws_neptune_cluster in which to launch this instance.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "engine",
+      "description": "- (Optional) The name of the database engine to be used for the neptune instance. Defaults to neptune. Valid Values: neptune.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "engine_version",
+      "description": "- (Optional) The neptune engine version. Currently configuring this argumnet has no effect.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "identifier",
+      "description": "- (Optional, Forces new resource) The identifier for the neptune instance, if omitted, Terraform will assign a random, unique identifier.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "identifier_prefix",
+      "description": "- (Optional, Forces new resource) Creates a unique identifier beginning with the specified prefix. Conflicts with identifier.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "instance_class",
+      "description": "- (Required) The instance class to use.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "neptune_subnet_group_name",
+      "description": "- (Required if publicly_accessible = false, Optional otherwise) A subnet group to associate with this neptune instance. NOTE: This must match the neptune_subnet_group_name of the attached aws_neptune_cluster.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "neptune_parameter_group_name",
+      "description": "- (Optional) The name of the neptune parameter group to associate with this instance.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "port",
+      "description": "- (Optional) The port on which the DB accepts connections. Defaults to 8182.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "preferred_backup_window",
+      "description": "- (Optional) The daily time range during which automated backups are created if automated backups are enabled. Eg: \"04:00-09:00\"",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "preferred_maintenance_window",
+      "description": "- (Optional) The window to perform maintenance in.\nSyntax: \"ddd:hh24:mi-ddd:hh24:mi\". Eg: \"Mon:00:00-Mon:03:00\".",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "promotion_tier",
+      "description": "- (Optional) Default 0. Failover Priority setting on instance level. The reader who has lower tier has higher priority to get promoter to writer.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "publicly_accessible",
+      "description": "- (Optional) Bool to control if instance is publicly accessible. Default is false.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "skip_final_snapshot",
+      "description": "- (Optional) Determines whether a final DB snapshot is created before the DB instance is deleted.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "tags",
+      "description": "- (Optional) A map of tags to assign to the instance. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "address",
+      "description": "- The hostname of the instance. See also endpoint and port."
+    },
+    {
+      "name": "arn",
+      "description": "- Amazon Resource Name (ARN) of neptune instance"
+    },
+    {
+      "name": "dbi_resource_id",
+      "description": "- The region-unique, immutable identifier for the neptune instance."
+    },
+    {
+      "name": "endpoint",
+      "description": "- The connection endpoint in address:port format."
+    },
+    {
+      "name": "id",
+      "description": "- The Instance identifier"
+    },
+    {
+      "name": "kms_key_arn",
+      "description": "- The ARN for the KMS encryption key if one is set to the neptune cluster."
+    },
+    {
+      "name": "storage_encrypted",
+      "description": "- Specifies whether the neptune cluster is encrypted."
+    },
+    {
+      "name": "storage_type",
+      "description": "- Storage type associated with the cluster standard/iopt1."
+    },
+    {
+      "name": "tags_all",
+      "description": "- A map of tags assigned to the resource, including those inherited from the provider default_tags configuration block."
+    },
+    {
+      "name": "writer",
+      "description": "\u2013 Boolean indicating if this instance is writable. False indicates this instance is a read replica."
+    }
+  ]
+}

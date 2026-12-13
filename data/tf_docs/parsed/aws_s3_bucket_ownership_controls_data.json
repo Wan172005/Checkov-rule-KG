@@ -1,0 +1,30 @@
+{
+  "resource_name": "Resource: aws_s3_bucket_ownership_controls",
+  "description": "Provides a resource to manage S3 Bucket Ownership Controls. For more information, see the S3 Developer Guide.",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example\"\n}\n\nresource \"aws_s3_bucket_ownership_controls\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n\n  rule {\n    object_ownership = \"BucketOwnerPreferred\"\n  }\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_s3_bucket_ownership_controls.example\n  id = \"my-bucket\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_s3_bucket_ownership_controls.example my-bucket"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "bucket",
+      "required": true,
+      "description": "- (Required) Name of the bucket that you want to associate this access point with."
+    },
+    {
+      "name": "rule",
+      "required": true,
+      "description": "- (Required) Configuration block(s) with Ownership Controls rules. Detailed below."
+    }
+  ]
+}

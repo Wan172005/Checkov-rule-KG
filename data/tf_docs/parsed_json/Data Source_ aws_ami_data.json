@@ -1,0 +1,252 @@
+{
+  "resource": {
+    "name": "Data Source: aws_ami",
+    "description": "Use this data source to get the ID of a registered AMI for use in other\nresources."
+  },
+  "examples": [
+    {
+      "title": "Example",
+      "code": "data \"aws_ami\" \"example\" {\n  executable_users = [\"self\"]\n  most_recent      = true\n  name_regex       = \"^myami-[0-9]{3}\"\n  owners           = [\"self\"]\n\n  filter {\n    name   = \"name\"\n    values = [\"myami-*\"]\n  }\n\n  filter {\n    name   = \"root-device-type\"\n    values = [\"ebs\"]\n  }\n\n  filter {\n    name   = \"virtualization-type\"\n    values = [\"hvm\"]\n  }\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "owners",
+      "description": "- (Optional) List of AMI owners to limit search. Valid values: an AWS account ID, self (the current account), or an AWS owner alias (e.g., amazon, aws-marketplace, microsoft).",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "most_recent",
+      "description": "- (Optional) If more than one result is returned, use the most\nrecent AMI.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "executable_users",
+      "description": "- (Optional) Limit search to users with explicit launch permission on\nthe image. Valid items are the numeric account ID or self.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "include_deprecated",
+      "description": "- (Optional) If true, all deprecated AMIs are included in the response. If false, no deprecated AMIs are included in the response. If no value is specified, the default value is false.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "filter",
+      "description": "- (Optional) One or more name/value pairs to filter off of. There are\nseveral valid keys, for a full reference, check out\ndescribe-images in the AWS CLI reference.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "name_regex",
+      "description": "- (Optional) Regex string to apply to the AMI list returned\nby AWS. This allows more advanced filtering not supported from the AWS API. This\nfiltering is done locally on what AWS returns, and could have a performance\nimpact if the result is large. Combine this with other\noptions to narrow down the list AWS returns.",
+      "required": false,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "arn",
+      "description": "- ARN of the AMI."
+    },
+    {
+      "name": "architecture",
+      "description": "- OS architecture of the AMI (ie: i386 or x86_64)."
+    },
+    {
+      "name": "boot_mode",
+      "description": "- Boot mode of the image."
+    },
+    {
+      "name": "block_device_mappings",
+      "description": "- Set of objects with block device mappings of the AMI.\ndevice_name - Physical name of the device.\nebs - Map containing EBS information, if the device is EBS based. Unlike most object attributes, these are accessed directly (e.g., ebs.volume_size or ebs[\"volume_size\"]) rather than accessed through the first element of a list (e.g., ebs[0].volume_size).\ndelete_on_termination - true if the EBS volume will be deleted on termination.\nencrypted - true if the EBS volume is encrypted.\niops - 0 if the EBS volume is not a provisioned IOPS image, otherwise the supported IOPS count.\nsnapshot_id - The ID of the snapshot.\nvolume_size - The size of the volume, in GiB.\nthroughput - The throughput that the EBS volume supports, in MiB/s.\nvolume_type - The volume type.\nno_device - Suppresses the specified device included in the block device mapping of the AMI.\nvirtual_name - Virtual device name (for instance stores)."
+    },
+    {
+      "name": "device_name",
+      "description": "- Physical name of the device."
+    },
+    {
+      "name": "ebs",
+      "description": "- Map containing EBS information, if the device is EBS based. Unlike most object attributes, these are accessed directly (e.g., ebs.volume_size or ebs[\"volume_size\"]) rather than accessed through the first element of a list (e.g., ebs[0].volume_size).\ndelete_on_termination - true if the EBS volume will be deleted on termination.\nencrypted - true if the EBS volume is encrypted.\niops - 0 if the EBS volume is not a provisioned IOPS image, otherwise the supported IOPS count.\nsnapshot_id - The ID of the snapshot.\nvolume_size - The size of the volume, in GiB.\nthroughput - The throughput that the EBS volume supports, in MiB/s.\nvolume_type - The volume type."
+    },
+    {
+      "name": "delete_on_termination",
+      "description": "- true if the EBS volume will be deleted on termination."
+    },
+    {
+      "name": "encrypted",
+      "description": "- true if the EBS volume is encrypted."
+    },
+    {
+      "name": "iops",
+      "description": "- 0 if the EBS volume is not a provisioned IOPS image, otherwise the supported IOPS count."
+    },
+    {
+      "name": "snapshot_id",
+      "description": "- The ID of the snapshot."
+    },
+    {
+      "name": "volume_size",
+      "description": "- The size of the volume, in GiB."
+    },
+    {
+      "name": "throughput",
+      "description": "- The throughput that the EBS volume supports, in MiB/s."
+    },
+    {
+      "name": "volume_type",
+      "description": "- The volume type."
+    },
+    {
+      "name": "no_device",
+      "description": "- Suppresses the specified device included in the block device mapping of the AMI."
+    },
+    {
+      "name": "virtual_name",
+      "description": "- Virtual device name (for instance stores)."
+    },
+    {
+      "name": "creation_date",
+      "description": "- Date and time the image was created."
+    },
+    {
+      "name": "deprecation_time",
+      "description": "- Date and time when the image will be deprecated."
+    },
+    {
+      "name": "description",
+      "description": "- Description of the AMI that was provided during image\ncreation."
+    },
+    {
+      "name": "hypervisor",
+      "description": "- Hypervisor type of the image."
+    },
+    {
+      "name": "image_id",
+      "description": "- ID of the AMI. Should be the same as the resource id."
+    },
+    {
+      "name": "image_location",
+      "description": "- Location of the AMI."
+    },
+    {
+      "name": "image_owner_alias",
+      "description": "- AWS account alias (for example, amazon, self) or\nthe AWS account ID of the AMI owner."
+    },
+    {
+      "name": "image_type",
+      "description": "- Type of image."
+    },
+    {
+      "name": "imds_support",
+      "description": "- Instance Metadata Service (IMDS) support mode for the image. Set to v2.0 if instances ran from this image enforce IMDSv2."
+    },
+    {
+      "name": "kernel_id",
+      "description": "- Kernel associated with the image, if any. Only applicable\nfor machine images."
+    },
+    {
+      "name": "name",
+      "description": "- Name of the AMI that was provided during image creation."
+    },
+    {
+      "name": "owner_id",
+      "description": "- AWS account ID of the image owner."
+    },
+    {
+      "name": "platform",
+      "description": "- Value is Windows for Windows AMIs; otherwise blank."
+    },
+    {
+      "name": "product_codes",
+      "description": "- Any product codes associated with the AMI.\nproduct_codes.#.product_code_id - The product code.\nproduct_codes.#.product_code_type - The type of product code."
+    },
+    {
+      "name": "product_codes.#.product_code_id",
+      "description": "- The product code."
+    },
+    {
+      "name": "product_codes.#.product_code_type",
+      "description": "- The type of product code."
+    },
+    {
+      "name": "public",
+      "description": "- true if the image has public launch permissions."
+    },
+    {
+      "name": "ramdisk_id",
+      "description": "- RAM disk associated with the image, if any. Only applicable\nfor machine images."
+    },
+    {
+      "name": "root_device_name",
+      "description": "- Device name of the root device."
+    },
+    {
+      "name": "root_device_type",
+      "description": "- Type of root device (ie: ebs or instance-store)."
+    },
+    {
+      "name": "root_snapshot_id",
+      "description": "- Snapshot id associated with the root device, if any\n(only applies to ebs root devices)."
+    },
+    {
+      "name": "sriov_net_support",
+      "description": "- Whether enhanced networking is enabled."
+    },
+    {
+      "name": "state",
+      "description": "- Current state of the AMI. If the state is available, the image\nis successfully registered and can be used to launch an instance."
+    },
+    {
+      "name": "state_reason",
+      "description": "- Describes a state change. Fields are UNSET if not available.\nstate_reason.code - The reason code for the state change.\nstate_reason.message - The message for the state change."
+    },
+    {
+      "name": "state_reason.code",
+      "description": "- The reason code for the state change."
+    },
+    {
+      "name": "state_reason.message",
+      "description": "- The message for the state change."
+    },
+    {
+      "name": "tags",
+      "description": "- Any tags assigned to the image.\ntags.#.key - Key name of the tag.\ntags.#.value - Value of the tag."
+    },
+    {
+      "name": "tags.#.key",
+      "description": "- Key name of the tag."
+    },
+    {
+      "name": "tags.#.value",
+      "description": "- Value of the tag."
+    },
+    {
+      "name": "tpm_support",
+      "description": "- If the image is configured for NitroTPM support, the value is v2.0."
+    },
+    {
+      "name": "virtualization_type",
+      "description": "- Type of virtualization of the AMI (ie: hvm or\nparavirtual)."
+    },
+    {
+      "name": "uefi_data",
+      "description": "- (Optional) Base64 representation of the non-volatile UEFI variable store."
+    },
+    {
+      "name": "usage_operation",
+      "description": "- Operation of the Amazon EC2 instance and the billing code that is associated with the AMI."
+    },
+    {
+      "name": "platform_details",
+      "description": "- Platform details associated with the billing code of the AMI."
+    },
+    {
+      "name": "ena_support",
+      "description": "- Whether enhanced networking with ENA is enabled."
+    }
+  ]
+}

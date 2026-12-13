@@ -1,0 +1,30 @@
+{
+  "resource_name": "Resource: aws_efs_file_system_policy",
+  "description": "Provides an Elastic File System (EFS) File System Policy resource.",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_efs_file_system\" \"fs\" {\n  creation_token = \"my-product\"\n}\n\ndata \"aws_iam_policy_document\" \"policy\" {\n  statement {\n    sid    = \"ExampleStatement01\"\n    effect = \"Allow\"\n\n    principals {\n      type        = \"AWS\"\n      identifiers = [\"*\"]\n    }\n\n    actions = [\n      \"elasticfilesystem:ClientMount\",\n      \"elasticfilesystem:ClientWrite\",\n    ]\n\n    resources = [aws_efs_file_system.fs.arn]\n\n    condition {\n      test     = \"Bool\"\n      variable = \"aws:SecureTransport\"\n      values   = [\"true\"]\n    }\n  }\n}\n\nresource \"aws_efs_file_system_policy\" \"policy\" {\n  file_system_id = aws_efs_file_system.fs.id\n  policy         = data.aws_iam_policy_document.policy.json\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_efs_file_system_policy.foo\n  id = \"fs-6fa144c6\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_efs_file_system_policy.foo fs-6fa144c6"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "file_system_id",
+      "required": true,
+      "description": "- (Required) The ID of the EFS file system."
+    },
+    {
+      "name": "policy",
+      "required": true,
+      "description": "- (Required) The JSON formatted file system policy for the EFS file system. see Docs for more info."
+    }
+  ]
+}

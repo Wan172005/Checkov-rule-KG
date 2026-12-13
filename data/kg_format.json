@@ -1,0 +1,44 @@
+{
+  "resource": {
+    "name": "string",           // The name of the resource (e.g., "aws_route53_record")
+    "description": "string"     // The description of the resource
+  },
+  "examples": [
+    {
+      "title": "string",        // Title of the example (e.g., "Basic Usage" or "S3 Connector - With Schedule")
+      "code": "string"          // The terraform code for the example
+    },
+    // Additional examples...
+  ],
+  "argument_reference": [
+    {
+      "name": "string",         // Name of the argument (e.g., "index_id")
+      "description": "string",  // Description of the argument
+      "required": boolean,      // Whether the argument is required
+      "type": "string",         // Either "argument" or "block"
+      "options": [              // Optional array, only present for arguments with enum options
+        "string",               // Option values (e.g., "HOST_ONLY", "SUBDOMAINS", "EVERYTHING")
+        // Additional options...
+      ],
+      "arguments": [            // Only present if type is "block"
+        {
+          // Recursive structure with the same fields as parent arguments
+          "name": "string",
+          "description": "string",
+          "required": boolean,
+          "type": "string",
+          // May contain nested "arguments" if this is a block
+        },
+        // Additional block arguments...
+      ]
+    },
+    // Additional arguments...
+  ],
+  "attribute_reference": [
+    {
+      "name": "string",         // Name of the attribute (e.g., "id", "arn")
+      "description": "string"   // Description of the attribute
+    },
+    // Additional attributes...
+  ]
+}

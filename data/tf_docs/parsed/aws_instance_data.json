@@ -1,0 +1,56 @@
+{
+  "resource_name": "Resource: aws_instance",
+  "description": "Provides an EC2 instance resource. This allows instances to be created, updated, and deleted. Instances also support provisioning.",
+  "examples": [
+    {
+      "title": "Basic example using AMI lookup",
+      "code": "data \"aws_ami\" \"ubuntu\" {\n  most_recent = true\n\n  filter {\n    name   = \"name\"\n    values = [\"ubuntu/images/hvm-ssd/ubuntu-jammy-22.04-amd64-server-*\"]\n  }\n\n  filter {\n    name   = \"virtualization-type\"\n    values = [\"hvm\"]\n  }\n\n  owners = [\"099720109477\"] # Canonical\n}\n\nresource \"aws_instance\" \"web\" {\n  ami           = data.aws_ami.ubuntu.id\n  instance_type = \"t3.micro\"\n\n  tags = {\n    Name = \"HelloWorld\"\n  }\n}"
+    },
+    {
+      "title": "Spot instance example",
+      "code": "data \"aws_ami\" \"this\" {\n  most_recent = true\n  owners      = [\"amazon\"]\n  filter {\n    name   = \"architecture\"\n    values = [\"arm64\"]\n  }\n  filter {\n    name   = \"name\"\n    values = [\"al2023-ami-2023*\"]\n  }\n}\n\nresource \"aws_instance\" \"this\" {\n  ami = data.aws_ami.this.id\n  instance_market_options {\n    market_type = \"spot\"\n    spot_options {\n      max_price = 0.0031\n    }\n  }\n  instance_type = \"t4g.nano\"\n  tags = {\n    Name = \"test-spot\"\n  }\n}"
+    },
+    {
+      "title": "Network and credit specification example",
+      "code": "resource \"aws_vpc\" \"my_vpc\" {\n  cidr_block = \"172.16.0.0/16\"\n\n  tags = {\n    Name = \"tf-example\"\n  }\n}\n\nresource \"aws_subnet\" \"my_subnet\" {\n  vpc_id            = aws_vpc.my_vpc.id\n  cidr_block        = \"172.16.10.0/24\"\n  availability_zone = \"us-west-2a\"\n\n  tags = {\n    Name = \"tf-example\"\n  }\n}\n\nresource \"aws_network_interface\" \"foo\" {\n  subnet_id   = aws_subnet.my_subnet.id\n  private_ips = [\"172.16.10.100\"]\n\n  tags = {\n    Name = \"primary_network_interface\"\n  }\n}\n\nresource \"aws_instance\" \"foo\" {\n  ami           = \"ami-005e54dee72cc1d00\" # us-west-2\n  instance_type = \"t2.micro\"\n\n  network_interface {\n    network_interface_id = aws_network_interface.foo.id\n    device_index         = 0\n  }\n\n  credit_specification {\n    cpu_credits = \"unlimited\"\n  }\n}"
+    },
+    {
+      "title": "CPU options example",
+      "code": "resource \"aws_vpc\" \"example\" {\n  cidr_block = \"172.16.0.0/16\"\n\n  tags = {\n    Name = \"tf-example\"\n  }\n}\n\nresource \"aws_subnet\" \"example\" {\n  vpc_id            = aws_vpc.example.id\n  cidr_block        = \"172.16.10.0/24\"\n  availability_zone = \"us-east-2a\"\n\n  tags = {\n    Name = \"tf-example\"\n  }\n}\n\ndata \"aws_ami\" \"amzn-linux-2023-ami\" {\n  most_recent = true\n  owners      = [\"amazon\"]\n\n  filter {\n    name   = \"name\"\n    values = [\"al2023-ami-2023.*-x86_64\"]\n  }\n}\n\nresource \"aws_instance\" \"example\" {\n  ami           = data.aws_ami.amzn-linux-2023-ami.id\n  instance_type = \"c6a.2xlarge\"\n  subnet_id     = aws_subnet.example.id\n\n  cpu_options {\n    core_count       = 2\n    threads_per_core = 2\n  }\n\n  tags = {\n    Name = \"tf-example\"\n  }\n}"
+    },
+    {
+      "title": "Host resource group or License Manager registered AMI example",
+      "code": "resource \"aws_instance\" \"this\" {\n  ami                     = \"ami-0dcc1e21636832c5d\"\n  instance_type           = \"m5.large\"\n  host_resource_group_arn = \"arn:aws:resource-groups:us-west-2:123456789012:group/win-testhost\"\n  tenancy                 = \"host\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_instance.web\n  id = \"i-12345678\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_instance.web i-12345678"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "ami",
+      "required": false,
+      "description": "- (Optional) AMI to use for the instance. Required unless launch_template is specified and the Launch Template specifes an AMI. If an AMI is specified in the Launch Template, setting ami will override the AMI specified in the Launch Template."
+    },
+    {
+      "name": "associate_public_ip_address",
+      "required": false,
+      "description": "- (Optional) Whether to associate a public IP address with an instance in a VPC."
+    },
+    {
+      "name": "availability_zone",
+      "required": false,
+      "description": "- (Optional) AZ to start the instance in."
+    },
+    {
+      "name": "capacity_reservation_specification",
+      "required": false,
+      "description": "- (Optional) Describes an instance's Capacity Reservation targeting option. See Capacity Reservation Specification below for more details."
+    }
+  ]
+}

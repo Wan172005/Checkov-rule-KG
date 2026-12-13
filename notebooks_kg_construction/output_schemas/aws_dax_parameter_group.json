@@ -1,0 +1,58 @@
+{
+  "resource": {
+    "name": "aws_dax_parameter_group",
+    "description": "Provides a DAX Parameter Group resource."
+  },
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "code": "resource \"aws_dax_parameter_group\" \"example\" {\n  name = \"example\"\n\n  parameters {\n    name  = \"query-ttl-millis\"\n    value = \"100000\"\n  }\n\n  parameters {\n    name  = \"record-ttl-millis\"\n    value = \"100000\"\n  }\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "description",
+      "description": "(Optional, ForceNew) A description of the parameter group.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "name",
+      "description": "\u2013 (Required) The name of the parameter group.",
+      "required": true,
+      "type": "string"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "parameters",
+      "description": "\u2013 (Optional) The parameters of the parameter group.  name \u2013 (Required) The name of the parameter group.  description - (Optional, ForceNew) A description of the parameter group.  parameters \u2013 (Optional) The parameters of the parameter group.",
+      "cardinality": [
+        0,
+        0
+      ],
+      "arguments": [
+        {
+          "name": "name",
+          "description": "\u2013 (Required) The name of the parameter group.",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "description": "",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    }
+  ],
+  "attributes": []
+}

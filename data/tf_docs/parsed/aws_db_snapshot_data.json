@@ -1,0 +1,40 @@
+{
+  "resource_name": "Resource: aws_db_snapshot",
+  "description": "Manages an RDS database instance snapshot. For managing RDS database cluster snapshots, see the aws_db_cluster_snapshot resource.",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_db_instance\" \"bar\" {\n  allocated_storage = 10\n  engine            = \"mysql\"\n  engine_version    = \"5.6.21\"\n  instance_class    = \"db.t2.micro\"\n  db_name           = \"baz\"\n  password          = \"barbarbarbar\"\n  username          = \"foo\"\n\n  maintenance_window      = \"Fri:09:00-Fri:09:30\"\n  backup_retention_period = 0\n  parameter_group_name    = \"default.mysql5.6\"\n}\n\nresource \"aws_db_snapshot\" \"test\" {\n  db_instance_identifier = aws_db_instance.bar.identifier\n  db_snapshot_identifier = \"testsnapshot1234\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_db_snapshot.example\n  id = \"my-snapshot\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_db_snapshot.example my-snapshot"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "db_instance_identifier",
+      "required": true,
+      "description": "- (Required) The DB Instance Identifier from which to take the snapshot."
+    },
+    {
+      "name": "db_snapshot_identifier",
+      "required": true,
+      "description": "- (Required) The Identifier for the snapshot."
+    },
+    {
+      "name": "shared_accounts",
+      "required": false,
+      "description": "- (Optional) List of AWS Account IDs to share the snapshot with. Use all to make the snapshot public."
+    },
+    {
+      "name": "tags",
+      "required": false,
+      "description": "- (Optional) Key-value map of resource tags. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level."
+    }
+  ]
+}

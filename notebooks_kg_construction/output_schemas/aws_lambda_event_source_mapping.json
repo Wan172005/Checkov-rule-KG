@@ -1,0 +1,418 @@
+{
+  "resource": {
+    "name": "aws_lambda_event_source_mapping",
+    "description": "Provides a Lambda event source mapping. This allows Lambda functions to get events from Kinesis, DynamoDB, SQS, Amazon MQ and Managed Streaming for Apache Kafka (MSK). For information about Lambda and how to use it, see What is AWS Lambda?. For information about event source mappings, see CreateEventSourceMapping in the API docs."
+  },
+  "examples": [
+    {
+      "title": "DynamoDB",
+      "code": "resource \"aws_lambda_event_source_mapping\" \"example\" {\n  event_source_arn  = aws_dynamodb_table.example.stream_arn\n  function_name     = aws_lambda_function.example.arn\n  starting_position = \"LATEST\"\n\n  tags = {\n    Name = \"dynamodb\"\n  }\n}"
+    },
+    {
+      "title": "Kinesis",
+      "code": "resource \"aws_lambda_event_source_mapping\" \"example\" {\n  event_source_arn  = aws_kinesis_stream.example.arn\n  function_name     = aws_lambda_function.example.arn\n  starting_position = \"LATEST\"\n}"
+    },
+    {
+      "title": "Managed Streaming for Apache Kafka (MSK)",
+      "code": "resource \"aws_lambda_event_source_mapping\" \"example\" {\n  event_source_arn  = aws_msk_cluster.example.arn\n  function_name     = aws_lambda_function.example.arn\n  topics            = [\"Example\"]\n  starting_position = \"TRIM_HORIZON\"\n}"
+    },
+    {
+      "title": "Self Managed Apache Kafka",
+      "code": "resource \"aws_lambda_event_source_mapping\" \"example\" {\n  function_name     = aws_lambda_function.example.arn\n  topics            = [\"Example\"]\n  starting_position = \"TRIM_HORIZON\"\n\n  provisioned_poller_config {\n    maximum_poller = 80\n    minimum_poller = 10\n  }\n\n  self_managed_event_source {\n    endpoints = {\n      KAFKA_BOOTSTRAP_SERVERS = \"kafka1.example.com:9092,kafka2.example.com:9092\"\n    }\n  }\n\n  source_access_configuration {\n    type = \"VPC_SUBNET\"\n    uri  = \"subnet:subnet-example1\"\n  }\n\n  source_access_configuration {\n    type = \"VPC_SUBNET\"\n    uri  = \"subnet:subnet-example2\"\n  }\n\n  source_access_configuration {\n    type = \"VPC_SECURITY_GROUP\"\n    uri  = \"security_group:sg-example\"\n  }\n}"
+    },
+    {
+      "title": "SQS",
+      "code": "resource \"aws_lambda_event_source_mapping\" \"example\" {\n  event_source_arn = aws_sqs_queue.sqs_queue_test.arn\n  function_name    = aws_lambda_function.example.arn\n}"
+    },
+    {
+      "title": "SQS with event filter",
+      "code": "resource \"aws_lambda_event_source_mapping\" \"example\" {\n  event_source_arn = aws_sqs_queue.sqs_queue_test.arn\n  function_name    = aws_lambda_function.example.arn\n\n  filter_criteria {\n    filter {\n      pattern = jsonencode({\n        body = {\n          Temperature : [{ numeric : [\">\", 0, \"<=\", 100] }]\n          Location : [\"New York\"]\n        }\n      })\n    }\n  }\n}"
+    },
+    {
+      "title": "Amazon MQ (ActiveMQ)",
+      "code": "resource \"aws_lambda_event_source_mapping\" \"example\" {\n  batch_size       = 10\n  event_source_arn = aws_mq_broker.example.arn\n  enabled          = true\n  function_name    = aws_lambda_function.example.arn\n  queues           = [\"example\"]\n\n  source_access_configuration {\n    type = \"BASIC_AUTH\"\n    uri  = aws_secretsmanager_secret_version.example.arn\n  }\n}"
+    },
+    {
+      "title": "Amazon MQ (RabbitMQ)",
+      "code": "resource \"aws_lambda_event_source_mapping\" \"example\" {\n  batch_size       = 1\n  event_source_arn = aws_mq_broker.example.arn\n  enabled          = true\n  function_name    = aws_lambda_function.example.arn\n  queues           = [\"example\"]\n\n  source_access_configuration {\n    type = \"VIRTUAL_HOST\"\n    uri  = \"/example\"\n  }\n\n  source_access_configuration {\n    type = \"BASIC_AUTH\"\n    uri  = aws_secretsmanager_secret_version.example.arn\n  }\n}"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "batch_size",
+      "description": "(Optional) The largest number of records that Lambda will retrieve from your event source at the time of invocation. Defaults to `100` for DynamoDB, Kinesis, MQ and MSK, `10` for SQS.",
+      "required": false,
+      "type": "number"
+    },
+    {
+      "name": "bisect_batch_on_function_error",
+      "description": "",
+      "required": false,
+      "type": "bool"
+    },
+    {
+      "name": "enabled",
+      "description": "(Optional) Determines if the mapping is enabled. This parameter can be used to enable or disable the mapping, both during resource creation and for already created resources. Defaults to `true`.",
+      "required": false,
+      "type": "bool"
+    },
+    {
+      "name": "event_source_arn",
+      "description": "(Optional) The event source ARN - this is required for Kinesis stream, DynamoDB stream, SQS queue, MQ broker, MSK cluster or DocumentDB change stream. It is incompatible with a Self Managed Kafka source.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "function_name",
+      "description": "(Required) The name or the ARN of the Lambda function that will be subscribing to events.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "function_response_types",
+      "description": "(Optional) A list of current response type enums applied to the event source mapping for AWS Lambda checkpointing. Only available for SQS and stream sources (DynamoDB and Kinesis). Valid values: `ReportBatchItemFailures`.",
+      "required": false,
+      "type": "set(string)"
+    },
+    {
+      "name": "id",
+      "description": "",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "kms_key_arn",
+      "description": "(Optional) The ARN of the Key Management Service (KMS) customer managed key that Lambda uses to encrypt your function's filter criteria.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "maximum_batching_window_in_seconds",
+      "description": "(Optional) The maximum amount of time to gather records before invoking the function, in seconds (between 0 and 300). Records will continue to buffer (or accumulate in the case of an SQS queue event source) until either `maximum_batching_window_in_seconds` expires or `batch_size` has been met. For streaming event sources, defaults to as soon as records are available in the stream. If the batch it reads from the stream/queue only has one record in it, Lambda only sends one record to the function. Only available for stream sources (DynamoDB and Kinesis) and SQS standard queues.",
+      "required": false,
+      "type": "number"
+    },
+    {
+      "name": "maximum_record_age_in_seconds",
+      "description": "",
+      "required": false,
+      "type": "number"
+    },
+    {
+      "name": "maximum_retry_attempts",
+      "description": "",
+      "required": false,
+      "type": "number"
+    },
+    {
+      "name": "parallelization_factor",
+      "description": "",
+      "required": false,
+      "type": "number"
+    },
+    {
+      "name": "queues",
+      "description": "(Optional) The name of the Amazon MQ broker destination queue to consume. Only available for MQ sources. The list must contain exactly one queue name.",
+      "required": false,
+      "type": "list(string)"
+    },
+    {
+      "name": "starting_position",
+      "description": "(Optional) The position in the stream where AWS Lambda should start reading. Must be one of `AT_TIMESTAMP` (Kinesis only), `LATEST` or `TRIM_HORIZON` if getting events from Kinesis, DynamoDB, MSK or Self Managed Apache Kafka. Must not be provided if getting events from SQS. More information about these positions can be found in the AWS DynamoDB Streams API Reference and AWS Kinesis API Reference.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "starting_position_timestamp",
+      "description": "(Optional) A timestamp in RFC3339 format of the data record which to start reading when using `starting_position` set to `AT_TIMESTAMP`. If a record with this exact timestamp does not exist, the next later record is chosen. If the timestamp is older than the current trim horizon, the oldest available record is chosen.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "tags",
+      "description": "(Optional) Map of tags to assign to the object. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "map(string)"
+    },
+    {
+      "name": "tags_all",
+      "description": "",
+      "required": false,
+      "type": "map(string)"
+    },
+    {
+      "name": "topics",
+      "description": "(Optional) The name of the Kafka topics. Only available for MSK sources. A single topic name must be specified.",
+      "required": false,
+      "type": "set(string)"
+    },
+    {
+      "name": "tumbling_window_in_seconds",
+      "description": "(Optional) The duration in seconds of a processing window for AWS Lambda streaming analytics. The range is between 1 second up to 900 seconds. Only available for stream sources (DynamoDB and Kinesis).",
+      "required": false,
+      "type": "number"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "amazon_managed_kafka_event_source_config",
+      "description": "(Optional) Additional configuration block for Amazon Managed Kafka sources. Incompatible with \"self_managed_event_source\" and \"self_managed_kafka_event_source_config\". Detailed below.",
+      "cardinality": [
+        0,
+        1
+      ],
+      "arguments": [
+        {
+          "name": "consumer_group_id",
+          "description": "",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "name": "destination_config",
+      "description": "",
+      "cardinality": [
+        0,
+        1
+      ],
+      "arguments": [],
+      "blocks": [
+        {
+          "name": "on_failure",
+          "description": "",
+          "cardinality": [
+            0,
+            1
+          ],
+          "arguments": [
+            {
+              "name": "destination_arn",
+              "description": "",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "name": "document_db_event_source_config",
+      "description": "",
+      "cardinality": [
+        0,
+        1
+      ],
+      "arguments": [
+        {
+          "name": "collection_name",
+          "description": "",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "database_name",
+          "description": "",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "full_document",
+          "description": "",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "name": "filter_criteria",
+      "description": "(Optional) The criteria to use for event filtering Kinesis stream, DynamoDB stream, SQS queue event sources. Detailed below.",
+      "cardinality": [
+        0,
+        1
+      ],
+      "arguments": [],
+      "blocks": [
+        {
+          "name": "filter",
+          "description": "",
+          "cardinality": [
+            0,
+            10
+          ],
+          "arguments": [
+            {
+              "name": "pattern",
+              "description": "",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "name": "metrics_config",
+      "description": "",
+      "cardinality": [
+        0,
+        1
+      ],
+      "arguments": [
+        {
+          "name": "metrics",
+          "description": "",
+          "required": true,
+          "type": "set(string)"
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "name": "provisioned_poller_config",
+      "description": "",
+      "cardinality": [
+        0,
+        1
+      ],
+      "arguments": [
+        {
+          "name": "maximum_pollers",
+          "description": "",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "minimum_pollers",
+          "description": "",
+          "required": false,
+          "type": "number"
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "name": "scaling_config",
+      "description": "(Optional) Scaling configuration of the event source. Only available for SQS queues. Detailed below.",
+      "cardinality": [
+        0,
+        1
+      ],
+      "arguments": [
+        {
+          "name": "maximum_concurrency",
+          "description": "",
+          "required": false,
+          "type": "number"
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "name": "self_managed_event_source",
+      "description": "",
+      "cardinality": [
+        0,
+        1
+      ],
+      "arguments": [
+        {
+          "name": "endpoints",
+          "description": "",
+          "required": true,
+          "type": "map(string)"
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "name": "self_managed_kafka_event_source_config",
+      "description": "(Optional) Additional configuration block for Self Managed Kafka sources. Incompatible with \"event_source_arn\" and \"amazon_managed_kafka_event_source_config\". Detailed below.",
+      "cardinality": [
+        0,
+        1
+      ],
+      "arguments": [
+        {
+          "name": "consumer_group_id",
+          "description": "",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "name": "source_access_configuration",
+      "description": "",
+      "cardinality": [
+        0,
+        22
+      ],
+      "arguments": [
+        {
+          "name": "type",
+          "description": "",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "uri",
+          "description": "",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "blocks": []
+    }
+  ],
+  "attributes": [
+    {
+      "name": "arn",
+      "description": "The event source mapping ARN.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "function_arn",
+      "description": "The ARN of the Lambda function the event source mapping is sending events to. (Note: this is a computed value that differs from `function_name` above.)",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "last_modified",
+      "description": "The date this resource was last modified.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "last_processing_result",
+      "description": "The result of the last AWS Lambda invocation of your Lambda function.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "state",
+      "description": "The state of the event source mapping.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "state_transition_reason",
+      "description": "The reason the event source mapping is in its current state.",
+      "optional": false,
+      "type": "string"
+    },
+    {
+      "name": "uuid",
+      "description": "The UUID of the created event source mapping.",
+      "optional": false,
+      "type": "string"
+    }
+  ]
+}

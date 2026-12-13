@@ -1,0 +1,36 @@
+{
+  "resource": {
+    "name": "aws_route53_query_log",
+    "description": "Provides a Route53 query logging configuration resource."
+  },
+  "examples": [
+    {
+      "title": "Example",
+      "code": "# Example CloudWatch log group in us-east-1\n\nprovider \"aws\" {\n  alias  = \"us-east-1\"\n  region = \"us-east-1\"\n}\n\nresource \"aws_cloudwatch_log_group\" \"aws_route53_example_com\" {\n  provider = aws.us-east-1\n\n  name              = \"/aws/route53/${aws_route53_zone.example_com.name}\"\n  retention_in_days = 30\n}\n\n# Example CloudWatch log resource policy to allow Route53 to write logs\n# to any log group under /aws/route53/*\n\ndata \"aws_iam_policy_document\" \"route53-query-logging-policy\" {\n  statement {\n    actions = [\n      \"logs:CreateLogStream\",\n      \"logs:PutLogEvents\",\n    ]\n\n    resources = [\"arn:aws:logs:*:*:log-group:/aws/route53/*\"]\n\n    principals {\n      identifiers = [\"route53.amazonaws.com\"]\n      type        = \"Service\"\n    }\n  }\n}\n\nresource \"aws_cloudwatch_log_resource_policy\" \"route53-query-logging-policy\" {\n  provider = aws.us-east-1\n\n  policy_document = data.aws_iam_policy_document.route53-query-logging-policy.json\n  policy_name     = \"route53-query-logging-policy\"\n}\n\n# Example Route53 zone with query logging\n\nresource \"aws_route53_zone\" \"example_com\" {\n  name = \"example.com\"\n}\n\nresource \"aws_route53_query_log\" \"example_com\" {\n  depends_on = [aws_cloudwatch_log_resource_policy.route53-query-logging-policy]\n\n  cloudwatch_log_group_arn = aws_cloudwatch_log_group.aws_route53_example_com.arn\n  zone_id                  = aws_route53_zone.example_com.zone_id\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "cloudwatch_log_group_arn",
+      "description": "- (Required) CloudWatch log group ARN to send query logs.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "zone_id",
+      "description": "- (Required) Route53 hosted zone ID to enable query logs.",
+      "required": true,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "arn",
+      "description": "- The Amazon Resource Name (ARN) of the Query Logging Config."
+    },
+    {
+      "name": "id",
+      "description": "- The query logging configuration ID"
+    }
+  ]
+}

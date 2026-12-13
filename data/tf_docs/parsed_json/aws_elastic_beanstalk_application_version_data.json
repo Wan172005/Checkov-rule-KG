@@ -1,0 +1,72 @@
+{
+  "resource": {
+    "name": "aws_elastic_beanstalk_application_version",
+    "description": "Provides an Elastic Beanstalk Application Version Resource. Elastic Beanstalk allows\nyou to deploy and manage applications in the AWS cloud without worrying about\nthe infrastructure that runs those applications."
+  },
+  "examples": [
+    {
+      "title": "Example",
+      "code": "resource \"aws_s3_bucket\" \"default\" {\n  bucket = \"tftest.applicationversion.bucket\"\n}\n\nresource \"aws_s3_object\" \"default\" {\n  bucket = aws_s3_bucket.default.id\n  key    = \"beanstalk/go-v1.zip\"\n  source = \"go-v1.zip\"\n}\n\nresource \"aws_elastic_beanstalk_application\" \"default\" {\n  name        = \"tf-test-name\"\n  description = \"tf-test-desc\"\n}\n\nresource \"aws_elastic_beanstalk_application_version\" \"default\" {\n  name        = \"tf-test-version-label\"\n  application = \"tf-test-name\"\n  description = \"application version created by terraform\"\n  bucket      = aws_s3_bucket.default.id\n  key         = aws_s3_object.default.id\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "application",
+      "description": "- (Required) Name of the Beanstalk Application the version is associated with.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "bucket",
+      "description": "- (Required) S3 bucket that contains the Application Version source bundle.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "key",
+      "description": "- (Required) S3 object that is the Application Version source bundle.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "name",
+      "description": "- (Required) Unique name for the this Application Version.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "description",
+      "description": "- (Optional) Short description of the Application Version.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "force_delete",
+      "description": "- (Optional) On delete, force an Application Version to be deleted when it may be in use by multiple Elastic Beanstalk Environments.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "process",
+      "description": "- (Optional) Pre-processes and validates the environment manifest (env.yaml ) and configuration files (*.config files in the .ebextensions folder) in the source bundle. Validating configuration files can identify issues prior to deploying the application version to an environment. You must turn processing on for application versions that you create using AWS CodeBuild or AWS CodeCommit. For application versions built from a source bundle in Amazon S3, processing is optional. It validates Elastic Beanstalk configuration files. It doesn\u2019t validate your application\u2019s configuration files, like proxy server or Docker configuration.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "tags",
+      "description": "- (Optional) Key-value map of tags for the Elastic Beanstalk Application Version. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level.",
+      "required": false,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "arn",
+      "description": "- ARN assigned by AWS for this Elastic Beanstalk Application."
+    },
+    {
+      "name": "tags_all",
+      "description": "- Map of tags assigned to the resource, including those inherited from the provider default_tags configuration block."
+    }
+  ]
+}

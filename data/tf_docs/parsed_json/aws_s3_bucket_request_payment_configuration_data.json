@@ -1,0 +1,38 @@
+{
+  "resource": {
+    "name": "aws_s3_bucket_request_payment_configuration",
+    "description": "Provides an S3 bucket request payment configuration resource. For more information, see Requester Pays Buckets."
+  },
+  "examples": [
+    {
+      "title": "Example",
+      "code": "resource \"aws_s3_bucket_request_payment_configuration\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n  payer  = \"Requester\"\n}"
+    }
+  ],
+  "argument_reference": [
+    {
+      "name": "bucket",
+      "description": "- (Required, Forces new resource) Name of the bucket.",
+      "required": true,
+      "type": "argument"
+    },
+    {
+      "name": "expected_bucket_owner",
+      "description": "- (Optional, Forces new resource) Account ID of the expected bucket owner.",
+      "required": false,
+      "type": "argument"
+    },
+    {
+      "name": "payer",
+      "description": "- (Required) Specifies who pays for the download and request fees. Valid values: BucketOwner, Requester.",
+      "required": true,
+      "type": "argument"
+    }
+  ],
+  "attribute_reference": [
+    {
+      "name": "id",
+      "description": "- The bucket or bucket and expected_bucket_owner separated by a comma (,) if the latter is provided."
+    }
+  ]
+}

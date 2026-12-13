@@ -1,0 +1,45 @@
+{
+  "resource_name": "Resource: aws_sagemaker_image",
+  "description": "Provides a SageMaker AI Image resource.",
+  "examples": [
+    {
+      "title": "Basic usage",
+      "code": "resource \"aws_sagemaker_image\" \"example\" {\n  image_name = \"example\"\n  role_arn   = aws_iam_role.test.arn\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_sagemaker_image.test_image\n  id = \"my-code-repo\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_sagemaker_image.test_image my-code-repo"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "image_name",
+      "required": true,
+      "description": "- (Required) The name of the image. Must be unique to your account."
+    },
+    {
+      "name": "role_arn",
+      "required": true,
+      "description": "- (Required) The Amazon Resource Name (ARN) of an IAM role that enables Amazon SageMaker AI to perform tasks on your behalf."
+    },
+    {
+      "name": "display_name",
+      "required": false,
+      "description": "- (Optional) The display name of the image. When the image is added to a domain (must be unique to the domain)."
+    },
+    {
+      "name": "description",
+      "required": false,
+      "description": "- (Optional) The description of the image."
+    },
+    {
+      "name": "tags",
+      "required": false,
+      "description": "- (Optional) A map of tags to assign to the resource. If configured with a provider default_tags configuration block present, tags with matching keys will overwrite those defined at the provider-level."
+    }
+  ]
+}

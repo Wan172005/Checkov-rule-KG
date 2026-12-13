@@ -1,0 +1,79 @@
+{
+  "resource_name": "Resource: aws_api_gateway_method",
+  "description": "Provides a HTTP Method for an API Gateway Resource.",
+  "examples": [
+    {
+      "title": "Example Usage",
+      "code": "resource \"aws_api_gateway_rest_api\" \"MyDemoAPI\" {\n  name        = \"MyDemoAPI\"\n  description = \"This is my API for demonstration purposes\"\n}\n\nresource \"aws_api_gateway_resource\" \"MyDemoResource\" {\n  rest_api_id = aws_api_gateway_rest_api.MyDemoAPI.id\n  parent_id   = aws_api_gateway_rest_api.MyDemoAPI.root_resource_id\n  path_part   = \"mydemoresource\"\n}\n\nresource \"aws_api_gateway_method\" \"MyDemoMethod\" {\n  rest_api_id   = aws_api_gateway_rest_api.MyDemoAPI.id\n  resource_id   = aws_api_gateway_resource.MyDemoResource.id\n  http_method   = \"GET\"\n  authorization = \"NONE\"\n}"
+    },
+    {
+      "title": "Usage with Cognito User Pool Authorizer",
+      "code": "variable \"cognito_user_pool_name\" {}\n\ndata \"aws_cognito_user_pools\" \"this\" {\n  name = var.cognito_user_pool_name\n}\n\nresource \"aws_api_gateway_rest_api\" \"this\" {\n  name = \"with-authorizer\"\n}\n\nresource \"aws_api_gateway_resource\" \"this\" {\n  rest_api_id = aws_api_gateway_rest_api.this.id\n  parent_id   = aws_api_gateway_rest_api.this.root_resource_id\n  path_part   = \"{proxy+}\"\n}\n\nresource \"aws_api_gateway_authorizer\" \"this\" {\n  name          = \"CognitoUserPoolAuthorizer\"\n  type          = \"COGNITO_USER_POOLS\"\n  rest_api_id   = aws_api_gateway_rest_api.this.id\n  provider_arns = data.aws_cognito_user_pools.this.arns\n}\n\nresource \"aws_api_gateway_method\" \"any\" {\n  rest_api_id   = aws_api_gateway_rest_api.this.id\n  resource_id   = aws_api_gateway_resource.this.id\n  http_method   = \"ANY\"\n  authorization = \"COGNITO_USER_POOLS\"\n  authorizer_id = aws_api_gateway_authorizer.this.id\n\n  request_parameters = {\n    \"method.request.path.proxy\" = true\n  }\n}"
+    },
+    {
+      "title": "Import",
+      "code": "import {\n  to = aws_api_gateway_method.example\n  id = \"12345abcde/67890fghij/GET\"\n}"
+    },
+    {
+      "title": "Import",
+      "code": "% terraform import aws_api_gateway_method.example 12345abcde/67890fghij/GET"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "rest_api_id",
+      "required": true,
+      "description": "- (Required) ID of the associated REST API"
+    },
+    {
+      "name": "resource_id",
+      "required": true,
+      "description": "- (Required) API resource ID"
+    },
+    {
+      "name": "http_method",
+      "required": true,
+      "description": "- (Required) HTTP Method (GET, POST, PUT, DELETE, HEAD, OPTIONS, ANY)"
+    },
+    {
+      "name": "authorization",
+      "required": true,
+      "description": "- (Required) Type of authorization used for the method (NONE, CUSTOM, AWS_IAM, COGNITO_USER_POOLS)"
+    },
+    {
+      "name": "authorizer_id",
+      "required": false,
+      "description": "- (Optional) Authorizer id to be used when the authorization is CUSTOM or COGNITO_USER_POOLS"
+    },
+    {
+      "name": "authorization_scopes",
+      "required": false,
+      "description": "- (Optional) Authorization scopes used when the authorization is COGNITO_USER_POOLS"
+    },
+    {
+      "name": "api_key_required",
+      "required": false,
+      "description": "- (Optional) Specify if the method requires an API key"
+    },
+    {
+      "name": "operation_name",
+      "required": false,
+      "description": "- (Optional) Function name that will be given to the method when generating an SDK through API Gateway. If omitted, API Gateway will generate a function name based on the resource path and HTTP verb."
+    },
+    {
+      "name": "request_models",
+      "required": false,
+      "description": "- (Optional) Map of the API models used for the request's content type\nwhere key is the content type (e.g., application/json)\nand value is either Error, Empty (built-in models) or aws_api_gateway_model's name."
+    },
+    {
+      "name": "request_validator_id",
+      "required": false,
+      "description": "- (Optional) ID of a aws_api_gateway_request_validator"
+    },
+    {
+      "name": "request_parameters",
+      "required": false,
+      "description": "- (Optional) Map of request parameters (from the path, query string and headers) that should be passed to the integration. The boolean value indicates whether the parameter is required (true) or optional (false).\nFor example: request_parameters = {\"method.request.header.X-Some-Header\" = true \"method.request.querystring.some-query-param\" = true} would define that the header X-Some-Header and the query string some-query-param must be provided in the request."
+    }
+  ]
+}
